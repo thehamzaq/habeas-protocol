@@ -1,166 +1,218 @@
 [
   {
-    "$schema": "http://json-schema.org/draft-04/schema#",
-    "title": "Scope AdmissionsAndSetOff input",
-    "description": "Input structure of scope AdmissionsAndSetOff",
     "$ref": "#/definitions/AdmissionsAndSetOff_in",
+    "$schema": "http://json-schema.org/draft-04/schema#",
     "definitions": {
       "AdmissionsAndSetOff_in": {
-        "type": "object",
+        "additionalProperties": false,
         "properties": {
           "admitted_items": {
-            "type": "array",
-            "items": { "$ref": "#/definitions/AdmittedItem" }
+            "items": {
+              "$ref": "#/definitions/AdmittedItem"
+            },
+            "type": "array"
           },
           "counterclaim_items": {
-            "type": "array",
-            "items": { "$ref": "#/definitions/CounterclaimItem" }
+            "items": {
+              "$ref": "#/definitions/CounterclaimItem"
+            },
+            "type": "array"
           }
         },
-        "required": [ "counterclaim_items", "admitted_items" ],
-        "additionalProperties": false
+        "required": [
+          "admitted_items",
+          "counterclaim_items"
+        ],
+        "type": "object"
       },
       "AdmittedItem": {
-        "type": "object",
+        "additionalProperties": false,
         "properties": {
-          "item_no": {
-            "oneOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740992.0,
-                "maximum": 9007199254740992.0
-              },
-              { "type": "string" }
-            ]
-          },
           "admitted_aed": {
             "oneOf": [
-              { "type": "number" },
               {
-                "type": "integer",
-                "minimum": -9007199254740992.0,
-                "maximum": 9007199254740992.0
+                "type": "number"
               },
-              { "type": "string" }
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
             ]
-          }
-        },
-        "required": [ "admitted_aed", "item_no" ],
-        "additionalProperties": false
-      },
-      "CounterclaimItem": {
-        "type": "object",
-        "properties": {
+          },
           "item_no": {
             "oneOf": [
               {
-                "type": "integer",
+                "maximum": 9007199254740992.0,
                 "minimum": -9007199254740992.0,
-                "maximum": 9007199254740992.0
+                "type": "integer"
               },
-              { "type": "string" }
-            ]
-          },
-          "proven_aed": {
-            "oneOf": [
-              { "type": "number" },
               {
-                "type": "integer",
-                "minimum": -9007199254740992.0,
-                "maximum": 9007199254740992.0
-              },
-              { "type": "string" }
-            ]
-          }
-        },
-        "required": [ "proven_aed", "item_no" ],
-        "additionalProperties": false
-      }
-    }
-  },
-  {
-    "$schema": "http://json-schema.org/draft-04/schema#",
-    "title": "Scope AdmissionsAndSetOff output",
-    "description": "Output structure of scope AdmissionsAndSetOff",
-    "$ref": "#/definitions/AdmissionsAndSetOff",
-    "definitions": {
-      "AdmissionsAndSetOff": {
-        "type": "object",
-        "properties": {
-          "award": { "$ref": "#/definitions/AdmissionsAward" }
-        },
-        "required": [ "award" ],
-        "additionalProperties": false
-      },
-      "AdmissionsAward": {
-        "type": "object",
-        "properties": {
-          "admissions_total_aed": {
-            "oneOf": [
-              { "type": "number" },
-              {
-                "type": "integer",
-                "minimum": -9007199254740992.0,
-                "maximum": 9007199254740992.0
-              },
-              { "type": "string" }
-            ]
-          },
-          "counterclaim_total_aed": {
-            "oneOf": [
-              { "type": "number" },
-              {
-                "type": "integer",
-                "minimum": -9007199254740992.0,
-                "maximum": 9007199254740992.0
-              },
-              { "type": "string" }
-            ]
-          },
-          "net_to_claimant_aed": {
-            "oneOf": [
-              { "type": "number" },
-              {
-                "type": "integer",
-                "minimum": -9007199254740992.0,
-                "maximum": 9007199254740992.0
-              },
-              { "type": "string" }
-            ]
-          },
-          "signed_net_aed": {
-            "oneOf": [
-              { "type": "number" },
-              {
-                "type": "integer",
-                "minimum": -9007199254740992.0,
-                "maximum": 9007199254740992.0
-              },
-              { "type": "string" }
-            ]
-          },
-          "counterclaim_exceeds_admissions": { "type": "boolean" },
-          "counterclaim_surplus_aed": {
-            "oneOf": [
-              { "type": "number" },
-              {
-                "type": "integer",
-                "minimum": -9007199254740992.0,
-                "maximum": 9007199254740992.0
-              },
-              { "type": "string" }
+                "type": "string"
+              }
             ]
           }
         },
         "required": [
-          "counterclaim_surplus_aed",
-          "counterclaim_exceeds_admissions",
-          "signed_net_aed",
-          "net_to_claimant_aed",
-          "counterclaim_total_aed", "admissions_total_aed"
+          "admitted_aed",
+          "item_no"
         ],
-        "additionalProperties": false
+        "type": "object"
+      },
+      "CounterclaimItem": {
+        "additionalProperties": false,
+        "properties": {
+          "item_no": {
+            "oneOf": [
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "proven_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "item_no",
+          "proven_aed"
+        ],
+        "type": "object"
       }
-    }
+    },
+    "description": "Input structure of scope AdmissionsAndSetOff",
+    "title": "Scope AdmissionsAndSetOff input"
+  },
+  {
+    "$ref": "#/definitions/AdmissionsAndSetOff",
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "definitions": {
+      "AdmissionsAndSetOff": {
+        "additionalProperties": false,
+        "properties": {
+          "award": {
+            "$ref": "#/definitions/AdmissionsAward"
+          }
+        },
+        "required": [
+          "award"
+        ],
+        "type": "object"
+      },
+      "AdmissionsAward": {
+        "additionalProperties": false,
+        "properties": {
+          "admissions_total_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "counterclaim_exceeds_admissions": {
+            "type": "boolean"
+          },
+          "counterclaim_surplus_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "counterclaim_total_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "net_to_claimant_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "signed_net_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "admissions_total_aed",
+          "counterclaim_exceeds_admissions",
+          "counterclaim_surplus_aed",
+          "counterclaim_total_aed",
+          "net_to_claimant_aed",
+          "signed_net_aed"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Output structure of scope AdmissionsAndSetOff",
+    "title": "Scope AdmissionsAndSetOff output"
   }
 ]

@@ -1,0 +1,219 @@
+[
+  {
+    "$ref": "#/definitions/IndemnityBasisReview_in",
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "definitions": {
+      "IndemnityBasisReview_in": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "objections": {
+            "items": {
+              "$ref": "#/definitions/Objection"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claim_aed",
+          "objections"
+        ],
+        "type": "object"
+      },
+      "Objection": {
+        "additionalProperties": false,
+        "properties": {
+          "bucket": {
+            "$ref": "#/definitions/ObjectionBucket"
+          },
+          "named_amount_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "objection_no": {
+            "oneOf": [
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "bucket",
+          "named_amount_aed",
+          "objection_no"
+        ],
+        "type": "object"
+      },
+      "ObjectionBucket": {
+        "enum": [
+          "Mechanically_disposed",
+          "Held_to_zero",
+          "Deterministic_reduction",
+          "Requires_human_judgment"
+        ],
+        "type": "string"
+      }
+    },
+    "description": "Input structure of scope IndemnityBasisReview",
+    "title": "Scope IndemnityBasisReview input"
+  },
+  {
+    "$ref": "#/definitions/IndemnityBasisReview",
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "definitions": {
+      "IndemnityBasisReview": {
+        "additionalProperties": false,
+        "properties": {
+          "review": {
+            "$ref": "#/definitions/IndemnityReview"
+          }
+        },
+        "required": [
+          "review"
+        ],
+        "type": "object"
+      },
+      "IndemnityReview": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "deterministic_reductions_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "held_to_zero_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "mechanically_disposed_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "requires_human_judgment": {
+            "type": "boolean"
+          },
+          "residual_lower_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "residual_upper_aed": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "maximum": 9007199254740992.0,
+                "minimum": -9007199254740992.0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "claim_aed",
+          "deterministic_reductions_aed",
+          "held_to_zero_aed",
+          "mechanically_disposed_aed",
+          "requires_human_judgment",
+          "residual_lower_aed",
+          "residual_upper_aed"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Output structure of scope IndemnityBasisReview",
+    "title": "Scope IndemnityBasisReview output"
+  }
+]
