@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 5/2022",
+  "neutral_citation": "[2024] SGHC(I) 18",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:23+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_18.txt",
+  "source_sha256": "48507094c57fcec218271781073c5c48ca1927834a45f05aa0e6eda340835cd9",
+  "source_chars": 36057,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 13280,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2702
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Full names (Irfan Setiaputra, Prasetio, Greylag Goose Leasing 1410 and 1446 Designated Activity Company), roles and counsel of record are given, and [1] and [14] describe the applicants as foreign representatives and officers of Garuda Indonesia, but no jurisdiction of incorporation is stated for either Greylag entity and no residence for either applicant.\",\n    \"pr2\": \"The costs submissions are dated and attributed at [7] (applicants 1 March, Greylag Entities 8 March, applicants 15 March 2024), and the prior Judgment is identified by date and citation ([2024] SGHC(I) 1, 18 January 2024), although SUM 34 and the OA 5 hearing are not dated.\",\n    \"pr3\": \"Specific provisions and versions are cited, including O 22 r 3(1) of the SICC Rules 2021 at [8], s 21(3)(k) of the Goods and Services Tax Act 1993 (2020 Rev Ed) at [10(a)], and Articles 20(1) and 21(1) of the Third Schedule to the IRDA at [6], with the costs principles pinned to Senda at [73]–[79].\",\n    \"pr4\": \"Sequential written submissions from both sides are recorded at [7], their positions are set out and answered at [8]–[47] and [49]–[52], and a reasoned decision follows.\",\n    \"pr5\": \"The orders at [53(a)–(d)] enumerate exact sums and currencies and identify the Greylag Entities as payers and the applicants as payees, though no payment deadline or post-judgment interest is stated.\",\n    \"pr6\": \"The ruling orders payment at [53] but names no treaty, reciprocal-enforcement regime or other external mechanism for compelling payment of this costs award, so enforceability rests implicitly on the court's ordinary process.\",\n    \"sp1\": \"The rubric assigns the SICC a tribunal score of 2, consistent with the court applying separately identified instruments such as the SICC Rules 2021, the IRDA 2018 and the GST Act.\",\n    \"sp2\": \"The rubric assigns the SICC a tribunal score of 2; the judgment relies on Court of Appeal authority (Senda) but does not itself state an appeal route or deadline for this costs ruling.\"\n  },\n  \"notes\": \"PR1 is a borderline call: the parties are identifiable and counsel are listed, but the jurisdiction element of the definition is missing and was not inferred from the 'Designated Activity Company' form. The totals reconcile: the four costs heads sum to US$228,503.70 ([48]) and the four expert disbursements in IDR sum to IDR 41,636,921 ([49], [53(c)]). The cross-reference '[1716]' at [19] appears to be a text-conversion artifact for [16]–[17]. The enforcement and recognition relief described at [6] concerns the Indonesian restructuring plan, not this costs order, so it was not credited under PR6.\"\n}"
+}

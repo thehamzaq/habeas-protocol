@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-PCA-2025-006",
+  "neutral_citation": "[2025] ADGMCFI 0030",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:55+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-PCA-2025-006_-_Judgment_Preliminary_Application_28112025_SEALED.txt",
+  "source_sha256": "79d049ddf0c46d5399ffc9f45718585c4119f3e9d5bd8714c62c24eb899f3f14",
+  "source_chars": 62315,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 23471,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2873
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties have stable anonymised identifiers and capacities ('NX (as Trustee of the EYZ Trust)', 'AA (Beneficiary 1)', 'CC (Minor Beneficiary 1)') and the claimant's counsel is listed, but no party's residence or jurisdiction is stated and the defendants have no counsel of record.\",\n    \"pr2\": \"The Application Notice (28 August 2025), the hearing (7 October 2025) and the trust deeds (20 September 2010, 9 May 2022) are dated, but Mr Stewart's Witness Statement, Mr Brownbill's Skeleton Argument, the Habib Al Mulla advice and Mr Ham's observations are undated, so the file cannot be fully reconstructed.\",\n    \"pr3\": \"The judgment applies specifically identified provisions, including ADGM CPR 2016 rr. 57(2), 64(3) and 64(4), Practice Direction 7.3(c), section 98(3)(c) and (d) of the 2015 Courts etc Regulations, and section 1(1) of the ADGM Application of English Law Regulations 2015.\",\n    \"pr4\": \"A dated application, a hearing with the claimant and an amicus, and full reasons are visible, but the defendants, including the minors, made 'No appearance' and nothing shows they were given notice of the Preliminary Application or its hearing (para 3 speaks only of intended service of the later Directions Application).\",\n    \"pr5\": \"The header enumerates the operative orders with a 16 January 2026 filing deadline, a named representative for CC and DD, a costs source and payee firm, and specific privacy directions, although the costs are unquantified 'reasonable costs' and the formal Order is still to be drafted (para 59).\",\n    \"pr6\": \"The judgment is issued by the Registrar of the ADGM Courts and lists regulations covering 'Judgments, Enforcement', but identifies no mechanism, reciprocal regime or treaty for compelling performance of these orders, particularly outside ADGM.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with para 42, which states that the Courts etc Regulations were made by the Board of Directors and are here applied by a judge.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal-level score of 2, although this judgment itself states no appeal route, permission requirement or time limit.\"\n  },\n  \"notes\": \"Judgment calls: (1) PR1 could be scored 2 under the rubric's example of anonymisation that preserves party identifiers; it is held at 1 because residence and jurisdiction are missing. (2) PR5 is scored 2 because para 59 asks counsel to draft an Order giving effect to decisions already made; if that drafting, Mr Ham's agreement and submission to the Court count as further determination, it would be 1. The header entry 'Date of Order: To be drafted by the Claimant's Counsel' also appears defective, as it gives no date. (3) The header orders that the Directions Application be conducted in private and the parties anonymised 'Unless otherwise ordered', so those directions remain open to revision.\"\n}"
+}

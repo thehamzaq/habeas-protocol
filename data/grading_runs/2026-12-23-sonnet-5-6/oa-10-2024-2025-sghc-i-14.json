@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 10/2024",
+  "neutral_citation": "[2025] SGHC(I) 14",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:05+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_14.txt",
+  "source_sha256": "c34995263c01e02ae6b60a0b101a8065426297f26dcaa41b49037503296247f5",
+  "source_chars": 40386,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 14348,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3659
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The anonymised parties keep stable identifiers and roles (\\\"DKB … Claimant\\\", assignee of the Award; \\\"DKC … Defendant\\\") with counsel of record named for both, which fits the rubric's score-2 anonymisation example, although DKB's jurisdiction is never stated.\",\n    \"pr2\": \"Key letters, summonses and prior orders are dated (26 and 28 February, 6 and 7 March, 19 February 2025), but the parties' written submissions (paras 27-46) and Mr [J]'s two affidavits relied on for SUM 17 and SUM 18 (para 13) are not dated where introduced, so not every cited item has both a date and a filer.\",\n    \"pr3\": \"The judgment cites specific provisions, including ss 6, 29, 31(4)(b), 7(1) and 7(2) of the International Arbitration Act 1994 (2020 Rev Ed), Articles 6, 9, 30 and 31 of the SCC Rules, clause 6.2 of the Deed of Settlement, and Navayo at [164].\",\n    \"pr4\": \"Both sides filed affidavits and submissions on SUM 17 and SUM 18, DKC's summons followed correspondence referring to \\\"the requisite two days' notice\\\", counsel are recorded for both parties, and reasons are given at paras 47-65.\",\n    \"pr5\": \"The 12 April 2025 deadline and the numbered orders are clear, but SUM 18 is stood over until the Stockholm arbitration concludes, its costs are reserved, and the SUM 17 costs are not quantified, leaving matters for further determination.\",\n    \"pr6\": \"The orders arise in proceedings to enforce a Swiss-seated award under s 29 of the IAA, but the judgment names no treaty, reciprocal-enforcement regime or other explicit mechanism for compelling performance of its own extension and costs orders.\",\n    \"sp1\": \"The rubric's tribunal score for the Singapore International Commercial Court is 2, consistent with the judge applying a statute (the IAA) and institutional rules (the SCC Rules).\",\n    \"sp2\": \"The rubric's tribunal score for the Singapore International Commercial Court is 2, although this judgment itself does not mention any appeal or review route.\"\n  },\n  \"notes\": \"Judgment calls: (1) PR1 would be 1 if the definition's jurisdiction requirement were applied strictly over the anonymisation example; DKC is linked to '[country F]' only in DKB's recited submission (para 46). (2) PR3 is 2 for the instruments cited, but no specific procedural rule is cited for the power to extend time or award costs, and no version of the SCC Rules is identified. (3) PR5 is 1 because of the unresolved SUM 18 and costs matters, even though the SUM 17 extension is fully operative. Drafting issues: paras 11(c) and 66(c) give 'two days' notice' while para 65 says 'two business days' notice'; the 21 May 2024 affidavit is assigned to HC/SUM 621/2024 (paras 22 and 48(d)) and to HC/SUM 1177/2024 (para 46); para 58 refers to whether to 'grant a stay' where the context indicates an extension of time.\"\n}"
+}

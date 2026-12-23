@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 1/2023",
+  "neutral_citation": "[2024] SGHC(I) 3",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:58+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_3.txt",
+  "source_sha256": "f4e8b4d7ea0111e55c4f41e8226043baff4bd022ea37dfa4294c96731a710a2a",
+  "source_chars": 107338,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 44252,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2159
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Both parties are given by full legal name, capacity (claimant and defendant) and place of incorporation ('Republic of India' and 'People's Republic of China' at [4]), and counsel of record for each side are listed at the end of the judgment.\",\n    \"pr2\": \"Submissions, witness statements, expert reports, emails and transcripts are attributed, dated and pinpointed to Case Management Bundle pages (e.g. 'Statement of Defence dated 13 August 2020', 'CWS' dated 2 January 2024), and prior orders are identified by number and date (SIC/ORC 34/2023 of 16 June 2023; order of 6 October 2023 on SIC/SUM 42/2023).\",\n    \"pr3\": \"The court applies specifically identified provisions, including Arts 16(1), 16(2), 34(2)(a)(i) and 34(2)(b)(ii) of the UNCITRAL Model Law (adopted 21 June 1985) and ss 3(1), 23(3)(a) and 24(a) of the IAA 1994, together with named case authority.\",\n    \"pr4\": \"Both sides filed written submissions, appeared by counsel and had witnesses cross-examined at the hearing of 11–12 January 2024, and a reasoned judgment was delivered on 31 January 2024.\",\n    \"pr5\": \"The dismissal of SIC/OA 1/2023 and the award of costs to Shanghai Electric at [143] are unambiguous, but the costs amount is left to the parties' agreement within 14 days or, failing that, to further submissions and determination.\",\n    \"pr6\": \"The judgment leaves the SIAC Award standing and orders costs but names no treaty, reciprocal-enforcement regime or other explicit mechanism for compelling performance of either outside Singapore, so enforceability is only implicit in standard court procedure.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, consistent with the court here applying instruments such as the IAA 1994 and the UNCITRAL Model Law that it did not itself make.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and the judgment shows appellate review of an SICC decision by the Court of Appeal (Deutsche Telekom, cited at [66]), although it states no appeal procedure for this ruling.\"\n  },\n  \"notes\": \"PR5 is the closest call: the dismissal of the setting-aside application is final and complete, and the score of 1 reflects only the unquantified costs order under a strict reading of the rubric. PR6 does not credit the New York Convention because the judgment text does not invoke it, and the Delhi High Court proceedings at [36] are mentioned only in relation to confidentiality. The supplied text also includes a court-issued case summary, which was not treated as part of the operative ruling.\"\n}"
+}

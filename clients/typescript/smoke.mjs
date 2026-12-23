@@ -128,6 +128,9 @@ try {
   check('ruleValidate(valid) → ok', false, e.message);
 }
 
+const cov = await c.corpusCoverage();
+check('corpusCoverage() has one row per tribunal', cov.length === 3);
+
 // validate (negative)
 let raised = false;
 try {
@@ -139,11 +142,12 @@ try {
 }
 check('ruleValidate(broken) raises ValidationError', raised);
 
-// admin gate
+// admin gate. The source does not typecheck, so a server that does run in
+// admin mode refuses it and nothing is written to rules/.
 let adminRaised = false;
 try {
   await c.ruleSave('sandbox_test_smoke.catala_en',
-    '## test\n```catala\ndeclaration scope X:\n  output y content boolean\n\nscope X:\n  definition y equals true\n```\n');
+    '## test\n```catala\ndeclaration scope X:\n  output y content boolean\n\nscope X:\n  definition y equals 1.0 ** 2.0\n```\n');
 } catch (e) {
   adminRaised = e instanceof AdminModeRequired;
 }

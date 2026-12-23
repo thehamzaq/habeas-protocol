@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 23/2024",
+  "neutral_citation": "[2025] SGHC(I) 5",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:30+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_5.txt",
+  "source_sha256": "ba87408862ae02beddfee3a58e6046215c8d5ccb3347f67da3d8a89815e660fe",
+  "source_chars": 53963,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 20129,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3113
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 2,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The judgment names Quoine Pte Ltd (a private company limited by shares incorporated in Singapore on 15 May 2014), identifies Kurt Steven Knipp and Philippe Armand Hubert Taverne as its foreign representatives appointed by board resolution on 13 November 2024, and lists counsel of record (Blackoak LLC), although the representatives' residence is not stated.\",\n    \"pr2\": \"David Johnston's affidavit (21 November 2024), the Minute Sheet (4 February 2025) and many Bankruptcy Court orders are identified by date, but the repeatedly cited 'Applicant's written submissions' are undated and the disclosure procedures order in [24] is given no date or full title, so the case file cannot be fully reconstructed from the ruling.\",\n    \"pr3\": \"The ruling binds to specific, versioned provisions, namely s 252 and the Third Schedule of the Insolvency, Restructuring and Dissolution Act 2018 (2020 Rev Ed) and Arts 2(h), 2(i), 15, 17 and 21(1) of the SG Model Law.\",\n    \"pr4\": \"Creditors were given email notice of the OA 23 hearing ([77]), a two-hour Zoom hearing took place at which the applicants were represented and no interested party opposed ([17]), and reasoned grounds were issued on 26 February 2025.\",\n    \"pr5\": \"Recognition as a foreign main proceeding is unambiguous, but the granted relief is described narratively across [9], [24], [77] and [78], and the operative order (SIC/ORC 16/2025) is cited but not reproduced or enumerated, with Annex 1 listing relief sought rather than relief granted.\",\n    \"pr6\": \"Recognition under the statutorily adopted UNCITRAL Model Law is an explicit cross-jurisdictional bridge that gives the Plan and specified US orders 'full force and effect in Singapore' and binds creditors there ([33], [72]).\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, consistent with the judge applying a legislatively enacted instrument (the IRDA and its Third Schedule) that the court did not itself make.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a score of 2, although this document states no appeal route or procedure for this particular order and cites Court of Appeal decisions only as authority.\"\n  },\n  \"notes\": \"(1) PR5 is the closest call: it could be scored 2 if SIC/ORC 16/2025 were read together with these grounds, but that order is not part of the supplied text. (2) The appended case summary says the court 'declined to recognise the First Day Orders and Cash Management Orders' without qualification, whereas [24] and [77] show that two First Day Orders were recognised; the body of the judgment should control. (3) Annex 1 as supplied ends with an ellipsis, and [77] and [78] refer to it for the orders refused. (4) The application was uncontested, so the hearing-opportunity leg of PR4 rests on notice to creditors and the absence of opposition; the date of that notice is not stated.\"\n}"
+}

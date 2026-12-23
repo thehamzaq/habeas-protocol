@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 4/2025",
+  "neutral_citation": "[2026] SGHC(I) 2",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:27+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2026_SGHCI_2.txt",
+  "source_sha256": "86f5ee31f6a0e38e925e19210eb3b8a9a3de917959ea153e6841074a29579e43",
+  "source_chars": 58375,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 25792,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 3046
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The anonymised identifiers DNO (applicant) and DNP (respondent) are used consistently, their capacities in the arbitration and OA 4 are explained (including the Partnership's merger into DNO), and counsel and firms are listed for both, although no jurisdiction of incorporation or residence is expressly stated.\",\n    \"pr2\": \"The costs submissions are dated and attributed (DNP on 6 October 2025, DNO on 21 October 2025, DNO's leave request on 22 December 2025) and prior directions and judgments are identified (17 March 2025, 18 September 2025, [2025] SGHC(I) 24), although some merits-stage filings are undated and some dates are inconsistent.\",\n    \"pr3\": \"Specific provisions are cited with their instrument and year, including O 21 rr 2(2), 22(1)-(3) and 29(1) of the ROC 2021, O 22 rr 2, 3 and 6 of the SICC Rules 2021, and Appendix G of the Supreme Court Practice Directions 2021.\",\n    \"pr4\": \"Sequential filing directions were given on 18 September 2025, both sides filed submissions, DNO's late costs schedule was admitted by leave, and reasons address each side's arguments.\",\n    \"pr5\": \"Paragraphs 75-77 fix $106,123.37 payable by DNO to DNP with a component breakdown, 5.33% annual interest from the date of the order until payment, and no order as to costs on SUM 20 and SUM 25, though no payment deadline is stated.\",\n    \"pr6\": \"Paragraph 77 provides for interest until full payment by DNO, but the judgment names no treaty, reciprocal-enforcement regime or other explicit mechanism for compelling payment, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and the judgment shows the judge applying separately titled instruments (ROC 2021, SICC Rules 2021, Practice Directions).\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and the judgment cites Court of Appeal review in other matters (Senda International, DKT v DKU), although it states no appeal route for this order.\"\n  },\n  \"notes\": \"Audit flags: (1) Apparent arithmetic error: Annex 1 post-transfer disbursement items S/N 5-13 sum to $2,115.82, but para 8 states they should total $2,116.02. The latter figure is carried into paras 73-75, an apparent overstatement of $0.20 in the operative total (on the listed items, $106,123.17 rather than $106,123.37). (2) Para 6 dates the grant of DNO's application '8 January 2025', which precedes the 22 December 2025 request and is presumably 2026. (3) DNP's response affidavit is dated 5 November 2024 in the costs schedules but described as filed on 7 November 2024 in para 60 and the disbursements schedule; these may be signing and filing dates, but the judgment does not say. (4) Para 24 refers to 'O 22 r 22(3) of the ROC 2021' where the context indicates O 21 r 22(3). (5) The case summary appended to the text is expressly not part of the court's reasons and was not relied on for scoring.\"\n}"
+}

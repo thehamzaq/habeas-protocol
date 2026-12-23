@@ -49,9 +49,9 @@ interact in the same case:
 
 Both mechanisms can apply to the same case. In *Projeco v Ideacrate*
 (trace-04) the contract's 10% cap engaged automatically; the
-defendant *also* asked the court to vary the cap further down under
+claimant *also* asked the court to vary the cap further down under
 390(2), but the court refused that variation application because the
-defendant had not proved the actual loss was less than the capped
+claimant (Projeco, the party paying the LD) had not proved the actual loss was less than the capped
 amount. This module models both layers explicitly so the test data
 can record what the contract did and what the court was asked to do
 separately.
@@ -63,8 +63,9 @@ declaration structure LDClaim:
   data uncapped_amount_aed content decimal
   data contract_value_aed content decimal
   ## The contract's own LD cap (typically 10% of contract value in
-  ## ADGM CFI commercial-construction practice). cap_rate = 0 means
-  ## "no contractual cap; the LD clause is uncapped".
+  ## ADGM CFI commercial-construction practice). For a clause with no
+  ## cap set contract_caps_ld to false. A cap rate of 0 with
+  ## contract_caps_ld true is a cap at nil.
   data contract_cap_rate content decimal
   data contract_caps_ld content boolean
   ## A 390(2) variation application by the obligor. Independent of
@@ -88,6 +89,10 @@ declaration scope Article390Cap:
   output award content LDAward
 
 scope Article390Cap:
+  assertion
+    claim.uncapped_amount_aed >= 0.0 and claim.contract_value_aed >= 0.0
+  assertion
+    claim.contract_cap_rate >= 0.0 and claim.contract_cap_rate <= 1.0
   definition award equals
     ## Layer 1 — contract-clause cap. The cap value is only meaningful
     ## when contract_caps_ld is true; otherwise it is reported as 0.00

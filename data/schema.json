@@ -33,7 +33,7 @@
       }
     },
     "judge": { "type": "string" },
-    "neutral_citation": { "type": "string" },
+    "neutral_citation": { "type": ["string", "null"], "description": "Null for the DIFC entries, which carry no neutral citation." },
     "claim_type": {
       "type": "string",
       "enum": [
@@ -45,10 +45,11 @@
       ]
     },
     "outcome": {
-      "type": "string",
+      "type": ["string", "null"],
+      "description": "Null where the grader did not record one (67 ADGM entries).",
       "enum": [
         "claim_granted", "claim_partially_granted", "claim_dismissed",
-        "application_refused", "settled", "discontinued", "other"
+        "application_refused", "settled", "discontinued", "other", null
       ]
     },
     "operative_amount_aed": { "type": ["number", "null"] },
@@ -94,21 +95,24 @@
       "properties": {
         "coder": {
           "type": "string",
-          "description": "Procedure label, one of: 'MaximLabs (first-pass-claude)', 'MaximLabs (heuristic-triage)', 'MaximLabs (heuristic-graded)', 'MaximLabs (provisional-class-default)'."
+          "description": "Procedure label. 'MaximLabs (logged model run)' for the corpus, 'MaximLabs (provisional-class-default)' for the falsification and comparison sets. superseded_scores keeps the earlier labels: 'MaximLabs (first-pass-claude)', 'MaximLabs (heuristic-triage)', 'MaximLabs (heuristic-graded)'."
         },
         "coded_on": { "type": "string", "format": "date" },
         "run_date": { "type": "string", "format": "date" },
-        "first_pass": { "type": "boolean", "description": "True for the 39-entry LLM-graded first-pass set." },
-        "gold_set": { "type": "boolean", "description": "Deprecated alias for first_pass; retained for backwards compatibility." },
         "grader_type": {
           "type": "string",
           "enum": ["llm", "regex_heuristic", "author_class_default"],
-          "description": "Three grader types. 'llm': Claude Sonnet 4.5 read the judgment text and applied the rubric (first-pass set). 'regex_heuristic': deterministic Python script applied the rubric (heuristic-triage and heuristic-graded sets). 'author_class_default': author-assigned class-level default reflecting the published structural form of an instrument class — used for the falsification set and the peer-court comparison set; NOT a per-instance grading."
+          "description": "Three grader types. 'llm': a Claude model read the judgment text and applied the rubric (all 186 corpus entries); see model and run_log. 'regex_heuristic': deterministic Python script applied the rubric; since 2026-12-23 it appears only inside superseded_scores. 'author_class_default': author-assigned class-level default reflecting the published structural form of an instrument class — used for the falsification set and the peer-court comparison set; NOT a per-instance grading."
         },
         "model": { "type": "string", "description": "LLM model identifier (only for grader_type=llm)." },
-        "temperature": { "type": "number" },
+        "temperature": { "type": ["number", "string"], "description": "The value sent, or a statement that the client could not set one." },
         "prompt_template_id": { "type": "string" },
         "system_prompt_sha256": { "type": "string" },
+        "run_log": { "type": "string", "description": "Path to the kept model response this entry's scores were read from (only for grader_type=llm)." },
+        "source_file": { "type": "string", "description": "Name of the stripped text file that was scored." },
+        "source_sha256": { "type": "string", "description": "SHA-256 of that text file." },
+        "silent_primitives": { "type": "array", "items": { "type": "string" }, "description": "Primitives the grader marked -1 (not shown in the text); stored as 0." },
+        "superseded_scores": { "type": "object", "description": "What this entry carried before the logged run: the scores, their date, grader_type and coder, and the script, source file and notes where they existed. For 147 entries these are regex scores; for 39 they are unlogged model scores." },
         "grader_script": { "type": "string", "description": "Producing-script path (only for grader_type=regex_heuristic)." },
         "scoring_basis": { "type": "string", "description": "Free-text description of how the class default was assigned (only for grader_type=author_class_default)." },
         "notes": { "type": "string" },

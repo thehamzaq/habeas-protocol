@@ -8,6 +8,12 @@ For each rule with drift_check.method == 'http_get':
   - sha256.
   - Compare against the pinned retrieved_sha256.
 
+For drift_check.method == 'difc_rdc' (Rules of the DIFC Courts):
+  - Fetch each page in drift_check.pages.
+  - Hash only the paragraphs named in drift_check.labels ("38.7 38.17").
+  The Court ships its rule text inside a page script, which the http_get
+  canonicalisation drops, so that method would never see an amendment.
+
 Modes:
   --bootstrap   populate retrieved_sha256 fields that are currently null.
   --check       (default) compare current hash to pinned hash. Non-zero
@@ -31,11 +37,15 @@ Usage:
 
 import argparse
 import hashlib
+import html
+import json
 import re
 import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+from _files import write_text_atomic
 
 
 HERE = Path(__file__).resolve().parent.parent
@@ -50,7 +60,7 @@ TIMEOUT = 30
 # subset of YAML so we can avoid pulling in PyYAML.
 
 def parse_simple_yaml(text):
-    """Parse the constrained YAML that bootstrap_rule_sources.py writes.
+    """Parse the constrained YAML used by rules/*_source.yaml.
 
     Supports: top-level scalars; one level of nesting (two-space indent);
     block scalar with `|` for the notes field. Returns a nested dict.
@@ -136,7 +146,7 @@ def write_sha256(path, sha):
     )
     if new == text:
         raise RuntimeError(f"failed to update retrieved_sha256 in {path}")
-    path.write_text(new)
+    write_text_atomic(path, new)
 
 
 # --- fetch + canonicalise -----------------------------------------------
@@ -183,6 +193,22 @@ def hash_content(body: bytes, content_type: str, url: str) -> str:
     return sha256_of(canonicalise(text))
 
 
+def rdc_text(pages, labels):
+    """The named RDC paragraphs, one per line. LookupError if one is absent."""
+    found = {}
+    for url in pages:
+        body, _ = fetch(url)
+        for label, markup in re.findall(
+                r'label:"([\d.]+)",markup:"((?:[^"\\]|\\.)*)"',
+                body.decode("utf-8", errors="replace")):
+            text = html.unescape(re.sub(r"<[^>]+>", " ", json.loads(f'"{markup}"')))
+            found.setdefault(label, re.sub(r"\s+", " ", text).strip().lower())
+    missing = [label for label in labels if label not in found]
+    if missing:
+        raise LookupError(f"paragraph {', '.join(missing)} not found on the page")
+    return "\n".join(f"{label} {found[label]}" for label in labels)
+
+
 # --- main checker --------------------------------------------------------
 
 def check_one(yaml_path, mode):
@@ -196,7 +222,7 @@ def check_one(yaml_path, mode):
         print(f"  MANUAL  {name:<40}  doctrine — review at {url}")
         return "manual"
 
-    if method != "http_get":
+    if method not in ("http_get", "difc_rdc"):
         print(f"  SKIP    {name:<40}  drift_check.method = {method!r}")
         return "skip"
 
@@ -206,12 +232,16 @@ def check_one(yaml_path, mode):
         return "error"
 
     try:
-        body, content_type = fetch(url)
+        if method == "difc_rdc":
+            sha = sha256_of(rdc_text(drift["pages"].split(), drift["labels"].split()))
+        else:
+            sha = hash_content(*fetch(url), url)
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         print(f"  NETERR  {name:<40}  {type(e).__name__}: {e}")
         return "neterr"
-
-    sha = hash_content(body, content_type, url)
+    except LookupError as e:
+        print(f"  DRIFT   {name:<40}  {e}")
+        return "drift"
     pinned = src.get("source_authority", {}).get("retrieved_sha256")
 
     if mode == "bootstrap":
@@ -244,7 +274,7 @@ def main():
 
     yamls = sorted(RULES.glob("*_source.yaml"))
     if not yamls:
-        print("no rules/*_source.yaml found — run scripts/bootstrap_rule_sources.py")
+        print("no rules/*_source.yaml found — copy an existing one and edit it")
         sys.exit(2)
 
     results = []

@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 034/2022",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:31+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0342022-icici-bank-limited-v-mr-bavaguthu-raghuram-shetty-1.txt",
+  "source_sha256": "c7c8a1ac15a980156d7db54499fcb9c72c4c47da9b5a796d591da66709889e8b",
+  "source_chars": 3326,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2131,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1664
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 0,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The order names \\\"ICICI BANK LIMITED\\\" as Claimant and \\\"MR BAVAGUTHU RAGHURAM SHETTY\\\" as Defendant, but gives no jurisdiction of incorporation or residence and no counsel of record.\",\n    \"pr2\": \"The recitals date and attribute the key filings (Appeal Notice 10 March 2025, Renewed Application 5 May 2025, submissions in opposition 27 May 2025, costs submission 9 July 2025) and identify prior judgments and orders by date and judge.\",\n    \"pr3\": \"No rule, law or Practice Direction is cited, and \\\"pursuant to paragraph 5 of the Order\\\" points only to an earlier order in the same case, not to a clause of a legal instrument.\",\n    \"pr4\": \"The Claimant's costs submission of 9 July 2025 is recorded, but the order shows no service of it on the Defendant, no opportunity for the Defendant to respond on quantum and no reasons for the figure awarded.\",\n    \"pr5\": \"The operative outcome is explicit, requiring the Defendant to pay the Claimant costs quantified at \\\"USD 21,865.44 inclusive of VAT\\\", although this order states no payment deadline or interest.\",\n    \"pr6\": \"The order is formally issued by the DIFC Court of First Instance through an Assistant Registrar, but it names no enforcement regime, treaty or cross-jurisdictional mechanism, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, although this order cites no instrument through which the separation could be observed.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a score of 2, and the recitals show an appeal path in use, with permission to appeal refused on 17 April 2025 and a renewed application dismissed by the Chief Justice on 26 June 2025.\"\n  },\n  \"notes\": \"This is a short costs-quantification order, and its scores reflect only its own text, not the earlier Judgment or Order it relies on. The recital beginning \\\"AND UPON the Order and ordering the Defendant to pay\\\" appears garbled or duplicative. Paragraphs 4 and 5 of the 26 June 2025 Order are referenced but not reproduced, so any response timetable or payment deadline they contain cannot be verified. The \\\"Enforcement\\\" links in the supplied text are website navigation and were not counted towards PR6.\"\n}"
+}

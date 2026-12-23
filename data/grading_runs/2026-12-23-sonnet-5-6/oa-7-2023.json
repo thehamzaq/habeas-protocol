@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 7/2023",
+  "neutral_citation": "[2024] SGHC(I) 32",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:12+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_32.txt",
+  "source_sha256": "62a472cc693c749e071a4f6e44278e6ababfabbfdcd3683aa54bfa99a3e20c9e",
+  "source_chars": 183950,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 67560,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2809
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"All four parties are named and counsel of record are listed, and HS is stated to be \\\"incorporated in Singapore\\\", but no jurisdiction of incorporation is given for Munchetty (only \\\"a company owned and controlled by him\\\") and no residence is stated for Mr Silveira or Mr Soh.\",\n    \"pr2\": \"The record is largely attributable and reconstructable, with a dated SOC (3 March 2023), Defence (6 September 2023), witness statements, trial transcripts by day and date, closing submissions (16 September 2024) and disclosure hearings (11 January and 12 June 2024), although some items such as the Reply and the Sheridan expert report are undated.\",\n    \"pr3\": \"The judgment states and applies the law by specific authority and pinpoint, including Panatron [2001] 2 SLR(R) 435 at [14], De La Sala [2018] 1 SLR 894 at [172] and Sandipala [2018] 1 SLR 818 at [51]–[79], and records the defendants' reliance on s 2(1) of the Misrepresentation Act 1967.\",\n    \"pr4\": \"Both sides pleaded, were represented by named counsel, cross-examined witnesses at a hearing on 22–26 and 29–30 July 2024, filed closing submissions and made oral closings, and received a reasoned judgment.\",\n    \"pr5\": \"\\\"The action is dismissed with costs\\\" (para 269) disposes of the merits, but the costs award is left to agreement or further written submissions by 13 January 2025 (para 270), with no amount fixed.\",\n    \"pr6\": \"The judgment issues from the Singapore International Commercial Court but names no treaty, statute or other mechanism for enforcing the dismissal or the costs award, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns SICC a score of 2, consistent with the judge applying a legislative instrument and appellate authority in the judgment.\",\n    \"sp2\": \"The score of 2 follows the rubric's tribunal-level value for SICC, since this judgment sets out no appeal procedure or permission gate for this ruling.\"\n  },\n  \"notes\": \"Internal inconsistencies to check against the PDF: (1) the token purchase is valued at about US$76,000 in para 1 and about US$72,000 in para 229; (2) the appended case summary calls the second defendant 'Mr Soh Kai Wen' instead of Soh Kai Jun; (3) the summary's outcome line attributes the representations to the second defendant, while the judgment and summary para 1 attribute the alleged responsibility to the first defendant, HS; (4) summary para 14 cites [224]–[249] for unjust enrichment, which appears at [241]–[249]; (5) para 246 refers to a witness statement dated 31 May 2024, while footnote 154 dates it 31 January 2024; (6) para 27 dates a press release 16 November 2017 although it follows a 14 November 2018 announcement. The Trust Issue and T&Cs Issue were expressly left undecided (para 268) as unnecessary to the result. PR1 and PR5 are strict readings: PR1 turns on missing jurisdiction or residence details, and PR5 on the unresolved costs award.\"\n}"
+}

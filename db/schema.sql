@@ -2,22 +2,29 @@
 -- Postgres 16+
 --
 -- Two layers:
---   (1) "structured" — the 188 scored judgments (39 LLM first-pass, 149 regex-heuristic) from data/judgments.json,
+--   (1) "structured" — the 186 scored judgments (one logged model run) from data/judgments.json,
 --       with their primitive scores, rules cited, and per-entry coding provenance.
 --   (2) "raw" — the scraped corpus on disk (DIFC HTML, ADGM PDFs, SICC HTML),
---       indexed so anyone can query the bytes alongside the structured layer.
+--       indexed so anyone can query the text alongside the structured layer.
 --
--- The two layers join via judgments.case_no ↔ documents.case_no_inferred where
--- a parser has matched a raw file to a structured entry; documents without a
--- match are still queryable by tribunal + scrape_date + filename.
+-- The two layers join on documents.judgment_id. The loader sets it by matching
+-- the file name to the file the entry was scored from, never by case number:
+-- one case number can cover several judgments.
+--
+-- Every table except rule_runs is derived from files on disk, so this script
+-- drops and recreates them. scripts/migrate_to_postgres.py runs it and reloads
+-- the data in one transaction. rule_runs (the audit log) is never dropped.
+-- Run by hand with `psql -1` so a failure leaves the old tables in place.
 
-BEGIN;
+DROP VIEW  IF EXISTS tribunal_means_v02, rule_frequency, corpus_index;
+DROP TABLE IF EXISTS documents, judgment_rules, rules_cited, primitive_scores,
+                     judgments, primitives, tribunals;
 
 -- ---------------------------------------------------------------------------
 -- Reference data
 -- ---------------------------------------------------------------------------
 
-CREATE TABLE IF NOT EXISTS tribunals (
+CREATE TABLE tribunals (
   code        text PRIMARY KEY,
   full_name   text NOT NULL,
   base_url    text,
@@ -27,13 +34,9 @@ CREATE TABLE IF NOT EXISTS tribunals (
 INSERT INTO tribunals (code, full_name, base_url, legal_family) VALUES
   ('DIFC', 'DIFC Courts', 'https://www.difccourts.ae', 'common_law'),
   ('ADGM', 'ADGM Courts', 'https://www.adgm.com/adgm-courts', 'common_law_english_via_statute'),
-  ('SICC', 'Singapore International Commercial Court', 'https://www.judiciary.gov.sg/sicc', 'common_law')
-ON CONFLICT (code) DO UPDATE SET
-  full_name    = EXCLUDED.full_name,
-  base_url     = EXCLUDED.base_url,
-  legal_family = EXCLUDED.legal_family;
+  ('SICC', 'Singapore International Commercial Court', 'https://www.judiciary.gov.sg/sicc', 'common_law');
 
-CREATE TABLE IF NOT EXISTS primitives (
+CREATE TABLE primitives (
   code        text PRIMARY KEY,  -- 'PR1'..'PR6', 'SP1', 'SP2'
   kind        text NOT NULL,     -- 'per_ruling' | 'system_property'
   short_label text NOT NULL,
@@ -48,20 +51,17 @@ INSERT INTO primitives (code, kind, short_label, description) VALUES
   ('PR5', 'per_ruling', 'Ruling',             'Ruling composes deterministically from the rule + the events.'),
   ('PR6', 'per_ruling', 'Enforcement bridge', 'Ruling states an instrument that another forum can execute.'),
   ('SP1', 'system_property', 'Separation of powers', 'Tribunal is structurally independent of the executive that funds it.'),
-  ('SP2', 'system_property', 'Appeal path',          'A higher-instance review route exists and is in fact used.')
-ON CONFLICT (code) DO UPDATE SET
-  short_label = EXCLUDED.short_label,
-  description = EXCLUDED.description;
+  ('SP2', 'system_property', 'Appeal path',          'A higher-instance review route exists and is in fact used.');
 
 -- ---------------------------------------------------------------------------
--- Structured layer: hand/AI-coded judgments
+-- Structured layer: scored judgments (LLM or regex, none by hand)
 -- ---------------------------------------------------------------------------
 
-CREATE TABLE IF NOT EXISTS judgments (
+CREATE TABLE judgments (
   id                    bigserial PRIMARY KEY,
   tribunal_code         text NOT NULL REFERENCES tribunals(code),
   case_no               text NOT NULL,
-  url                   text,
+  url                   text NOT NULL,
   division              text,
   date_issued           date,
   judge                 text,
@@ -71,26 +71,25 @@ CREATE TABLE IF NOT EXISTS judgments (
   outcome               text,
   operative_amount_aed  numeric(20, 2),
   neutral_citation      text,
-  -- coding provenance
+  -- grading provenance
   coder                 text,
   coded_on              date,
-  gold_set              boolean DEFAULT false,
+  grader_type           text NOT NULL,  -- 'llm' for every entry since 2026-12-23
   coding_notes          text,
   -- raw row stash (so we never lose info if a column is missing)
   raw_json              jsonb NOT NULL,
   imported_at           timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (tribunal_code, case_no)
+  UNIQUE (tribunal_code, url)
 );
 
-CREATE INDEX IF NOT EXISTS idx_judgments_tribunal     ON judgments(tribunal_code);
-CREATE INDEX IF NOT EXISTS idx_judgments_date         ON judgments(date_issued);
-CREATE INDEX IF NOT EXISTS idx_judgments_claim_type   ON judgments(claim_type);
-CREATE INDEX IF NOT EXISTS idx_judgments_gold_set     ON judgments(gold_set) WHERE gold_set;
-CREATE INDEX IF NOT EXISTS idx_judgments_raw_json_gin ON judgments USING gin (raw_json);
+CREATE INDEX idx_judgments_tribunal     ON judgments(tribunal_code);
+CREATE INDEX idx_judgments_date         ON judgments(date_issued);
+CREATE INDEX idx_judgments_claim_type   ON judgments(claim_type);
+CREATE INDEX idx_judgments_raw_json_gin ON judgments USING gin (raw_json);
 
 -- Per-judgment primitive scores. Two versions live side by side (v01: P1..P7,
 -- v02: PR1..PR6 + SP1..SP2). Each row is one (judgment, primitive, version).
-CREATE TABLE IF NOT EXISTS primitive_scores (
+CREATE TABLE primitive_scores (
   judgment_id   bigint  NOT NULL REFERENCES judgments(id) ON DELETE CASCADE,
   version       text    NOT NULL,  -- 'v01' | 'v02'
   primitive     text    NOT NULL,  -- 'PR1', 'P1', etc.
@@ -98,27 +97,27 @@ CREATE TABLE IF NOT EXISTS primitive_scores (
   PRIMARY KEY (judgment_id, version, primitive)
 );
 
-CREATE INDEX IF NOT EXISTS idx_scores_primitive_version ON primitive_scores(primitive, version);
+CREATE INDEX idx_scores_primitive_version ON primitive_scores(primitive, version);
 
 -- Rules cited (instruments + clauses): normalized + many-to-many.
-CREATE TABLE IF NOT EXISTS rules_cited (
+CREATE TABLE rules_cited (
   id           bigserial PRIMARY KEY,
   instrument   text NOT NULL UNIQUE  -- 'RDC Part 38', 'UAE Civil Code Art. 390', 'Wood v Capita [2017] UKSC 24', etc.
 );
 
-CREATE TABLE IF NOT EXISTS judgment_rules (
+CREATE TABLE judgment_rules (
   judgment_id  bigint NOT NULL REFERENCES judgments(id) ON DELETE CASCADE,
   rule_id      bigint NOT NULL REFERENCES rules_cited(id) ON DELETE CASCADE,
   PRIMARY KEY (judgment_id, rule_id)
 );
 
-CREATE INDEX IF NOT EXISTS idx_judgment_rules_rule ON judgment_rules(rule_id);
+CREATE INDEX idx_judgment_rules_rule ON judgment_rules(rule_id);
 
 -- ---------------------------------------------------------------------------
 -- Raw layer: scraped documents on disk
 -- ---------------------------------------------------------------------------
 
-CREATE TABLE IF NOT EXISTS documents (
+CREATE TABLE documents (
   id                bigserial PRIMARY KEY,
   tribunal_code     text NOT NULL REFERENCES tribunals(code),
   content_type      text NOT NULL CHECK (content_type IN ('html', 'pdf', 'text', 'json')),
@@ -129,39 +128,42 @@ CREATE TABLE IF NOT EXISTS documents (
   sha256            text,
   -- extracted plaintext (NULL if not extracted; UTF-8)
   text_extracted    text,
-  -- if a parser matched this file to a structured judgment, link both ways
+  -- stored, so search ranks and filters without re-parsing the text
+  text_tsv          tsvector GENERATED ALWAYS AS
+                      (to_tsvector('english', coalesce(text_extracted, ''))) STORED,
+  -- best guess from file name or body; NOT used to link
   case_no_inferred  text,
+  -- the scored entry this file belongs to, if any
   judgment_id       bigint REFERENCES judgments(id) ON DELETE SET NULL,
   scraped_at        timestamptz,
   imported_at       timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS idx_documents_tribunal      ON documents(tribunal_code);
-CREATE INDEX IF NOT EXISTS idx_documents_content_type  ON documents(content_type);
-CREATE INDEX IF NOT EXISTS idx_documents_judgment      ON documents(judgment_id);
-CREATE INDEX IF NOT EXISTS idx_documents_case_no       ON documents(case_no_inferred);
+CREATE INDEX idx_documents_tribunal      ON documents(tribunal_code);
+CREATE INDEX idx_documents_content_type  ON documents(content_type);
+CREATE INDEX idx_documents_judgment      ON documents(judgment_id);
+CREATE INDEX idx_documents_case_no       ON documents(case_no_inferred);
 -- Full-text search over extracted text. English unstemmed (judgments mix
 -- common-law English with Arabic/legal Latin; default 'english' gets us 80%).
-CREATE INDEX IF NOT EXISTS idx_documents_text_fts
-  ON documents USING gin (to_tsvector('english', coalesce(text_extracted, '')));
+CREATE INDEX idx_documents_text_tsv
+  ON documents USING gin (text_tsv);
 
 -- ---------------------------------------------------------------------------
 -- Convenience views
 -- ---------------------------------------------------------------------------
 
 -- Per-tribunal mean primitive score (v02), reproducing the dashboard headline.
-CREATE OR REPLACE VIEW tribunal_means_v02 AS
+CREATE VIEW tribunal_means_v02 AS
 SELECT
   j.tribunal_code,
   count(DISTINCT j.id) AS n_judgments,
-  avg(s.score) FILTER (WHERE s.primitive IN ('PR1','PR2','PR3','PR4','PR5','PR6')) AS mean_pr_score,
-  avg(s.score) FILTER (WHERE s.primitive IN ('SP1','SP2')) AS mean_sp_score
+  avg(s.score) FILTER (WHERE s.primitive IN ('PR1','PR2','PR3','PR4','PR5','PR6')) AS mean_pr_score
 FROM judgments j
 LEFT JOIN primitive_scores s ON s.judgment_id = j.id AND s.version = 'v02'
 GROUP BY j.tribunal_code;
 
 -- Rule frequency across the corpus.
-CREATE OR REPLACE VIEW rule_frequency AS
+CREATE VIEW rule_frequency AS
 SELECT
   r.instrument,
   count(*) AS n_judgments,
@@ -175,11 +177,10 @@ GROUP BY r.instrument
 ORDER BY n_judgments DESC;
 
 -- ---------------------------------------------------------------------------
--- Audit log — every /api/rule_run invocation. The "moat" claim from the
--- roadmap: every rule has a provenance trail back to a court judgment, and
--- every run leaves a tamper-evident record of what facts were fed in and
--- what the predicate said. SHA256 of (module, scope, inputs) lets identical
--- runs deduplicate at the application layer when needed.
+-- Audit log: one row per /api/rule_run call, with the inputs and the output.
+-- inputs_sha256 is a hash of the inputs only, so identical runs can be found.
+-- It does not make the log tamper-evident: rows are not chained or signed,
+-- and anyone who can write to the database can change them.
 -- ---------------------------------------------------------------------------
 
 CREATE TABLE IF NOT EXISTS rule_runs (
@@ -192,7 +193,7 @@ CREATE TABLE IF NOT EXISTS rule_runs (
   success         boolean NOT NULL,
   error           text,
   duration_ms     integer,
-  inputs_sha256   text NOT NULL,  -- defence-in-depth: surfaces tampered re-runs
+  inputs_sha256   text NOT NULL,
   source_label    text            -- optional: 'simulator' / 'playground' / 'authoring' / etc.
 );
 
@@ -200,8 +201,8 @@ CREATE INDEX IF NOT EXISTS rule_runs_ts_idx        ON rule_runs (ts DESC);
 CREATE INDEX IF NOT EXISTS rule_runs_module_idx    ON rule_runs (module, scope, ts DESC);
 CREATE INDEX IF NOT EXISTS rule_runs_sha_idx       ON rule_runs (inputs_sha256);
 
--- A single row per scraped document with its coded sibling (NULL on no match).
-CREATE OR REPLACE VIEW corpus_index AS
+-- A single row per scraped document with its scored entry (NULL on no match).
+CREATE VIEW corpus_index AS
 SELECT
   d.id            AS document_id,
   d.tribunal_code,
@@ -211,10 +212,9 @@ SELECT
   j.case_no       AS structured_case_no,
   j.judge,
   j.date_issued,
-  j.gold_set,
+  j.grader_type,
   octet_length(coalesce(d.text_extracted, '')) AS text_bytes
 FROM documents d
 LEFT JOIN judgments j ON j.id = d.judgment_id
 ORDER BY d.tribunal_code, d.filename;
 
-COMMIT;

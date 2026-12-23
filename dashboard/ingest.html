@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habeas Protocol — Evidence Ingestion</title>
+<title>Habeas Protocol: Evidence Ingestion</title>
+<meta name="description" content="Extract dates, citations, amounts and parties from legal text with pattern matching, on your own machine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231a1a1a'/%3E%3Cpath d='M9 8v16M23 8v16M9 16h14' stroke='%23fafaf7' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <style>
   .ig-wrap { max-width: 1200px; margin: 0 auto; padding: 28px 24px; }
@@ -55,47 +57,56 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="hp-disclaimer" role="note">
+  <strong>Research artifact.</strong> Not legal advice and not endorsed by any court.
+  Source judgments remain the property of the issuing court.
+  See <a href="../data/tos_audit.md">data/tos_audit.md</a> and
+  <a href="../LICENSE">LICENSE</a>.
+</div>
 
-<div class="ig-wrap">
+<main id="main" class="ig-wrap">
   <p class="ig-back"><a href="index.html">← back to dashboard</a> · <a href="playground.html">playground</a> · <a href="simulator.html">simulator</a> · <a href="authoring.html">authoring</a></p>
   <h1>Evidence ingestion</h1>
   <p class="ig-blurb muted">
-    Paste plain text or HTML from a court judgment / order / pleading / contract / email chain. The server runs a regex sweep — extracting dates, citations, monetary amounts, party names (the <code>v</code> pattern), and instruments cited — and emits an <code>events.json</code>-shaped skeleton you can paste into a new <code>spike/trace-N/</code> directory alongside a Catala rule. Heuristic-only, no LLM, no API credits. The author edits the result before saving.
+    Paste plain text or HTML from a court judgment / order / pleading / contract / email chain. Your local server searches it for dates, citations, amounts, party names (the <code>v</code> pattern) and instruments, and returns an <code>events.json</code> skeleton for a new <code>spike/trace-N/</code> directory. It uses pattern matching only: no LLM, and the text never leaves your machine.
   </p>
 
   <aside class="howto">
     <span class="howto-tag">How to use this page</span>
     <h2>Turn unstructured legal text into structured facts</h2>
     <p>
-      A <strong>trace</strong> in this project is a worked example: a rule + a fact pattern + the calculation. The fact pattern lives in a file called <code>events.json</code> and lists the dated events the rule needs (filing date, contract amount, party names, etc.). Building one by hand from a 50-page judgment is tedious. This page does a regex-only first pass — no LLM, no API credits — and returns a structured skeleton you can clean up by hand.
+      A <strong>trace</strong> in this project is a worked example: a rule + a fact pattern + the calculation. The fact pattern lives in a file called <code>events.json</code> and lists the dated events the rule needs (filing date, contract amount, party names, etc.). This page makes a first pass over a judgment and returns a skeleton for you to correct.
     </p>
     <h3>Three steps</h3>
     <ol>
-      <li><strong>Paste text or HTML</strong> from a judgment, order, contract, or email chain into the left panel. Or click "Load DEC 001/2025 sample" for a worked example.</li>
+      <li><strong>Paste text or HTML</strong> from a judgment, order, contract, or email chain, up to 200,000 characters. Or click "Load DEC 001/2025 sample" for a worked example.</li>
       <li><strong>Click "Run extraction".</strong> The server returns a summary (counts of dates, citations, amounts, parties found) plus a generated <code>events.json</code> skeleton.</li>
-      <li><strong>Edit the skeleton.</strong> The regex sweep is best-effort — it will miss things and over-match things. Review every event, fix party names, and drop the result into a new <code>spike/trace-N/events.json</code> alongside a Catala rule.</li>
+      <li><strong>Edit the skeleton.</strong> Pattern matching misses some things and picks up others by mistake. Review every event, fix party names, and drop the result into a new <code>spike/trace-N/events.json</code> alongside a Catala rule.</li>
     </ol>
     <h3>What gets extracted</h3>
     <ul>
-      <li><strong>Dates</strong> — anything matching common date formats (<code>15 March 2024</code>, <code>2024-03-15</code>, <code>15/03/2024</code>).</li>
-      <li><strong>Citations</strong> — neutral citations like <code>[2024] DIFC CFI 042</code>, ADGM and SICC formats too.</li>
-      <li><strong>Monetary amounts</strong> — <code>USD 1,234,567</code>, <code>AED 50,000</code>, <code>$5m</code>, etc., normalised to numbers.</li>
-      <li><strong>Parties</strong> — the <code>v</code> pattern (<em>Smith v Jones</em>) plus capitalised entity names.</li>
-      <li><strong>Instruments cited</strong> — references to rules and statutes (<code>RDC 38</code>, <code>Singapore IAA s 31</code>, etc.).</li>
+      <li><strong>Dates</strong>: anything matching common date formats (<code>15 March 2024</code>, <code>2024-03-15</code>, <code>15/03/2024</code>).</li>
+      <li><strong>Citations</strong>: neutral citations like <code>[2024] DIFC CFI 042</code>, ADGM and SICC formats too.</li>
+      <li><strong>Monetary amounts</strong>: <code>USD 1,234,567</code>, <code>AED 50,000</code>, <code>$5m</code>, etc., normalised to numbers.</li>
+      <li><strong>Parties</strong>: the <code>v</code> pattern (<em>Smith v Jones</em>) plus capitalised entity names.</li>
+      <li><strong>Instruments cited</strong>: references to rules and statutes (<code>RDC 38</code>, <code>Singapore IAA s 31</code>, etc.).</li>
     </ul>
-    <p style="font-size:13px;margin-top:10px;">No LLM is used. The output is deterministic given the input. You always edit before saving — the regex pass will not get every party name right.</p>
+    <p style="font-size:13px;margin-top:10px;">The same input always gives the same output.</p>
   </aside>
+
+  <div id="apiNotice"></div>
 
   <div class="ig-grid">
     <div class="ig-panel">
-      <h3>Input — paste text or HTML</h3>
-      <textarea class="ig-textarea" id="igText" aria-label="Judgment text or HTML to extract from" placeholder="Paste judgment text, order, pleading, or HTML here…"></textarea>
+      <h3>Input: paste text or HTML</h3>
+      <textarea class="ig-textarea" id="igText" maxlength="200000" aria-label="Judgment text or HTML to extract from" placeholder="Paste judgment text, order, pleading, or HTML here…"></textarea>
       <div class="ig-actions">
         <button class="primary" id="ingestBtn">Run extraction</button>
         <button class="secondary" id="clearBtn">Clear</button>
         <button class="secondary" id="loadSampleBtn">Load DEC 001/2025 sample</button>
       </div>
-      <div class="ig-status" id="status">No text yet — paste or load a sample.</div>
+      <div class="ig-status" id="status" role="status">No text yet. Paste some or load the sample.</div>
     </div>
 
     <div class="ig-panel">
@@ -109,29 +120,18 @@
       <pre class="ig-out" id="outJson">(extraction output will appear here)</pre>
     </div>
   </div>
+</main>
+
+<div class="hp-footer-note">
+  Habeas Protocol v0.2 research artifact. Code: MIT. Data: structured-metadata licence (see
+  <a href="../LICENSE">LICENSE</a>). Outputs are not a legal determination. Takedown:
+  see <code>SECURITY.md</code>.
 </div>
 
+<script src="common.js"></script>
 <script>
-// Probe the loopback API only when this page is itself served from loopback.
-const API_BASE_CANDIDATES = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)
-  ? ['http://127.0.0.1:5544', '/api'] : [];
 let API_BASE = null;
 let LAST_RESULT = null;
-
-const escape = s => String(s)
-  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-
-async function findApi() {
-  for (const base of API_BASE_CANDIDATES) {
-    const root = base.endsWith('/api') ? base.slice(0, -4) : base;
-    try {
-      const r = await fetch(`${root}/api/health`);
-      if (r.ok) return root;
-    } catch (e) {}
-  }
-  return null;
-}
 
 async function runExtraction() {
   const text = document.getElementById('igText').value;
@@ -140,7 +140,7 @@ async function runExtraction() {
     return;
   }
   if (!API_BASE) {
-    setStatus('Local API not running — text extraction needs the loopback API server. Run `make api-docker` from a clone of the repo, then `python3 -m http.server 8001` from the repo root and open http://127.0.0.1:8001/dashboard/ingest.html. The static GitHub Pages copy is read-only.');
+    setStatus('The local API is not running, so nothing was extracted. See the note above.');
     return;
   }
   setStatus('extracting…');
@@ -199,7 +199,7 @@ function renderResult(d) {
     ${d.amounts.length ? `
     <div class="ig-section">
       <h4>Amounts (${d.amounts.length})</h4>
-      ${d.amounts.slice(0,20).map(a => `<span class="ig-tag">${escape(a.currency)} ${formatNum(a.value)} <span style="color:#888;">[${escape(a.raw)}]</span></span>`).join('')}
+      ${d.amounts.slice(0,20).map(a => `<span class="ig-tag">${escape(a.currency)} ${formatNum(a.value)} <span style="color:var(--muted);">[${escape(a.raw)}]</span></span>`).join('')}
     </div>` : ''}
 
     ${d.instruments_cited.length ? `
@@ -211,7 +211,7 @@ function renderResult(d) {
     ${d.all_parties.length ? `
     <div class="ig-section">
       <h4>Party pairs (${d.all_parties.length})</h4>
-      ${d.all_parties.slice(0,8).map(p => `<div class="ig-tag" style="display:block;margin-bottom:3px;">${escape(p.claimant)} <span style="color:#888;">v</span> ${escape(p.defendant)}</div>`).join('')}
+      ${d.all_parties.slice(0,8).map(p => `<div class="ig-tag" style="display:block;margin-bottom:3px;">${escape(p.claimant)} <span style="color:var(--muted);">v</span> ${escape(p.defendant)}</div>`).join('')}
     </div>` : ''}
   `;
   document.getElementById('summary').innerHTML = summaryHtml;
@@ -265,8 +265,8 @@ document.getElementById('loadSampleBtn').onclick = () => {
 };
 document.getElementById('copyBtn').onclick = () => {
   if (!LAST_RESULT) return;
-  navigator.clipboard.writeText(JSON.stringify(LAST_RESULT, null, 2));
-  setStatus('copied to clipboard.');
+  navigator.clipboard.writeText(JSON.stringify(LAST_RESULT, null, 2))
+    .then(() => setStatus('copied to clipboard.'), () => setStatus('copy failed; select the text and copy it by hand.'));
 };
 document.getElementById('downloadBtn').onclick = () => {
   if (!LAST_RESULT) return;
@@ -275,12 +275,14 @@ document.getElementById('downloadBtn').onclick = () => {
   a.href = URL.createObjectURL(blob);
   a.download = 'events_skeleton.json';
   a.click();
+  URL.revokeObjectURL(a.href);
 };
 
 (async () => {
   API_BASE = await findApi();
   if (!API_BASE) {
-    setStatus('Local API not running — extraction is disabled on the static GitHub Pages copy. Run `make api-docker` from a clone of the repo, then `python3 -m http.server 8001` from the repo root and open http://127.0.0.1:8001/dashboard/ingest.html.');
+    document.getElementById('apiNotice').innerHTML = apiNotice('Extraction', 'ingest.html');
+    document.getElementById('ingestBtn').disabled = true;
   }
 })();
 </script>

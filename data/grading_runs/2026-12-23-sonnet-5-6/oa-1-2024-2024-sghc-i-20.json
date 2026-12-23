@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 1/2024",
+  "neutral_citation": "[2024] SGHC(I) 20",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:29+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_20.txt",
+  "source_sha256": "0bb77b623f790380d42eaca2574b50341af9027ed1e745e68a62691d4692f340",
+  "source_chars": 16108,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6596,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1973
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives the names, an alias, claimant and defendant capacity, and counsel of record (Prolegis LLC; Rev Law LLC), but never expressly states either party's jurisdiction of incorporation or residence, which is not inferred here from 'Pte Ltd' or 'Philippines, Inc.'.\",\n    \"pr2\": \"Some items are dated (hearing of 19 April 2024, grounds of 26 April 2024, Award of 28 November 2023, 3MFN of 5 March 2024), but the costs submissions at [3], Phoenix's three witness statements and ORC 5 are undated, so the case file cannot be reconstructed from this ruling alone.\",\n    \"pr3\": \"Paragraph [6] cites a specific provision of a dated instrument, 'Singapore International Commercial Court Rules 2021 O 22 r 3(1)', and sets out the factors applied under it.\",\n    \"pr4\": \"The record shows a hearing on 19 April 2024 at which the parties' submissions were heard, subsequent written costs submissions from the parties, and a reasoned decision at [9]-[12] that addresses Phoenix's objections.\",\n    \"pr5\": \"Paragraph [12] orders Phoenix to pay PIMD $205,880.41 'forthwith together with interest at the Judgment rate until payment', identifying payer, payee, amount, timing and a named interest rate.\",\n    \"pr6\": \"The costs order states no registration, reciprocal-enforcement or treaty route for compelling payment, and the New York Convention reference at [9(c)] concerns the arbitral framework and Award rather than this order.\",\n    \"sp1\": \"The rubric assigns the SICC a tribunal score of 2, and the judgment shows an International Judge applying a named instrument, the SICC Rules 2021, at [6].\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal-level assignment for the SICC, as the judgment itself mentions no appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"Drafting limits that do not change the scores: the currency is shown only as '$'; the Judgment rate is not quantified; no start date for interest is stated; and the text is expressly subject to final editorial corrections. The claimed heads sum to $243,469.35 and the awarded heads to $205,880.41, both matching the stated totals. The reductions to $180,000 and $17,500 are broad assessments ('doing the best I can') without itemised deductions. The appended case summary says it is not a substitute for the court's reasons, so the scores rest on the judgment text.\"\n}"
+}

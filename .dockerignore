@@ -5,13 +5,13 @@ data/raw
 spike/text
 spike/judgments
 *.pdf
-*.bak
-__pycache__
+**/*.bak
+**/__pycache__
 .venv
 venv
 .vscode
 .idea
-.DS_Store
+**/.DS_Store
 node_modules
 build
 dist

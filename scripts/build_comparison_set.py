@@ -14,8 +14,7 @@ Three courts, n=30 each, stratified across claim types:
 
 Each entry is a CASE-TYPE SLOT, not a named case. Scoring is class-default,
 parameterised by the court's typical publication form for that claim type.
-A separate fetch step (scripts/fetch_peer_courts.py — TODO) is intended to
-bind each slot to a real, named citation drawn from BAILII / Delaware /
+A later step, not built yet, has to bind each slot to a real, named citation drawn from BAILII / Delaware /
 the ICCP-CA register, after which scores are hand-validated.
 
 The provisional scoring is itself diagnostically useful: if the rubric
@@ -27,12 +26,18 @@ import json
 from datetime import date
 from pathlib import Path
 
+from _files import write_json_atomic
 
 HERE = Path(__file__).resolve().parent.parent
 OUT = HERE / "data" / "comparison_set.json"
 
 CODER = "MaximLabs (provisional-class-default)"
 CODED_ON = date(2026, 5, 3).isoformat()
+SCORING_BASIS = (
+    "Author-assigned class-level default reflecting the published structural "
+    "form of the instrument class. NOT a per-instance LLM grading. Bind to "
+    "named instruments + practitioner review before publication-grade citation."
+)
 
 
 # Claim-type stratification target — drawn from data/schema.json claim_type
@@ -72,7 +77,7 @@ def slot(
         "slot_id": f"{court_id}-{strata_label}-{n_in_strata:02d}",
         "court": court_id,
         "claim_type": strata_label,
-        "named_case": None,  # populated by fetch_peer_courts.py
+        "named_case": None,  # not bound yet
         "neutral_citation": None,
         "representative_url": representative_url,
         "primitive_scores_v02": {
@@ -84,11 +89,13 @@ def slot(
         "coding": {
             "coder": CODER,
             "coded_on": CODED_ON,
-            "gold_set": False,
             "notes": (
-                "Class-default per-claim-type score. Bind to named case via "
-                "fetch_peer_courts.py + hand-validate before publication."
+                "Class-default per-claim-type score. Not bound to a named case; "
+                "bind and hand-validate before publication."
             ),
+            "run_date": CODED_ON,
+            "grader_type": "author_class_default",
+            "scoring_basis": SCORING_BASIS,
         },
     }
 
@@ -269,9 +276,8 @@ def main():
         ),
         "scoring_provenance": (
             "Each entry is a class-default slot keyed by (court, claim type). "
-            "Slots are NOT bound to named cases; binding + hand-validation "
-            "happens via scripts/fetch_peer_courts.py (TODO) and an IRR "
-            "exercise. Coder tag 'MaximLabs (provisional-class-default)' "
+            "Slots are NOT bound to named cases. Binding, hand-validation "
+            "and an IRR exercise are open work with no script yet. Coder tag 'MaximLabs (provisional-class-default)' "
             "marks this provenance. These provisional scores function as "
             "the falsifiable prediction; deviations on hand-validation are "
             "themselves the empirical contribution."
@@ -288,7 +294,7 @@ def main():
         "n_per_court": 30,
         "entries": entries,
     }
-    OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    write_json_atomic(OUT, payload)
     print(f"wrote {OUT} with {len(entries)} entries across "
           f"{len(payload['courts'])} courts")
 

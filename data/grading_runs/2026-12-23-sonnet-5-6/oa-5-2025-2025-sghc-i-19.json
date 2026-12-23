@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 5/2025",
+  "neutral_citation": "[2025] SGHC(I) 19",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:16+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_19.txt",
+  "source_sha256": "d3352de577edc1e45a124acac26d3aff6d3e597a58466ccc20beb4e94e3fbdfa",
+  "source_chars": 153005,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 52815,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3093
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 2,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The three claimants and the Russian Federation are named with their capacities and counsel of record (WongPartnership LLP; Providence Law Asia LLC), but the claimants' jurisdictions of incorporation are never stated for this proceeding, the only indication being the Isle of Man parenthetical for Hulley inside the cited Hulley (EWCA) case title at [53].\",\n    \"pr2\": \"The record is largely reconstructible from dated and attributed items, including the Leave Order of 20 May 2024, SUM 286 filed 4 February 2025, directions of 20 March and 23 April 2025, written submissions of 4 and 11 April 2025, the 25 April 2025 transcript, MVV-2 pinpoints and the dated Dutch and English decisions, although the judge who made the Leave Order is not named.\",\n    \"pr3\": \"Specific provisions of identified instruments are applied, including ss 3(1) and 11(1) of the State Immunity Act 1979 (2020 Rev Ed), ss 29 and 31(2)(b) of the International Arbitration Act 1994 (2020 Rev Ed) and O 48 r 6(2) of the Rules of Court 2021.\",\n    \"pr4\": \"Russia applied to set aside the ex parte Leave Order, a hearing was fixed and held on 25 April 2025 with written and oral argument from both represented sides, and joint and concurring reasons were delivered on 25 July 2025.\",\n    \"pr5\": \"The immunity prayers are clearly refused at [146(a)], but the Postliminary Issue remains undetermined and [147] only proposes directions and invites Russia to state its grounds, with no deadline, so the outcome is not complete.\",\n    \"pr6\": \"The ruling upholds jurisdiction over proceedings to enforce foreign (Hague-seated) awards under an express statutory route (leave under s 29 of the IAA, with s 11(1) of the SIA removing immunity), giving an identified sovereign court as the source of compulsion, although the New York Convention is mentioned only regarding the agreement in writing at [34].\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, consistent with the court applying legislation (the SIA and IAA) that it describes as enacted statute at [150].\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a score of 2, and the judgment identifies the Court of Appeal as a superior and highest court that binds it and may re-examine the doctrine ([159], [170]), though no appeal procedure for this ruling is stated.\"\n  },\n  \"notes\": \"PR1 is a strict call: the parties are not ambiguous, but the rubric's jurisdiction element is missing for the claimants. PR6 is scored on the statutory route to enforcement in Singapore; execution against state property is not addressed, and any non-immunity challenges to enforcement remain open. [146(a)] refers to the relief as paras (1) and (2), whereas [9] labels it (a) and (b). The supplied text also includes a court-prepared case summary, which states it is not a substitute for the reasons; the scores rest on the judgment itself.\"\n}"
+}

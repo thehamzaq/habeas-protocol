@@ -1,14 +1,12 @@
 """Conformance test for sg_iaa_s_31."""
 
-import shutil
-import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from _catala import find_catala  # noqa: E402
+from _catala import run_module_tests  # noqa: E402
 
 from sg_iaa_s_31_eval import (  # noqa: E402
     iaa_s31_disposition,
@@ -58,7 +56,7 @@ CASES = [
             {"id": "G1", "statute": "s 31(2)(a)", "label": "x",
              "court_outcome": "AllowedInFull"},
         ],
-        "expected_disposition": "AwardSetAside",
+        "expected_disposition": "EnforcementRefused",
         "expected_excised": 0,
         "expected_award_enforced": False,
     },
@@ -92,7 +90,7 @@ CASES = [
              "court_outcome": "AllowedInFull",
              "is_severable": True},  # is_severable does not apply to (c)
         ],
-        "expected_disposition": "AwardSetAside",
+        "expected_disposition": "EnforcementRefused",
         "expected_excised": 0,
         "expected_award_enforced": False,
     },
@@ -190,19 +188,7 @@ def main():
         if not ok:
             fails += 1
 
-    if find_catala():
-        proc = subprocess.run(
-            [find_catala(), "interpret", "--no-stdlib",
-             str(HERE / "sg_iaa_s_31.catala_en")],
-            capture_output=True, text=True, timeout=30,
-        )
-        if proc.returncode != 0:
-            fails += 1
-            print(f"  CATALA-FAIL\n{proc.stderr}")
-        else:
-            print("  CATALA-OK")
-    else:
-        print("  CATALA SKIP")
+    fails += run_module_tests(HERE / "sg_iaa_s_31.catala_en")
     if fails:
         print(f"\nFAIL — {fails}")
         sys.exit(1)

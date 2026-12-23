@@ -46,12 +46,15 @@ import re
 from collections import Counter
 from datetime import date
 
+from _files import write_json_atomic
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TXT_DIR = os.path.join(HERE, "..", "data", "raw", "sicc", "text")
 TRIAGE_OUT = os.path.join(HERE, "..", "data", "sicc_triage.json")
 GRADED_OUT = os.path.join(HERE, "..", "data", "sicc_graded.json")
 
-NEUTRAL_CITE_RE = re.compile(r"\\?\[(20\d{2})\\?\]\s*SGHC\(I\)\s*(\d+)")
+FILE_CITE_RE = re.compile(r"(20\d{2})_(SGHC|SGCA)I_(\d+)")
+CA_RE = re.compile(r"Civil Appeal No\.?\s*(\d+)\s*of\s*(20\d{2})", re.IGNORECASE)
 OA_RE = re.compile(
     r"Originating Application No\.?\s*(\d+)\s*of\s*(20\d{2})", re.IGNORECASE
 )
@@ -98,15 +101,20 @@ CORAM_RE = re.compile(
 )
 
 
-def parse_header(text):
+def parse_header(text, filename):
+    """The file name carries the citation; the first citation in the text can
+    be another judgment that this one refers to."""
     fields = {}
-    m = NEUTRAL_CITE_RE.search(text)
+    m = FILE_CITE_RE.match(filename)
     if m:
-        fields["neutral_citation"] = f"[{m.group(1)}] SGHC(I) {m.group(2)}"
+        fields["neutral_citation"] = f"[{m.group(1)}] {m.group(2)}(I) {m.group(3)}"
         fields["year"] = m.group(1)
+    appeals = list(dict.fromkeys(CA_RE.findall(text[:3000])))
     m = OA_RE.search(text)
-    if m:
-        fields["oa_no"] = f"OA {m.group(1)}/{m.group(2)}"
+    if "SGCA" in fields.get("neutral_citation", "") and appeals:
+        fields["case_no"] = " + ".join(f"CA {n}/{y}" for n, y in appeals)
+    elif m:
+        fields["case_no"] = f"OA {m.group(1)}/{m.group(2)}"
     # parties: prefer the "<Name> v <Name>" line that appears just before
     # the [YYYY] SGHC(I) N citation block. Fallback to BETWEEN/AND parse.
     if "neutral_citation" in fields:
@@ -213,7 +221,7 @@ def parse_header(text):
     cws = [c.strip() for c in cws if c.strip()]
     # Filter out non-catchword brackets like '[2026] SGHC(I) 4'
     cws = [c for c in cws if not re.match(r"^\d{4}\]?$", c)
-           and "SGHC" not in c and "SGCAI" not in c]
+           and "SGHC" not in c and "SGCA" not in c]
     fields["catchwords"] = cws[:8]
     return fields
 
@@ -384,24 +392,12 @@ def outcome_from_text(text, catchwords):
     return "other"
 
 
-def amount_usd(text):
-    # Pull a dominant SGD or USD figure from the tail (costs award, etc.)
-    tail = text[-6000:]
-    matches = AMOUNT_RE.findall(tail)
-    if not matches:
-        return None
-    # Just return the first one cleaned, marked as USD if it starts with US$,
-    # otherwise we set sgd_to_usd ~ 0.74; we'll record both fields.
-    # Simpler: return None; we don't trust regex extraction enough for AED column.
-    return None
-
-
 def grade_one(path):
     with open(path) as f:
         text = f.read()
     if len(text) < 800:
         return None
-    fields = parse_header(text)
+    fields = parse_header(text, os.path.basename(path))
     pr1, f1 = score_pr1(text, fields)
     pr2, f2 = score_pr2(text, fields)
     pr3, f3 = score_pr3(text, fields)
@@ -422,7 +418,7 @@ def grade_one(path):
         "file": os.path.basename(path),
         "neutral_citation": fields.get("neutral_citation"),
         "year": fields.get("year"),
-        "oa_no": fields.get("oa_no"),
+        "case_no": fields.get("case_no"),
         "claimant": fields.get("claimant"),
         "defendant": fields.get("defendant"),
         "coram": fields.get("coram"),
@@ -449,17 +445,15 @@ def to_judgment_entry(g):
     with open(text_path) as f:
         text = f.read()
     citation = g.get("neutral_citation") or ""
-    case_no = g.get("oa_no") or citation
+    case_no = g.get("case_no") or citation
     # division
     division = "Singapore International Commercial Court"
     parties = {
-        "claimant": (g.get("claimant") or "").strip() or "[unparsed]",
-        "defendant": (g.get("defendant") or "").strip() or "[unparsed]",
+        # Collapse whitespace and strip residual table characters.
+        k: re.sub(r"\s+", " ", g.get(k) or "").strip(" |-") or None
+        for k in ("claimant", "defendant")
     }
-    # Clean parties: strip residual table chars/numbering
-    for k in ("claimant", "defendant"):
-        parties[k] = re.sub(r"\s+", " ", parties[k]).strip(" |-")
-    judge = g.get("coram") or "[unparsed]"
+    judge = g.get("coram")
     claim_type = claim_type_from_catchwords(cw, text)
     outcome = outcome_from_text(text, cw)
     rules_cited = []
@@ -487,7 +481,7 @@ def to_judgment_entry(g):
         f"Heuristic flags: "
         f"{', '.join(f'{k}({v[0]})' for k, v in g.get('flags', {}).items()) or 'none'}. "
         f"Regex-heuristic graded against the v0.2 rubric using the same "
-        f"heuristics applied to the ADGM borderline set; not in first-pass set."
+        f"heuristics applied to the ADGM borderline set."
     )
     slug = g["file"].replace(".txt", "")
     return {
@@ -495,7 +489,7 @@ def to_judgment_entry(g):
         "url": slug_to_url(slug),
         "tribunal": "Singapore International Commercial Court",
         "division": division,
-        "date_issued": g.get("decision_date_iso") or "2025-01-01",
+        "date_issued": g.get("decision_date_iso"),
         "parties": parties,
         "judge": judge,
         "neutral_citation": citation,
@@ -508,7 +502,9 @@ def to_judgment_entry(g):
         "coding": {
             "coder": "MaximLabs (heuristic-graded)",
             "coded_on": str(date.today()),
-            "gold_set": False,
+            "run_date": str(date.today()),
+            "grader_type": "regex_heuristic",
+            "grader_script": "scripts/triage_sicc.py",
             "notes": notes,
         },
     }
@@ -553,8 +549,7 @@ def main():
         "by_classification": dict(cls),
         "results": rows,
     }
-    with open(TRIAGE_OUT, "w") as f:
-        json.dump(triage_out, f, indent=2)
+    write_json_atomic(TRIAGE_OUT, triage_out)
     print(f"=== Wrote {TRIAGE_OUT} ===")
 
     # Build judgment entries
@@ -565,8 +560,7 @@ def main():
         "n_entries": len(entries),
         "entries": entries,
     }
-    with open(GRADED_OUT, "w") as f:
-        json.dump(graded_out, f, indent=2)
+    write_json_atomic(GRADED_OUT, graded_out)
     print(f"=== Wrote {GRADED_OUT} ({len(entries)} entries) ===")
 
     # Per-primitive means

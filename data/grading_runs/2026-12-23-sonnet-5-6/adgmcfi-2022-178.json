@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2022-178",
+  "neutral_citation": "[2022] ADGMCFI 0005",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:04+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2022-178_-_Judgment_of_Justice_Hayne_14092022_SEALED.txt",
+  "source_sha256": "2d64a7241f5addccfa99455e0034167c8d8659ad0bf80d300eb196f9224c8e5c",
+  "source_chars": 6090,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3020,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1830
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The order names 'Laila Abdulla Hassan Abdulla Belhoush' (Appellant) and 'Abu Dhabi Commercial Bank' (Respondent) and lists Ms Shaikha Saeed Alshehhi for the Respondent, but gives no residence for the Appellant and no legal form or jurisdiction of incorporation for the Bank.\",\n    \"pr2\": \"Key events are dated (22 February 2021 claim, 13 April 2021 judgment, 14 June 2022 set-aside application, 30 June 2022 dismissal, 8 August 2022 directions), but the Notice of Appeal ('Almost a month later'), the Applicant's supporting statement and her loan amortisation statement are undated, and no Bank filing is identified.\",\n    \"pr3\": \"The order cites 'ADGM Court Procedure Rules 2016, rule 205(3) and (5)', applying the 14-day time limit under Rule 205(5) and quoting the question-of-law restriction in Rule 205(3).\",\n    \"pr4\": \"On 8 August 2022 directions were given for 'the parties to file material supporting or opposing the application' with determination on the papers, the Applicant filed a statement, and reasoned dismissal followed, although the judgment does not record whether the Bank filed anything.\",\n    \"pr5\": \"The dismissal is unambiguous, but the costs order is 'to be assessed summarily if not agreed', leaving the amount to later agreement or assessment and stating no payment deadline.\",\n    \"pr6\": \"The order is issued by the Registrar of ADGM Courts but states no mechanism for enforcing this dismissal or costs order beyond the court, and the Abu Dhabi Judicial Department enforcement it mentions concerns the April 2021 judgment.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, and the judge here applies a named instrument, the ADGM Court Procedure Rules 2016.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, and this matter itself arises from an attempted appeal from the Small Claims Division to the Court of First Instance under a defined time limit and question-of-law gate.\"\n  },\n  \"notes\": \"The same person is called 'Appellant' in the header and 'the Applicant' in the body, consistent with the Notice of Appeal being treated as an application for extension of time. The judgment cites no rule for the power to extend time or for the costs order. The PR3 score rests on the specific citation of rule 205(3) and (5).\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 039/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:20+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0392025-emirates-nbd-bank-pjsc-v-1-rashed-abulaziz-almakhawi-2-abdulaziz-rashed-abdulaziz-mohammed-almakhawi-3-hessa-rashed-1.txt",
+  "source_sha256": "0855f98de17641de81cd12e4a18e119595e0508ac6dfde5572f79f21eb5c35ec",
+  "source_chars": 23988,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9772,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2040
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives full names and roles (\\\"EMIRATES NBD BANK PJSC\\\", Claimant; four named Defendants), but states no jurisdiction of incorporation or residence and names no counsel of record, referring only to \\\"the Claimant's solicitors\\\" and unnamed \\\"new counsel\\\".\",\n    \"pr2\": \"Applications are identified by number, filer and date (e.g. CFI-039-2025/4 to /9), prior orders by date and judge (18 March, 3 April and 9 January 2026), and evidence such as the Second Witness Statement of Tarik Sharif dated 10 April 2026, although \\\"submissions on the Court file\\\" and \\\"Fox 1\\\" are not individually dated.\",\n    \"pr3\": \"The ruling cites specific provisions, including RDC 44.9, 44.16, 44.19, 44.21 and 38.19, Article 14(A)(1) of Dubai Law No. 2 of 2025 and Registrar's Direction No. 1 of 2023, though it gives no RDC revision and cites no specific rule for the unless order or the Further Disclosure Order.\",\n    \"pr4\": \"The order shows filed applications, an oral hearing on 14 April 2026 with D2 represented by counsel and written reasons, while the Further Disclosure Order was treated as ex parte with D2 having \\\"the right to apply for discharge\\\".\",\n    \"pr5\": \"The enumerated orders state dismissals, grants and refusal of permission to appeal, a 4pm GST 20 April 2026 deadline for compliance and disclosure, a stated unless sanction and costs of USD 23,833.31, although no payment date or interest is specified for the costs.\",\n    \"pr6\": \"Penal notices are attached to the unless order and the Further Disclosure Order, but the document identifies no treaty, reciprocal-enforcement regime or other explicit mechanism for enforcement outside the DIFC Courts, despite the freezing order being worldwide.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, consistent with the judge applying instruments such as the RDC and Dubai Law No. 2 of 2025.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the order shows a defined permission-to-appeal procedure under RDC Part 44 and refers to the Court of Appeal.\"\n  },\n  \"notes\": \"Drafting weaknesses: (1) Reasons para 5 says paragraph 6(1)(i) of the WFO \\\"should be deleted\\\", while the operative order restates paragraph 6(1) as amended without mentioning sub-paragraph (i). (2) D2's right to apply to discharge the ex parte Further Disclosure Order appears only in the reasons (para 15), not in the operative orders, and no return date or time limit is given. (3) The Further Disclosure Order was treated as ex parte although the reasons indicate it was sought orally and D2 had counsel who could not deal with it. (4) Permission to appeal was decided as though without an oral hearing, although it was canvassed at the 14 April hearing.\"\n}"
+}

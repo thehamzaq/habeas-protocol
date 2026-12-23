@@ -8,7 +8,7 @@ source_authority:
   retrieved_sha256: "d434639bf0e08b5c25e88b7150b2d1fe59479ace6c11a9fb8dfacad777da7a29"    # populated by scripts/check_rule_drift.py
 amendment_window:
   in_force_from: 1985-12-15
-  in_force_until: null      # current
+  in_force_until: 2026-05-31      # replaced by Federal Decree-Law No. 25 of 2025 from 2026-06-01
 drift_check:
   method: http_get
   url: "https://www.moj.gov.ae/en/laws-and-legislation/legislative-framework-of-the-judicial-system-in-uae/main-legislations.aspx"
@@ -19,3 +19,5 @@ expiry:
   hard_expiry_at: 2028-04-15
 notes: |
   Liquidated-damages cap (judicial variation of agreed compensation).
+  The 1985 law still governs earlier contracts: the 2025 decree-law is
+  generally not retroactive. Its matching article is not yet pinned.

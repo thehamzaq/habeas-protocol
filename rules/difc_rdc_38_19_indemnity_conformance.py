@@ -1,7 +1,5 @@
 """Conformance test for difc_rdc_38_19_indemnity (trace-03 facts)."""
 
-import shutil
-import subprocess
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -9,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from _catala import find_catala  # noqa: E402
+from _catala import run_module_tests  # noqa: E402
 
 from difc_rdc_38_19_indemnity_eval import indemnity_basis_review  # noqa: E402
 
@@ -61,20 +59,23 @@ def main():
     else:
         print("  PY-OK  no deterministic award (bounded-discretion residue)")
 
-    if find_catala():
-        proc = subprocess.run(
-            [find_catala(), "interpret", "--no-stdlib",
-             str(HERE / "difc_rdc_38_19_indemnity.catala_en")],
-            capture_output=True, text=True, timeout=30,
-        )
-        if proc.returncode != 0:
-            fails += 1
-            print(f"  CATALA-FAIL\n{proc.stderr}")
-        else:
-            print("  CATALA-OK")
+    out = indemnity_basis_review({
+        "claimed_aed": "100.00",
+        "objections": [
+            {"label": "rejected", "names_specific_line_item": True,
+             "factual_finding": "rejected_on_evidence"},
+            {"label": "accepted", "names_specific_line_item": True,
+             "factual_finding": "accepted_with_named_amount",
+             "named_amount_aed": "10.00"},
+        ],
+    })
+    if out["deterministic_award_aed"] != Decimal("90.00"):
+        fails += 1
+        print(f"  FAIL rejected objection changed the award: {out['deterministic_award_aed']}")
     else:
-        print("  CATALA SKIP")
+        print("  PY-OK  rejected objection takes nothing off")
 
+    fails += run_module_tests(HERE / "difc_rdc_38_19_indemnity.catala_en")
     if fails:
         print(f"\nFAIL — {fails}")
         sys.exit(1)

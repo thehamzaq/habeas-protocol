@@ -1,0 +1,25 @@
+{
+  "case_no": "ENF 053/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:47+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "enf-0532025-standard-chartered-plc-v-standard-chartered-bank.txt",
+  "source_sha256": "0e22ec210a058be8d4c500b97ec57e0e82c99e7ad0cefb9af7964ad3c6a71874",
+  "source_chars": 2850,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1945,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1853
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 0,\n  \"pr5\": 2,\n  \"pr6\": 2,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with procedural capacity (\\\"Standard Chartered PLC\\\" as \\\"Applicant/Judgment Creditor\\\" and \\\"Standard Chartered Bank\\\" as \\\"Respondent/Judgment Debtor\\\"), but no jurisdiction of incorporation or residence is given and \\\"counsel for the Applicant\\\" is not named.\",\n    \"pr2\": \"The Disclosure Order (27 August 2024, amended 26 November 2024, with four claim numbers) and the 29 April 2025 Hearing are dated, but the \\\"P45/01 application\\\" is undated and no evidence, witness statements or exhibits are identified.\",\n    \"pr3\": \"The operative order cites a specific provision, \\\"Article 31(4) of the DIFC Court Law\\\", identified as Dubai Law No. 2 of 2025, although the reference to the RDC is generic.\",\n    \"pr4\": \"The order records only that counsel for the Applicant was heard, shows no notice to or opportunity to respond for the Respondent, provides no return date or liberty to apply, and gives no reasons (\\\"Reasons shall follow\\\").\",\n    \"pr5\": \"The outcome is enumerated and unconditional: the Application is granted, the identified Disclosure Order is \\\"ratified, recognised and enforced as an order of the DIFC Court\\\", and there is no order as to costs.\",\n    \"pr6\": \"The order expressly recognises and enforces an English High Court order as a DIFC Court order under Article 31(4) of the DIFC Court Law, which is an explicit cross-jurisdictional bridge.\",\n    \"sp1\": \"The rubric assigns DIFC Courts 2, and the order shows the judge applying an instrument identified as a Dubai Law rather than one the order presents as the judge's own.\",\n    \"sp2\": \"The rubric assigns DIFC Courts 2 as a tribunal-level property, although this order itself mentions no appeal, permission to appeal or set-aside route.\"\n  },\n  \"notes\": \"PR4 reflects only what is visible in this document and is not a finding that the Respondent was in fact not served or heard; the pending reasons may address this. PR5 relies on incorporation by reference: the Disclosure Order's terms and any compliance deadlines are not reproduced, so they cannot be reconstructed from this order alone. PR6 rests on a statutory recognition provision rather than a treaty, and the order does not address enforcement beyond the DIFC. SP1 and SP2 come from the rubric's tribunal table, not from independent findings in the order.\"\n}"
+}

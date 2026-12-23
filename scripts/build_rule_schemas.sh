@@ -67,8 +67,10 @@ p.unlink()
       echo "  wrote $out"
       INDEX+=("{\"module\":\"$name\",\"scope\":\"$scope\",\"file\":\"${name}.catala_en\",\"schema\":\"${name}__${scope}.schema.json\"}")
     else
-      echo "  FAILED to schema-extract $scope from $f" >&2
-      rm -f "$out" "$out".raw
+      # Stop and keep the committed schema. Carrying on would drop the
+      # scope from _index.json and hide it from the playground.
+      echo "FAILED to extract a schema for $scope from $f" >&2
+      exit 1
     fi
   done < <(awk -F'[ :]+' '/^declaration scope [A-Za-z_][A-Za-z0-9_]*:/ {print $3}' "$f")
 done
@@ -83,5 +85,6 @@ done
   done
   echo
   echo ']'
-} > rules/_index.json
+} > rules/_index.json.tmp
+mv rules/_index.json.tmp rules/_index.json
 echo "  wrote rules/_index.json (${#INDEX[@]} scopes)"

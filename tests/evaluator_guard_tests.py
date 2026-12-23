@@ -1,32 +1,37 @@
 #!/usr/bin/env python3
 """Guard tests for the Python reference evaluators.
 
-Two jobs the conformance scripts did not do:
+Three jobs the conformance scripts do not do:
 
   1. Hostile inputs must be rejected, not coerced. The string "false"
      used to count as true; NaN and negative sums flowed into awards.
   2. Boundary and value assertions that kill the mutants a mutation
      pass found alive on 2026-10-05 (day-count basis, award value,
      third Ladd prong, zero-net boundary, uncapped contract cap).
+  3. rules/_claims.json must agree with the corpus and with itself.
 
 Run: python3 tests/evaluator_guard_tests.py   (exit 1 on any failure)
 """
 
+import json
 import sys
+from collections import Counter
 from decimal import Decimal
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "rules"))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "rules"))
 
 from adgm_arbitration_regulations_2015_eval import adgm_recognition  # noqa: E402
 from adgm_cpr_admissions_eval import admissions_and_set_off  # noqa: E402
 from adgm_cpr_summary_judgment_eval import summary_judgment_test  # noqa: E402
 from caparo_three_stage_test_eval import caparo_test  # noqa: E402
 from difc_practice_direction_4_2017_eval import (  # noqa: E402
-    outstanding_arbitration_costs, outstanding_obligation, quantize_award)
+    outstanding_arbitration_costs, quantize_award)
 from difc_rdc_38_19_indemnity_eval import indemnity_basis_review  # noqa: E402
 from difc_rdc_part_38_eval import assess_standard_basis  # noqa: E402
 from difc_third_party_disclosure_eval import third_party_disclosure_gates  # noqa: E402
+from english_contract_interpretation_eval import wood_v_capita  # noqa: E402
 from ladd_v_marshall_eval import ladd_marshall_test  # noqa: E402
 from sg_iaa_s_31_eval import iaa_s31_disposition  # noqa: E402
 from uae_civil_code_art_390_eval import article_390_cap  # noqa: E402
@@ -85,10 +90,6 @@ def main():
             {**PD4, "simple_interest_rate": "-1"})
     rejects("pd4 negative deadline", outstanding_arbitration_costs,
             {**PD4, "deadline_days": "-100"})
-    rejects("pd4 deadline before order date", outstanding_obligation,
-            {"principal_aed": "100", "interest_rate_pa": "0.09",
-             "order_date": "2026-03-26", "deadline_date": "2026-03-01"},
-            {"paid": True, "as_of": "2026-03-10", "payment_date": "2026-03-10"})
     rejects("art 390 cap rate above 1", article_390_cap,
             {**ART390, "contract_cap_rate": "5"})
     rejects("art 390 negative uncapped sum", article_390_cap,
@@ -97,6 +98,19 @@ def main():
             [{"admitted_aed": "-5"}], [])
     rejects("ladd with no prongs", ladd_marshall_test, [])
     rejects("ladd with one prong", ladd_marshall_test, prongs(True, True, True)[:1])
+    rejects("ladd with a repeated prong", ladd_marshall_test,
+            prongs(True, True, True)[:2] + prongs(True, True, True)[:1])
+    rejects("ladd bad value after a failing prong", ladd_marshall_test,
+            prongs(False, True, "yes"))
+    rejects("wood v capita string 'false'", wood_v_capita,
+            {"clauses_unambiguously_aligned": "false",
+             "common_sense_supports_one_reading": False,
+             "factual_matrix_signal": "Silent"})
+    rejects("indemnity reductions above the claim", indemnity_basis_review,
+            {"claimed_aed": "100", "objections": [
+                {"label": "x", "names_specific_line_item": True,
+                 "factual_finding": "accepted_with_named_amount",
+                 "named_amount_aed": "300"}]})
     rejects("ladd string 'False'", ladd_marshall_test, prongs(True, True, "False"))
     rejects("sg unknown outcome", iaa_s31_disposition,
             [{"ground": "S31_2_d_OutsideScope", "court_outcome": "allowedinfull"}])
@@ -114,13 +128,13 @@ def main():
     award = quantize_award(outstanding_arbitration_costs(PD4))
     check("pd4 61 days from order date = 1154.94 on a 365-day year",
           award["interest_aed"] == Decimal("1154.94"))
-    unpaid = outstanding_obligation(
-        {"principal_aed": "76785.81", "interest_rate_pa": "0.09",
-         "order_date": "2026-03-26", "deadline_date": "2026-04-09"},
-        {"paid": False, "as_of": "2026-04-10"})
-    check("pd4 unpaid status needs no payment_date; 15 days accrue",
-          unpaid["days_accrued"] == 15
-          and unpaid["interest_accrued_aed"] == Decimal("284.00"))
+    on_time = outstanding_arbitration_costs({**PD4, "days_paid_after_order": "14"})
+    late = quantize_award(
+        outstanding_arbitration_costs({**PD4, "days_paid_after_order": "15"}))
+    check("pd4 day 14 is on time; day 15 owes 15 days, not 1",
+          on_time["interest_aed"] == 0 and on_time["in_breach"] is False
+          and late["days_accrued"] == 15
+          and late["interest_aed"] == Decimal("284.00"))
 
     review = indemnity_basis_review({"claimed_aed": "1000", "objections": [
         {"label": "o1", "names_specific_line_item": True,
@@ -161,7 +175,19 @@ def main():
     sg = iaa_s31_disposition([{"ground": "S31_2_d_OutsideScope",
                                "court_outcome": "AllowedInFull", "is_severable": False}])
     check("sg non-severable outside-scope ground is not a partial allowance",
-          sg["application_disposition"] == "AwardSetAside")
+          sg["application_disposition"] == "EnforcementRefused")
+
+    corpus = Counter(j["claim_type"] for j in json.loads(
+        (ROOT / "data/judgments.json").read_text()))
+    claims = json.loads((ROOT / "rules/_claims.json").read_text())["claim_types"]
+    wrong = {c["claim_type"]: (c["n_in_corpus"], corpus[c["claim_type"]])
+             for c in claims if c["n_in_corpus"] != corpus[c["claim_type"]]}
+    check(f"_claims.json counts match the corpus {wrong or ''}".rstrip(), not wrong)
+    stray = [(c["claim_type"], r["module"]) for c in claims
+             for r in c["applicable_rules"] if r["tribunal"] not in c["tribunals"]]
+    idle = [(c["claim_type"], t) for c in claims for t in c["tribunals"]
+            if t not in {r["tribunal"] for r in c["applicable_rules"]}]
+    check("_claims.json tribunals are exactly those with a rule", not stray and not idle)
 
     print()
     if FAILS:

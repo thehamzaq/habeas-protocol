@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 5/2025",
+  "neutral_citation": "[2025] SGHC(I) 27",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:50+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_27.txt",
+  "source_sha256": "2b36616a129e012c999579245ed1c12a704a75013086a5acaba2d495091e5bc6",
+  "source_chars": 19148,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7697,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2779
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with their roles ('Hulley Enterprises Ltd', 'Yukos Universal Ltd' and 'Veteran Petroleum Ltd' as Claimants, 'The Russian Federation' as Defendant) and counsel of record are listed, but no jurisdiction of incorporation or residence is stated for any of the three corporate claimants.\",\n    \"pr2\": \"The correspondence of 17, 24 and 31 October and 7 November 2025 ([19]), the Leave Order of 20 May 2024 (HC/ORC 2482/2024) and the 25 July Decision are dated, but SUM 62, SUM 286 and the submissions on SUM 62 ([26]) have no filing dates and the Final Awards are not identified by date, so the case file cannot be fully reconstructed from this ruling.\",\n    \"pr3\": \"Specific provisions are cited, including SICC Rules 2021 O 1 r 2(1)(d) and O 21 rr 3, 4, 14, 20 and 21, s 3(1) of the State Immunity Act 1979 and Part 3 of the International Arbitration Act 1994 (2020 Rev Ed).\",\n    \"pr4\": \"The judgment records hearing dates of 3 October and 7 November 2025, representation of both sides, an exchange of correspondence with replies under the Court's directions ([19]-[20]), party submissions on the characterisation issue ([26]) and reasoned orders.\",\n    \"pr5\": \"The orders are explicit: prayers 1 and 2 of SUM 286 are dismissed ([23]), SUM 62 is dismissed with costs in the cause of the prospective appeal ([38]), leave for multiple appeals is given if required ([39]), the Postliminary Issue is deferred pending that appeal ([40]) and a 28-day appeal period is stated ([37(b)]), with prayers 3-5 expressly reserved ([24]).\",\n    \"pr6\": \"Compulsion rests implicitly on the Singapore court's ordinary authority within proceedings to enforce foreign awards under Part 3 of the IAA, and no treaty, reciprocal-enforcement regime or other explicit cross-jurisdictional bridge for this ruling is identified.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, consistent with the Court here applying instruments such as the IAA 1994, the State Immunity Act 1979 and the SICC Rules 2021 as external rules.\",\n    \"sp2\": \"The rubric assigns the SICC a score of 2, and the judgment confirms a defined appeal to the Court of Appeal under O 21, without permission and within 28 days ([5], [37]).\"\n  },\n  \"notes\": \"PR5 is scored 2 because the orders actually made are definite, although SUM 286 is not fully disposed of and the costs outcome of SUM 62 is contingent on the prospective appeal. The judgment does not expressly show that the parties were invited to address the Court's conclusion that the 25 July Decision was not appealable, despite their common premise to the contrary ([4]); this is a possible weakness in PR4, but both sides were heard on the applications and the characterisation issue. Paragraph [20(d)] refers to 'RC', apparently a typographical error for 'RF'.\"\n}"
+}

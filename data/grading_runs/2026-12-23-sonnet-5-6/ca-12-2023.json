@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 12/2023",
+  "neutral_citation": "[2024] SGCA(I) 8",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:59+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGCAI_8.txt",
+  "source_sha256": "ef23f1b16e4046071292d9ed9fa0367fbb3a8775d2b6afe7cdab2b4cd2ec5d27",
+  "source_chars": 108950,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 38133,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2421
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and [5]–[6] give full legal names and each party's role, identify Asiana and GGK as Korean companies, GGS as a Swiss company and the individuals as current and former Gate Gourmet Group CEOs (their residence is not stated), and the end of the judgment names counsel and firms for both sides.\",\n    \"pr2\": \"Key filings and orders are attributable and dated, including SUM 14 (15 March 2024), SUM 17 (18 April 2024), the 4 July 2024 dismissal, the OS 11 submissions of 7 February 2022 at para 95 and the CAS 5 Appellant's Case of 31 August 2022 at para 54, although the expert reports and Asiana's affidavit are undated.\",\n    \"pr3\": \"Specific provisions are bound, including cl 34.2 of the JVA (quoted at [52]), Arts 9(1) and 9(3) of the Korean Arbitration Act 2016 (Act No 14176) and s 6 of the International Arbitration Act 1994 (2020 Rev Ed), although the anti-suit injunction test at [84] rests on case law and no statutory source for the power to grant it is cited.\",\n    \"pr4\": \"The judgment records the 23 July 2024 hearing, both sides represented by counsel, cross-applications to adduce evidence, each side's arguments at [25] and [27], and a reserved judgment with full reasons delivered on 29 October 2024.\",\n    \"pr5\": \"At [108] the appeal is allowed in part, with the injunction covering the claims against the directors set aside and those covering the Korean CA Proceedings and the claims against GGS upheld; only the costs of the appeal are left to agreement or further submissions to the same court under [109].\",\n    \"pr6\": \"No explicit mechanism for compelling compliance or securing recognition in Korea is stated for the injunctions, and the New York Convention is cited at [53] only to interpret the definition of an arbitration agreement, so enforceability is implicit.\",\n    \"sp1\": \"The Court of Appeal applies instruments made by others, such as the International Arbitration Act, the Korean Arbitration Act and the parties' own arbitration clauses, consistent with the rubric's score of 2 for the Singapore International Commercial Court, although it also formulates the common-law test at [84].\",\n    \"sp2\": \"The judgment is itself an appeal (CA/CAS 12 per the text's 'CAS 12' reference and Civil Appeal No 12 of 2023) from a Singapore International Commercial Court judge to the Court of Appeal, showing a defined review path by a different body.\"\n  },\n  \"notes\": \"Internal inconsistency: the appended case summary calls the proceedings below SIC/OA 14/2022, while the judgment says SIC/OA 14 of 2023. The summary also says Chairman Park was convicted 'for his involvement in the negotiation of the agreements', which is looser than the offences listed at [13]; [13] also records that his appeal was pending. The summary states it is not a substitute for the reasons, so scoring relies on the judgment. The terms of the upheld injunctions are not reproduced, so their exact operative wording requires the decision below or the underlying order. The $8,000 costs award at [109] relates only to SUM 14.\"\n}"
+}

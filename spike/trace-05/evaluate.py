@@ -76,11 +76,6 @@ def composite_judgment(facts):
     failing_prongs = [p for p in prongs if not p["satisfied"]]
     new_evidence_admissible = len(failing_prongs) == 0
     first_failing_prong = failing_prongs[0]["label"] if failing_prongs else ""
-    short_circuited_after = len(prongs) - len(
-        [p for p in prongs[: prongs.index(failing_prongs[0]) + 1]]
-        if failing_prongs
-        else prongs
-    )
 
     # (4) Disposition arithmetic - sum of accepted-invoice principals
     invoices = facts["outstanding_invoices"]

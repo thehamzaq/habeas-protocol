@@ -84,6 +84,12 @@ declaration scope AdmissionsAndSetOff:
   output award content AdmissionsAward
 
 scope AdmissionsAndSetOff:
+  assertion
+    (number of (list of a among admitted_items
+                such that a.admitted_aed < 0.0)) = 0
+  assertion
+    (number of (list of c among counterclaim_items
+                such that c.proven_aed < 0.0)) = 0
   definition award equals
     let admitted_total equals
       sum decimal of (map each a among admitted_items

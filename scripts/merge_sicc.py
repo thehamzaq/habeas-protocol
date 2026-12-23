@@ -1,80 +1,45 @@
 #!/usr/bin/env python3
-"""Merge SICC graded entries into judgments.json.
+"""Append the SICC graded entries that judgments.json does not have yet.
 
-Reads data/sicc_graded.json and data/judgments.json, validates the new
-entries match the existing schema (loose check), backs up judgments.json
-to judgments.json.pre_sicc.bak, and appends.
+Entries are matched on URL. The merged corpus must pass validate_corpus.py
+before anything is written.
 """
 import json
-import os
-import shutil
+from collections import defaultdict
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(HERE + "/..")
-JUDGMENTS = ROOT + "/data/judgments.json"
-BACKUP = ROOT + "/data/judgments.json.pre_sicc.bak"
-GRADED = ROOT + "/data/sicc_graded.json"
+from _files import write_json_atomic
+from validate_corpus import require_valid
 
-
-REQUIRED = {"case_no", "url", "tribunal", "division", "date_issued",
-            "parties", "judge", "claim_type", "primitive_scores_v02", "coding"}
+ROOT = Path(__file__).resolve().parent.parent
+JUDGMENTS = ROOT / "data" / "judgments.json"
+GRADED = ROOT / "data" / "sicc_graded.json"
+PRIMITIVES = ["PR1", "PR2", "PR3", "PR4", "PR5", "PR6"]
 
 
 def main():
-    with open(JUDGMENTS) as f:
-        existing = json.load(f)
-    with open(GRADED) as f:
-        graded = json.load(f)
-    new_entries = graded["entries"]
+    existing = json.loads(JUDGMENTS.read_text())
+    graded = json.loads(GRADED.read_text())["entries"]
 
-    # Validate each
-    bad = []
-    for e in new_entries:
-        missing = REQUIRED - set(e.keys())
-        if missing:
-            bad.append((e.get("neutral_citation"), missing))
-    if bad:
-        print("VALIDATION FAILURES:")
-        for c, m in bad:
-            print(f"  {c}: missing {m}")
-        return
-
-    # Dedupe by url
-    existing_urls = {e["url"] for e in existing}
-    to_add = [e for e in new_entries if e["url"] not in existing_urls]
+    known = {e["url"] for e in existing}
+    to_add = [e for e in graded if e["url"] not in known]
     print(f"Existing entries: {len(existing)}")
-    print(f"SICC entries to add: {len(to_add)} (skipped duplicates: {len(new_entries) - len(to_add)})")
-
+    print(f"SICC entries to add: {len(to_add)} (already present: {len(graded) - len(to_add)})")
     if not to_add:
-        print("Nothing to add; exiting.")
         return
-
-    # Backup
-    if not os.path.exists(BACKUP):
-        shutil.copy2(JUDGMENTS, BACKUP)
-        print(f"Backed up judgments.json -> {BACKUP}")
-    else:
-        print(f"Backup already exists at {BACKUP} (not overwriting).")
 
     merged = existing + to_add
-    with open(JUDGMENTS, "w") as f:
-        json.dump(merged, f, indent=2, ensure_ascii=False)
-    print(f"Wrote {JUDGMENTS} with {len(merged)} total entries.")
+    require_valid(merged)
+    write_json_atomic(JUDGMENTS, merged)
+    print(f"Wrote {JUDGMENTS} with {len(merged)} entries.")
 
-    # Per-tribunal means (sanity)
-    from collections import defaultdict
-    by_trib = defaultdict(list)
+    by_tribunal = defaultdict(list)
     for e in merged:
-        by_trib[e["tribunal"]].append(e)
-    prims = ["PR1","PR2","PR3","PR4","PR5","PR6"]
-    print()
-    print("Per-tribunal means (v0.2 primitives):")
-    print(f"  {'tribunal':<45} n   " + "  ".join(prims))
-    for trib, rows in sorted(by_trib.items()):
-        means = [sum(r["primitive_scores_v02"][p] for r in rows)/len(rows)
-                 for p in prims]
-        print(f"  {trib:<45} {len(rows):<3} " +
-              "  ".join(f"{m:.2f}" for m in means))
+        by_tribunal[e["tribunal"]].append(e["primitive_scores_v02"])
+    print(f"  {'tribunal':<45} n   " + "  ".join(PRIMITIVES))
+    for tribunal, rows in sorted(by_tribunal.items()):
+        means = [sum(r[p] for r in rows) / len(rows) for p in PRIMITIVES]
+        print(f"  {tribunal:<45} {len(rows):<3} " + "  ".join(f"{m:.2f}" for m in means))
 
 
 if __name__ == "__main__":

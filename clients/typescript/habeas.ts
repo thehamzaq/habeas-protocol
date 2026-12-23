@@ -36,7 +36,7 @@ export interface Judgment {
   operative_amount_aed?: number | null;
   rules_cited?: string[];
   primitive_scores_v02?: Record<string, number>;
-  coding?: { coder: string; coded_on: string; gold_set: boolean; notes?: string };
+  coding?: { coder: string; coded_on: string; grader_type: string; notes?: string };
   // additional fields per the registry shape
   [k: string]: unknown;
 }
@@ -180,7 +180,7 @@ export class HabeasClient {
       const errMsg = (payload && typeof payload === 'object' && 'error' in payload)
         ? String((payload as { error: unknown }).error)
         : `HTTP ${res.status}`;
-      if (res.status === 500 && errMsg.includes('save-back is disabled')) {
+      if (res.status === 403 && errMsg.includes('save-back is disabled')) {
         throw new AdminModeRequired(errMsg);
       }
       throw new HabeasError(`HTTP ${res.status}: ${errMsg}`, { status: res.status, payload });
@@ -247,6 +247,10 @@ export class HabeasClient {
 
   runsStats(): Promise<unknown[]> {
     return this.get<unknown[]>('/api/runs/stats');
+  }
+
+  corpusCoverage(): Promise<unknown[]> {
+    return this.get<unknown[]>('/api/corpus/coverage');
   }
 
   // --- rule execution ---

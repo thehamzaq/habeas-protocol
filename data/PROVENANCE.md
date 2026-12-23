@@ -8,30 +8,51 @@ rebuild raw bytes locally via `scripts/fetch_*.py` under their own
 personal-research fair-dealing posture. The structured metadata below
 is what the project redistributes (under `LICENSES/HABEAS-METADATA.txt`).
 
+Things that apply to the whole corpus:
+
+- **Duplicates removed.** Versions before 2026-12-23 held 188 entries. Two
+  ADGM judgments had been scored from both the court's summary and the
+  full text; the second copy of each is gone, leaving 186.
+- **Corrections.** `data/metadata_corrections.json` lists 303 fixes to
+  case numbers, names, dates and URLs, each with its evidence. None
+  changes a score.
+- **Scoring.** Claude Sonnet 5.6 scored all 186 entries from the full
+  judgment text on 2026-12-23 in one logged run, kept in
+  `data/grading_runs/`. Earlier scores (39 from an unlogged LLM pass, 147
+  from regex scripts) are in `coding.superseded_scores`. See
+  `GRADING_SPEC.md`.
+- **No human grading.** No entry has been scored by an independent human.
+
 ---
 
 ## DIFC Courts
 
-- **Source URL pattern:** https://www.difccourts.ae/rules-decisions/judgments-orders
+- **Index:** https://www.difccourts.ae/rules-and-decisions/judgements-orders
+- **Addresses changed.** The court rebuilt its site after our pull. Old
+  `/rules-decisions/...` links now lead to the newest order or an empty
+  list. We matched each of the 32 entries to its new page by text: 24 link
+  to the live page and 6 to an Internet Archive copy. Two orders
+  (CFI 039/2025 and CFI 007/2026) could not be found on either, so their
+  links are the old, dead ones. The text that was scored is saved for all 32.
 - **Scraper:** `scripts/fetch_difc.py` (raw HTTP, no API key)
 - **Stripper:** `scripts/strip_html.py`
-- **Last pull:** April 2026 — 294 HTML pages spanning recent DIFC output
+- **Last pull:** April 2026, 294 HTML pages (one more, CFI 045/2025, recovered from the
+  Internet Archive in December 2026) spanning recent DIFC output
   across the Court of First Instance (CFI), Court of Appeal (CA), Arbitration
   Division (ARB), and Enforcement Division (ENF).
-- **Coded n:** 32 (first-pass-claude; AI-coded with Claude Sonnet 4.5).
+- **Scored n:** 32.
 - **ToS at pull time:** https://www.difccourts.ae/terms-of-use, asserting
   copyright and prohibiting electronic storage / redistribution of website
   content. See `data/tos_audit.md` §1 for verbatim clauses.
 - **Intended use:** non-commercial academic research; criticism and review;
   procedural-form rubric scoring.
-- **Anonymisation posture:** none applied at our end — DIFC publishes party
+- **Anonymisation posture:** none applied at our end: DIFC publishes party
   names directly, and where the court anonymised (e.g. arbitration parties
   designated by reference codes), we preserve the court's anonymisation.
 - **Known biases:** sample is balanced toward costs and case-management
   orders, which dominate DIFC published output. Substantive matters are
-  under-represented. PR6 (enforcement bridge) consequently shows a floor
-  of 1.44 driven by intra-jurisdictional CMS orders that score PR6=1 by
-  rubric design.
+  under-represented. Costs and case-management orders usually score
+  PR6 = 1 (enforcement bridge); the DIFC mean is 1.06.
 - **Takedown contact:** see `TAKEDOWN.md`.
 
 ---
@@ -40,14 +61,12 @@ is what the project redistributes (under `LICENSES/HABEAS-METADATA.txt`).
 
 - **Source URL pattern:** https://www.adgm.com/adgm-courts/judgments and
   asset PDFs at https://assets.adgm.com/download/assets/...
-- **Scrapers:**
-  - `scripts/fetch_adgm_pages.py` (raw HTTP, no API key)
-  - `scripts/fetch_adgm_firecrawl.py` (Firecrawl fallback for JS-rendered
-    listing pages)
+- **Scraper:** `scripts/fetch_adgm_pages.py` (raw HTTP, no API key)
 - **Stripper:** `scripts/strip_html.py` (HTML); native PDF text extraction
   for `data/raw/adgm/pdfs/`.
-- **Last pull:** April 2026 — 174 ADGM PDFs spanning 2017–2026.
-- **Coded n:** 76 (7 first-pass-claude + 16 heuristic-triage + 53 heuristic-graded).
+- **Last pull:** April 2026, 174 ADGM PDFs spanning 2017–2026.
+- **Scored n:** 74. The earlier regex scores for 15 of them used the
+  court's short Judgment Summary; the current scores use the full text.
 - **ToS at pull time:** https://www.adgm.com/information/terms-and-conditions,
   asserting copyright and prohibiting reproduction or storage on another
   website / public retrieval system. See `data/tos_audit.md` §2 for
@@ -55,12 +74,8 @@ is what the project redistributes (under `LICENSES/HABEAS-METADATA.txt`).
 - **Intended use:** non-commercial academic research; criticism and review.
 - **Anonymisation posture:** ADGM publishes Judgment Summary templates with
   full party identification; we preserve as published.
-- **Known biases:** ADGM PR2 = 2.00 by construction in the heuristic-triage
-  tier (Judgment Summary template scores PR2 ceiling automatically).
-  Reported in §3 of `paper.md` as a methodological caveat. Procedure-tier
-  per-primitive comparison (`paper.md` §4.6, `data/robustness/adgm_procedure_comparison.json`)
-  shows the three procedure tiers (first-pass, heuristic-triage, heuristic-graded)
-  produce overall means within ±0.02 of each other on ADGM.
+- **Known biases:** one case number can carry several judgments, and the
+  sample takes one or a few from each, not all of them.
 - **Takedown contact:** see `TAKEDOWN.md`.
 
 ---
@@ -70,16 +85,15 @@ is what the project redistributes (under `LICENSES/HABEAS-METADATA.txt`).
 - **Source URL pattern:** https://www.elitigation.sg/gd/sic/<slug> via the
   paginated SICC listing at
   https://www.elitigation.sg/gd/Home/Index?Filter=SICC&...
-- **Scrapers:**
-  - `scripts/fetch_sicc.py` (initial Firecrawl-based pull, n=13, April 2026)
-  - `scripts/fetch_sicc_more.py` (Firecrawl page-2 expansion)
-  - `scripts/fetch_sicc_direct.py` (no-Firecrawl direct fetcher, May 2026,
-    pulled the additional 67 entries that took SICC to n=80)
+- **Scraper:** `scripts/fetch_sicc_direct.py` (plain HTTP; May 2026, 67
+  entries). The first 13 entries came from a scraping service in April
+  2026 with scripts that have since been removed; the direct fetcher
+  covers the same listing.
 - **Stripper:** `scripts/strip_html.py` style markup-stripping; native to the
   direct fetcher.
-- **Last pull:** May 2026 — 80 HTML grounds-of-decision documents spanning
-  SICC and SICC-CA judgments from 2023 through April 2026.
-- **Coded n:** 80 (all heuristic-graded via `scripts/triage_sicc.py`; PR4 recoded with Claude via `scripts/recode_sicc_pr4_claude.py` — see §4.9 of `paper.md`).
+- **Last pull:** May 2026, 80 HTML grounds-of-decision documents spanning
+  SICC and SICC-CA judgments from December 2023 to April 2026.
+- **Scored n:** 80.
 - **ToS at pull time:** https://www.judiciary.gov.sg/terms-of-use, asserting
   IP rights and prohibiting commercial reproduction. Singapore Copyright Act
   2021 ss 190–196 (fair dealing for research / criticism / review) is the
@@ -89,15 +103,6 @@ is what the project redistributes (under `LICENSES/HABEAS-METADATA.txt`).
 - **Anonymisation posture:** SICC publishes anonymised codes (e.g. "DVA v
   DVC", "DNZ v DOA") for sensitive matters; we preserve as published.
 - **Known biases:**
-  - **PR4 heuristic limitation.** SICC writes integrated-narrative grounds-
-    of-decision rather than the canonical "notice → hearing → decision"
-    structural triplet that `scripts/triage_sicc.py` looks for. The regex
-    produces PR4 = 1.55 on the n=80 corpus. The Claude-recoded PR4
-    (`scripts/recode_sicc_pr4_claude.py`, prompt explicitly instructed to
-    recognise narrative procedural form) is the corrected measurement and
-    enters the headline SICC mean. The regex result is retained in
-    `data/robustness/sicc_pr4_regex.json` as the known-flawed measurement.
-    Reported in `paper.md` §4.1 and §4.9.
   - **Time bias.** Sample is concentrated 2024–2026; pre-2023 SICC output
     under-represented.
 - **Pipeline notes:**
@@ -109,10 +114,9 @@ is what the project redistributes (under `LICENSES/HABEAS-METADATA.txt`).
     `CA N/YYYY` format for `case_no`, distinct from SICC's `OA N/YYYY`,
     so the two never collide on the structured-metadata key.
   - The Postgres schema's unique key on the `judgments` table is
-    `(tribunal_code, case_no, neutral_citation)` — accommodating the
-    legitimate case where one Originating Application produces multiple
-    distinct judgments (e.g. interim ruling + substantive ruling +
-    costs order, each with its own neutral citation).
+    `(tribunal_code, url)`, because one Originating Application can
+    produce several distinct judgments (interim ruling, substantive
+    ruling, costs order), each with its own neutral citation and page.
 - **Takedown contact:** see `TAKEDOWN.md`.
 
 ---
@@ -147,14 +151,24 @@ is what the project redistributes (under `LICENSES/HABEAS-METADATA.txt`).
 Anyone can rebuild `data/raw/` locally:
 
 ```bash
-python3 scripts/fetch_difc.py 25
+python3 scripts/fetch_difc.py              # see its header: the DIFC site has changed
 python3 scripts/strip_html.py
 python3 scripts/fetch_adgm_pages.py        # plain HTTP
-python3 scripts/fetch_adgm_firecrawl.py    # if FIRECRAWL_KEY set
 python3 scripts/fetch_sicc_direct.py --target-n 80
+```
+
+and re-derive the case list, metadata and earlier regex scores from it:
+
+```bash
+python3 scripts/triage_adgm.py && python3 scripts/build_digests.py
+python3 scripts/grade_borderline.py && python3 scripts/merge_adgm_codings.py
+python3 scripts/triage_sicc.py && python3 scripts/merge_sicc.py
+python3 scripts/apply_metadata_corrections.py   # always after a merge
+python3 scripts/validate_corpus.py
 ```
 
 This places raw bytes under `data/raw/` (gitignored). Operating under your
 own jurisdiction's research-fair-dealing rules is your responsibility.
-The structured metadata in `data/judgments.json` is regenerated from the
-raw via the `triage_*` and `merge_*` scripts.
+The court sites change, so a new pull will not match the April 2026
+sample exactly. The scores come from `scripts/grade_first_pass.py`, and a
+new run may give different ones.

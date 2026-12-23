@@ -1,0 +1,25 @@
+{
+  "case_no": "[2024] SGHC(I) 2",
+  "neutral_citation": "[2024] SGHC(I) 2",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:32+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_2.txt",
+  "source_sha256": "457d2882d064148c9384b1b9a728f3fd2fbec453b74087e20772b85fd4c1b371",
+  "source_chars": 64026,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 24160,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2360
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and body name Baker as 'executor of the estate of Chantal Burnison, deceased', BCS Business Consulting Services Pte Ltd, Marcus Weber (BCS's sole shareholder and director, a Singapore permanent resident) and Renslade Holdings Ltd ('Renslade (HK)'), and list counsel for the plaintiff, the first and second defendants, and the non-party.\",\n    \"pr2\": \"Key items are dated and attributed (the Statement of Committal of 7 February 2023, Sianto's affidavit of 6 July 2023, the 2 May 2023 email, the ASI of 19 November 2021), but BCS's US lawyer's affidavit, the parties' written submissions and the further submissions on SUM 22 are undated, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"The court applies specifically identified provisions, including ss 4(1), 6(2)(b) and 12(1)(a) of the Administration of Justice (Protection) Act 2016 (2020 Rev Ed), s 154 of the Companies Act 1967 (2020 Rev Ed), and O 45 r 7(4) and O 52 of the Rules of Court (2014 Rev Ed).\",\n    \"pr4\": \"Notice (BCS and Weber 'clearly knew of the ASI' and faced a Statement of Committal), opportunity to be heard (the 6 September 2023 hearing, submissions, and the express finding at [34] that they 'were accorded, and took, the opportunity') and written reasons are all visible.\",\n    \"pr5\": \"Paragraph 107 enumerates the outcomes (an $80,000 fine on BCS, a $100,000 fine on Weber, SUM 22 dismissed, Sianto not in contempt) and [67] states the fines are not suspended, although no payment deadline is given and costs remain to be agreed or decided.\",\n    \"pr6\": \"The fines are imposed by a Singapore court under the AJPA, but the judgment states no collection mechanism, default sanction or external recognition route, so enforceability is only implicit.\",\n    \"sp1\": \"The SICC applies statutes such as the AJPA and the Companies Act that it did not itself make (the judgment refers to amendment by 'the legislature' at [75]), consistent with the rubric's score of 2 for this tribunal.\",\n    \"sp2\": \"The rubric scores the SICC 2, and the judgment shows Court of Appeal review of earlier SICC decisions in this suit (CA 76 and CA 70), though it does not address an appeal from this contempt decision.\"\n  },\n  \"notes\": \"PR2 is a borderline 1/2: the dating of principal events and orders is strong, but the rubric's 'every cited submission has a date and a filer' standard is not met. PR5 is scored 2 because the outstanding costs question is ancillary and stays with the same court. The judgment also does not say what follows if the fines go unpaid or the breach of the ASI continues.\"\n}"
+}

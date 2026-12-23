@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habeas Protocol — Rule Authoring</title>
+<title>Habeas Protocol: Rule Authoring</title>
+<meta name="description" content="Draft a rule in Catala from a form and check that it compiles, using the local Habeas Protocol API.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231a1a1a'/%3E%3Cpath d='M9 8v16M23 8v16M9 16h14' stroke='%23fafaf7' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <style>
   .au-wrap { max-width: 1200px; margin: 0 auto; padding: 28px 24px; }
@@ -15,7 +17,7 @@
   .au-panel h3 { margin: 0 0 10px; font-family: "Helvetica Neue","Arial",sans-serif; font-size: 13px; letter-spacing: 0.10em; text-transform: uppercase; }
 
   .au-field { margin: 8px 0; }
-  .au-field label { display: block; font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
+  .au-field label, .au-label { display: block; font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
   .au-field input, .au-field select, .au-field textarea {
     width: 100%; box-sizing: border-box;
     font-family: "JetBrains Mono", monospace; font-size: 12.5px;
@@ -53,41 +55,46 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="hp-disclaimer" role="note">
+  <strong>Research artifact.</strong> Not legal advice and not endorsed by any court.
+  Source judgments remain the property of the issuing court.
+  See <a href="../data/tos_audit.md">data/tos_audit.md</a> and
+  <a href="../LICENSE">LICENSE</a>.
+</div>
 
-<div class="au-wrap">
+<main id="main" class="au-wrap">
   <p class="au-back"><a href="index.html">← back to dashboard</a> · <a href="playground.html">playground</a> · <a href="simulator.html">simulator</a></p>
   <h1>Rule authoring</h1>
   <p class="muted" style="font-size:13.5px;line-height:1.55;max-width:780px;">
-    Pick a rule shape, fill in the form, and the wizard emits a Catala module. Validate against the live <code>catala typecheck</code> + <code>catala interpret</code>. Save back to <code>rules/</code> if the API is started in admin mode (<code>HABEAS_ADMIN_MODE=1 python3 api/server.py</code>) — otherwise download the file. The generated module ships with a single <code>#[test]</code> scope using the values you entered, so saving immediately wires it into CI alongside the existing rule library.
+    Pick a rule shape, fill in the form, and the page writes a Catala module with one <code>#[test]</code> scope. The local API checks it with <code>catala typecheck</code> and <code>catala interpret</code>. You can then download the file, or save it to <code>rules/</code> if the API was started with <code>HABEAS_ADMIN_MODE=1</code>.
   </p>
 
   <aside class="howto">
     <span class="howto-tag">How to use this page</span>
-    <h2>Draft a new rule, validate it, add it to the library</h2>
+    <h2>Draft a new rule and check that it compiles</h2>
     <p>
-      Most legal rules fall into a small number of <strong>shapes</strong>: threshold tests (does X exceed Y?), multi-prong tests (do all of A, B, C hold?), arithmetic awards (rate × period), gate-and-act (admissibility before substance). This page lets you produce a working Catala rule by picking a shape and filling in a form — no Catala syntax required. The result is a real, typechecked rule module identical in structure to the 12 already in the library.
+      Many legal rules have one of a few <strong>shapes</strong>. This page covers three: a test where every element must hold, an arithmetic formula, and a list of grounds that are each dismissed or allowed. You fill in a form and get a first draft in Catala. Compiling shows that the code is well formed. Whether it states the law correctly is for a lawyer to check.
     </p>
     <h3>Three steps</h3>
     <ol>
-      <li><strong>Pick a shape</strong> on the left. Each shape comes with a short blurb explaining when to use it. The form below adapts to the shape.</li>
-      <li><strong>Fill in the form</strong> — rule name, jurisdiction, source citation, the actual logic (prongs / threshold / formula), and at least one test case.</li>
-      <li><strong>Validate.</strong> The right-hand panel shows the live Catala source as you type. "Validate" runs <code>catala typecheck</code> against it. "Download" gives you the <code>.catala_en</code> file. "Save to rules/" writes it directly into the repo (admin mode only).</li>
+      <li><strong>Pick a shape</strong> on the left. The form changes to match.</li>
+      <li><strong>Fill in the form</strong>: rule name, source citation, the logic, and one test case.</li>
+      <li><strong>Validate.</strong> The Catala source updates as you type. "Validate" compiles it and runs the test. "Download" gives you the <code>.catala_en</code> file. "Save to rules/" writes it directly into the repo (admin mode only).</li>
     </ol>
-    <h3>What you'll get</h3>
-    <ul>
-      <li>A Catala module under <code>rules/&lt;your_rule_id&gt;.catala_en</code> with a typechecked predicate.</li>
-      <li>A metadata file <code>rules/&lt;your_rule_id&gt;_metadata.json</code> with the rule's state set to <code>draft</code> and your authorship recorded.</li>
-      <li>A <code>#[test]</code> scope using the test inputs you entered, which CI runs on every push.</li>
-      <li>Auto-registration in the playground and simulator's rule pickers.</li>
-    </ul>
-    <p style="font-size:13px;margin-top:10px;">New rules enter the certification lifecycle at <code>draft</code>. To advance to <code>submitted</code>, open a PR. See <code>rules/_certification.yaml</code> for the full process.</p>
+    <h3>What is left to do afterwards</h3>
+    <p>
+      This page writes one file, <code>rules/&lt;module_name&gt;.catala_en</code>. The playground does not list the rule until you run <code>bash scripts/build_rule_schemas.sh</code>, and the simulator needs an entry in <code>rules/_claims.json</code>. A finished rule also has a Python evaluator, conformance tests, a pinned source and metadata: <code>CONTRIBUTING.md</code> has the checklist, and <code>rules/_certification.yaml</code> has the review stages.
+    </p>
   </aside>
+
+  <div id="apiNotice"></div>
 
   <div class="au-grid">
     <!-- Left: form -->
     <div class="au-panel" id="formPanel">
       <h3>Shape</h3>
-      <div class="au-templates" id="templates"></div>
+      <div class="au-templates" id="templates" role="group" aria-label="Rule shape"></div>
       <div class="au-tmpl-blurb" id="tmplBlurb"></div>
       <div id="formBody"></div>
       <div class="au-actions">
@@ -95,45 +102,47 @@
         <button class="secondary" id="downloadBtn" disabled>Download .catala_en</button>
         <button class="secondary" id="saveBtn" disabled>Save to rules/</button>
       </div>
-      <div class="au-status au-status-info" id="status">Edit the form on the left, then validate.</div>
+      <div class="au-status au-status-info" id="status" role="status">Edit the form, then validate.</div>
     </div>
 
     <!-- Right: live source -->
     <div class="au-panel">
       <h3>Generated Catala source</h3>
-      <pre class="au-source" id="source">(pick a shape on the left)</pre>
+      <pre class="au-source" id="source">(pick a shape)</pre>
     </div>
   </div>
+</main>
+
+<div class="hp-footer-note">
+  Habeas Protocol v0.2 research artifact. Code: MIT. Data: structured-metadata licence (see
+  <a href="../LICENSE">LICENSE</a>). Outputs are not a legal determination. Takedown:
+  see <code>SECURITY.md</code>.
 </div>
 
+<script src="common.js"></script>
 <script>
-// Probe the loopback API only when this page is itself served from loopback.
-const API_BASE_CANDIDATES = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)
-  ? ['http://127.0.0.1:5544', '/api'] : [];
 let API_BASE = null;
 let CURRENT_TMPL = null;
 let LAST_SOURCE = null;
-
-const escape = s => String(s)
-  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-
-async function findApi() {
-  for (const base of API_BASE_CANDIDATES) {
-    const root = base.endsWith('/api') ? base.slice(0, -4) : base;
-    try {
-      const r = await fetch(`${root}/api/health`);
-      if (r.ok) return root;
-    } catch (e) {}
-  }
-  return null;
-}
 
 // ---- templates ----
 //
 // Each template knows: how to render the form, how to extract values
 // from it, and how to render Catala source from those values. A few
 // shapes cover most of the existing rule library.
+
+// Read a list of names with the test value of each. Blank names are dropped
+// together with their value: dropping the name alone would shift every later
+// test value onto the wrong row.
+function namedRows(kind, namesKey, valuesKey, parse) {
+  const names = Array.from(document.querySelectorAll(`[data-${kind}]`)).map(e => e.value.trim());
+  const values = Array.from(document.querySelectorAll('[data-test]')).map(e => parse(e.value));
+  const kept = names.map((n, i) => [n, values[i]]).filter(([n]) => n);
+  return { [namesKey]: kept.map(([n]) => n), [valuesKey]: kept.map(([, v]) => v) };
+}
+
+// Catala reads `24` as an integer and rejects it where a decimal is declared.
+const asDecimal = v => /^-?\d+$/.test(String(v).trim()) ? `${String(v).trim()}.0` : String(v).trim();
 
 const TEMPLATES = {
   conjunctive: {
@@ -151,28 +160,28 @@ const TEMPLATES = {
       test_expected_satisfied: true,
     }),
     render: (v) => `
-      <div class="au-field"><label>module name (filename: rules/&lt;module_name&gt;.catala_en)</label><input id="f-module_name" value="${escape(v.module_name)}"></div>
-      <div class="au-field"><label>scope name (PascalCase)</label><input id="f-scope_name" value="${escape(v.scope_name)}"></div>
-      <div class="au-field"><label>source citation (free text — appears in the docstring)</label><input id="f-source" value="${escape(v.source)}"></div>
-      <div class="au-field"><label>input struct name (PascalCase)</label><input id="f-element_struct" value="${escape(v.element_struct)}"></div>
-      <div class="au-field"><label>output struct name (PascalCase)</label><input id="f-output_struct" value="${escape(v.output_struct)}"></div>
-      <div class="au-field"><label>output field (snake_case boolean)</label><input id="f-output_field" value="${escape(v.output_field)}"></div>
-      <div class="au-field"><label>elements (snake_case boolean inputs)</label>
+      <div class="au-field"><label for="f-module_name">module name (filename: rules/&lt;module_name&gt;.catala_en)</label><input id="f-module_name" value="${escape(v.module_name)}"></div>
+      <div class="au-field"><label for="f-scope_name">scope name (PascalCase)</label><input id="f-scope_name" value="${escape(v.scope_name)}"></div>
+      <div class="au-field"><label for="f-source">source citation (free text, appears in the docstring)</label><input id="f-source" value="${escape(v.source)}"></div>
+      <div class="au-field"><label for="f-element_struct">input struct name (PascalCase)</label><input id="f-element_struct" value="${escape(v.element_struct)}"></div>
+      <div class="au-field"><label for="f-output_struct">output struct name (PascalCase)</label><input id="f-output_struct" value="${escape(v.output_struct)}"></div>
+      <div class="au-field"><label for="f-output_field">output field (snake_case boolean)</label><input id="f-output_field" value="${escape(v.output_field)}"></div>
+      <div class="au-field" role="group"><span class="au-label">elements (snake_case boolean inputs)</span>
         <div id="elements-list">
-          ${v.elements.map((e, i) => `<div class="au-row"><input data-elem="${i}" value="${escape(e)}"><button data-action="rm-elem" data-i="${i}">×</button></div>`).join('')}
+          ${v.elements.map((e, i) => `<div class="au-row"><input aria-label="name ${i + 1}" data-elem="${i}" value="${escape(e)}"><button type="button" data-action="rm-elem" data-i="${i}" aria-label="remove row ${i + 1}">×</button></div>`).join('')}
         </div>
-        <button class="au-add" data-action="add-elem">+ element</button>
+        <button type="button" class="au-add" data-action="add-elem">+ element</button>
       </div>
-      <div class="au-field"><label>#[test] scope: which inputs are true?</label>
+      <div class="au-field" role="group"><span class="au-label">#[test] scope: which inputs are true?</span>
         <div id="test-list">
           ${v.elements.map((e, i) => `<div class="au-row"><span style="flex:1;font-family:JetBrains Mono,monospace;font-size:12px">${escape(e)}</span>
-            <select data-test="${i}">
+            <select aria-label="test value ${i + 1}" data-test="${i}">
               <option value="true"${v.test_values[i] ? ' selected' : ''}>true</option>
               <option value="false"${!v.test_values[i] ? ' selected' : ''}>false</option>
             </select></div>`).join('')}
         </div>
       </div>
-      <div class="au-field"><label>expected result (assertion)</label>
+      <div class="au-field"><label for="f-test_expected_satisfied">expected result (assertion)</label>
         <select id="f-test_expected_satisfied">
           <option value="true"${v.test_expected_satisfied ? ' selected' : ''}>true</option>
           <option value="false"${!v.test_expected_satisfied ? ' selected' : ''}>false</option>
@@ -186,21 +195,14 @@ const TEMPLATES = {
       element_struct: document.getElementById('f-element_struct').value.trim(),
       output_struct: document.getElementById('f-output_struct').value.trim(),
       output_field: document.getElementById('f-output_field').value.trim(),
-      // Filter names and test values as pairs: dropping a blank name on
-      // its own shifted every later test value onto the wrong element.
-      ...(() => {
-        const names = Array.from(document.querySelectorAll('[data-elem]')).map(e => e.value.trim());
-        const values = Array.from(document.querySelectorAll('[data-test]')).map(e => e.value === 'true');
-        const kept = names.map((n, i) => [n, values[i]]).filter(([n]) => n);
-        return { elements: kept.map(([n]) => n), test_values: kept.map(([, t]) => t) };
-      })(),
+      ...namedRows('elem', 'elements', 'test_values', v => v === 'true'),
       test_expected_satisfied: document.getElementById('f-test_expected_satisfied').value === 'true',
     }),
     emit: (v) => {
       const elemFields = v.elements.map(e => `  data ${e} content boolean`).join('\n');
       const conjunction = v.elements.map(e => `facts.${e}`).join('\n      and ');
       const testValues = v.elements.map((e, i) => `      -- ${e}: ${v.test_values[i]}`).join('\n');
-      return `## ${v.module_name} — auto-generated by the rule authoring wizard
+      return `## ${v.module_name}: drafted with the rule authoring page
 ##
 ## Source: ${v.source || '(unspecified)'}
 ##
@@ -227,7 +229,7 @@ scope ${v.scope_name}:
     }
 \`\`\`
 
-## Test — generated from the values above. Adjust the values before
+## Test: generated from the values above. Adjust the values before
 ## saving if you want a different worked example.
 
 \`\`\`catala
@@ -263,21 +265,21 @@ ${testValues}
       test_expected: 7121.75,
     }),
     render: (v) => `
-      <div class="au-field"><label>module name</label><input id="f-module_name" value="${escape(v.module_name)}"></div>
-      <div class="au-field"><label>scope name</label><input id="f-scope_name" value="${escape(v.scope_name)}"></div>
-      <div class="au-field"><label>source citation</label><input id="f-source" value="${escape(v.source)}"></div>
-      <div class="au-field"><label>input struct name</label><input id="f-input_struct" value="${escape(v.input_struct)}"></div>
-      <div class="au-field"><label>output struct name</label><input id="f-output_struct" value="${escape(v.output_struct)}"></div>
-      <div class="au-field"><label>inputs (decimal, snake_case)</label>
-        <div id="inputs-list">${v.inputs.map((x, i) => `<div class="au-row"><input data-input="${i}" value="${escape(x)}"><button data-action="rm-input" data-i="${i}">×</button></div>`).join('')}</div>
-        <button class="au-add" data-action="add-input">+ input</button>
+      <div class="au-field"><label for="f-module_name">module name</label><input id="f-module_name" value="${escape(v.module_name)}"></div>
+      <div class="au-field"><label for="f-scope_name">scope name</label><input id="f-scope_name" value="${escape(v.scope_name)}"></div>
+      <div class="au-field"><label for="f-source">source citation</label><input id="f-source" value="${escape(v.source)}"></div>
+      <div class="au-field"><label for="f-input_struct">input struct name</label><input id="f-input_struct" value="${escape(v.input_struct)}"></div>
+      <div class="au-field"><label for="f-output_struct">output struct name</label><input id="f-output_struct" value="${escape(v.output_struct)}"></div>
+      <div class="au-field" role="group"><span class="au-label">inputs (decimal, snake_case)</span>
+        <div id="inputs-list">${v.inputs.map((x, i) => `<div class="au-row"><input aria-label="name ${i + 1}" data-input="${i}" value="${escape(x)}"><button type="button" data-action="rm-input" data-i="${i}" aria-label="remove row ${i + 1}">×</button></div>`).join('')}</div>
+        <button type="button" class="au-add" data-action="add-input">+ input</button>
       </div>
-      <div class="au-field"><label>output field</label><input id="f-output_field" value="${escape(v.output_field)}"></div>
-      <div class="au-field"><label>formula (use the input names exactly; Catala arithmetic ops: + - * /)</label><input id="f-formula" value="${escape(v.formula)}"></div>
-      <div class="au-field"><label>#[test] scope: input values</label>
-        <div id="test-list">${v.inputs.map((x, i) => `<div class="au-row"><span style="flex:1;font-family:JetBrains Mono,monospace;font-size:12px">${escape(x)}</span><input data-test="${i}" value="${escape(v.test_values[i] ?? '0')}" style="flex:1"></div>`).join('')}</div>
+      <div class="au-field"><label for="f-output_field">output field</label><input id="f-output_field" value="${escape(v.output_field)}"></div>
+      <div class="au-field"><label for="f-formula">formula (use the input names exactly; Catala arithmetic ops: + - * /)</label><input id="f-formula" value="${escape(v.formula)}"></div>
+      <div class="au-field" role="group"><span class="au-label">#[test] scope: input values</span>
+        <div id="test-list">${v.inputs.map((x, i) => `<div class="au-row"><span style="flex:1;font-family:JetBrains Mono,monospace;font-size:12px">${escape(x)}</span><input aria-label="test value ${i + 1}" data-test="${i}" value="${escape(v.test_values[i] ?? '0')}" style="flex:1"></div>`).join('')}</div>
       </div>
-      <div class="au-field"><label>expected output value</label><input id="f-test_expected" value="${escape(v.test_expected)}"></div>
+      <div class="au-field"><label for="f-test_expected">expected output value</label><input id="f-test_expected" value="${escape(v.test_expected)}"></div>
     `,
     collect: () => ({
       module_name: document.getElementById('f-module_name').value.trim(),
@@ -285,10 +287,9 @@ ${testValues}
       source: document.getElementById('f-source').value.trim(),
       input_struct: document.getElementById('f-input_struct').value.trim(),
       output_struct: document.getElementById('f-output_struct').value.trim(),
-      inputs: Array.from(document.querySelectorAll('[data-input]')).map(e => e.value.trim()).filter(Boolean),
+      ...namedRows('input', 'inputs', 'test_values', v => v.trim()),
       output_field: document.getElementById('f-output_field').value.trim(),
       formula: document.getElementById('f-formula').value.trim(),
-      test_values: Array.from(document.querySelectorAll('[data-test]')).map(e => e.value.trim()),
       test_expected: document.getElementById('f-test_expected').value.trim(),
     }),
     emit: (v) => {
@@ -297,8 +298,8 @@ ${testValues}
       // `rate` inside `rate_cap`, then prefixed the result a second time.
       const names = new Set(v.inputs);
       const refFormula = v.formula.replace(/[A-Za-z_][A-Za-z0-9_]*/g, id => names.has(id) ? `claim.${id}` : id);
-      const testValues = v.inputs.map((x, i) => `      -- ${x}: ${v.test_values[i]}`).join('\n');
-      return `## ${v.module_name} — auto-generated by the rule authoring wizard
+      const testValues = v.inputs.map((x, i) => `      -- ${x}: ${asDecimal(v.test_values[i])}`).join('\n');
+      return `## ${v.module_name}: drafted with the rule authoring page
 ##
 ## Source: ${v.source || '(unspecified)'}
 ##
@@ -323,7 +324,7 @@ scope ${v.scope_name}:
     }
 \`\`\`
 
-## Test — generated from the values above.
+## Test: generated from the values above.
 
 \`\`\`catala
 #[test] declaration scope Test${v.scope_name}:
@@ -336,7 +337,7 @@ scope Test${v.scope_name}:
     ${v.input_struct} {
 ${testValues}
     }
-  assertion award.${v.output_field} = ${v.test_expected}
+  assertion award.${v.output_field} = ${asDecimal(v.test_expected)}
 \`\`\`
 `;
     },
@@ -344,7 +345,7 @@ ${testValues}
 
   multi_ground: {
     label: 'Multi-ground disposition',
-    blurb: 'Several named statutory grounds, each with an enum outcome (Dismissed / AllowedInPart / AllowedInFull). The application disposition is computed: AwardSetAside if any full, else InPart if any partial, else DismissedEntirely. Mirrors the IAA s 31 / ADGM Arbitration Regulations shape.',
+    blurb: 'Several named statutory grounds, each with an enum outcome (Dismissed / AllowedInPart / AllowedInFull). The application disposition is computed: EnforcementRefused if any full, else InPart if any partial, else DismissedEntirely. Mirrors the IAA s 31 / ADGM Arbitration Regulations shape.',
     defaults: () => ({
       module_name: 'my_multiground_rule',
       scope_name: 'MyRefusal',
@@ -354,17 +355,17 @@ ${testValues}
       test_outcomes: ['Dismissed', 'Dismissed', 'AllowedInPart'],
     }),
     render: (v) => `
-      <div class="au-field"><label>module name</label><input id="f-module_name" value="${escape(v.module_name)}"></div>
-      <div class="au-field"><label>scope name</label><input id="f-scope_name" value="${escape(v.scope_name)}"></div>
-      <div class="au-field"><label>source citation</label><input id="f-source" value="${escape(v.source)}"></div>
-      <div class="au-field"><label>ground enum name (PascalCase)</label><input id="f-ground_enum" value="${escape(v.ground_enum)}"></div>
-      <div class="au-field"><label>ground values (PascalCase enum constructors)</label>
-        <div id="grounds-list">${v.ground_values.map((g, i) => `<div class="au-row"><input data-ground="${i}" value="${escape(g)}"><button data-action="rm-ground" data-i="${i}">×</button></div>`).join('')}</div>
-        <button class="au-add" data-action="add-ground">+ ground</button>
+      <div class="au-field"><label for="f-module_name">module name</label><input id="f-module_name" value="${escape(v.module_name)}"></div>
+      <div class="au-field"><label for="f-scope_name">scope name</label><input id="f-scope_name" value="${escape(v.scope_name)}"></div>
+      <div class="au-field"><label for="f-source">source citation</label><input id="f-source" value="${escape(v.source)}"></div>
+      <div class="au-field"><label for="f-ground_enum">ground enum name (PascalCase)</label><input id="f-ground_enum" value="${escape(v.ground_enum)}"></div>
+      <div class="au-field" role="group"><span class="au-label">ground values (PascalCase enum constructors)</span>
+        <div id="grounds-list">${v.ground_values.map((g, i) => `<div class="au-row"><input aria-label="name ${i + 1}" data-ground="${i}" value="${escape(g)}"><button type="button" data-action="rm-ground" data-i="${i}" aria-label="remove row ${i + 1}">×</button></div>`).join('')}</div>
+        <button type="button" class="au-add" data-action="add-ground">+ ground</button>
       </div>
-      <div class="au-field"><label>#[test] scope: outcome per ground</label>
+      <div class="au-field" role="group"><span class="au-label">#[test] scope: outcome per ground</span>
         <div id="test-list">${v.ground_values.map((g, i) => `<div class="au-row"><span style="flex:1;font-family:JetBrains Mono,monospace;font-size:12px">${escape(g)}</span>
-          <select data-test="${i}">
+          <select aria-label="test value ${i + 1}" data-test="${i}">
             <option value="Dismissed"${v.test_outcomes[i] === 'Dismissed' ? ' selected' : ''}>Dismissed</option>
             <option value="AllowedInPart"${v.test_outcomes[i] === 'AllowedInPart' ? ' selected' : ''}>AllowedInPart</option>
             <option value="AllowedInFull"${v.test_outcomes[i] === 'AllowedInFull' ? ' selected' : ''}>AllowedInFull</option>
@@ -376,8 +377,7 @@ ${testValues}
       scope_name: document.getElementById('f-scope_name').value.trim(),
       source: document.getElementById('f-source').value.trim(),
       ground_enum: document.getElementById('f-ground_enum').value.trim(),
-      ground_values: Array.from(document.querySelectorAll('[data-ground]')).map(e => e.value.trim()).filter(Boolean),
-      test_outcomes: Array.from(document.querySelectorAll('[data-test]')).map(e => e.value),
+      ...namedRows('ground', 'ground_values', 'test_outcomes', v => v),
     }),
     emit: (v) => {
       const groundCtors = v.ground_values.map(g => `  -- ${g}`).join('\n');
@@ -388,10 +388,10 @@ ${testValues}
       const fullCount = v.test_outcomes.filter(o => o === 'AllowedInFull').length;
       const partCount = v.test_outcomes.filter(o => o === 'AllowedInPart').length;
       let expectedDisposition;
-      if (fullCount > 0) expectedDisposition = 'ApplicationSetAside';
+      if (fullCount > 0) expectedDisposition = 'EnforcementRefused';
       else if (partCount > 0) expectedDisposition = 'ApplicationAllowedInPart';
       else expectedDisposition = 'ApplicationDismissedEntirely';
-      return `## ${v.module_name} — auto-generated by the rule authoring wizard
+      return `## ${v.module_name}: drafted with the rule authoring page
 ##
 ## Source: ${v.source || '(unspecified)'}
 ##
@@ -410,7 +410,7 @@ declaration enumeration GroundOutcome:
 declaration enumeration ApplicationDisposition:
   -- ApplicationDismissedEntirely
   -- ApplicationAllowedInPart
-  -- ApplicationSetAside
+  -- EnforcementRefused
 
 declaration structure GroundFinding:
   data ground content ${v.ground_enum}
@@ -442,7 +442,7 @@ scope ${v.scope_name}:
                  such that g.court_outcome = AllowedInFull)
     in
     let app equals
-      if full > 0 then ApplicationSetAside
+      if full > 0 then EnforcementRefused
       else (if partial > 0 then ApplicationAllowedInPart
             else ApplicationDismissedEntirely)
     in
@@ -455,7 +455,7 @@ scope ${v.scope_name}:
     }
 \`\`\`
 
-## Test — generated from the outcomes above.
+## Test: generated from the outcomes above.
 
 \`\`\`catala
 #[test] declaration scope Test${v.scope_name}:
@@ -481,7 +481,10 @@ let CURRENT_VALUES = null;
 function selectTemplate(key) {
   CURRENT_TMPL = key;
   CURRENT_VALUES = TEMPLATES[key].defaults();
-  document.querySelectorAll('.au-tmpl').forEach(el => el.dataset.selected = (el.dataset.tmpl === key) ? '1' : '0');
+  document.querySelectorAll('.au-tmpl').forEach(el => {
+    el.dataset.selected = (el.dataset.tmpl === key) ? '1' : '0';
+    el.setAttribute('aria-pressed', el.dataset.tmpl === key);
+  });
   document.getElementById('tmplBlurb').textContent = TEMPLATES[key].blurb;
   rerenderForm();
 }
@@ -536,7 +539,7 @@ function updateSource() {
   LAST_SOURCE = TEMPLATES[CURRENT_TMPL].emit(CURRENT_VALUES);
   document.getElementById('source').textContent = LAST_SOURCE;
   document.getElementById('downloadBtn').disabled = false;
-  setStatus('info', 'Edits live below. Click Validate to typecheck against the live Catala compiler.');
+  setStatus('info', 'Not checked yet. Click Validate to compile this version.');
   document.getElementById('saveBtn').disabled = true;  // re-validate before save
 }
 
@@ -603,7 +606,7 @@ async function validateRule() {
   setStatus('info', 'validating…');
   document.getElementById('saveBtn').disabled = true;
   if (!API_BASE) {
-    setStatus('err', 'Local API not running — Catala validation needs the loopback API. Run `make api-docker` from a clone of the repo, then `python3 -m http.server 8001` from the repo root and open http://127.0.0.1:8001/dashboard/authoring.html.');
+    setStatus('err', 'The local API is not running, so the rule was not checked. See the note above.');
     return;
   }
   try {
@@ -658,7 +661,7 @@ async function saveBack() {
       setStatus('err', `save refused: ${JSON.stringify(data.validation || {})}`);
       return;
     }
-    setStatus('ok', `saved to ${data.path}${data.overwrote_existing ? ' (overwrote existing file)' : ''}. Run \`bash scripts/build_rule_schemas.sh\` to refresh the schema index, then the simulator/playground will see the new rule.`);
+    setStatus('ok', `saved to ${data.path}${data.overwrote_existing ? ' (overwrote existing file)' : ''}. Run \`bash scripts/build_rule_schemas.sh\` to list it in the playground, and see CONTRIBUTING.md for the rest of the checklist.`);
   } catch (e) {
     setStatus('err', String(e));
   }
@@ -669,11 +672,12 @@ async function saveBack() {
 async function bootstrap() {
   API_BASE = await findApi();
   if (!API_BASE) {
-    setStatus('err', 'Local API not running — validation and save-back are disabled on the static GH Pages copy. Run `make api-docker` from a clone of the repo, then `python3 -m http.server 8001` from the repo root and open http://127.0.0.1:8001/dashboard/authoring.html. Save-back also needs `HABEAS_ADMIN_MODE=1` on the API.');
+    document.getElementById('apiNotice').innerHTML = apiNotice('Validation', 'authoring.html');
   }
   const tmplDiv = document.getElementById('templates');
   Object.entries(TEMPLATES).forEach(([k, t]) => {
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    el.type = 'button';
     el.className = 'au-tmpl';
     el.dataset.tmpl = k;
     el.textContent = t.label;

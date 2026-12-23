@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 2/2024",
+  "neutral_citation": "[2025] SGHC(I) 2",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:20+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_2.txt",
+  "source_sha256": "bddcb5fe2b4e52000f85604b977083f09044f5b5045152a80edb0c8277432e31",
+  "source_chars": 16244,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5967,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2102
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and para 1 identify 'Deutsche Bank Aktiengesellschaft' as claimant (a German bank headquartered in Germany, with a Singapore branch) and 'Lee Yung-Te' as defendant (a Taiwanese citizen, resident and customer), and record counsel for the claimant and that the defendant was 'absent and unrepresented'.\",\n    \"pr2\": \"Key events are dated (Originating Application 30 January 2024, extension application 16 January 2025, settlement offer 23 December 2024), but Mr Sawkar's witness statement, the solicitors' correspondence with the court, the court's directions and the defendant's solicitors' response are all undated, so the file cannot be fully reconstructed.\",\n    \"pr3\": \"Specific provisions of a named and dated instrument are applied, namely O 4 r 3(1), O 4 r 3(3) and O 1 r 3(1)(a) of the Singapore International Commercial Court Rules 2021, together with named authority such as Lim Hong Kan at [15].\",\n    \"pr4\": \"The claimant was heard through Mr Ker on 24 January 2025 and reasons are given, but the defendant was 'absent and unrepresented', and the judgment records no notice to him of the application, no return date and no liberty to apply.\",\n    \"pr5\": \"Para 19 extends the validity of the Originating Application for two months from the beginning of 30 January 2025, refusing the six months sought, and orders costs of the application to be costs in the proceedings.\",\n    \"pr6\": \"The order takes effect through ordinary SICC procedure, and the judgment identifies no treaty, reciprocal-enforcement regime or other cross-jurisdictional bridge, although the defendant is resident in Taiwan.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, consistent with an International Judge applying the separately identified SICC Rules 2021 and established case law.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal-level score of 2, although this judgment itself does not mention any appeal or review route.\"\n  },\n  \"notes\": \"PR4 is the closest call. A score of 0 is arguable because no notice or opportunity to respond is visible for the defendant, and neither of the rubric's examples for 1 (structural protections or documented opportunity) is clearly met. It is scored 1 because the claimant's hearing and the reasoned decision are documented, leaving the triplet partly present. SP2 rests on the rubric's tribunal table rather than on the judgment text. The appended Case Summary states that it is not a substitute for the court's reasons and was not relied on for scoring.\"\n}"
+}

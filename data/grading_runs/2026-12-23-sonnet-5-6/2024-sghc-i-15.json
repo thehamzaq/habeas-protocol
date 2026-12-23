@@ -1,0 +1,25 @@
+{
+  "case_no": "[2024] SGHC(I) 15",
+  "neutral_citation": "[2024] SGHC(I) 15",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:16+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_15.txt",
+  "source_sha256": "a0d866788582e70979e377d1558aa8a1eececbf9afc803d4382831ad6689714d",
+  "source_chars": 20937,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7865,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2222
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names Kiri Industries Ltd as plaintiff, Senda International Capital Ltd and DyStar Global Holdings (Singapore) Pte Ltd as defendants and Fan Jing as non-party, but states no jurisdiction of incorporation or residence for Kiri or Senda and lists no counsel for DyStar.\",\n    \"pr2\": \"The application's record is dated and attributed (Kiri's letters of 4, 8 and 15 April 2024, the Registry's letter of 8 April, Senda's submissions of 30 April, the hearing of 16 May and the Judgment of 27 March 2024), although the underlying EJD, service out and substituted service orders are undated.\",\n    \"pr3\": \"Specific provisions appear (s 29B SCJA, O 39 r 1, O 11 r 4(3) and r 8 of the ROC), mostly in recounting Kiri's letters and arguments, while the dispositive reasoning at [23]-[30] rests on the condition at [110] of the earlier Judgment and on 'ground (c)' under the 1999 Treaty without citing any Treaty article or rule clause.\",\n    \"pr4\": \"Kiri filed letters and further submissions, Senda was invited to act as contradictor and filed on 30 April 2024, an oral hearing took place on 16 May 2024, and reasons were given.\",\n    \"pr5\": \"Paragraph [30] states unambiguously that 'The application is dismissed, whereby the Ruan set aside order is unconditional.'\",\n    \"pr6\": \"The judgment identifies no mechanism for compelling performance or securing recognition of this ruling abroad, and the China-Singapore Treaty is discussed as a route for judicial assistance in taking evidence, not for enforcing this order.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, consistent with an International Judge applying legislation, rules of court and a treaty cited as distinct instruments.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, although this judgment only alludes to review ('Kiri's remedy, if it has one, is by overturning the upholding of ground (c)') and names no appellate body or procedure.\"\n  },\n  \"notes\": \"Costs of the application are not addressed in the text. Mr Ruan, whose position is the subject of the ruling, is expressly not an applicant in SUM 59 and is not listed in the header. Paragraphs [27] (first instance of 'service order') and [30] appear to use 'service order' where 'service out order' is meant. The SP1 and SP2 scores follow the rubric's tribunal-level table rather than independent evidence in this judgment.\"\n}"
+}

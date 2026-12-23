@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 1/2024",
+  "neutral_citation": "[2024] SGHC(I) 26",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:49+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_26.txt",
+  "source_sha256": "66296d647b71baf90ffc4e7ea083427e9bf466cb57316fb4dc54de1cb12a7c5b",
+  "source_chars": 16791,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7096,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2446
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with litigation roles and counsel 'for the claimant' and 'for the defendant', but no jurisdiction of incorporation or residence is expressly stated, and no counsel is separately identified for Udenna Corporation, the second defendant in OA 23.\",\n    \"pr2\": \"Some items are dated (GD of 28 June 2024, witness statement of 12 January 2024, Phoenix's written submissions of 27 August 2024), but PIMD's submissions, both costs schedules, ORC 5 and ORC 69 are cited without dates, so the case file cannot be reconstructed from the ruling alone.\",\n    \"pr3\": \"The ruling cites the specific provision 'O 22 r 3(1) of the Singapore International Commercial Court Rules 2021' and the authority Senda International Capital Ltd v Kiri Industries Ltd [2023] 1 SLR 96.\",\n    \"pr4\": \"Both parties' positions are recorded, including costs schedules and Phoenix's written submissions dated 27 August 2024, and reasons are given at [10], although no formal notice or direction for costs submissions is recited.\",\n    \"pr5\": \"Paragraph [11] awards PIMD '$319,000 together with interest at the judgment rate from the date of this judgment until payment', with Phoenix identified as payer, although no payment deadline or numerical interest rate is stated.\",\n    \"pr6\": \"The judgment states no enforcement or cross-border recognition mechanism for this costs order against Phoenix, so enforceability rests implicitly on the standard procedure of a Singapore court.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, and the judge is shown applying a named instrument (SICC Rules 2021), although the judgment does not itself identify who made those rules.\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal-level value for the Singapore International Commercial Court, as the judgment itself says nothing about appeal or permission to appeal.\"\n  },\n  \"notes\": \"(1) The award at [11] is expressed only as '$', while the amount in dispute is given in 'US$', so the currency of the award is not explicit. (2) The four cost components listed at [3] add to 424,795.51, one cent less than the stated total of 424,795.52. (3) The appended Case Summary says it is not a substitute for the court's reasons, so the scores rest on the judgment. (4) The references to the Final Award and its enforcement concern the underlying proceedings and do not provide an enforcement bridge for this costs order.\"\n}"
+}

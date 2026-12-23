@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-370",
+  "neutral_citation": "[2025] ADGMCFI 0028",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:41+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-370_-_Judgment_17112025_FINAL_SEALED.txt",
+  "source_sha256": "bff43b7a387ee4d0180f98b042e0e2ad5e5df03e7bb47cad1772b029f3a29c31",
+  "source_chars": 30080,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11857,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2372
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"All parties are named and Athena Holding is stated to be 'incorporated under the laws of the Abu Dhabi Global Market', but most claimants and defendants have no stated jurisdiction of incorporation or residence, and counsel is listed only for the Claimants, First Defendant and Third Defendant.\",\n    \"pr2\": \"Several items are dated and attributed (Amended Claim of 6 November 2025, the Perrot and HH Sheikh Rashid witness statements of 10 November, the Smith statement of 4 November), but the Amended Particulars of Claim are undated, the injunction application has no stated filing date and no complete list of the evidence is given, so the file cannot be fully reconstructed.\",\n    \"pr3\": \"The judgment quotes Article 14(5) of Athena Holding's Articles and invokes 'Section 341' of the ADGM Companies Regulations 2020, although it cites no rule or authority for the power or test to grant an interim injunction and refers only generically to Ras Al Khaimah company law.\",\n    \"pr4\": \"A hearing on 12 November 2025 with counsel for the Claimants and the First and Third Defendants, evidence filed on 10 November, the Respondents' answers addressed (paras 26 and 30) and written reasons make notice, opportunity to be heard and reasoned decision visible as to the parties to be restrained.\",\n    \"pr5\": \"Although the header says 'Injunction granted', para 41 makes it 'for a short time' and contingent on an undertaking as to damages, with fortification, the form of the injunction and directions all left to be settled.\",\n    \"pr6\": \"The judgment is issued by the Registrar of the ADGM Courts, but it states no enforcement mechanism, penal notice or recognition route (including for the DWC-LLC entities outside ADGM), so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with a judge applying the ADGM Companies Regulations 2020, an instrument the judge is not shown to have made.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2; the judgment itself says nothing about appeal or permission to appeal.\"\n  },\n  \"notes\": \"PR3 is the most contestable score: the 2 rests on the clauses bearing on the serious question to be tried, while the delay, balance-of-convenience and undertaking analysis (paras 28-41) cites no instrument or case law. The judgment refers to Article 52.2 (para 7) and Article 53.2 (para 21) on the form of proxies without reconciling them. The header records a 'Date of Order' of 12 November 2025, but the order's terms are not reproduced in this text, and the judgment was issued on 17 November 2025.\"\n}"
+}

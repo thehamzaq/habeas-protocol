@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 4/2025",
+  "neutral_citation": "[2025] SGHC(I) 24",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:36+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_24.txt",
+  "source_sha256": "b78f55ef62de75548c7c7b96aa33cdd8d2e980184f67ad9b88eda06ed58e8e82",
+  "source_chars": 181103,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 63052,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2708
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are anonymised but keep stable identifiers (DNO as applicant, DNP as respondent), DNP is described as 'incorporated in Singapore', DNO's incorporation on 30 March 2024 under India's Companies Act, 2013 is decided on evidence, and counsel of record and their firms are listed for both sides.\",\n    \"pr2\": \"The arbitral record is closely dated (e.g. PO4 of 23 August 2023 and its procedural timeline, and Mr Z's affidavit affirmed on 5 November 2024), but Mr A's affidavits and the written and oral submissions in OA 4 are not dated, so the court file cannot be fully reconstructed from the judgment.\",\n    \"pr3\": \"Specific provisions of identified instruments are cited, including s 24(b) of the International Arbitration Act 1994 (2020 Rev Ed), Art 34(2)(b) of the Model Law, rr 19.1 and 20.5 of the SIAC Rules 2016, and O 14 and O 16 of the SICC Rules 2021.\",\n    \"pr4\": \"DNO brought OA 4, both sides filed evidence and 'detailed written submissions' supplemented by oral submissions, both were represented by counsel, and reasoned judgment was delivered after being reserved.\",\n    \"pr5\": \"The operative order, 'I dismiss OA 4' (at [207]), is unambiguous and leaves the Award's challenge fully determined, with only costs and other consequential orders reserved to the same court.\",\n    \"pr6\": \"The judgment dismisses a setting-aside application and states no explicit mechanism for enforcing the Award or this order abroad (the New York Convention appears only in a quoted passage on the meaning of 'public policy'), so enforceability is implicit.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and the judgment shows the judge applying instruments such as the IAA, the Model Law and the SICC Rules 2021.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, although the judgment itself does not mention any appeal route from this decision.\"\n  },\n  \"notes\": \"Drafting inconsistencies: (1) the public policy provision is cited as Art 34(2)(b)(ii) of the Model Law at [3] and in the quotation from Gokul Patnaik, but as Art 34(2)(b)(iii) at [172], [181] and in the case summary; (ii) appears to be the correct limb. (2) [202] refers to claims 'made by the Partnership in the arbitration' where the context indicates DNP's claims. (3) The conversion date is given as 30 March 2024 at [2] and [58], while Mr A's first affidavit is reported at [43] as saying 31 March 2024. The appended case summary was not relied on to raise any primitive score.\"\n}"
+}

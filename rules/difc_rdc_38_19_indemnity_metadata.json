@@ -8,7 +8,8 @@
     }
   ],
   "test_scopes": [
-    "TestRDC38_19Taylor"
+    "TestRDC38_19Taylor",
+    "TestRDC38_19RejectedObjectionTakesNothingOff"
   ],
   "certification": {
     "state": "draft",

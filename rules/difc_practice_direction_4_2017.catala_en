@@ -143,6 +143,13 @@ declaration scope OutstandingArbitrationCosts:
   output award content ArbitrationCostsAward
 
 scope OutstandingArbitrationCosts:
+  assertion
+    claim.reasonable_costs_aed >= 0.0
+    and claim.deadline_days >= 0.0
+    and claim.days_paid_after_order >= 0.0
+  assertion claim.discount_rate >= 0.0 and claim.discount_rate <= 1.0
+  assertion
+    claim.simple_interest_rate >= 0.0 and claim.simple_interest_rate <= 1.0
   definition award equals
     let principal equals claim.reasonable_costs_aed * claim.discount_rate in
     ## "In breach" iff payment landed past the deadline.

@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 8/2023",
+  "neutral_citation": "[2024] SGHC(I) 23",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:40+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_23.txt",
+  "source_sha256": "9ad3e6ee0d01c4321009e2c652b33bd283cb02d7e50f14a5a0920e963e0e0032",
+  "source_chars": 183559,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 64709,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2452
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and counsel block name 'Transpac Investments Limited' as Claimant and 'TIH Limited' as Defendant with counsel and firms for each, and para 1 gives TIL's BVI incorporation, although TIH is described only as 'listed on the Singapore Exchange' with no express place of incorporation.\",\n    \"pr2\": \"Many agreements, letters, e-mails and minutes are dated and attributed, but apart from items such as Dr Leong's second witness statement 'dated 25 March 2024', the other witness statements, expert and Joint Reports, pleadings ('Reply (Amendment No 1)'), orders to attend and closing submissions are not dated, so the court file cannot be fully reconstructed.\",\n    \"pr3\": \"The court applies identified clauses of dated instruments (BOA of 29 May 2014, cll 2.7.3, 2.7.5, 2.8 and 5; Bond Deed cl 4) and ss 4 and 6 of the 'Limitation Act 1959 (2020 Rev Ed)'.\",\n    \"pr4\": \"The judgment records a trial on '27–31 May, 3, 5 June 2024' with both sides represented, witnesses cross-examined and each side's contentions answered, followed by a reasoned reserved judgment dated 20 August 2024.\",\n    \"pr5\": \"Para 155 enumerates the outcome on closing the Bond Account and returning the Bond Amount with interest 'forthwith', but para 156 leaves an order to be drawn up 'with such modifications as may be appropriate' for court approval, and para 157 leaves outstanding issues including costs and interest (if any) to further submissions.\",\n    \"pr6\": \"The judgment directs a Custodian to present a closing instruction to Bank Pictet and contemplates a court order, but identifies no explicit enforcement regime, treaty or cross-jurisdictional recognition mechanism, so compulsion rests implicitly on ordinary court procedure.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, consistent with the judge applying a statute (Limitation Act 1959) and party-made contracts that he did not author.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, although this judgment does not itself mention any appeal route or procedure.\"\n  },\n  \"notes\": \"SP1 and SP2 rest on the rubric's tribunal-level table; the judgment's own text is silent on appeal. Internal inconsistencies: (1) the Bond Deed and Deed of Termination are dated 30 December 2013 in paras 2-3 but 31 December 2013 in para 35; (2) the issue list in para 94 numbers clause 4, implied terms, limitation and unclean hands as Issues 3-6, while the later headings number them 4-7; (3) the appended case summary uses the para 94 numbering, so it does not match the judgment headings. Para 150 also states only a 'present tentative view' on the form of relief, which reinforces the PR5 score of 1.\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2024-158",
+  "neutral_citation": "[2026] ADGMCFI 0006",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:55+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2024-158_-_Judgment_of_Justice_Paul_Heath_KC_19022026_SEALED.txt",
+  "source_sha256": "ae4a507ca98664dc512773d448691063eb14089858e7bcd57bc82e48a006802a",
+  "source_chars": 64205,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 26321,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3179
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Both parties are named with legal form and place of incorporation (para 3(a): Xetech, 'incorporated under the laws of the United Kingdom'; para 3(c): Pulsar, incorporated under ADGM law), their capacities as Claimant and Defendant are stated, and counsel and firms of record are listed for each.\",\n    \"pr2\": \"The Claim Form (5 July 2024), the closing submissions (19 and 22 September 2025) and the Supplementary Trial Bundle (1 August 2025) are dated, but the witness statements, expert reports, Joint Report, pleadings on the Counterclaim and post-hearing directions are referred to without dates, so the case file cannot be reconstructed from the ruling alone.\",\n    \"pr3\": \"The merits are bound to specific clauses of dated, named instruments (clauses 2(b), 7 and 10 of the Assignment Agreement of 17 February 2023) and to pinpointed authority (Wood [2017] UKSC 24 at paras 10-15; Ladd v Marshall at 1491-1494), although no ADGM procedural rule is cited for the evidence ruling or the costs order.\",\n    \"pr4\": \"The ruling records a four-day hearing (28-30 July and 1 August 2025) with both parties represented, directions for written closing submissions that both sides filed, argument from both sides on the late evidence, and a reasoned decision.\",\n    \"pr5\": \"The principal sum (GBP 409,870), interest rate (0.75% per month) and costs (USD 125,483.84) are specified, but pre-judgment interest is unquantified and runs from invoice default dates the ruling does not state, with liberty to apply on its quantum, the costs order is only nisi, and no date for paying the Judgment Sum is given.\",\n    \"pr6\": \"The ruling is a judgment of the ADGM Court of First Instance issued by the Registrar, but it names no enforcement mechanism, treaty, Cabinet Resolution or other cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric fixes ADGM Courts at 2 as a tribunal-level property, although this ruling cites no ADGM procedural instrument through which the separation could be observed.\",\n    \"sp2\": \"The rubric fixes ADGM Courts at 2 as a tribunal-level property, although the judgment itself says nothing about appeal or permission to appeal, and 'liberty to apply' and the costs order nisi are not appeal routes.\"\n  },\n  \"notes\": \"Internal defects that affect reliability and execution: (1) Para 95 runs interest 'from the date of the Claim', while para 99(a)(ii) runs it from the default date of each invoice. The operative paragraph and the reasons conflict. (2) Para 5 calls GBP 409,870 the unpaid balance of the purchase price, and para 94 says it includes interest. However, the unpaid clause 2 instalments total GBP 214,870 (148,203 + 66,667). The remaining GBP 195,000 equals three of the GBP 65,000 service payments under clause 3. This is an inference from the arithmetic: the Judgment Sum appears to combine purchase price and service fees without saying so, and to contain no interest. If interest were in fact included, para 99(a)(ii) would risk charging interest on interest. (3) Para 6 gives Pulsar's payments as GBP 350,150, while para 8 gives GBP 350,130. The latter matches both the component figures and the GBP 1,027,670 total. (4) Para 99 has two subparagraphs labelled 'b'. (5) No operative order requires Xetech to hand over the source code on payment, despite the findings in paras 60 and 92.\"\n}"
+}

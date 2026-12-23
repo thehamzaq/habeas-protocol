@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 16/2023",
+  "neutral_citation": "[2025] SGHC(I) 8",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:39+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_8.txt",
+  "source_sha256": "61df9ec400d2742f40c0805d2e7820e822d14c2ac2dcffa77795943bec0f670c",
+  "source_chars": 43181,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 15488,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2751
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives the legal names (Marketlend Pty Ltd, Australian Executor Trustees Limited, QBE Insurance (Singapore) Pte Ltd), litigation capacities and counsel of record with firms, but never expressly states any party's jurisdiction of incorporation or residence, which is not inferred here from name suffixes.\",\n    \"pr2\": \"The earlier Judgment is identified by date (8 January 2025) and citation, and applications by number (SUM 5, 32, 43, 45, 47), but the parties' written costs submissions, the defendant's costs schedule and those applications are undated, so the file cannot be reconstructed from this ruling alone.\",\n    \"pr3\": \"Specific provisions of named and dated instruments are cited, including O 22 r 2(1), r 3(1) and r 3(2) of the SICC Rules 2021 for post-transfer costs, O 21 rr 2(2), 3(2) and 22(2) of the Rules of Court 2021 (recited in the defendant's submissions), and Appendix G of the Supreme Court Practice Directions, which the court applies pre-transfer.\",\n    \"pr4\": \"Paragraph 1 records that the matter was decided without an oral hearing on \\\"the parties' written submissions\\\", both sides' arguments are set out at length, and reasons are given for each head of costs, although the submissions and any directions for filing them are undated.\",\n    \"pr5\": \"Paragraph 35 and the Annex fix S$1,476,831.90 \\\"plus GST where applicable\\\", payable by the claimants to the defendant, with an itemised breakdown, although no payment deadline, interest, allocation between the two claimants or GST computation is stated.\",\n    \"pr6\": \"The ruling is a costs judgment of the Singapore International Commercial Court, but it identifies no enforcement mechanism, reciprocal-enforcement regime or cross-border bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and the ruling shows an International Judge applying separately named instruments (SICC Rules 2021, Rules of Court 2021, Practice Directions).\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal-level value for the Singapore International Commercial Court; the ruling cites Court of Appeal authority but states no appeal route or procedure for this decision.\"\n  },\n  \"notes\": \"The award arithmetic reconciles: the post-transfer stage sums, disbursements and final total all add correctly. GST treatment is untidy: S$1,366,831.90 combines fees stated as 'plus GST' with disbursements into a single figure, leaving the GST base to be worked out from the components. The appended Case Summary gives the Appendix G pre-trial range as S$25,000–70,000, as does the defendant's submission at [8(g)], whereas [10] records S$25,000–75,000 as common ground. The Case Summary states it is not a substitute for the court's reasons and was not relied on for scoring.\"\n}"
+}

@@ -29,6 +29,10 @@ from decimal import Decimal, ROUND_HALF_UP
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+FINDINGS = {"rejected_unspecific", "rejected_on_evidence",
+            "accepted_with_named_amount", "requires_human_judgment"}
+
+
 def _d(x):
     return Decimal(str(x))
 
@@ -56,8 +60,12 @@ def indemnity_basis_review(schedule):
     residual = []
 
     for o in schedule["objections"]:
-        specific = bool(o["names_specific_line_item"])
+        specific = o["names_specific_line_item"]
         finding = o["factual_finding"]
+        if not isinstance(specific, bool):
+            raise ValueError(f"names_specific_line_item must be a boolean: {o}")
+        if finding not in FINDINGS:
+            raise ValueError(f"unknown factual_finding {finding!r}: {o}")
         if not specific and finding != "requires_human_judgment":
             mechanically_disposed.append(o["label"])
         elif specific and finding == "rejected_on_evidence":

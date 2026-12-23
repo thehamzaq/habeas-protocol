@@ -1,39 +1,49 @@
-.PHONY: help typecheck interpret conformance test drift schemas guard-tests property-tests trace-tests api api-docker clean robustness provenance-audit zenodo-tarball
+.PHONY: help typecheck interpret conformance test drift schemas trace-outputs guard-tests property-tests differential-tests api-tests trace-tests corpus-checks api api-docker clean robustness zenodo-tarball
 
 help:
-	@echo "Habeas Protocol — make targets:"
+	@echo "Habeas Protocol: make targets"
 	@echo ""
-	@echo "  make typecheck       Catala typecheck of every rule module + trace"
-	@echo "  make interpret       Catala interpret (run #[test] scopes)"
-	@echo "  make conformance     Run all 12 rule conformance tests (Python)"
-	@echo "  make trace-tests     Run all 7 trace evaluators (Python)"
-	@echo "  make guard-tests     Hostile-input and boundary tests on the Python evaluators"
-	@echo "  make property-tests  Run tests/property_tests.py (random invariants)"
-	@echo "  make drift           Check rule sources against pinned URL hashes"
-	@echo "  make schemas         Regenerate rules/*__*.schema.json from .catala_en"
-	@echo "  make test            All of the above (typecheck + conformance + traces + drift + property)"
-	@echo "  make api             Start the local HTTP API at :5544"
-	@echo "  make api-docker      Build the image and run the API in Docker (loopback only)"
-	@echo "  make clean           Remove _build/, _targets/, __pycache__/"
+	@echo "  make test                Every check below except drift"
+	@echo "  make typecheck           Catala typecheck of every rule module and trace"
+	@echo "  make conformance         Hand-written cases per module, plus its #[test] scopes"
+	@echo "  make differential-tests  Same random inputs through Catala and Python, compared"
+	@echo "  make property-tests      Random invariants on the Catala modules"
+	@echo "  make guard-tests         Hostile-input and boundary tests on the Python evaluators"
+	@echo "  make trace-tests         Run all 7 trace evaluators"
+	@echo "  make api-tests           HTTP API checks that need no database"
+	@echo "  make corpus-checks       Validate judgments.json, grading provenance, trace flags"
 	@echo ""
-	@echo "Toolchain (install once):"
-	@echo "  - Python 3.11+"
-	@echo "  - opam + Catala 1.1.0:  opam install catala.1.1.0"
-	@echo "  - Python deps:           pip install -r requirements.txt"
+	@echo "  make interpret           Run every #[test] scope in rules/ and spike/"
+	@echo "  make drift               Compare rule sources with their pinned hashes (network)"
+	@echo "  make schemas             Regenerate rules/*__*.schema.json from .catala_en"
+	@echo "  make trace-outputs       Regenerate spike/trace-*/output.json and discrepancy.json"
+	@echo "  make robustness          Regenerate the static analyses in data/robustness/"
+	@echo "  make api                 Start the local HTTP API at :5544"
+	@echo "  make api-docker          Build the image and run the API in Docker (loopback only)"
+	@echo "  make zenodo-tarball      Build the archive described in ZENODO.md"
+	@echo "  make clean               Clear build output and Python caches"
+	@echo ""
+	@echo "Toolchain (install once): Python 3.11+, and Catala 1.1.0 via"
+	@echo "  opam install catala.1.1.0"
+	@echo "Everything above is stdlib-only Python."
 
 CATALA = opam exec -- catala
 
+# Both loops exit non-zero if any file fails. Piping catala into grep used
+# to hide its exit code, so a type error still counted as a pass.
 typecheck:
-	@for f in rules/*.catala_en spike/trace-*/rule.catala_en; do \
+	@fail=0; for f in rules/*.catala_en spike/trace-*/rule.catala_en; do \
 	  printf "%-60s " "$$f"; \
-	  $(CATALA) typecheck --no-stdlib "$$f" 2>&1 | grep -Eo "successful|error" | head -1 || echo "MISSING"; \
-	done
+	  if out=$$($(CATALA) typecheck --no-stdlib "$$f" 2>&1); then echo OK; \
+	  else echo FAIL; echo "$$out" | tail -15; fail=1; fi; \
+	done; exit $$fail
 
 interpret:
-	@for f in rules/*.catala_en spike/trace-*/rule.catala_en; do \
-	  echo "=== $$f ==="; \
-	  $(CATALA) interpret --no-stdlib "$$f" 2>&1 | tail -8; \
-	done
+	@fail=0; for f in rules/*.catala_en spike/trace-*/rule.catala_en; do \
+	  printf "%-60s " "$$f"; \
+	  if out=$$($(CATALA) interpret --no-stdlib "$$f" 2>&1); then echo OK; \
+	  else echo FAIL; echo "$$out" | tail -15; fail=1; fi; \
+	done; exit $$fail
 
 # Fails on the first non-zero exit and reports whether the Catala side
 # actually ran: a script that only printed its last line used to hide both.
@@ -60,16 +70,36 @@ property-tests:
 guard-tests:
 	python3 tests/evaluator_guard_tests.py
 
+differential-tests:
+	python3 tests/differential_tests.py
+
+api-tests:
+	python3 tests/api_tests.py
+
+corpus-checks:
+	python3 scripts/validate_corpus.py
+	python3 scripts/check_grading_provenance.py
+	python3 scripts/grade_first_pass.py check --run-id 2026-12-23-sonnet-5-6
+	python3 scripts/apply_metadata_corrections.py --check
+	python3 scripts/build_trace_discrepancies.py --check
+	python3 scripts/check_no_raw_tracked.py
+
 drift:
 	python3 scripts/check_rule_drift.py --soft
 
 schemas:
 	bash scripts/build_rule_schemas.sh
 
-test: typecheck conformance trace-tests guard-tests property-tests provenance-audit
+trace-outputs:
+	bash scripts/build_trace_outputs.sh
+	python3 scripts/build_trace_discrepancies.py
+
+test: typecheck conformance differential-tests trace-tests guard-tests property-tests api-tests corpus-checks
 
 robustness:
 	python3 scripts/analyse_robustness.py
+	python3 scripts/external_correlate.py
+	python3 scripts/analyse_length.py
 	@echo
 	@echo "Static robustness analyses written to data/robustness/"
 	@echo "API-dependent perturbations (require ANTHROPIC_API_KEY):"
@@ -77,21 +107,16 @@ robustness:
 	@echo "  python3 scripts/perturbation_tribunal_blind.py"
 	@echo "  python3 scripts/perturbation_model_size.py"
 	@echo "  python3 scripts/perturbation_prompt_rephrase.py"
-	@echo "  python3 scripts/recode_sicc_pr4_claude.py"
 	@echo "  python3 scripts/sub_rubric_alternative.py"
-	@echo "  python3 scripts/external_correlate.py"
-
-provenance-audit:
-	python3 scripts/check_grading_provenance.py
 
 zenodo-tarball:
 	@mkdir -p dist
 	@VERSION=$$(date -u +%Y%m%d); \
 	tar --exclude='dist/*' --exclude='_build' --exclude='_targets' \
 	    --exclude='__pycache__' --exclude='data/raw' --exclude='.venv' \
-	    --exclude='.git' \
+	    --exclude='.git' --exclude='*.bak' --exclude='.DS_Store' \
 	    -czf dist/habeas-protocol-snapshot-$$VERSION.tar.gz \
-	    data rules spike scripts paper.md README.md GRADING_SPEC.md \
+	    api clients dashboard data db rules spike scripts tests paper.md README.md GRADING_SPEC.md \
 	    PREREGISTRATION.md ZENODO.md LICENSE LICENSES CONTRIBUTING.md \
 	    SECURITY.md TRADEMARK.md TAKEDOWN.md Makefile Dockerfile \
 	    requirements.txt; \

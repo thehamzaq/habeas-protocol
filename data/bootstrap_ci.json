@@ -1,46 +1,66 @@
 {
-  "interpretation": "These are case-resampling (ordinary nonparametric bootstrap) intervals: judgments are resampled with replacement within each tribunal. They describe how much each mean moves with which cases are in the sample. They do not capture grader error, and they are not population intervals: the 188 entries are a convenience sample assembled by the procedures documented in data/sources.md, not a random draw from a defined population of judgments.",
+  "interpretation": "One model scored every entry, so the court means share a grader. They are still not a ranking of the courts: the mix of case types differs between courts, the grader saw which court each ruling came from, and no person has checked the scores. These are case-resampling (ordinary nonparametric bootstrap) intervals: judgments are resampled with replacement within each tribunal. They describe how much each mean moves with which cases are in the sample. They do not capture grader error, and they are not population intervals: the entries are a convenience sample assembled by the procedures documented in data/sources.md, not a random draw from a defined population of judgments.",
   "n_resamples": 10000,
   "alpha": 0.05,
   "seed": 20260505,
   "tribunals": {
     "DIFC": {
       "n": 32,
-      "mean": 1.724,
-      "ci_lo": 1.625,
-      "ci_hi": 1.8125
+      "mean": 1.3281,
+      "ci_lo": 1.276,
+      "ci_hi": 1.3854
     },
     "ADGM": {
-      "n": 76,
-      "mean": 1.9145,
-      "ci_lo": 1.8882,
-      "ci_hi": 1.9386
+      "n": 74,
+      "mean": 1.5045,
+      "ci_lo": 1.464,
+      "ci_hi": 1.545
     },
     "SICC": {
       "n": 80,
-      "mean": 1.8521,
-      "ci_lo": 1.8021,
-      "ci_hi": 1.8979
+      "mean": 1.5792,
+      "ci_lo": 1.5437,
+      "ci_hi": 1.6146
     }
   },
   "pairwise_differences": {
     "ADGM_minus_DIFC": {
-      "delta": 0.1905,
-      "ci_lo": 0.0981,
-      "ci_hi": 0.2933,
+      "delta": 0.1764,
+      "ci_lo": 0.107,
+      "ci_hi": 0.2435,
       "significant_at_0_05": true
     },
     "ADGM_minus_SICC": {
-      "delta": 0.0624,
-      "ci_lo": 0.0094,
-      "ci_hi": 0.1193,
+      "delta": -0.0747,
+      "ci_lo": -0.1271,
+      "ci_hi": -0.022,
       "significant_at_0_05": true
     },
     "SICC_minus_DIFC": {
-      "delta": 0.1281,
-      "ci_lo": 0.024,
-      "ci_hi": 0.2417,
+      "delta": 0.251,
+      "ci_lo": 0.1854,
+      "ci_hi": 0.3146,
       "significant_at_0_05": true
     }
+  },
+  "costs_rulings_only": {
+    "DIFC": {
+      "n": 11,
+      "mean": 1.3182,
+      "ci_lo": 1.2121,
+      "ci_hi": 1.4394
+    },
+    "SICC": {
+      "n": 17,
+      "mean": 1.5098,
+      "ci_lo": 1.451,
+      "ci_hi": 1.5686
+    },
+    "SICC_minus_DIFC": {
+      "delta": 0.1916,
+      "ci_lo": 0.0624,
+      "ci_hi": 0.3217
+    },
+    "note": "ADGM has 2 costs rulings, too few to use."
   }
 }

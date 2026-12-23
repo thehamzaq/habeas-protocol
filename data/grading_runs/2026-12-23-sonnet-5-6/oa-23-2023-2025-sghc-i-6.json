@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 23/2023",
+  "neutral_citation": "[2025] SGHC(I) 6",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:33+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_6.txt",
+  "source_sha256": "705a34db2dce5c0cc355f67a9d4d09af4f5bbf7d2e86dc2893a963f40ae51073",
+  "source_chars": 30491,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 12085,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2364
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives names, an alias, claimant/defendant roles and (in the footer) counsel for 'the claimant' and 'the second defendant', but it never expressly states any party's jurisdiction of incorporation or residence, which cannot be inferred from names such as 'Pte. Ltd.' or 'Petroleum Philippines, Inc.'.\",\n    \"pr2\": \"Several events and orders are dated (the 27 September 2024 dismissal, ORC 14 of 15 March 2024, the Comment of 5 February 2024, the 9 January 2025 notification), but the 'parties' written submissions', costs schedules, witness statements, expert reports and Udenna's Defendant's Statement are undated, so the file cannot be fully reconstructed.\",\n    \"pr3\": \"Paragraph 6 cites 'Order 22 Rule 3(1) of the SICC Rules', identified in the headings as the Singapore International Commercial Court Rules 2021, and paragraphs 6 and 17 cite specific authority (Senda International; Karaha Bodas at [11(d)]).\",\n    \"pr4\": \"The judgment was delivered 'following receipt of the parties' written submissions without an oral hearing', sets out both PIMD's and Udenna's contentions on each disputed head, and gives reasons for each determination.\",\n    \"pr5\": \"Paragraph 28 orders that 'Udenna must pay PIMD's costs', fixed at S$246,992.33 plus S$75,000, totalling S$321,992.33, with payer, payee and amount settled and nothing left for later assessment, although no payment deadline or interest rate is stated.\",\n    \"pr6\": \"The judgment identifies no mechanism for enforcing this costs order, in Singapore or abroad, and its reference to the New York Convention in paragraph 21 concerns resisting recognition or enforcement of an arbitral award, not this order, leaving enforceability implicit.\",\n    \"sp1\": \"The rubric assigns the SICC a tribunal score of 2, consistent with the judge applying the SICC Rules 2021 as a cited instrument.\",\n    \"sp2\": \"The rubric assigns the SICC a tribunal score of 2, and the judgment records an application to the Court of Appeal (CA/OAS 3/2024) for leave to appeal the earlier SUM 27 decision, which was dismissed on 27 November 2024.\"\n  },\n  \"notes\": \"The appended case summary attributes the reduction to S$75,000 to '[25] to [26]', but the determination is at [27] of the judgment. The summary also expressly says it is not a substitute for the court's reasons. The totals are arithmetically consistent: S$266,992.33 - S$20,000 = S$246,992.33, and adding S$75,000 gives S$321,992.33. The S$75,000 figure is a discretionary global reduction from S$107,996.43, with no item-by-item allocation across the objections in [26].\"\n}"
+}

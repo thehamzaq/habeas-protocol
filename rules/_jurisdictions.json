@@ -8,7 +8,7 @@
       "default_governing_law": "DIFC own statutes (RDC, DIFC Damages Law, DIFC Contract Law) + UAE Federal Law",
       "english_law_via_statute": false,
       "ny_convention_signatory": true,
-      "recognition_path": "DIFC Courts Law Articles 15(1), 24(D); DIFC Damages Law Article 36; RDC 25.1(10), 28.51-52; common-law Norwich Pharmacal + Bankers Trust",
+      "recognition_path": "DIFC Arbitration Law (DIFC Law No. 1 of 2008) Articles 42 to 44 for arbitral awards (not encoded). Interim relief in aid of foreign proceedings: DIFC Courts Law Articles 15(1), 24(D); RDC 25.1(10), 28.51-52; Norwich Pharmacal and Bankers Trust",
       "public_policy_authority": "DIFC public policy; UAE federal public policy as subsidiary"
     },
     {
@@ -34,12 +34,12 @@
     {"module": "difc_rdc_part_38",                "scope": "StandardBasisAssessment",       "primary_jurisdiction": "DIFC", "applies_in": ["DIFC"],         "role_class": "arithmetic",     "public_policy_gate": false},
     {"module": "difc_rdc_38_19_indemnity",         "scope": "IndemnityBasisReview",          "primary_jurisdiction": "DIFC", "applies_in": ["DIFC"],         "role_class": "disposition",    "public_policy_gate": false},
     {"module": "difc_practice_direction_4_2017",  "scope": "OutstandingArbitrationCosts",   "primary_jurisdiction": "DIFC", "applies_in": ["DIFC"],         "role_class": "arithmetic",     "public_policy_gate": false},
-    {"module": "difc_third_party_disclosure",     "scope": "ThirdPartyDisclosureGates",     "primary_jurisdiction": "DIFC", "applies_in": ["DIFC"],         "role_class": "gate",           "public_policy_gate": false, "is_recognition_gate": true},
+    {"module": "difc_third_party_disclosure",     "scope": "ThirdPartyDisclosureGates",     "primary_jurisdiction": "DIFC", "applies_in": ["DIFC"],         "role_class": "gate",           "public_policy_gate": false},
     {"module": "adgm_cpr_admissions",             "scope": "AdmissionsAndSetOff",           "primary_jurisdiction": "ADGM", "applies_in": ["ADGM"],         "role_class": "arithmetic",     "public_policy_gate": false},
-    {"module": "adgm_cpr_summary_judgment",       "scope": "SummaryJudgmentTest",           "primary_jurisdiction": "ADGM", "applies_in": ["ADGM", "DIFC"], "role_class": "disposition",    "public_policy_gate": false},
+    {"module": "adgm_cpr_summary_judgment",       "scope": "SummaryJudgmentTest",           "primary_jurisdiction": "ADGM", "applies_in": ["ADGM"],         "role_class": "disposition",    "public_policy_gate": false},
     {"module": "adgm_arbitration_regulations_2015","scope": "ADGMRecognition",              "primary_jurisdiction": "ADGM", "applies_in": ["ADGM"],         "role_class": "disposition",    "public_policy_gate": true,  "is_recognition_gate": true},
     {"module": "english_contract_interpretation", "scope": "WoodVCapita",                   "primary_jurisdiction": "ENG",  "applies_in": ["ADGM", "DIFC", "SICC"], "role_class": "interpretation", "public_policy_gate": false, "applied_via": "Common-law / English-law-via-statute (ADGM AELR)"},
-    {"module": "caparo_three_stage_test",         "scope": "CaparoTest",                    "primary_jurisdiction": "ENG",  "applies_in": ["ADGM", "DIFC", "SICC"], "role_class": "gate",           "public_policy_gate": false, "applied_via": "Common-law"},
+    {"module": "caparo_three_stage_test",         "scope": "CaparoTest",                    "primary_jurisdiction": "ENG",  "applies_in": ["ADGM"]                , "role_class": "gate",           "public_policy_gate": false, "applied_via": "Common-law (ADGM AELR). Singapore uses the Spandeck test and the DIFC has its own Law of Obligations, so neither is listed."},
     {"module": "ladd_v_marshall",                 "scope": "LaddMarshallTest",              "primary_jurisdiction": "ENG",  "applies_in": ["ADGM", "DIFC", "SICC"], "role_class": "gate",           "public_policy_gate": false, "applied_via": "Common-law"},
     {"module": "sg_iaa_s_31",                     "scope": "IAA_S31_Refusal",               "primary_jurisdiction": "SICC", "applies_in": ["SICC"],         "role_class": "disposition",    "public_policy_gate": true,  "is_recognition_gate": true},
     {"module": "sg_iaa_s_31",                     "scope": "DKTvDKUChallenge",              "primary_jurisdiction": "SICC", "applies_in": ["SICC"],         "role_class": "gate",           "public_policy_gate": false},
@@ -51,8 +51,8 @@
       "originating_forum": "FOREIGN_ARBITRAL_TRIBUNAL",
       "local_forum": "DIFC",
       "claim_type": "arbitration_recognition",
-      "recognition_chain": ["difc_third_party_disclosure"],
-      "note": "DIFC's recognition path for foreign arbitral awards routes through the New York Convention (the UAE is a signatory). Substantive challenges go through DIFC Damages Law / DIFC Courts Law; ancillary disclosure and tracing orders use Norwich Pharmacal + Bankers Trust + RDC 28.52 (the trace-07 path)."
+      "recognition_chain": [],
+      "note": "Not encoded yet. Foreign arbitral awards are recognised in the DIFC under the DIFC Arbitration Law (DIFC Law No. 1 of 2008, Articles 42 to 44), which gives effect to the New York Convention. No rule module covers those articles. Third-party disclosure (the trace-07 rule) is interim relief and is not a recognition step."
     },
     {
       "name": "Foreign arbitral award → ADGM seat",
@@ -84,7 +84,7 @@
       "local_forum": "DIFC",
       "claim_type": "interim_relief",
       "recognition_chain": ["difc_third_party_disclosure"],
-      "note": "The trace-07 pattern (Techteryx v IG): primary fraud action in HK; DIFC issues WFO + disclosure orders against UAE-domiciled assets and accounts at international trading platforms. Cross-border recognition is achieved via DIFC's interim-relief jurisdiction (Articles 15(1), 24(D) of the Courts Law) rather than NY Convention."
+      "note": "The trace-07 pattern (Techteryx v IG): primary fraud action in HK; DIFC issues WFO + disclosure orders against UAE-domiciled assets and accounts at international trading platforms. The DIFC acts under its interim-relief jurisdiction (Articles 15(1), 24(D) of the Courts Law). No foreign judgment or award is being recognised."
     }
   ]
 }

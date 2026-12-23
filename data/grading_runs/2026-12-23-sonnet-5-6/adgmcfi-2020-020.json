@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2020-020",
+  "neutral_citation": "[2026] ADGMCFI 0011",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:51:07+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2022-020_-_Judgment_Secure_Capital_Application_FINAL_15042026_SEALED.txt",
+  "source_sha256": "5caf0437cfdeea4c60930c35d09be42fc776d9dd35d0681955101ab6726ac105",
+  "source_chars": 65196,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 27959,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1994
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The judgment names Secure Capital Equipment LLC, \\\"a company incorporated in Dubai\\\" (with its former name), and NMC Healthcare Limited, \\\"a company registered in the Abu Dhabi Global Market\\\" and in administration subject to a DOCA, identifies them as Applicant and Respondent, and lists counsel and instructing firms for both.\",\n    \"pr2\": \"The Application (17 February 2026), the post-hearing witness statements (11 April 2026) and prior orders are dated, but the principal witness statements of Mr Albelbisi (first and second) and Mr Fleming (first), and the skeleton and reply submissions, are cited without dates.\",\n    \"pr3\": \"Specific provisions of identified and year-versioned instruments are cited and applied, including section 45(5) of the ADGM Insolvency Regulations 2022 (and its 2015 predecessor), section 76, paragraph 5(f) of the Administration Order, and clauses of the NMCH DOCA and the Confirmation and Release Deed.\",\n    \"pr4\": \"Notice and opportunity to be heard are visible in the Application, NMCH's responsive witness statement, the reply, the 7 April 2026 hearing with both parties represented by counsel and further evidence from both on 11 April, followed by a reasoned decision.\",\n    \"pr5\": \"The outcome is unambiguous and enumerated (\\\"The Application is refused\\\"), with consequential applications, other than for permission to appeal, to be filed and served by 5.00 pm GST on 22 April 2026 and, in the header Order, liberty to apply.\",\n    \"pr6\": \"The judgment records that the Dubai courts stayed proceedings against NMCH pending ADGM permission, and that the April 2022 Order was made to assist onshore UAE enforcement and recognition of the DOCA process, but it names no treaty, statute or reciprocal-enforcement instrument by which this refusal is itself enforceable, leaving the bridge implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with this ruling, in which a judge applies the separately designated ADGM Insolvency Regulations.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, and the ruling refers to applications for permission to appeal, although it does not set out the appeal deadline or procedure.\"\n  },\n  \"notes\": \"PR2 is the closest call: dated prior orders and a dated application and post-hearing evidence support a higher score, but the undated core witness statements prevent a third party from fully reconstructing the chronology of the file from the ruling alone. PR6 is also contestable because the Dubai stay shows the ADGM permission requirement being given practical effect onshore, but the judgment states no legal instrument for that effect. The header Order includes \\\"Liberty to apply\\\", which appears in neither the header Decision field nor paragraph 84. The text provided determines no costs of the Application and leaves consequential matters to further applications.\"\n}"
+}

@@ -6,20 +6,29 @@ Sources:
   data/adgm_graded.json           — borderline cases graded against rubric
 
 Output:
-  data/judgments.json             — appended (preserving original 39 entries)
+  data/judgments.json             — appended to; existing entries are not changed
 
 Provenance: every new entry is tagged with
   coder: "MaximLabs (heuristic-triage)"  or  "MaximLabs (heuristic-graded)"
   grader_type: "regex_heuristic"
-  first_pass: false
-The original 39 LLM-graded entries keep their first_pass: true.
+These regex scores are a holding value. The corpus has one grader, so a merged
+entry must then be scored with scripts/grade_first_pass.py, and `make test`
+fails until it is.
 
-The merger refuses to add a duplicate of an existing case_no.
+Entries whose neutral citation or case number is already present are skipped.
+The court's file URL is not in the scraped text, so new entries get an empty
+`url`. scripts/validate_corpus.py rejects that, and nothing is written until
+every new entry has its URL and passes the other corpus checks.
 """
 import json
 import os
 import re
 from datetime import datetime
+
+from _corpus_files import entry_key, file_key
+from _files import write_json_atomic
+from apply_metadata_corrections import source_files
+from validate_corpus import require_valid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TRIAGE = os.path.join(HERE, "..", "data", "adgm_triage.json")
@@ -29,29 +38,46 @@ TXT_DIR = os.path.join(HERE, "..", "data", "raw", "adgm", "text")
 
 
 def normalize_case_no(s):
-    if not s:
+    """First case number in s as COURT-[PCA-]YYYY-NNN, or "" if there is none.
+
+    Accepts the court's own form and the run-together form used in its file
+    names (ADGMCFI2019003, ADGMCFIPCA2021003).
+    """
+    # "ADFMCFI" is a typo in one of the court's own documents.
+    s = (s or "").upper().replace("ADFMCFI", "ADGMCFI")
+    m = re.search(r"ADGM(CFI|CA)[-_\s]?(PCA)?[-_\s]?(\d{4})[-_\s]?(\d{3})(?!\d)", s)
+    if not m:
         return ""
-    s = s.strip()
-    # Canonicalize "ADFMCFI" typo to "ADGMCFI"
-    s = s.replace("ADFMCFI", "ADGMCFI")
-    # Collapse "ADGMCFI-2025-011 and ADGMCFI-2025-012" → first
-    m = re.match(r"(ADGMC(?:FI|A|FI-PCA)[-\s]\d{4}[-\s]\d{1,4})", s)
-    if m:
-        return m.group(1).replace(" ", "-")
-    return s
+    return "-".join(["ADGM" + m[1]] + ([m[2]] if m[2] else []) + [m[3], m[4]])
 
 
-def existing_case_set(judgments):
-    out = set()
-    for j in judgments:
-        cn = normalize_case_no(j.get("case_no", ""))
-        if cn:
-            out.add(cn)
-        # also handle joined case numbers like "ADGMCFI-2024-322 + 323"
-        m = re.findall(r"ADGMC(?:FI|A)[-\s]\d{4}[-\s]\d{1,4}", j.get("case_no", ""))
-        for x in m:
-            out.add(x.replace(" ", "-"))
-    return out
+def neutral_citation(text):
+    m = re.search(r"\[(\d{4})\\?\]\s*(ADGMCFI|ADGMCA)\s*0*(\d+)", text[:1500])
+    return f"[{m[1]}] {m[2]} {int(m[3]):04d}" if m else None
+
+
+def existing_keys(judgments):
+    """Neutral citations, case numbers and source files already in the corpus.
+
+    One case number can carry several judgments, so a citation match decides
+    when both sides have one; the case number is only the fallback.
+    """
+    cites = {j["neutral_citation"] for j in judgments if j.get("neutral_citation")}
+    case_nos = {normalize_case_no(m) for j in judgments
+                for m in re.findall(r"ADGMC(?:FI|A)[-\s](?:PCA[-\s])?\d{4}[-\s]\d{3}",
+                                    j.get("case_no") or "")}
+    files = {entry_key(j) for j in judgments}
+    # A judgment first scored from the court's summary is now scored in full.
+    files |= {file_key(f) for j in judgments for f in source_files(j) if f}
+    return cites, case_nos, files
+
+
+def is_known(entry, cites, case_nos, files):
+    if entry_key(entry) in files:
+        return True
+    if entry["neutral_citation"]:
+        return entry["neutral_citation"] in cites
+    return normalize_case_no(entry["case_no"]) in case_nos
 
 
 def parse_iso_date(s):
@@ -64,13 +90,6 @@ def parse_iso_date(s):
         except ValueError:
             continue
     return None
-
-
-def parse_url_from_filename(fn):
-    """Best-effort URL guess for the ADGM judgment landing page. We don't
-    have a deterministic URL pattern, so we leave this empty for AI-graded
-    entries and let the user fill in if needed."""
-    return ""
 
 
 def get_division(case_no, fn):
@@ -117,6 +136,9 @@ def extract_rules_cited_from_digest_or_file(case_no, file, file_text=None):
 
 
 def extract_judge(text, fn):
+    m = re.search(r"Before\s*:\s*\n*\s*((?:H\.?E\.?\s+)?(?:Justice|Lord|Lady|Chief)[^\n]{3,110})", text[:4000])
+    if m:
+        return re.sub(r"\s+", " ", m.group(1)).strip(" *|")
     m = re.search(r"Judge\s+([A-Z].+?)(?:\n\s*Date Issued|\n\s*Catchwords)",
                   text, re.IGNORECASE | re.DOTALL)
     if m:
@@ -149,9 +171,12 @@ def extract_parties(text, fn):
 
 
 def extract_date(text, fn):
-    m = re.search(r"Date\s+Issued\s+(\d{1,2}\s+\w+\s+\d{4})",
-                  text, re.IGNORECASE)
-    if m:
+    # "Decision Date" first: later dates in a judgment are hearing dates,
+    # dates of cited events or the sealing stamp.
+    for label in (r"Decision\s+Date\s*:?", r"Date\s+of\s+(?:Judgment|Decision)\s*:?", r"Date\s+Issued\s*:?"):
+        m = re.search(label + r"\s*(\d{1,2}\s+\w+\s+\d{4})", text, re.IGNORECASE)
+        if not m:
+            continue
         d = parse_iso_date(m.group(1))
         if d:
             return d
@@ -171,7 +196,7 @@ def extract_date(text, fn):
 def build_entry_for_easy_win(triage_entry, kind):
     """kind = 'saturating' | 'procedural_default'"""
     file = triage_entry["file"]
-    case_no = normalize_case_no(triage_entry.get("case_no", ""))
+    case_no = normalize_case_no(triage_entry.get("case_no")) or normalize_case_no(file)
     try:
         with open(os.path.join(TXT_DIR, file)) as f:
             text = f.read()
@@ -185,18 +210,19 @@ def build_entry_for_easy_win(triage_entry, kind):
 
     if kind == "saturating":
         scores = {"PR1": 2, "PR2": 2, "PR3": 2, "PR4": 2, "PR5": 2, "PR6": 2}
-        notes = (f"AI-triaged from {file}. All structured headers present; "
+        notes = (f"Regex-triaged from {file}. All structured headers present; "
                  f"saturating default applied per scripts/triage_adgm.py rubric.")
     else:
         scores = {"PR1": 2, "PR2": 2, "PR3": 2, "PR4": 2, "PR5": 2, "PR6": 1}
-        notes = (f"AI-triaged from {file}. Procedural matter (case management/"
+        notes = (f"Regex-triaged from {file}. Procedural matter (case management/"
                  f"costs/interim) — PR6=1 per rubric ('implicit enforceability "
                  f"via standard procedure; no explicit bridge'). Catchwords: "
                  f"{(triage_entry.get('catchwords') or '')[:120]}")
 
     return {
-        "case_no": case_no or file,
+        "case_no": case_no,
         "url": "",
+        "neutral_citation": neutral_citation(text),
         "tribunal": "ADGM Courts",
         "division": division,
         "date_issued": date_iso,
@@ -210,7 +236,9 @@ def build_entry_for_easy_win(triage_entry, kind):
         "coding": {
             "coder": "MaximLabs (heuristic-triage)",
             "coded_on": datetime.now().strftime("%Y-%m-%d"),
-            "gold_set": False,
+            "run_date": datetime.now().strftime("%Y-%m-%d"),
+            "grader_type": "regex_heuristic",
+            "grader_script": "scripts/triage_adgm.py",
             "source_file": file,
             "notes": notes,
         },
@@ -219,7 +247,7 @@ def build_entry_for_easy_win(triage_entry, kind):
 
 def build_entry_for_graded(graded_entry):
     file = graded_entry["file"]
-    case_no = normalize_case_no(graded_entry.get("case_no", ""))
+    case_no = normalize_case_no(graded_entry.get("case_no")) or normalize_case_no(file)
     try:
         with open(os.path.join(TXT_DIR, file)) as f:
             text = f.read()
@@ -240,8 +268,9 @@ def build_entry_for_graded(graded_entry):
     scores = graded_entry["scores_v02_graded"]
 
     return {
-        "case_no": case_no or file,
+        "case_no": case_no,
         "url": "",
+        "neutral_citation": neutral_citation(text),
         "tribunal": "ADGM Courts",
         "division": division,
         "date_issued": date_iso,
@@ -255,10 +284,12 @@ def build_entry_for_graded(graded_entry):
         "coding": {
             "coder": "MaximLabs (heuristic-graded)",
             "coded_on": datetime.now().strftime("%Y-%m-%d"),
-            "gold_set": False,
+            "run_date": datetime.now().strftime("%Y-%m-%d"),
+            "grader_type": "regex_heuristic",
+            "grader_script": "scripts/grade_borderline.py",
             "source_file": file,
             "rationale": graded_entry.get("rationale", []),
-            "notes": (f"AI-graded from {file} via scripts/grade_borderline.py. "
+            "notes": (f"Regex-graded from {file} via scripts/grade_borderline.py. "
                       f"Heuristic scoring against v0.2 rubric; full text scanned "
                       f"for outcome/citation/bridge signals."),
         },
@@ -268,49 +299,32 @@ def build_entry_for_graded(graded_entry):
 def main():
     judgments = json.load(open(JUDG))
     print(f"Loaded {len(judgments)} existing judgments.")
+    cites, case_nos, files = existing_keys(judgments)
 
-    existing = existing_case_set(judgments)
-    print(f"  existing case_nos: {len(existing)}")
-
-    triage = json.load(open(TRIAGE))
-    graded = json.load(open(GRADED))
+    candidates = [build_entry_for_easy_win(r, r["classification"])
+                  for r in json.load(open(TRIAGE))["results"]
+                  if r["classification"] in ("saturating", "procedural_default")]
+    candidates += [build_entry_for_graded(g) for g in json.load(open(GRADED))["graded"]]
 
     new_entries = []
-    skipped = []
-
-    # Easy wins from triage
-    for r in triage["results"]:
-        if r["classification"] == "saturating":
-            cn = normalize_case_no(r.get("case_no", ""))
-            if cn in existing:
-                skipped.append((cn, "already in judgments.json"))
-                continue
-            new_entries.append(build_entry_for_easy_win(r, "saturating"))
-            existing.add(cn)
-        elif r["classification"] == "procedural_default":
-            cn = normalize_case_no(r.get("case_no", ""))
-            if cn in existing:
-                skipped.append((cn, "already in judgments.json"))
-                continue
-            new_entries.append(build_entry_for_easy_win(r, "procedural_default"))
-            existing.add(cn)
-
-    # Graded borderline
-    for g in graded["graded"]:
-        cn = normalize_case_no(g.get("case_no", ""))
-        if cn and cn in existing:
-            skipped.append((cn, "already in judgments.json"))
+    for entry in candidates:
+        if is_known(entry, cites, case_nos, files):
             continue
-        new_entries.append(build_entry_for_graded(g))
-        if cn:
-            existing.add(cn)
+        new_entries.append(entry)
+        files.add(entry_key(entry))
+        if entry["neutral_citation"]:
+            cites.add(entry["neutral_citation"])
+        if entry["case_no"]:
+            case_nos.add(normalize_case_no(entry["case_no"]))
 
-    print(f"\n  new entries to add: {len(new_entries)}")
-    print(f"  skipped (duplicate case_no): {len(skipped)}")
+    print(f"  new entries to add: {len(new_entries)}")
+    print(f"  skipped (already present): {len(candidates) - len(new_entries)}")
+    if not new_entries:
+        return
 
-    # Append
     merged = judgments + new_entries
-    json.dump(merged, open(JUDG, "w"), indent=2)
+    require_valid(merged)
+    write_json_atomic(JUDG, merged)
     print(f"\nWrote {JUDG}")
     print(f"  total now: {len(merged)} (was {len(judgments)})")
 

@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2017-004",
+  "neutral_citation": "[2018] ADGMCFI 0001",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:13+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.txt",
+  "source_sha256": "863d92f41db0dcd4deb355dfffdb4bd73cff92dfbae6e88826c65acfece50330",
+  "source_chars": 8240,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3541,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2191
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 0,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"\\\"Karin Berardo\\\" (Claimant) and \\\"Stumpf Energy Limited\\\" (Defendant) are named with procedural capacity and instructed counsel, but neither party's residence or jurisdiction of incorporation is stated.\",\n    \"pr2\": \"The judgment refers to \\\"the Defendant's Application\\\", oral positions of Mr Killen and Mr Wynne, and \\\"authorities that have been drawn to my attention\\\", but gives no filing dates for the application or submissions, identifies no authorities or exhibits, and cites no prior orders, so the case file cannot be reconstructed from it.\",\n    \"pr3\": \"No rule, regulation, practice direction or case authority is cited for the adjournment or the summary costs assessment, and the mentions of agreed \\\"proper law\\\" and unnamed Abu Dhabi authorities are not applied as the basis of either order.\",\n    \"pr4\": \"A hearing was held on 20 April 2018 with both parties represented by counsel, the judge stated \\\"I will give both parties the opportunity to address me\\\" on costs, and reasons are recorded at paragraphs 1-17.\",\n    \"pr5\": \"Three numbered orders specify that the application is adjourned and may not be reinstated until after 28 May 2018, that the Defendant pays the Claimant US$20,000 by 4.00 pm (UAE time) on 4 May 2018, and how the balance of costs is allocated (\\\"costs in the case\\\").\",\n    \"pr6\": \"The order is issued by the Registrar of ADGM Courts and requires payment by a fixed deadline, but it names no enforcement mechanism, instrument or cross-jurisdictional recognition route, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric's tribunal-level score for ADGM Courts is 2, although this judgment cites no instrument through which the separation could be observed.\",\n    \"sp2\": \"The rubric's tribunal-level score for ADGM Courts is 2, although this judgment mentions no appeal, permission to appeal or liberty to apply.\"\n  },\n  \"notes\": \"SP1 and SP2 come from the rubric's tribunal table, not from evidence in the judgment. PR5 is scored 2 because the immediate orders are fixed; the underlying stay question is expressly left undecided, and the remaining costs depend on the eventual outcome of the action. The body uses \\\"Respondent\\\" for the party the header calls \\\"Defendant\\\", and paragraph 10 says it was \\\"the initiative of the Respondent to bring the claim\\\", apparently meaning the application. The orders are dated 20 April 2018 but the document shows issue by the Registrar on 1 May 2018, three days before the 4 May payment deadline.\"\n}"
+}

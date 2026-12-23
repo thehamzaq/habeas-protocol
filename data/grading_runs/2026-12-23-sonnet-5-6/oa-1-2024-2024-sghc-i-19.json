@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 1/2024",
+  "neutral_citation": "[2024] SGHC(I) 19",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:31+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_19.txt",
+  "source_sha256": "e8592712f806338f6186395732da2339a3b5018a22fff53dc1dcf765f4d81713",
+  "source_chars": 70579,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 25387,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2849
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives full legal names (including Phoenix's alias), claimant and defendant capacities and counsel of record with their firms, and para 1 states that Phoenix and Udenna are incorporated and based in the Philippines, although PIMD's place of incorporation is not expressly stated.\",\n    \"pr2\": \"Key filings, orders and correspondence are dated (SUM 21 on 13 May 2024, ORC 5 on 18 January 2024, the 17 May to 22 June 2021 emails), but the affidavit evidence and written submissions relied on at para 22 are not individually dated or identified by deponent, so the case file cannot be fully reconstructed from the ruling.\",\n    \"pr3\": \"The ruling cites and applies specific provisions, including ss 19 and 19B of the IAA, Arts 34 and 36(1)(a)(iii) of the Model Law, s 18D(2)(a) of the SCJA (2020 Rev Ed), O 23 r 3(1) of the SICC Rules 2021 and s 4(10) of the Civil Law Act 1909 (2020 Rev Ed).\",\n    \"pr4\": \"Service of OA 1 was effected under the Hague Convention (para 3(d)), both sides made submissions through counsel at the 25 June 2024 hearing (paras 5 and 6), and written reasons were issued on 28 June 2024.\",\n    \"pr5\": \"SUM 21 is clearly dismissed and relief in OA 1 granted, but para 5 makes that relief subject to amended and inserted wording that is not reproduced, and leaves costs to be assessed later unless agreed by the parties.\",\n    \"pr6\": \"The Award's enforcement in Singapore is preserved under s 19 of the IAA, but no explicit mechanism is identified for compelling compliance with the anti-suit and mandatory relief in the Philippines, and the New York Convention references (paras 67 and 73) concern supervision, recognition and enforcement of the Award rather than recognition of this court's orders.\",\n    \"sp1\": \"The judge applies instruments made by others (the IAA, SCJA, Model Law and SICC Rules 2021), consistent with the rubric's tribunal score of 2 for the SICC.\",\n    \"sp2\": \"The rubric assigns the SICC a tribunal score of 2, and the judgment's treatment of Court of Appeal authority (PT First Media, Sun Travels) reflects a higher court, although it states no appeal route or deadline for this decision.\"\n  },\n  \"notes\": \"(1) The operative text of the permanent anti-suit and mandatory injunctions is not set out in the judgment or the appended case summary, so their exact scope, any compliance deadlines and the final carve-out wording cannot be verified from this document. (2) Para 71 notes Oro Negro, which came to the judge's attention after the hearing and on which the parties made no submissions; it is described as consistent with conclusions already reached. (3) Para 8 restates the view that Phoenix is in contempt of ORC 5 although no committal proceedings have been commenced, and the court nonetheless exercised its discretion to hear Phoenix. (4) Udenna is a defendant in OA 23, but no appearance or counsel for it is recorded; the applications decided here are directed at Phoenix.\"\n}"
+}

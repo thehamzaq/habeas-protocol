@@ -41,8 +41,14 @@ def ladd_marshall_test(prongs: List[dict]) -> dict:
     if len(prongs) != 3:
         raise ValueError(
             f"Ladd v Marshall has exactly three prongs (a), (b), (c); got {len(prongs)}")
-    for i, p in enumerate(prongs, 1):
-        if not as_bool(p, "satisfied"):
+    labels = [p["label"] for p in prongs]
+    if len(set(labels)) != 3:
+        raise ValueError(f"each prong must appear exactly once; got {labels}")
+    # Read all three before deciding, so a bad value in (c) is rejected
+    # even when (a) already fails.
+    satisfied = [as_bool(p, "satisfied") for p in prongs]
+    for i, (p, ok) in enumerate(zip(prongs, satisfied), 1):
+        if not ok:
             return {
                 "new_evidence_admissible": False,
                 "first_failing_prong": p["label"],

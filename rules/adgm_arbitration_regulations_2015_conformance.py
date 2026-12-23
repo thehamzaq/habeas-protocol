@@ -1,14 +1,12 @@
 """Conformance test for adgm_arbitration_regulations_2015."""
 
-import shutil
-import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from _catala import find_catala  # noqa: E402
+from _catala import run_module_tests  # noqa: E402
 
 from adgm_arbitration_regulations_2015_eval import (  # noqa: E402
     adgm_recognition,
@@ -131,19 +129,7 @@ def main():
         if not ok:
             fails += 1
 
-    if find_catala():
-        proc = subprocess.run(
-            [find_catala(), "interpret", "--no-stdlib",
-             str(HERE / "adgm_arbitration_regulations_2015.catala_en")],
-            capture_output=True, text=True, timeout=30,
-        )
-        if proc.returncode != 0:
-            fails += 1
-            print(f"  CATALA-FAIL\n{proc.stderr}")
-        else:
-            print("  CATALA-OK")
-    else:
-        print("  CATALA SKIP")
+    fails += run_module_tests(HERE / "adgm_arbitration_regulations_2015.catala_en")
     if fails:
         print(f"\nFAIL — {fails}")
         sys.exit(1)

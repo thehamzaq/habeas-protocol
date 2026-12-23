@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 10/2024",
+  "neutral_citation": "[2025] SGHC(I) 26",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:43+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_26.txt",
+  "source_sha256": "386c71f6ee0f07c571b359267fc5baa899900269dd96a56d3de2b0b22d720966",
+  "source_chars": 9924,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4133,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2436
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties appear only as \\\"DKB ... Claimant\\\" and \\\"DKC ... Defendant\\\" with counsel of record listed, but no jurisdiction of incorporation or residence is given for either.\",\n    \"pr2\": \"The hearings of 15 September and 14 October 2025 are dated and the earlier decision [2025] 4 SLR 170 is cited, but the Award, the order granting leave, SUM 1133 and the written submissions are all undated.\",\n    \"pr3\": \"The judgment cites \\\"Order 16 r 11 Singapore International Commercial Court Rules 2021 (2020 Rev Ed)\\\" in its catchwords and s 31(4)(b) of the IAA 1994 (2020 Rev Ed) in proposed question (a), although the reasons at [7]-[9] do not analyse the text of O 16 r 11.\",\n    \"pr4\": \"The court canvassed the issue with the parties on 15 September 2025, recorded the positions of both counsel at [4]-[6] (including the Defendant's written submissions) and gave reasons at [7]-[8].\",\n    \"pr5\": \"At [9] the court states it \\\"would not be prepared to make the orders requested\\\", a complete refusal of the separate-questions request, although it is not framed as a numbered order and leaves SUM 1133 itself undetermined.\",\n    \"pr6\": \"No mechanism for compelling compliance with this interlocutory refusal is stated, so enforceability is only implicit in ordinary SICC procedure, and the underlying attempt to enforce the Award is not a bridge for this ruling.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, consistent with a judge applying separately cited instruments (the SICC Rules 2021 and the IAA 1994).\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, although this judgment does not itself mention any appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"SP1 and SP2 rest on the rubric's tribunal-level table rather than on an express statement in the judgment. The appended case summary says it is not a substitute for the court's reasons, and it has apparent inconsistencies with them. (1) Its 'Outcome' line refers to questions 'as to the ownership of the claimant', whereas [3]-[4] show the proposed questions were meant to avoid the ownership inquiry. (2) Its paraphrase of question (a) asks whether enforcement would breach sanctions, whereas [4(a)] asks whether enforcement would be contrary to public policy if it would not breach them. (3) It dates the rejection to 12 November 2025, the date of the judgment, while [9] says the court had already indicated its position on 14 October 2025.\"\n}"
+}

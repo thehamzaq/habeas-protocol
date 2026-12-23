@@ -5,17 +5,22 @@ Produces:
   - data/robustness/lopo.json          (leave-one-primitive-out)
   - data/robustness/loto.json          (leave-one-tribunal-out, falsification disc.)
   - data/robustness/threshold.json     (1->0 / 1->2 score-collapse sensitivity)
-  - data/robustness/procedure_split.json (per-procedure tier means)
-  - data/robustness/adversarial_sample.json (lowest-scoring real ruling per tribunal)
+  - data/robustness/grader_comparison.json (same judgments, two graders: stop rule S1)
+  - data/robustness/primitive_means.json   (mean per primitive, per tribunal)
+  - data/robustness/ordering.json          (tribunal order per variant: stop rule S6)
+  - data/robustness/per_ruling_only.json   (means on the six per-ruling primitives)
+  - data/robustness/adversarial_sample.json (lowest-scoring rulings per tribunal)
   - data/robustness/SUMMARY.md         (human-readable summary table)
 
-All numbers in this script are derived from the existing AI-coded corpus.
-No new API calls are made.
+All numbers come from the scored corpus. No API calls are made.
 """
 import json
 import statistics
 from pathlib import Path
 from collections import defaultdict
+
+from _files import write_json_atomic, write_text_atomic
+from perturbation_test_retest import cohens_kappa_weighted
 
 ROOT = Path(__file__).resolve().parent.parent
 JUDGMENTS = ROOT / "data" / "judgments.json"
@@ -151,35 +156,90 @@ def threshold_sensitivity(judgments):
     return out
 
 
-# ---------- 4. Per-procedure-tier means ----------
-def procedure_split(judgments):
-    out = {"description": "Per-tribunal × per-procedure-tier means + per-primitive splits",
-           "tribunals": {}}
-    for trib in TRIBUNALS:
-        rows = [j for j in judgments if j.get("tribunal") == trib]
-        by_coder = defaultdict(list)
-        for j in rows:
-            c = (j.get("coding") or {}).get("coder", "unknown")
-            by_coder[c].append(j)
-        per_tribunal = {"by_procedure": {}}
-        for coder, group in by_coder.items():
-            ms = [per_judgment_mean(j, PRIM_KEYS) for j in group]
-            ms = [m for m in ms if m is not None]
-            entry = {
-                "n": len(group),
-                "overall_mean": round(statistics.mean(ms), 4) if ms else None,
-                "per_primitive": {},
-            }
-            for k in PRIM_KEYS:
-                vs = [(j.get("primitive_scores_v02") or {}).get(k) for j in group]
-                vs = [v for v in vs if v is not None]
-                entry["per_primitive"][k] = round(statistics.mean(vs), 4) if vs else None
-            per_tribunal["by_procedure"][coder] = entry
-        out["tribunals"][TRIB_SHORT[trib]] = per_tribunal
+# ---------- 4. Two graders on the same judgments ----------
+S1_OVERALL, S1_PRIMITIVE = 0.20, 0.30
+
+
+def grader_comparison(judgments):
+    """Logged model score against the score it replaced, on the same judgments.
+
+    The first group decides stop rule S1. The others are descriptive.
+    """
+    def group(coder, *tribunals):
+        return [j for j in judgments
+                if j["coding"]["superseded_scores"]["coder"] == coder
+                and j["tribunal"] in (tribunals or TRIBUNALS)]
+    graded, triage = "MaximLabs (heuristic-graded)", "MaximLabs (heuristic-triage)"
+    adgm, sicc = "ADGM Courts", "Singapore International Commercial Court"
+    groups = {
+        "ADGM, regex-graded (S1)": group(graded, adgm),
+        "ADGM, regex-triage": group(triage, adgm),
+        "SICC, regex-graded": group(graded, sicc),
+        "All regex-scored": group(graded) + group(triage),
+        "First 39: earlier unlogged model pass": group("MaximLabs (first-pass-claude)"),
+    }
+    out = {"description": "Logged model scores against the scores they replaced, "
+                          "same judgments. 'before' is the replaced score.",
+           "s1_limits": {"overall": S1_OVERALL, "any_primitive": S1_PRIMITIVE},
+           "groups": {}}
+    for name, rows in groups.items():
+        pairs = {k: [(j["coding"]["superseded_scores"]["scores"][k],
+                      j["primitive_scores_v02"][k]) for j in rows] for k in PRIM_KEYS}
+        cells = [p for v in pairs.values() for p in v]
+        before, now = zip(*cells)
+        shift = {k: statistics.mean(b - a for a, b in v) for k, v in pairs.items()}
+        overall = statistics.mean(now) - statistics.mean(before)
+        out["groups"][name] = {
+            "n": len(rows),
+            "before_mean": round(statistics.mean(before), 4),
+            "model_mean": round(statistics.mean(now), 4),
+            "shift": round(overall, 4),
+            "shift_per_primitive": {k: round(v, 4) for k, v in shift.items()},
+            "before_per_primitive": {k: round(statistics.mean(a for a, _ in v), 4) for k, v in pairs.items()},
+            "exact_agreement": round(sum(a == b for a, b in cells) / len(cells), 4),
+            "quadratic_kappa": cohens_kappa_weighted(before, now, power=2),
+            "beyond_s1_limits": abs(overall) > S1_OVERALL
+                                or any(abs(v) > S1_PRIMITIVE for v in shift.values()),
+        }
     return out
 
 
-# ---------- 5. Adversarial self-sample ----------
+# ---------- 5. Per-primitive means ----------
+def primitive_means(judgments):
+    """Mean of each primitive per court, and how often the text was silent."""
+    out = {"description": "Per-court mean of each primitive, and the number of "
+                          "rulings the grader called silent (stored as 0)",
+           "tribunals": {}}
+    for trib in TRIBUNALS:
+        rows = [j for j in judgments if j["tribunal"] == trib]
+        out["tribunals"][TRIB_SHORT[trib]] = {
+            "n": len(rows),
+            "mean": {k: round(statistics.mean(j["primitive_scores_v02"][k] for j in rows), 4)
+                     for k in PRIM_KEYS},
+            "silent": {k: sum(k in j["coding"]["silent_primitives"] for j in rows)
+                       for k in PRIM_KEYS},
+        }
+    return out
+
+
+# ---------- 6. Does the order of the courts survive? (stop rule S6) ----------
+def ordering(results):
+    """Order of the three court means under every variant above."""
+    def order(means):
+        ranked = sorted(means, key=lambda c: round(means[c], 2))
+        tied = len({round(m, 2) for m in means.values()}) < len(means)
+        return " < ".join(ranked) + (" (tie at 2 dp)" if tied else "")
+    lo = results["lopo.json"]["tribunals"]
+    th = results["threshold.json"]["tribunals"]
+    out = {"headline": order({c: r["all_six"] for c, r in lo.items()})}
+    for k in PRIM_KEYS:
+        out[f"drop {k}"] = order({c: r["drop_each"][f"drop_{k}"] for c, r in lo.items()})
+    out["1 counted as 0"] = order({c: r["down"] for c, r in th.items()})
+    out["1 counted as 2"] = order({c: r["up"] for c, r in th.items()})
+    return out
+
+
+# ---------- 7. Adversarial self-sample ----------
 def adversarial_sample(judgments, k=3):
     """Find lowest-scoring real ruling per tribunal."""
     out = {"description": "Lowest-scoring rulings per tribunal under v0.2 rubric",
@@ -212,28 +272,7 @@ def adversarial_sample(judgments, k=3):
     return out
 
 
-# ---------- 6. Per-primitive procedure-tier comparison (ADGM only — has 3 tiers) ----------
-def adgm_procedure_comparison(judgments):
-    """ADGM is the only tribunal with all three procedure tiers. Show whether
-    the per-primitive means agree across the three tiers."""
-    rows = [j for j in judgments if j.get("tribunal") == "ADGM Courts"]
-    by_coder = defaultdict(list)
-    for j in rows:
-        c = (j.get("coding") or {}).get("coder", "unknown")
-        by_coder[c].append(j)
-    out = {"description": "ADGM per-primitive means by procedure tier (the only "
-                          "tribunal with all three tiers represented)"}
-    for coder, group in by_coder.items():
-        rec = {"n": len(group), "per_primitive": {}}
-        for k in PRIM_KEYS:
-            vs = [(j.get("primitive_scores_v02") or {}).get(k) for j in group]
-            vs = [v for v in vs if v is not None]
-            rec["per_primitive"][k] = round(statistics.mean(vs), 4) if vs else None
-        out[coder] = rec
-    return out
-
-
-# ---------- 7. Headline saturation under SP1/SP2-excluded mean ----------
+# ---------- 8. Headline saturation under SP1/SP2-excluded mean ----------
 def per_ruling_only(judgments):
     """Confirm that the headline saturation finding doesn't depend on SP1/SP2.
     The headline is per-ruling-only by construction (SP1/SP2 are tribunal-level,
@@ -263,21 +302,23 @@ def main():
         "lopo.json": lopo(judgments),
         "loto.json": loto_falsification(judgments, falsif),
         "threshold.json": threshold_sensitivity(judgments),
-        "procedure_split.json": procedure_split(judgments),
+        "grader_comparison.json": grader_comparison(judgments),
+        "primitive_means.json": primitive_means(judgments),
         "adversarial_sample.json": adversarial_sample(judgments, k=3),
-        "adgm_procedure_comparison.json": adgm_procedure_comparison(judgments),
         "per_ruling_only.json": per_ruling_only(judgments),
     }
 
+    results["ordering.json"] = ordering(results)
+
     for name, data in results.items():
         path = OUT_DIR / name
-        path.write_text(json.dumps(data, indent=2))
+        write_json_atomic(path, data)
         print(f"  wrote {path}")
 
     # Generate human-readable summary
     md = ["# Static robustness analyses\n",
           f"Generated by `scripts/analyse_robustness.py`. All numbers derived from "
-          f"the existing AI-coded corpus; no new API calls.\n"]
+          f"the {len(judgments)} model-scored entries; no API calls.\n"]
 
     md.append("## 1. Per-ruling-only mean (headline statistic)\n")
     md.append("SP1 and SP2 are architectural pre-conditions, scored once per tribunal. "
@@ -288,26 +329,28 @@ def main():
         md.append(f"| {trib_short} | {row['n']} | {row['per_ruling_mean']:.4f} |")
     md.append("")
 
-    md.append("## 2. Procedure-tier split\n")
-    md.append("Per-tribunal × per-procedure-tier overall means.\n")
-    md.append("| Tribunal | Procedure | n | Mean |")
-    md.append("|---|---|---:|---:|")
-    for trib_short, row in results["procedure_split.json"]["tribunals"].items():
-        for coder, sub in row["by_procedure"].items():
-            md.append(f"| {trib_short} | {coder} | {sub['n']} | {sub['overall_mean']:.4f} |")
+    md.append("## 2. Per-primitive means\n")
+    md.append("Silent counts are rulings where the grader found nothing on the point; "
+              "they are stored as 0.\n")
+    md.append("| Tribunal | " + " | ".join(PRIM_KEYS) + " | silent |")
+    md.append("|---|" + "---:|" * 6 + "---|")
+    for court, row in results["primitive_means.json"]["tribunals"].items():
+        silent = ", ".join(f"{k} {n}" for k, n in row["silent"].items() if n) or "none"
+        md.append(f"| {court} | " + " | ".join(f"{row['mean'][k]:.2f}" for k in PRIM_KEYS)
+                  + f" | {silent} |")
     md.append("")
 
-    md.append("## 3. ADGM per-primitive by procedure (only tribunal with all three tiers)\n")
-    md.append("| Procedure | n | PR1 | PR2 | PR3 | PR4 | PR5 | PR6 |")
-    md.append("|---|---:|---:|---:|---:|---:|---:|---:|")
-    adgm = results["adgm_procedure_comparison.json"]
-    for coder, rec in adgm.items():
-        if coder == "description":
-            continue
-        pp = rec.get("per_primitive", {})
-        cells = " | ".join(f"{pp.get(k, 0):.2f}" if pp.get(k) is not None else "—"
-                            for k in PRIM_KEYS)
-        md.append(f"| {coder} | {rec['n']} | {cells} |")
+    md.append("## 3. Two graders on the same judgments (stop rule S1)\n")
+    md.append(f"Limits: {S1_OVERALL:.2f} on the overall mean, {S1_PRIMITIVE:.2f} on any primitive. "
+              "S1 is decided on the first row; the others are descriptive.\n")
+    md.append("| Group | n | before | model | shift | " + " | ".join(PRIM_KEYS)
+              + " | exact | quadratic κ | beyond limits |")
+    md.append("|---|" + "---:|" * 12 + "---|")
+    for name, g in results["grader_comparison.json"]["groups"].items():
+        cells = " | ".join(f"{g['shift_per_primitive'][k]:+.2f}" for k in PRIM_KEYS)
+        md.append(f"| {name} | {g['n']} | {g['before_mean']:.2f} | {g['model_mean']:.2f} | "
+                  f"{g['shift']:+.2f} | {cells} | {g['exact_agreement']:.0%} | "
+                  f"{g['quadratic_kappa']:.2f} | {'yes' if g['beyond_s1_limits'] else 'no'} |")
     md.append("")
 
     md.append("## 4. Leave-one-primitive-out\n")
@@ -329,7 +372,7 @@ def main():
         md.append(f"| {trib_short} | {row['identity']:.4f} | {row['down']:.4f} | {row['up']:.4f} |")
     md.append("")
 
-    md.append("## 6. Leave-one-tribunal-out (LOTO) — falsification discrimination per court baseline\n")
+    md.append("## 6. Leave-one-tribunal-out (LOTO): falsification discrimination per court baseline\n")
     md.append("For each tribunal alone, the gap from court mean to each falsification class.\n")
     fclasses = list(results["loto.json"]["falsification_classes"].keys())
     md.append("Falsification class means: " +
@@ -342,17 +385,23 @@ def main():
         md.append(f"| {trib_short} | {row['court_baseline_mean']:.4f} | {cells} |")
     md.append("")
 
-    md.append("## 7. Adversarial self-sample (3 lowest-scoring rulings per tribunal)\n")
+    md.append("## 7. Order of the courts under each variant (stop rule S6)\n")
+    md.append("| Variant | Order, lowest first |")
+    md.append("|---|---|")
+    md += [f"| {k} | {v} |" for k, v in results["ordering.json"].items()]
+    md.append("")
+
+    md.append("## 8. Adversarial self-sample (3 lowest-scoring rulings per tribunal)\n")
     for trib_short, items in results["adversarial_sample.json"]["tribunals"].items():
         md.append(f"### {trib_short}")
         md.append("")
         for it in items:
-            md.append(f"- **{it.get('case_no') or it.get('neutral_citation') or '(no id)'}** "
-                      f"— mean {it['mean']:.4f}, claim_type={it.get('claim_type')}, "
+            md.append(f"- **{it.get('case_no') or it.get('neutral_citation') or '(no id)'}**: "
+                      f"mean {it['mean']:.4f}, claim_type={it.get('claim_type')}, "
                       f"outcome={it.get('outcome')}, scores={it.get('primitive_scores_v02')}")
         md.append("")
 
-    (OUT_DIR / "SUMMARY.md").write_text("\n".join(md))
+    write_text_atomic(OUT_DIR / "SUMMARY.md", "\n".join(md))
     print(f"  wrote {OUT_DIR / 'SUMMARY.md'}")
     print()
     print("Done.")

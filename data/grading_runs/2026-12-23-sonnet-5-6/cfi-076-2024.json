@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 076/2024",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:47+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0762024-aptiva-technologies-fze-v-liberty-steel-group-holdings-emea-ltd-1.txt",
+  "source_sha256": "8895afd1a58da9fc96d560fd54e84de0cce3ad59922d8ae2783981b0323a0f07",
+  "source_chars": 2829,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1903,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1863
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 0,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named as 'Aptiva Technologies FZE' (Claimant) and 'Liberty Steel Group Holdings (Emea) Ltd' (Defendant), but the order states no jurisdiction of incorporation, registration details or counsel of record for either.\",\n    \"pr2\": \"The Claim Form (24 October 2024, amended 29 April 2025) and the Judgment of 2 February 2026 are dated, but the costs claim is known only 'As set out in the Judgment' and no costs schedule, filing date or deadline for the Defendant's submissions is given, so the costs record cannot be reconstructed from this order.\",\n    \"pr3\": \"No instrument, rule or Practice Direction is cited for the costs assessment, which rests only on 'I consider the costs to be reasonable and proportionate', and the passing label 'Part 7 Claim Form' names no instrument or version and is not applied as a rule.\",\n    \"pr4\": \"Reasons are given and the Defendant is said to have 'had the opportunity' to file submissions but did not, which is a one-sided record with asserted opportunity, without any visible date or form of notice or response window.\",\n    \"pr5\": \"Numbered orders assess costs at 'USD 45,000', payable by the Defendant to the Claimant 'forthwith' to the extent not already paid, fixing amount, payer, payee and timing, although no interest is addressed.\",\n    \"pr6\": \"The order is issued by an Assistant Registrar of the DIFC Courts and directs payment, but it names no enforcement regime, treaty or cross-jurisdictional mechanism, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, although this order cites no applied instrument through which the separation could be observed.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, although this order mentions no appeal route, permission requirement or time limit.\"\n  },\n  \"notes\": \"SP1 and SP2 come from the rubric's tribunal table, not from the text of this order. PR2 is a borderline call: the dated reference to the prior Judgment and its judge would support a 2 under the rubric's examples, but the order fails the case-file reconstruction test for the costs application. The 2 February 2026 Judgment was not provided and was not used to fill gaps. The web page navigation text preceding the order was disregarded.\"\n}"
+}

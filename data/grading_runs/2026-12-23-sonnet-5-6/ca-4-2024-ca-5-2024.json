@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 4/2024 + CA 5/2024",
+  "neutral_citation": "[2025] SGCA(I) 1",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:39+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGCAI_1.txt",
+  "source_sha256": "27239cc8fc8b1a80a1c001352cf46ca1933aa6642624f85ad133c795a1377dc3",
+  "source_chars": 81465,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 31568,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2412
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties' names, roles and counsel of record are given and DyStar is described as \\\"a Singapore-incorporated private company\\\", but no jurisdiction of incorporation or residence is stated for either principal party, Kiri or Senda (a reference to Kiri's business and borrowings being in India does not state where it is incorporated).\",\n    \"pr2\": \"Footnotes attribute and date the key filings (e.g. \\\"Written Submissions of Senda International Capital Ltd dated 29 August 2024\\\", the Writ \\\"filed 26 June 2015\\\", SIC/ORC 11/2024 dated 23 February 2024) and prior decisions are cited by date or neutral citation, although some underlying evidence, such as the financing attempts and borrowing-cost evidence, is not individually dated.\",\n    \"pr3\": \"The court applies specifically identified provisions, notably s 216(2) of the Companies Act 1967 (2020 Rev Ed), para 6 of the First Schedule to (read with s 18(2) of) the SCJA, and s 12(1) of the Civil Law Act 1909.\",\n    \"pr4\": \"Both sides filed written submissions dated 29 August 2024, a hearing took place on 12 November 2024 with counsel recorded, DyStar's choice to take no position is noted, and reasons are given on both appeals.\",\n    \"pr5\": \"Senda's appeal is dismissed, a 5.33% per annum enhancement on US$603.8m runs from 3 September 2023 until payment and is payable to Kiri in priority, and costs and disbursements are fixed in stated amounts, leaving only an ancillary question of varying the costs order below.\",\n    \"pr6\": \"The orders rest on priority distribution from a receiver-run en bloc sale, costs liability and \\\"The usual consequential orders\\\", with no treaty, reciprocal-enforcement regime or other explicit cross-jurisdictional bridge identified.\",\n    \"sp1\": \"The judges apply statutes identified as enacted instruments (Companies Act, SCJA, Civil Law Act) rather than rules of their own making, consistent with the rubric's score of 2 for the Singapore International Commercial Court, from which this appeal comes.\",\n    \"sp2\": \"The document itself shows review of SICC orders by a differently constituted Court of Appeal in Civil Appeals Nos 4 and 5 of 2024.\"\n  },\n  \"notes\": \"PR1 is a borderline call: identification is unambiguous in practical terms, but the rubric's jurisdiction element is missing for both principal parties. PR5 is scored 2 despite the open costs-variation question (para 97), the unspecified \\\"usual consequential orders\\\" (para 99) and a payment date that depends on completion of the en bloc sale, because the outcome of both appeals is determined and the enhancement is calculable once that date is known. SP1 and SP2 use the rubric's SICC entry as the nearest reference, as the rubric has no separate entry for the Singapore Court of Appeal. SP2 reflects the appeal from the SICC; the document identifies no further review of the Court of Appeal's own decision. The appended Case Summary states that it is not part of the court's reasons, so the scores rest on the judgment text.\"\n}"
+}

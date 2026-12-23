@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 20/2024",
+  "neutral_citation": "[2025] SGHC(I) 20",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:26+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_20.txt",
+  "source_sha256": "677469450252f0333a553e4260cfb283abfb79d40205b1b45366a0f6c41e6edf",
+  "source_chars": 27426,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10005,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2174
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are consistently identified as DOI (Claimant) and DOJ, DOK and DOL (Defendants), with counsel of record listed, but no party's legal capacity or jurisdiction of incorporation or residence is stated; the score reflects that omission, not the anonymisation itself.\",\n    \"pr2\": \"Some items are dated (the Judgment of 5 May 2025, the WP letter of 11 February 2025, the SUM 12 hearing on 26 February 2025), but the costs submissions, witness statements, SUM 12 application and earlier SUM 12 costs order are not dated, so the case file cannot be reconstructed from this ruling alone.\",\n    \"pr3\": \"The ruling cites O 22 r 3(1) and r 3(2) of the Singapore International Commercial Court Rules 2021 and applies Senda International Capital Ltd v Kiri Industries Ltd [2023] 1 SLR 96, including at [75].\",\n    \"pr4\": \"'Written submissions were exchanged for decision on the papers', the Defendants' contentions and the Claimant's positions are addressed, and reasons are given for each head of costs.\",\n    \"pr5\": \"Payer, payee and amounts are explicit (S$43,000 for SUM 12 at [15] and a total of S$526,632.40 at [27]) with no quantum left for later determination, although no payment deadline or post-judgment interest is stated.\",\n    \"pr6\": \"The costs are stated to be 'payable by the Defendants to the Claimant', but the ruling identifies no enforcement mechanism, reciprocal-enforcement regime or cross-border bridge, leaving enforceability implicit.\",\n    \"sp1\": \"The rubric assigns the SICC a score of 2, and the ruling shows a judge applying a named instrument (the SICC Rules 2021) and appellate authority, though it does not itself say who promulgated the Rules.\",\n    \"sp2\": \"The rubric assigns the SICC a score of 2, and the reference to a Court of Appeal decision in DJO (CA) is consistent with appellate oversight, although this ruling states no appeal route or time limit for itself.\"\n  },\n  \"notes\": \"The stated totals reconcile: S$182,192 + S$225,000 = S$407,192; adding disbursements of S$76,440.40 and SUM 12 costs of S$43,000 gives S$526,632.40. The quantification is openly described as 'necessarily imprecise' in places, which affects how reproducible the reasoning is but not the clarity of the operative amounts. The appended case summary was not relied on as a substitute for the judgment text. SP1 and SP2 follow the rubric's tribunal-level values rather than evidence found solely in this ruling.\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 1/2024",
+  "neutral_citation": "[2024] SGCA(I) 10",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:22+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGCAI_10.txt",
+  "source_sha256": "aba1c5522d39450c4b1321f1a78dd824f7c6c1610fa516acbb258f91bead0893",
+  "source_chars": 53405,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 24126,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2382
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"RINFRA is identified as \\\"a company incorporated in the Republic of India\\\" and SEC as \\\"incorporated in the People's Republic of China\\\", with appellant and respondent capacities and counsel and firms of record listed for both.\",\n    \"pr2\": \"Several items are dated and attributed (Opening Submissions of 6 September 2021, emails of 30 January and 4, 16 and 18 February 2022, Schedule of Issues updated 11 February 2022), but the Award, Statement of Defence, Notice of Arbitration, Appellant's Case and appellate written submissions are undated, and the SICC decision is identified by citation without its date or judges.\",\n    \"pr3\": \"Art 16(2) of the Model Law (adopted 21 June 1985) appears in the account of the SICC's reasoning, but the Court of Appeal's own reasons at [71]–[77] cite no statutory provision, invoke \\\"the public policy exception\\\" generically, and rely on pinpoint case law (DFM v DFL at [45]; China Machine at [168]–[170]).\",\n    \"pr4\": \"Both sides filed written submissions and appeared by Senior Counsel at the 31 July 2024 hearing, where appellant's counsel was offered a reply, and written reasons were delivered on 17 December 2024.\",\n    \"pr5\": \"The appeal was dismissed \\\"with an order that the Appellant pay the Respondent costs of USD160,000\\\", fixing the outcome, payer, payee and amount, although no payment deadline or interest rate is stated.\",\n    \"pr6\": \"The judgment names no treaty, reciprocal-enforcement regime or other mechanism for compelling performance of its dismissal or costs order against an Indian company, and the Guarantee Letter's clause on entering judgment \\\"in any court having jurisdiction\\\" concerns the arbitral decision, not this ruling.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court system a score of 2, and this Court of Appeal ruling on an SICC appeal applies an externally made instrument (the UNCITRAL Model Law, via the SICC's reasoning) and case law.\",\n    \"sp2\": \"The SICC's decision was reviewed by a different body, a three-member Court of Appeal in Civil Appeal No 1 of 2024, consistent with the rubric's score of 2 for this system.\"\n  },\n  \"notes\": \"SP1 and SP2 rely partly on the rubric's tribunal-level table, which lists the SICC but not the Court of Appeal separately. The appended case summary describes Mr Agrawal as \\\"a Vice President\\\" of RINFRA, whereas the grounds say \\\"Additional Vice President\\\"; the summary states it is not a substitute for the Court's reasons. The costs order appears in the procedural narrative at [69] and is not repeated in the concluding disposition at [78].\"\n}"
+}

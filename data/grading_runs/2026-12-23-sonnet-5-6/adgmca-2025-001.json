@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCA-2025-001",
+  "neutral_citation": "[2025] ADGMCA 0001",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:18+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCA-2025-001_-_Judgment_25062025_SEALED.txt",
+  "source_sha256": "77cfa2b546db79691df794f537f2403c364adf747769936818c0fb65f352e420",
+  "source_chars": 66189,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 25462,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2464
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names both appellants and the respondent and lists counsel (Mr De Wolff of Greenberg Traurig; Mr Brannigan KC instructed by Al Aidarous), para 2 states that UP and UPPC are incorporated in Dubai, and paras 1-2 give Mr Almheiri's capacity as former director, chairman and ninth defendant, although his residence is not stated.\",\n    \"pr2\": \"The key material is attributed and largely dated, including KAH3 (28 June 2024), CAD5 (4 July 2024), SM1 (1 August 2024), KAH4 and AAH4 (23 August 2024), NA6 (8 November 2024), the Salah Report (27 July 2024) and the orders of Justice Sir Andrew Smith of 15 April 2024, 23 May 2024 and 9 December 2024, although the notice of appeal and written arguments are undated.\",\n    \"pr3\": \"Specific provisions are applied, namely CPR Rule 211(4) and Rule 2(2) (para 41) and rule 41(2) (para 26), together with the Ladd v Marshall test, although no year or revision of the ADGM Court Procedure Rules is given and no rule is cited for the costs order.\",\n    \"pr4\": \"A hearing took place on 13 June 2025 with both sides represented by counsel, the respondent answered through NA6 and written argument (paras 39 and 42), and a reasoned judgment was issued on 25 June 2025.\",\n    \"pr5\": \"'Appeal dismissed' is unambiguous, but the costs award is 'as agreed or to be subject to a detailed assessment', leaving the amount to later agreement or determination with no payment deadline or interest rate.\",\n    \"pr6\": \"The judgment is issued by the Registrar of ADGM Courts in the name of the President of the UAE, but it identifies no treaty, statute, resolution or other mechanism for enforcing the dismissal or costs order, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judges here applying the separately identified ADGM Court Procedure Rules, although the judgment does not itself say who made those rules.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, and this judgment shows a Court of Appeal reviewing a first-instance order of Justice Sir Andrew Smith, although it mentions no further review of its own decision.\"\n  },\n  \"notes\": \"Apparent textual defects that affect the reliability of the record: (1) para 11 dates the instruction letter to JB '23 June 1981', which is inconsistent with the 2018 chronology (cf. 23 June 2018 in para 26); (2) paras 9 and 22 refer to 364,549,341 P-Note units, while the second and fourth transfers in para 6 (180,000,000 and 185,549,341) sum to 365,549,341; (3) para 20 gives the pleading range as '82A to 80G'; (4) Dr Daburon's statement is labelled both 'CAD5' and 'CD5'; (5) the respondent is spelled 'Nasser' on the cover and 'Naser' elsewhere. The PR3 score of 2 follows the rubric's clause-citation examples despite the missing rules version. The PR5 score of 1 is driven solely by the unquantified costs; the disposition of the appeal is final on its face.\"\n}"
+}

@@ -1,10 +1,16 @@
 # Habeas Protocol: An Empirical Analysis of DIFC, ADGM, and Singapore SICC as Working Prototypes for Constitutional Digital Tribunals
 
-**Maxim Labs Working Paper v0.2 — May 2026**
+**Maxim Labs Working Paper v0.2, May 2026 (revised 24 December 2026)**
 
 ## Abstract
 
-We code 188 publicly-issued judgments from three operating special-jurisdiction commercial courts: the Dubai International Financial Centre (DIFC) Courts, the Abu Dhabi Global Market (ADGM) Courts, and the Singapore International Commercial Court (SICC). Each judgment is scored against six per-ruling primitives a digital tribunal must satisfy and two architectural system properties of the tribunal as a whole. Coding uses two grader types, both pinned per-entry in `coding.grader_type`: an **LLM grader** (Claude Sonnet 4.5, `claude-sonnet-4-5-20250929`, temperature 0.0) applied to the 39-entry first-pass set (32 DIFC + 7 ADGM), and a **regex-heuristic grader** applied to the remaining 149 entries (16 ADGM heuristic-triage by `scripts/triage_adgm.py`; 53 ADGM heuristic-graded by `scripts/grade_borderline.py`; 80 SICC heuristic-graded by `scripts/triage_sicc.py`). The two grader types must be reported separately; they are different measurement instruments. All three tribunals score at near-ceiling: ADGM averages 1.91 / 2.00 (95% case-resampling interval [1.89, 1.94]), SICC 1.85 ([1.80, 1.90]), DIFC 1.72 ([1.62, 1.81]); pairwise differences exclude zero at α=0.05 (10000 resamples; see §4.1). The saturation pattern is stable across the LLM and regex graders within ADGM, the only tribunal where both grader types are represented (LLM n=7 mean 1.93; regex heuristic-triage n=16 mean 1.93; regex heuristic-graded n=53 mean 1.91). For SICC, the regex grader produces PR4 = 1.55 due to the heuristic's failure on narrative-style grounds-of-decision documents; the headline SICC mean reported here uses the regex result. A Claude-recoded SICC PR4 procedure is staged at `scripts/recode_sicc_pr4_claude.py` (§4.9); when run with API access, the corrected PR4 will replace the regex value and the regex result will be retained at `data/robustness/sicc_pr4_regex.json` as the known-flawed measurement. All three score 2/2 on both system properties. We then check that the rubric is falsifiable: a 30-instrument falsification set across five classes (sealed awards, on-chain DAOs, regulator notices, platform adjudicators, UDRP panels) shows the rubric discriminates as predicted (gaps from courts: A +1.16, B +1.27, D +1.02; C and the UDRP positive-control E score within ±0.10 of courts on per-ruling primitives, with SP1 cleanly identifying the regulator merger). A peer-court comparison set (English Commercial Court, Delaware Chancery, Cour d'appel de Paris ICCP-CA) tests rubric-translation across common-law and civil-law styles. We then compile **twelve reusable rule modules** from the corpus into Catala source[^catala] and a pure-Python reference evaluator with cross-checking (`{catala, py, conformance}` triples for all 12), exercised end-to-end through **seven case traces** demonstrating coverage of (i) static formulae, (ii) deferred conditionals, (iii) bounded discretion, (iv) arithmetic composition over substantive findings, (v) Boolean composition over contractual-interpretation findings, (vi) partial statutory refusal of New York Convention enforcement under Singapore IAA s 31, and (vii) a third-party-jurisdiction disclosure gate (*Norwich Pharmacal* + *Bankers Trust* + RDC 28.52) over a digital-asset tracing dispute. The protocol reproduces the courts' principal numerical answers (or, where the rule is Boolean, the courts' dispositions) exactly in six of seven traces; in the seventh (Trace #3) the protocol does not produce a single number by design but bounds the discretion residue. Three of seven traces surface a clerical or methodological gap in the court's order, recorded as structured machine-verifiable discrepancy records. §5.9 explicitly bounds the claim: it lists the classes of rule that do NOT compile under the present rubric (causation beyond but-for, genuinely ambiguous construction, credibility, expert-quantum, public-policy refusal, sanction discretion, constitutional review). The narrow contribution is the rule library plus the audit; the broader extension to non-tribunal authorities and the substantive-judgment region is open work.
+We score 186 published judgments from three operating commercial courts: the Dubai International Financial Centre (DIFC) Courts, the Abu Dhabi Global Market (ADGM) Courts, and the Singapore International Commercial Court (SICC). Each judgment is scored 0, 1 or 2 against six per-ruling primitives a digital tribunal must satisfy, and each court against two architectural system properties. One model, Claude Sonnet 5.6, scored every judgment from its text with one prompt, and the prompt and every raw response are kept. No entry has been scored by an independent human.
+
+DIFC averages 1.33 out of 2.00 (95% case-resampling interval [1.28, 1.39]), ADGM 1.50 ([1.46, 1.55]) and SICC 1.58 ([1.54, 1.61]). The typical judgment satisfies each primitive in part. **These means do not rank the courts.** Longer judgments score higher (ρ = 0.60) and the DIFC sample is mostly short orders; at equal length no difference between the courts can be told from zero. The model could also see which court it was scoring. The scores also depend on the scorer. Regex scripts had earlier scored 147 of the same judgments at 1.88 on average; the model gives them 1.54, agrees exactly on 56% of cells, and fails our own stability rule (weighted κ = 0.03). All three courts score 2/2 on both system properties. A 30-instrument falsification set, scored by class default, separates sealed awards, on-chain tribunals and platform adjudicators from the courts (gaps of 0.80, 0.92 and 0.67). Regulator notices and specialised panels score above the courts. External validity is not established: the score has almost no correlation with later citations (ρ = +0.04) or with being appealed (ρ = +0.10), and neither is distinguishable from chance within courts.
+
+
+We then compile **twelve reusable rule modules** into Catala[^catala] and a Python reference evaluator, checked against each other on random inputs, and run them through **seven case traces**: a static formula, a deferred conditional, bounded discretion, arithmetic composition over findings, Boolean composition over contractual interpretation, a partial refusal of enforcement under Singapore's IAA s 31, and a third-party disclosure gate in a digital-asset dispute. Six of the seven reproduce the court's principal output exactly. The seventh leaves AED 8,914.80 (6.92% of the claim) to judicial discretion by design. One trace finds a six-dirham clerical gap in a court order. §5.9 lists the classes of rule that do not compile. The contribution is the rule library and the audit; the extension to non-tribunal authorities and to substantive judgment is open work.
+
 
 ## 1. Introduction
 
@@ -12,15 +18,15 @@ The "Legal Operating System for Digital Worlds" thesis, in its widely-circulated
 
 This paper inverts that framing. The institutional substrate the brief proposes to build already exists. Three operating tribunals are studied here:
 
-- **The DIFC Courts** (Dubai International Financial Centre), founded 2004, common-law tribunal operating its own statutes and Practice Directions, with a Digital Economy Court (DEC) that began operating in 2025 to hear cross-border digital-asset disputes.[^difc]
-- **The ADGM Courts** (Abu Dhabi Global Market), founded 2013, common-law tribunal where the entire body of English law applies through a single regulation: the *Application of English Law Regulations 2015*.[^adgm-aelr] ADGM judgments routinely cite English case law (Caparo, Hedley Byrne, Arnold v Britton)[^caparo][^hedley][^arnold] alongside an internal ADGMCFI line of authority.
+- **The DIFC Courts** (Dubai International Financial Centre), founded 2004, common-law tribunal operating its own statutes and Practice Directions, with a Digital Economy Court (DEC), announced in December 2021 with rules in force from December 2022, that hears digital-asset disputes.[^difc]
+- **The ADGM Courts** (Abu Dhabi Global Market), created under 2013 legislation and fully operational since May 2016, common-law tribunal where the entire body of English law applies through a single regulation: the *Application of English Law Regulations 2015*.[^adgm-aelr] ADGM judgments routinely cite English case law (Caparo, Hedley Byrne, Arnold v Britton)[^caparo][^hedley][^arnold] alongside an internal ADGMCFI line of authority.
 - **The Singapore International Commercial Court (SICC)**, founded 2015 as a division of the Singapore High Court, with International Judges drawn from common-law and civil-law jurisdictions. SICC hears cross-border commercial disputes and routinely operates in the same procedural register as DIFC and ADGM.[^sicc]
 
 These authorities are **sovereign-adjacent**: each operates with the constitutional infrastructure of a recognized tribunal — versioned rules, dated evidence, separation of powers, defined appeal paths, and an explicit enforcement bridge beyond the tribunal (reciprocal-enforcement statutes and federal recognition for judgments; the *New York Convention on the Recognition and Enforcement of Foreign Arbitral Awards* (1958)[^nyc] for awards) — but extended into a domain national courts struggle to reach at the speed at which digital commerce moves.
 
-The contribution of this paper is to make that argument empirically rather than rhetorically, and to bound the claim. We code 188 actual rulings from three actual tribunals against a six-primitive framework, and we show that the framework saturates: most rulings, in most primitives, score at ceiling. To check that the rubric is not a "saturate-everything" rubric, we score a 30-instrument falsification set across five classes (sealed awards, on-chain DAOs, regulator notices, platform adjudicators, UDRP panels — §4.3) and show that the rubric discriminates as predicted, including a positive-control class (UDRP) that the rubric correctly does NOT mark down. We test rubric-translation across legal families with a 90-slot peer-court comparison (English Commercial Court, Delaware Chancery, Cour d'appel de Paris ICCP-CA — §4.4). We then write **twelve rule modules** in compilable form, exercised end-to-end through **seven case traces** that run the modules against the case facts. Six of seven traces reproduce the court's central numerical answer (or, for Boolean rules, the court's disposition) exactly; the seventh (Trace #3) bounds a discretion residue to roughly 7% of the claim. Three of the seven surface clerical or methodological gaps that the predicate makes mechanically visible (the discrepancy claim is structured per-trace and CI-verified — §5.8). §5.9 makes explicit the boundary: which classes of rule do NOT compile under the present rubric. The seven traces span all three tribunals and three legal families (DIFC's own statutes, ADGM's English-law-via-statute, Singapore's IAA + NY Convention).
+The contribution of this paper is to make that argument empirically, and to bound the claim. We score 186 rulings from three tribunals against a six-primitive framework. Just over half of the 1,116 cells score full marks and almost all the rest are partial (§4.1). To check that the rubric is not a "saturate-everything" rubric, we score a 30-instrument falsification set across five classes (sealed awards, on-chain DAOs, regulator notices, platform adjudicators, UDRP panels — §4.3) and show that three classes score clearly below the courts, while a positive-control class (UDRP) does not. We test rubric-translation across legal families with a 90-slot peer-court comparison (English Commercial Court, Delaware Chancery, Cour d'appel de Paris ICCP-CA — §4.4). We then write **twelve rule modules** in compilable form, exercised end-to-end through **seven case traces** that run the modules against the case facts. Six of seven traces reproduce the court's central numerical answer (or, for Boolean rules, the court's disposition) exactly; the seventh (Trace #3) bounds a discretion residue to roughly 7% of the claim. One finds a clerical gap in a court order and one a daycount difference (§5.8). §5.9 makes explicit the boundary: which classes of rule do NOT compile under the present rubric. The seven traces span all three tribunals and three bodies of law, all of them common-law systems (DIFC's own statutes and rules, ADGM's English law by statute, and Singapore's IAA with the New York Convention).
 
-The narrow thesis is therefore: where a tribunal already implements the procedural-form primitives at near-ceiling, deterministic computational layering is buildable today for the arithmetic-and-Boolean parts of its decision-making, and bounded for the bounded-discretion parts. The broader rhetorical thesis — that the same protocol extends, under modified system properties, to non-tribunal authorities and to substantive-judgment regions — is open work and not the claim of this paper.
+The narrow thesis is therefore: where a tribunal already publishes dated, reasoned, rule-citing decisions, deterministic computational layering is buildable today for the arithmetic-and-Boolean parts of its decision-making, and bounded for the bounded-discretion parts. The broader rhetorical thesis — that the same protocol extends, under modified system properties, to non-tribunal authorities and to substantive-judgment regions — is open work and not the claim of this paper.
 
 ## 2. The framework: six primitives + two system properties
 
@@ -46,57 +52,73 @@ Each primitive is scored 0 (absent), 1 (partial), or 2 (fully implemented). Full
 
 ## 3. The corpus
 
-The DIFC publishes its judgments and orders as HTML at `difccourts.ae/rules-decisions/judgments-orders`. The ADGM publishes its judgments as PDFs at `assets.adgm.com`, indexed on a paginated listing. The SICC publishes through `elitigation.sg`, the Singapore courts' judgments portal.
+The DIFC publishes its judgments and orders as HTML at `difccourts.ae/rules-and-decisions/judgements-orders` (the site was rebuilt after our pull, and the old addresses no longer lead to the individual orders). The ADGM publishes its judgments as PDFs at `assets.adgm.com`, indexed on a paginated listing. The SICC publishes through `elitigation.sg`, the Singapore courts' judgments portal.
 
-`scripts/fetch_difc.py` pulled 294 DIFC judgment pages. `scripts/fetch_adgm_firecrawl.py` pulled 174 ADGM PDFs across 15 pages spanning 2017–2026. The SICC pull was expanded in two passes: an initial Firecrawl-based pull of 13 recent judgments (August 2025 – April 2026), then a direct elitigation.sg pull (`scripts/fetch_sicc_direct.py`, no Firecrawl) of an additional 67 judgments spanning 2023–2026, taking SICC to n=80. Of ≈546 raw judgments pulled, 188 entered the coded corpus.
+`scripts/fetch_difc.py` pulled 294 DIFC judgment pages; one more (CFI 045/2025) was added later. A Firecrawl script (since removed; `scripts/fetch_adgm_pages.py` replaces it) pulled 174 ADGM PDFs across 15 pages spanning 2017–2026. The SICC pull was expanded in two passes: an initial Firecrawl-based pull of 13 recent judgments (August 2025 – April 2026), then a direct elitigation.sg pull (`scripts/fetch_sicc_direct.py`, no Firecrawl) of an additional 67 judgments spanning 2023–2026, taking SICC to n=80. Of 549 raw judgments pulled, 186 are in the scored corpus. Versions before 23 December 2026 reported 188: two ADGM judgments had entered twice, once from the court's summary and once from the full text, and the second copies have been removed.
 
-**First-pass set (n=39, LLM-graded).** 32 DIFC judgments selected to span the divisions of the court (Court of First Instance, Arbitration, Enforcement, Court of Appeal) and the principal claim types (costs, case management, interim relief, arbitration recognition and enforcement, permission to appeal, substantive breach, jurisdictional challenge, fraud, insolvency, real property), plus 7 ADGM judgments initially available before the deeper Firecrawl pull. Each judgment text was passed to Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929`, temperature 0.0); the system prompt at `scripts/ai_grade_prompt_v0_2.txt` (SHA pinned per entry) carries the literal v0.2 rubric plus an adversarial-auditor instruction to score 0/1/2 per primitive, return -1 where the document is silent, and avoid speculation. Output JSON populated `coding.primitive_scores_v02` plus per-primitive rationale. Tagged `coding.coder = "MaximLabs (first-pass-claude)"`, `coding.grader_type = "llm"`, `coding.first_pass = true`.
+**Selection.** The 32 DIFC judgments were selected to span the divisions of the court (Court of First Instance, Arbitration, Enforcement, Court of Appeal) and the principal claim types (costs, case management, interim relief, arbitration recognition and enforcement, permission to appeal, substantive breach, jurisdictional challenge, fraud, insolvency, real property). The 74 ADGM judgments are 7 available before the deeper Firecrawl pull and 67 added after it. The 80 SICC judgments are the two passes described above. None of the three is a random sample of its court's output.
 
-**Heuristic-triage additions (n=16, ADGM).** `scripts/triage_adgm.py` is a deterministic Python script — *no LLM in the loop* — that classifies each judgment by structural format. Judgments matching the ADGM "Judgment Summary" template (with the canonical Neutral Citation / Cases Cited / Legislation Cited / Overall Summary headers) saturate the per-ruling primitives by construction. Triage classifies 9 such cases as *fully saturating* (default vector 2,2,2,2,2,2) and 7 as *procedural default* (default vector 2,2,2,2,2,1, where PR6=1 follows the rubric for case-management orders that lack an explicit cross-border enforcement bridge). Tagged `coding.coder = "MaximLabs (heuristic-triage)"`, `coding.grader_type = "regex_heuristic"`.
+**Scoring.** Claude Sonnet 5.6 scored all 186 judgments on 23 December 2026 in one logged run, from the text of each judgment, using the rubric prompt at `scripts/ai_grade_prompt_v0_2.txt`. The run scored 39 entries first (32 DIFC, 7 ADGM). The other 147 were added the same day with the same model, prompt and settings, after the results for the 39 were known. The prompt and the raw response for every entry are kept under `data/grading_runs/`, and `scripts/grade_first_pass.py check --run-id 2026-12-23-sonnet-5-6` confirms that the stored scores match them. Each judgment was scored once. The client used does not let the caller set a temperature. If the model marks a primitive as silent in the source, the rule fixed before the run stores 0 and records the fact; no entry needed it. Tagged `coding.coder = "MaximLabs (logged model run)"`, `coding.grader_type = "llm"`.
 
-**Heuristic-graded additions (n=133 = 53 ADGM + 80 SICC).** Two regex-heuristic scripts apply the rubric — *no LLM in the loop* — by pattern-matching over the judgment text. `scripts/grade_borderline.py` (ADGM, n=53) scores each primitive against a defined regex set: PR1 from named-party + judge matches; PR2 from publication-date plus ≥2 body-dated references; PR3 from ≥2 numbered clause citations; PR4 from outcome-phrase + procedural-sequence markers; PR5 from operative-verb regex; PR6 from enforcement-bridge regex. `scripts/triage_sicc.py` (SICC, n=80) uses an extended marker set (whitespace-tolerant enforcement-bridge terms, plural-tolerant clause citations, broader operative-verb regex). The SICC subset reached n=80 in a two-pass scrape: an initial Firecrawl pull (April 2026, n=13) and a direct elitigation.sg fetcher (May 2026, +67). The SICC PR4 marker set is the source of the heuristic limitation reported in §4.1 — the regex looks for four structural markers and requires ≥3 to score PR4=2; SICC's narrative grounds-of-decision documents defeat one or more markers in many procedurally-regular cases. The Claude-recoded PR4 in §4.9 is the corrected measurement. Tagged `coding.coder = "MaximLabs (heuristic-graded)"`, `coding.grader_type = "regex_heuristic"`.
+**Scores this run replaced.** Versions of this paper before 24 December 2026 mixed graders. The old scores are kept on each entry in `coding.superseded_scores` and are used only for the comparison in §4.6:
 
-Every entry's `coding` block carries `grader_type`, the procedure label, the run date, plus grader-type-specific provenance: for `llm`, the model identity (`claude-sonnet-4-5-20250929`), temperature, prompt template ID, and system-prompt SHA; for `regex_heuristic`, the producing script path. The full schema is documented in `GRADING_SPEC.md`. Two grader types are reported separately throughout §4 so a reader can see whether headline claims depend on the grading instrument or hold across instruments. No human inter-rater reliability has been performed at the time of writing; the IRR scaffolding under `data/irr/` remains open work and is the single most important next step (§9, §11).
+- *An unlogged model pass, n=39 (32 DIFC, 7 ADGM), 27 April 2026.* It had no log, and the model settings recorded for it were filled in afterwards.
+- *Heuristic-triage, n=14 (ADGM).* `scripts/triage_adgm.py` assigned a default score to judgments published with the ADGM "Judgment Summary" template, without reading the reasons.
+- *Heuristic-graded, n=133 (53 ADGM, 80 SICC).* `scripts/grade_borderline.py` and `scripts/triage_sicc.py` matched patterns in the text: named parties and judge for PR1, dated references for PR2, numbered clause citations for PR3, procedural markers for PR4, operative verbs for PR5, and enforcement terms for PR6.
+
+Fifteen ADGM entries were first scored by regex from the court's short summary. The logged run used the full judgment for all of them.
+
+Every entry's `coding` block carries the model, the prompt hash, the hash of the source text, the run date and the path of the kept response (`run_log`). The full schema is documented in `GRADING_SPEC.md`. No human inter-rater reliability has been performed at the time of writing; the IRR scaffolding under `data/irr/` remains open work and is the single most important next step (§9, §11).
 
 ## 4. Empirical results
 
 ### 4.1 Per-primitive means
 
-| Primitive | DIFC (n=32) | ADGM (n=76) | SICC (n=80) | Combined | What it tests |
+| Primitive | DIFC (n=32) | ADGM (n=74) | SICC (n=80) | All (n=186) | What it tests |
 |---|---:|---:|---:|---:|---|
-| PR1 Identity | 1.81 | 1.97 | 1.82 | 1.88 | parties unambiguous, counsel of record |
-| PR2 Evidence log | 1.78 | **2.00** | **2.00** | 1.96 | dated submissions, attributable record |
-| PR3 Rule bind | 1.69 | 1.93 | 1.96 | 1.90 | specific clause + version cited |
-| PR4 Procedure | 1.75 | **2.00** | 1.55 | 1.77 | notice + hearing + decision documented |
-| PR5 Ruling | 1.88 | 1.96 | 1.96 | 1.95 | operative outcome unambiguous |
-| PR6 Enforcement bridge | 1.44 | 1.62 | 1.81 | 1.67 | path to compulsion outside tribunal |
-| **Overall mean** | **1.72** | **1.91** | **1.85** | **1.86** | |
+| PR1 Identity | 1.00 | 1.42 | 1.54 | 1.40 | parties unambiguous, counsel of record |
+| PR2 Evidence log | 1.44 | 1.27 | 1.26 | 1.30 | dated submissions, attributable record |
+| PR3 Rule bind | 1.41 | 1.88 | 1.93 | 1.82 | specific clause + version cited |
+| PR4 Procedure | 1.34 | 1.85 | 1.96 | 1.81 | notice + hearing + decision documented |
+| PR5 Ruling | 1.72 | 1.59 | 1.69 | 1.66 | operative outcome unambiguous |
+| PR6 Enforcement bridge | 1.06 | 1.01 | 1.10 | 1.06 | path to compulsion outside tribunal |
+| **Overall mean** | **1.33** | **1.50** | **1.58** | **1.51** | |
 
-**Bootstrap 95% case-resampling intervals on the overall mean** (10000 resamples, seed `20260505`; produced by `scripts/compute_bootstrap_ci.py`; raw values at `data/bootstrap_ci.json`). Judgments are resampled with replacement within each tribunal, so the intervals describe how much each mean moves with which cases are in the sample. They do not capture grader error and are not population intervals: the 188 entries are a convenience sample, not a random draw from a defined population.
+All scores come from the logged model run. Of the 1,116 cells, 577 are 2, 527 are 1 and 12 are 0.
+
+**Bootstrap 95% case-resampling intervals on the overall mean** (10000 resamples, seed `20260505`; produced by `scripts/compute_bootstrap_ci.py`; raw values at `data/bootstrap_ci.json`). Judgments are resampled with replacement within each tribunal, so the intervals describe how much each mean moves with which cases are in the sample. They do not capture grader error and are not population intervals: the 186 entries are a convenience sample, not a random draw from a defined population.
 
 | Tribunal | n | mean | 95% CI |
 |---|---:|---:|:---|
-| DIFC | 32 | 1.72 | [1.62, 1.81] |
-| ADGM | 76 | 1.91 | [1.89, 1.94] |
-| SICC | 80 | 1.85 | [1.80, 1.90] |
+| DIFC | 32 | 1.33 | [1.28, 1.39] |
+| ADGM | 74 | 1.50 | [1.46, 1.55] |
+| SICC | 80 | 1.58 | [1.54, 1.61] |
 
 Pairwise difference CIs (a − b):
 
-| Pair | Δ | 95% CI | Significant at α=0.05 |
+| Pair | Δ | 95% CI | Excludes zero |
 |---|---:|:---|:---:|
-| ADGM − DIFC | +0.191 | [+0.098, +0.293] | yes |
-| ADGM − SICC | +0.062 | [+0.010, +0.119] | yes |
-| SICC − DIFC | +0.128 | [+0.025, +0.240] | yes |
+| ADGM − DIFC | +0.176 | [+0.107, +0.244] | yes |
+| ADGM − SICC | −0.075 | [−0.127, −0.022] | yes |
+| SICC − DIFC | +0.251 | [+0.185, +0.315] | yes |
 
-All three pairwise differences exclude zero at the 95% level — the three-tribunal ranking is empirically supported, not point-estimate noise. ADGM's CI [1.89, 1.94] sits above SICC's [1.80, 1.90] with a small overlap zone but a positive Δ-CI; SICC sits above DIFC with a wider gap.
+**Why this is not a ranking of courts.** The differences are measured with one instrument and all three exclude zero, but they go with the length of the text.
 
-All three tribunals score at or near ceiling on every per-ruling primitive. ADGM's overall mean (1.91) is highest in the sample. SICC averages 1.85 at n=80; this is the headline number, and it is reported with a documented heuristic limitation. `scripts/triage_sicc.py` scores PR4 by checking for four markers in each judgment (hearing date parsed, decision date parsed, named panel/coram parsed, and a "GROUNDS OF DECISION / judgment / reasons" header) and assigning PR4=2 when ≥3 of the four are present. SICC's narrative-style grounds-of-decision documents frequently defeat the regex-based extraction of one or more of these markers, so the heuristic produces PR4=1 or PR4=0 for many cases that are in fact procedurally regular. The regex result is **PR4 = 1.55** and is what enters the headline SICC mean of 1.85 reported above. A Claude recode procedure is staged at `scripts/recode_sicc_pr4_claude.py` (§4.9, Claude Sonnet 4.5 reading the full grounds-of-decision document with a prompt explicitly instructed to recognise narrative procedural form); when run, the corrected PR4 will replace the regex value, and the regex result will be retained at `data/robustness/sicc_pr4_regex.json` as the known-flawed measurement.
+| Length of text (characters) | DIFC | ADGM | SICC |
+|---|---:|---:|---:|
+| under 9,000 | 1.29 (n=26) | 1.38 (n=7) | |
+| 9,000 to 25,000 | 1.47 (n=5) | 1.45 (n=25) | 1.46 (n=15) |
+| 25,000 to 60,000 | 1.50 (n=1) | 1.54 (n=27) | 1.55 (n=25) |
+| 60,000 and over | | 1.59 (n=15) | 1.64 (n=40) |
 
-DIFC averages 1.72; its weakest primitive is PR6, where many DIFC orders address purely intra-jurisdictional matters and do not name an external bridge.
+The median text is about 4,100 characters at DIFC, 27,200 at ADGM and 59,300 at SICC, and longer texts score higher (Spearman ρ = 0.60 across the corpus, 0.44 to 0.59 within each court). With log length held fixed, the gaps shrink to ADGM − DIFC +0.02 [−0.05, +0.09], SICC − ADGM +0.01 [−0.04, +0.06] and SICC − DIFC +0.03 [−0.05, +0.10]. Using the rank of the length instead leaves ADGM and SICC 0.06 above DIFC, and those intervals also include zero. The overlap is thin: 26 of the 32 DIFC texts are under 9,000 characters and no SICC text is, so the DIFC comparisons rest on few judgments and on the fitted slope. The result is a failure to find a gap and does not show that the courts are equal. A short order that is complete for its purpose has fewer places to state a party's capacity or a rule's version, so the rubric partly measures how much a court writes. This check was chosen after the scores were known (`scripts/analyse_length.py`, `data/robustness/length.json`).
 
-The DIFC PR6 floor is methodologically informative rather than damning. The DIFC sample is balanced toward costs and case-management orders (which dominate DIFC published output), where the rubric scores PR6=1 ("implicit enforceability via standard procedure") rather than PR6=2 (explicit bridge). On the substantive matters within the DIFC sample — arbitration recognition and enforcement orders, real-property orders binding to UAE federal land registries — PR6=2. SICC, by contrast, scores PR6=1.81 on the larger sample because most SICC matters carry an explicit external enforcement reference (NY Convention for arbitration, Reciprocal Enforcement of Commonwealth Judgments Act for civil judgments).
+Two other things limit any comparison.
 
-**Procedure-tier stability.** The headline claim is that the per-primitive saturation pattern is a property of the tribunals, not of one coding procedure. ADGM is the test case where the same rubric was applied via three procedures (first-pass on n=7, heuristic-triage on n=16, heuristic-graded on n=53); the means are 1.93, 1.93, and 1.91 respectively, with the differences within the per-primitive standard deviation. For SICC the only procedure currently applied is heuristic-graded (n=80); the per-primitive Claude perturbation suite specified in §4.10 (not yet run) is the within-Claude robustness check intended to stand in for a procedure-tier comparison until human-coded data exists.
+- *Case mix.* Nineteen of the 32 DIFC entries are costs or case-management orders, against 29 of 80 at SICC. Comparing costs rulings alone, DIFC averages 1.32 (n=11) and SICC 1.51 (n=17), a difference of 0.19 [0.06, 0.32]. ADGM has two costs rulings, too few to compare. The costs rulings also differ in length, with a median of 3,900 characters at DIFC and 30,500 at SICC.
+- *The grader.* The model saw each court's name. Whether that moves its scores is untested (§4.10, axis 2). The gaps are smaller than the shift produced by changing the grader (§4.6).
+
+**What the model marks down.** PR6 is close to 1 everywhere: only 11 of the 186 judgments get full marks for naming a route to enforcement, and 8 of those recognise or enforce an arbitral award. The rubric gives costs and case-management orders a 1 by design. PR1 is 1 where the text names the parties but not their residence, place of incorporation or capacity, which is so for every DIFC entry. PR2 is 1 where some of the submissions or evidence are undated or unattributed. Eleven of the twelve zeros are at DIFC, six on PR3 (orders that cite no rule) and five on PR4; the other is an ADGM order on PR3.
 
 ### 4.2 System properties
 
@@ -132,7 +154,7 @@ publication-grade citations. The five classes:
   High on per-ruling primitives by construction (regulators publish
   reasoned, rule-bound notices); SP1 marks the rulemaker/applier merger.
 - **D. Platform adjudicators** (Meta Oversight Board, Apple, eBay,
-  Amazon, PayPal, GitHub DMCA). Mixed — Meta OB scores high; consumer-
+  Amazon, PayPal, GitHub DMCA). Mixed: Meta OB scores high; consumer-
   protection programmes score very low.
 - **E. UDRP and adjacent specialised panels** — POSITIVE CONTROL. UDRP
   decisions are reasoned, published, rule-bound. The rubric SHOULD score
@@ -141,29 +163,32 @@ publication-grade citations. The five classes:
 
 | Class                                | n  | Per-ruling mean | gap vs courts | SP1  | SP2  |
 |--------------------------------------|----|-----------------|---------------|------|------|
-| A. Sealed arbitral awards            | 6  | 0.67            | +1.16         | 2.00 | 1.00 |
-| B. On-chain / DAO tribunals          | 6  | 0.56            | +1.27         | 0.33 | 0.00 |
-| C. Regulator enforcement             | 6  | 1.92            | −0.09         | 1.00 | 1.17 |
-| D. Platform adjudicators             | 6  | 0.81            | +1.02         | 0.33 | 0.17 |
-| E. Specialised panels (positive ctl) | 6  | 1.78            | +0.05         | 2.00 | 1.17 |
+| A. Sealed arbitral awards            | 6  | 0.67            | +0.80         | 2.00 | 1.00 |
+| B. On-chain / DAO tribunals          | 6  | 0.56            | +0.92         | 0.33 | 0.00 |
+| C. Regulator enforcement             | 6  | 1.92            | −0.45         | 1.00 | 1.17 |
+| D. Platform adjudicators             | 6  | 0.81            | +0.67         | 0.33 | 0.17 |
+| E. Specialised panels (positive ctl) | 6  | 1.78            | −0.31         | 2.00 | 1.17 |
 
-(Gaps are computed against the per-tribunal-mean average of DIFC+ADGM+SICC = 1.83 with SICC at n=80. The directionality of every cell is unchanged from the n=13 SICC version of this table; the magnitudes shift by ≤0.05 because the courts row dropped slightly with the SICC expansion.)
+(Gaps are computed against the unweighted average of the three court means, 1.47.)
 
-The rubric behaves as designed:
+- Sealed awards (gap 0.80), on-chain tribunals (0.92) and platform
+  adjudicators (0.67) score clearly below the courts. The script lists a
+  gap of at least 1.0 as expected for on-chain tribunals; that is not met.
+- Regulator notices score 0.45 *above* the court average on per-ruling
+  primitives. SP1 = 1.00 marks the merger of rule-maker and rule-applier
+  that distinguishes a regulator from a court.
+- UDRP and similar panels score 0.31 above it. A measure of procedural
+  form should score reasoned, published, rule-bound decisions highly.
 
-- It separates courts from sealed (gap 1.16), on-chain (1.27), and
-  platform (1.02) instruments cleanly.
-- It does **not** mark down well-formed regulator notices on per-ruling
-  primitives (gap −0.09 — Class C scores slightly *higher* than the
-  courts mean now that SICC has dropped to 1.85); SP1 = 1.00 cleanly
-  identifies the rule-maker / rule-applier merger that distinguishes a
-  regulator from a court.
-- It does **not** mark down UDRP panels (gap +0.05), confirming that
-  the rubric is measuring procedural form, not pedigree.
+**These gaps mix two scoring methods.** The author set the class defaults
+when the regex scores put the courts near 1.9, and the model has since
+scored the courts lower. It might mark named instruments down in the same
+way. The direction of the A, B and D gaps is more dependable than their
+size, and the C and E gaps may come from the change of method alone.
 
-This is, to our knowledge, the first published falsification check on
-a procedural-form rubric for digital tribunals, and it is the most
-load-bearing methodological addition since v0.2 was drafted.
+The set shows that the rubric can return low scores for instruments that
+lack procedural form. It does not validate the scores themselves, since
+both the classes and their defaults were chosen by the author.
 
 ### 4.4 Peer-court comparison (n=90, 3 courts × 30 case-type slots)
 
@@ -179,12 +204,14 @@ Each court is scored over 30 stratified case-type slots. **The peer-court rows a
 
 | Court                                       | n  | Per-ruling mean | PR3  | SP1 | SP2 | Grader |
 |---------------------------------------------|----|-----------------|------|-----|-----|--------|
-| DIFC Courts (primary, n=32 corpus)           | 32 | 1.72            | 1.69 | 2   | 2   | llm    |
-| ADGM Courts (primary, n=76 corpus)           | 76 | 1.91            | 1.93 | 2   | 2   | mixed  |
-| SICC (primary, n=80 corpus)                  | 80 | 1.85            | 1.96 | 2   | 2   | regex  |
+| DIFC Courts (primary, n=32 corpus)           | 32 | 1.33            | 1.41 | 2   | 2   | model  |
+| ADGM Courts (primary, n=74 corpus)           | 74 | 1.50            | 1.88 | 2   | 2   | model  |
+| SICC (primary, n=80 corpus)                  | 80 | 1.58            | 1.93 | 2   | 2   | model  |
 | English Commercial Court (peer, predicted)   | 30 | 1.97            | 2.00 | 2   | 2   | class default |
 | Delaware Court of Chancery (peer, predicted) | 30 | 1.97            | 2.00 | 2   | 2   | class default |
 | ICCP-CA Paris [civil-law foil] (predicted)   | 30 | 2.00            | 2.00 | 2   | 2   | class default |
+
+The peer rows are predictions of a near-perfect score. The three courts were predicted to score near-perfectly too, and the model put them at 1.33 to 1.58, so the peer predictions are probably too high. The table is not evidence that the peer courts do better.
 
 The civil-law foil is the salient diagnostic. v0.2's PR3 ("specific
 clause + version cited") is implicitly common-law-shaped; we predicted
@@ -196,84 +223,105 @@ rubric requires explicit civil-law adaptation in a future revision.
 
 ### 4.5 The headline claim
 
-Three operating tribunals, all implementing the full protocol at near-ceiling, available to plug in today. The claim is not that DIFC, ADGM, and SICC are the only candidates, or that they are optimal. The claim is that any computational-layer proposal that ignores them and proposes to build a tribunal from scratch is starting from a measurable disadvantage: the three tribunals together pack 60+ years of common-law operating history into the period since each began publishing reasoned judgments. The falsification cross-check (§4.3) and the peer-court comparison (§4.4) jointly establish that this claim does not collapse into "any common-law court would saturate the rubric": the rubric discriminates real instruments along procedurally meaningful axes, and DIFC/ADGM/SICC sit cleanly inside the cluster of working commercial courts rather than below it.
+Three operating courts already publish reasoned, dated, rule-citing decisions, which is the material software needs. Most of these decisions meet the rubric in part: they are strongest on the rule applied and the procedure followed, and weakest on naming a route to enforcement (§4.1). The claim is not that DIFC, ADGM, and SICC are the only candidates, or that they are optimal. The claim is that any computational-layer proposal that ignores them and proposes to build a tribunal from scratch starts without the institutions that these three have already built. The falsification cross-check (§4.3) places the three courts apart from sealed awards, on-chain tribunals and platform adjudicators. It rests on class defaults set by the author, as does the peer-court comparison (§4.4).
 
-### 4.6 Grader-type stability
+### 4.6 Grader-type stability: the test fails
 
-ADGM is the only tribunal where both grader types are represented (LLM on n=7; regex on n=69). The per-tribunal mean is stable across grader types: LLM n=7 mean **1.93**, regex heuristic-triage n=16 mean **1.93**, regex heuristic-graded n=53 mean **1.91**. The largest grader-type disagreement is on PR6 (enforcement bridge): the LLM grader scores PR6 = 1.86 on n=7; the regex heuristic-triage scores PR6 = 1.56 on n=16 (case-management orders score PR6=1 by document-type default in `triage_adgm.py`); the regex heuristic-graded scores PR6 = 1.60 on n=53. The two graders agree to within 0.02 on the overall mean despite this PR6 disagreement, because PR1–PR5 saturate at or near 2.00 under both grader types. This is the strongest within-corpus evidence that the saturation finding is a property of the tribunal rather than of the grading instrument.
+**Model against regex.** The logged run re-scored 147 judgments that regex scripts had scored, so the two graders can be compared on the same judgments.
 
-For DIFC the only grader type is LLM (the entire DIFC subset is the first-pass-claude set). For SICC the only grader type is regex (n=80 heuristic-graded; the LLM recode of PR4 described in §4.9 is staged and has not been run). Where one tribunal is graded by only one instrument, the within-Claude robustness checks in §4.10 (test-retest, tribunal-blind, model-size, prompt rephrase) are designed to bound, once run, how much of the LLM-graded subset depends on grading-procedure choices, and the adversarial self-sample in §4.8 bounds where the regex graders miss. Numbers and per-primitive breakdowns are at `data/robustness/procedure_split.json` and `data/robustness/adgm_procedure_comparison.json`.
+| Judgments scored both ways | n | Regex | Model | Shift | Exact match | Weighted κ |
+|---|---:|---:|---:|---:|---:|---:|
+| ADGM, heuristic-graded | 53 | 1.91 | 1.50 | −0.41 | 57% | 0.15 |
+| ADGM, heuristic-triage | 14 | 1.92 | 1.48 | −0.44 | 56% | 0.15 |
+| SICC, heuristic-graded | 80 | 1.85 | 1.58 | −0.27 | 56% | −0.06 |
+| **All** | **147** | **1.88** | **1.54** | **−0.34** | **56%** | **0.03** |
+
+Stop rule S1 allows a difference of 0.20 overall and 0.30 on any primitive between the model and the heuristic-graded ADGM group. The observed shift is 0.41 overall, and 0.60 on PR1, 0.70 on PR2, 0.34 on PR5 and 0.58 on PR6. **H1 fails.** S1 asks for the ADGM mean to be reported per grader: 1.91 by regex and 1.50 by the model on those 53 judgments. The headline uses the model for every court, as recorded in `PREREGISTRATION.md` §6 before the 147 were run.
+
+A κ near zero means the two graders agree no more often than chance would give, allowing for how each spreads its scores. The model scored 130 of the 147 judgments lower, 7 the same and 10 higher, and 98.4% of cells are within one point. The regex gave full marks when a pattern appeared anywhere in the text, and the model asked whether the element was complete. The one primitive that rose is SICC's PR4, from 1.55 to 1.96: the regex looked for fixed headers that SICC's narrative grounds of decision do not use, which earlier versions of this paper had flagged as a flaw.
+
+**Between two model passes.** The first 39 entries also have the unlogged scores of 27 April 2026. Their mean fell from 1.76 to 1.38, 52% of 234 cells match exactly, 98.7% are within one point, and weighted κ is 0.25. This is not the test-retest study of §4.10: the model differs, the settings of the first pass are unknown, and the seven ADGM entries were first scored from the court's short summary and then from the full judgment.
+
+**What follows.** Two changes of grader each moved the average by more than any gap between the courts. The run gives every judgment the same instrument, so the comparison between courts is no longer a comparison between graders. It does not show that the instrument is right. An earlier version of this section called the measure stable across graders; that is withdrawn. A human coder is needed to say which grader is closer to right.
 
 ### 4.7 Internal robustness — leave-one-primitive-out, threshold sensitivity, leave-one-tribunal-out
 
-Three within-design checks confirm that the headline saturation finding is not an artifact of one primitive, of the 0/1/2 ordinal scale, or of the three-tribunal pooling.
+Three within-design checks test how far the means depend on one primitive, on the 0/1/2 ordinal scale, or on pooling the three tribunals. The analysis plan expected the order DIFC < SICC < ADGM, which the regex scores had suggested. **That order does not hold in the headline or in any variant, so H6 fails and stop rule S6 applies.** The order found is DIFC < ADGM < SICC.
 
-**Leave-one-primitive-out.** Per-tribunal mean recomputed with each PR1–PR6 dropped in turn (`data/robustness/lopo.json`). Three deviations from the all-six mean reach +0.06 (SICC dropping PR4, ADGM dropping PR6, DIFC dropping PR6); every other deviation is within ±0.03. The DIFC < SICC < ADGM ordering holds under five of the six drops. Dropping PR4 puts SICC (1.91) above ADGM (1.90), which under stop rule S6 is reported here as an ordering reversal: the SICC/ADGM ranking depends on the PR4 regex measurement that §4.1 identifies as flawed. DIFC stays lowest under every drop, and all three tribunals stay above 1.69, so the saturation finding does not depend on any single primitive.
+**Leave-one-primitive-out.** Per-tribunal mean recomputed with each PR1–PR6 dropped in turn (`data/robustness/lopo.json`). DIFC ranges from 1.25 (dropping PR5) to 1.39 (dropping PR1), ADGM from 1.43 (dropping PR3) to 1.60 (dropping PR6) and SICC from 1.50 (dropping PR4) to 1.68 (dropping PR6). The order found holds under every drop.
 
-**Threshold sensitivity.** Per-tribunal mean recomputed under three score-collapse rules: identity (0/1/2), `1→0` (collapse partial to absent), `1→2` (collapse partial to full) (`data/robustness/threshold.json`). Means under `1→0`: DIFC 1.49, ADGM 1.83, SICC 1.76. Means under `1→2`: DIFC 1.96, ADGM 2.00, SICC 1.94. The DIFC < SICC < ADGM ordering is preserved under all three rules, as is the relative magnitude of inter-tribunal differences. The 0/1/2 calibration is not doing more work than the data.
+**Threshold sensitivity.** Per-tribunal mean recomputed under three score-collapse rules: identity (0/1/2), `1→0` (collapse partial to absent), `1→2` (collapse partial to full) (`data/robustness/threshold.json`). Means under `1→0`: DIFC 0.77, ADGM 1.01, SICC 1.16. Means under `1→2`: DIFC 1.89, ADGM 2.00, SICC 2.00, a tie between the last two at two decimals. Every mean moves by more than 0.8 between the two rules. The scores are mostly a count of how many elements the model called partial, so they depend on where the line between 1 and 2 is drawn.
 
-**Leave-one-tribunal-out (LOTO) on falsification discrimination.** The discrimination between courts and the falsification classes is recomputed using each single tribunal as the sole "court baseline" (`data/robustness/loto.json`). Class-mean gaps survive within every single-tribunal baseline: A (sealed awards) gap +1.06 (DIFC) / +1.25 (ADGM) / +1.19 (SICC); B (on-chain) gap +1.17 / +1.36 / +1.30; D (platform) gap +0.92 / +1.11 / +1.05. Class C (regulators) and class E (UDRP positive control) sit within ±0.20 of every single-tribunal baseline, as predicted by the rubric design. The discrimination is a within-tribunal property of the rubric, not an artifact of pooling DIFC + ADGM + SICC.
+**Leave-one-tribunal-out (LOTO) on falsification discrimination.** The gap between courts and each falsification class is recomputed using a single tribunal as the court baseline (`data/robustness/loto.json`). Classes A, B and D stay below every court: A (sealed awards) by 0.66 (DIFC) / 0.84 (ADGM) / 0.91 (SICC); B (on-chain) by 0.77 / 0.95 / 1.02; D (platform) by 0.52 / 0.70 / 0.77. Classes C (regulators) and E (specialised panels) sit above every court, C by 0.59 / 0.41 / 0.34 and E by 0.45 / 0.27 / 0.20. An earlier version predicted they would stay within 0.20 of every court; they do not. The caveat in §4.3 about two scoring methods applies to all of these.
 
 ### 4.8 Adversarial self-sample — lowest-scoring real rulings
 
 The lowest-scoring rulings under v0.2 in each tribunal (`data/robustness/adversarial_sample.json`) test whether the rubric has within-tribunal resolution rather than only cross-tribunal resolution.
 
-**DIFC.** Lowest is *DIFC Courts Order No. 3 of 2025* (mean 0.67), a court administrative order rather than a ruling-on-the-merits — scores 0 on PR1, PR2, PR4, PR6 by virtue of being a procedural-administrative instrument rather than a tribunal disposition. The next two are costs-assessment orders (CFI 076/2024 mean 1.33, ARB 032/2025 mean 1.33), where PR2/PR3/PR4 score 1 because the orders rely on a single hearing record without the full evidence-log triplet. The rubric correctly identifies these as procedurally lighter than substantive judgments, while still rating them above the falsification classes (mean 1.33 sits +0.66 above class B on-chain at 0.56).
+**DIFC.** Lowest is *CFI 076/2024*, a costs-assessment order, at 1.00: it cites no rule for the assessment (PR3 = 0) and scores 1 on every other primitive except the ruling itself. Ten entries follow at 1.17, most of them costs or case-management orders.
 
-**ADGM.** Lowest is *ADGMCFI-2023-028* (insolvency, mean 1.50) where PR3 = 1 because the order relies on general insolvency-statute references rather than specific clause citations; PR5 = 1 because the operative outcome is a directional ruling rather than a fully-itemised disposition. The next two (ADGMCFI-2025-198, ADGMCFI-2018-011) sit at 1.67 with PR3 = 1 and PR6 = 1.
+**ADGM.** Four entries score 1.17: two Court of Appeal rulings (*ADGMCA-2019-001*, *ADGMCA-2025-002*), *APP-2025-005* and *ADGMCFI-2017-004*, a short order that cites no rule.
 
-**SICC.** Lowest are costs-assessment orders (mean 1.17–1.33) where PR4 = 0 under the regex heuristic. **The lowest SICC scores are an artifact of the PR4 regex limitation documented in §4.1**, not a measurement of the underlying rulings; the Claude recode of PR4 specified in §4.9 is meant to correct this and has not yet been run. The adversarial-sample finding for SICC is therefore primarily diagnostic of the heuristic, which is what one would expect.
+**SICC.** Lowest is *OA 3/2025* at 1.17. Eight entries follow at 1.33, mostly costs, case-management and permission rulings. Under the regex the lowest SICC scores came from PR4 patterns that missed narrative reasons. The model scores PR4 at 1.96, so that artifact is gone.
 
-The rubric has within-tribunal resolution (DIFC's worst sits at 0.67 vs. mean 1.72; ADGM's worst at 1.50 vs. 1.91; SICC's worst at 1.17 vs. 1.85). The within-tribunal lowest scores correspond to identifiable procedural lightness (administrative orders, costs assessments, narrow rulings) rather than rubric mis-scoring — except for SICC PR4, where the lowest scores expose the regex limitation specifically.
+At DIFC and ADGM the low scores fall on short procedural rulings that cite little. At SICC they include long rulings as well. The range is 1.00 to 1.67 at DIFC, 1.17 to 1.83 at ADGM and 1.17 to 2.00 at SICC. Which rulings come out weakest changed with every change of grader.
 
-### 4.9 SICC PR4 recoded with Claude
+### 4.9 Superseded: the planned SICC PR4 recode
 
-`scripts/recode_sicc_pr4_claude.py` re-grades PR4 for the 80 SICC entries currently scored by the regex heuristic in `triage_sicc.py`. The Claude prompt is explicitly instructed to recognise narrative procedural form: it asks whether the document evidences (i) a hearing event or hearing date, (ii) a decision date, (iii) a named coram or panel, (iv) a reasons / grounds-of-decision section — *including in narrative form*, not only via structural markers. **Status: not yet run.** The script needs API access, and `data/sicc_pr4_recoded.json` currently holds dry-run placeholders only (`status: would_grade`). The SICC PR4 reported in §4.1, and the headline SICC mean of 1.85 that it feeds, use the regex result (1.55, also at `data/robustness/sicc_pr4_regex.json`), which is a known-flawed measurement.
+Earlier versions planned to re-grade PR4 for the 80 SICC entries with a prompt that accepts narrative procedural form, because the regex result of 1.55 was a known-flawed measurement. That recode was never run. The logged run scored all six primitives for all 80 entries from the text of each judgment and gives PR4 = 1.96, so the recode is no longer needed and its script has been removed.
 
-### 4.10 Claude perturbation suite (LLM-graded subset only)
+### 4.10 Planned: Claude perturbation suite
 
-A four-axis brittleness probe of the LLM grader, applied to a 30-judgment stratified sample drawn from the 39-entry first-pass set plus 21 additional judgments re-graded under the LLM procedure for this purpose. The 149 regex-graded entries are *not* included — regex graders do not have the failure modes this suite probes. The intent is *not* to substitute for human inter-rater reliability (same model family, likely same training corpus) but to bound how much of the LLM-graded scores depends on grading-procedure choices that could plausibly have gone differently.
+A four-axis brittleness probe of the model as grader, on a 30-judgment stratified sample drawn from the corpus. The intent is *not* to substitute for human inter-rater reliability (same model family, likely same training corpus) but to bound how much of the scores depends on grading-procedure choices that could plausibly have gone differently.
 
-- **Axis 1 — Test-retest** (`scripts/perturbation_test_retest.py`). Identical prompt, fresh API session, today's date. Per-primitive exact-match rate, weighted κ between original and re-run scores, mean absolute difference per primitive.
-- **Axis 2 — Tribunal-blind** (`scripts/perturbation_tribunal_blind.py`). Tribunal name, neutral citation, judge name, and case caption stripped from input. Per-primitive score change. **The single highest-stakes probe in this suite.** If scores change materially when the tribunal is hidden, the LLM grader is using tribunal identity as a feature, and the LLM-subset's contribution to the headline tribunal-mean ordering is partially a model prior on tribunal name rather than a measurement of the rulings.
+- **Axis 1 — Test-retest** (`scripts/perturbation_test_retest.py`). Identical prompt, one fresh pass compared with the stored scores. Per-primitive exact-match rate, weighted κ, mean absolute difference per primitive.
+- **Axis 2 — Tribunal-blind** (`scripts/perturbation_tribunal_blind.py`). Tribunal name, neutral citation, judge name, and case caption stripped from input; both the original and the blinded text are graded in the same run. Per-primitive score change. **The single highest-stakes probe in this suite.** If scores change materially when the tribunal is hidden, the LLM grader is using tribunal identity as a feature, and the headline tribunal-mean ordering is partially a model prior on tribunal name rather than a measurement of the rulings.
 - **Axis 3 — Model size** (`scripts/perturbation_model_size.py`). Claude Opus, Sonnet, Haiku on identical prompt. If model size moves the score by more than the threshold, the primitive is reported as model-dependent.
 - **Axis 4 — Prompt rephrase** (`scripts/perturbation_prompt_rephrase.py`). Rubric prompt rewritten with different ordering and examples; same criteria. Tests whether the grader is following the prompt or following memorised priors.
 
-**Status: not yet run.** Each script writes `data/robustness/<axis>.json` and `<axis>_summary.json`; the files present today are dry-run placeholders (`status: would_grade`) and carry no results. Stop rules (in `PREREGISTRATION.md`, committed before any of these runs): exact-match agreement < 80% on any primitive → primitive reported as unstable; tribunal-blind shift > 0.20 on any tribunal mean → headline re-reported as identity-sensitive; model-size shift > 0.30 on any primitive → primitive flagged model-dependent.
+**Status: not yet run.** Each script writes `data/robustness/<axis>.json` and `<axis>_summary.json`; no such file exists yet. Stop rules (in `PREREGISTRATION.md`, committed before any of these runs): exact-match agreement < 80% on any primitive → primitive reported as unstable; tribunal-blind shift > 0.20 on any tribunal mean → headline re-reported as identity-sensitive; model-size shift > 0.30 on any primitive → primitive flagged model-dependent.
 
 ### 4.11 Sub-rubric coherence check
 
 A coherence (not validity) check: a fresh Claude session, with no exposure to the v0.2 rubric, is asked to propose six properties a digital-first commercial tribunal should satisfy for its rulings to be re-executable by software. The corpus is then scored under the alternative rubric (Claude as grader again). The headline tribunal-mean ordering under v0.2 and under the Claude-proposed rubric is compared (`scripts/sub_rubric_alternative.py`, output `data/robustness/sub_rubric_summary.json`). **Status: not yet run.**
 
-Same model proposing and scoring is *not* independent. This is a coherence check: if Claude's de novo rubric saturates the same three tribunals, the v0.2 rubric is at least not idiosyncratic to the human author; if the orderings diverge, that is an honest finding about rubric stability under model authorship.
+Same model proposing and scoring is *not* independent. This is a coherence check: if Claude's de novo rubric saturates the same three tribunals, the v0.2 rubric is at least not idiosyncratic to the human author; if the orderings diverge, that is a finding about rubric stability under model authorship.
 
 ### 4.12 External correlate
 
-The within-rubric and within-Claude checks above (§4.6–§4.11) test internal consistency and grader stability. They do not test whether the rubric's scores correspond to anything outside the rubric. To check this, `scripts/external_correlate.py` extracts one external metric per judgment from the same court sites — **subsequent-citation count** (how many later rulings of the same court cite the case in their text), **appeal status** (whether any appellate-court text — DIFC CA, ADGM CA, Singapore SGCA(I) — references the case number), and **time-from-filing-to-judgment** — and computes Spearman rank correlations between the rubric scores and each metric.
+The within-rubric and within-Claude checks above (§4.6–§4.11) test internal consistency and grader stability. They do not test whether the rubric's scores correspond to anything outside the rubric. To check this, `scripts/external_correlate.py` takes two metrics per judgment from the text of the same courts' output: **subsequent citations** (how many distinct other matters mention the judgment by neutral citation or case number) and **appeal status** (whether any appellate text, DIFC CA, ADGM CA or Singapore SGCA(I), mentions it). It then computes Spearman rank correlations against the rubric score. The analysis plan named a third metric, days from filing to judgment; it was never implemented.
 
-Results (`data/robustness/external_correlate.json`, recomputed 2026-10-05):
+Results (`data/robustness/external_correlate.json`, recomputed 2026-12-23):
 
-| External metric | n pairs | Spearman ρ | Interpretation |
-|-----------------|--------:|-----------:|---|
-| Subsequent-citation count | 186 | **−0.04** | null: rubric score and within-corpus citation count are unrelated |
-| Was appealed (boolean) | 163 | **−0.26** | negative: first-instance judgments later referenced by appellate output score lower (mean 1.70, n=10) than those that are not (mean 1.90, n=153) |
-| Days from filing to judgment | 0 | n/a | not implemented; the heuristic to extract a filing date from raw text is open work |
+| External metric | n pairs | Spearman ρ | p, shuffling within each court | Reading |
+|-----------------|--------:|-----------:|---:|---|
+| Subsequent citations | 185 | **+0.04** | 0.73 | no relationship |
+| Was appealed (boolean) | 160 | **+0.10** | 0.44 | not distinguishable from zero: first-instance judgments mentioned in appellate output average 1.56 (n=13) and the rest 1.51 (n=147) |
 
-**H8 is not satisfied.** The hypothesis predicted a positive correlate of at least 0.10 on one of the three metrics. None is positive. Citation count is null and appeal status is negative at |ρ| above 0.20, so under stop rule S8 the result is reported as it stands: the rubric has no established positive external correlate, and on appeal status it runs against the predicted direction.
+**H8 passes on the letter of its stop rule and we do not treat it as validation.** The rule asked for one positive ρ of at least 0.10. The appeal metric gives 0.1006, which clears the bar by 0.0006 on 13 appealed judgments. The bar was set low on purpose. Within courts the citation ρ is +0.31 for DIFC (n=31, of which only two judgments are cited at all), −0.12 for ADGM (n=74) and −0.02 for SICC (n=80), and the appeal ρ is +0.18 for ADGM and −0.12 for SICC. The rubric's external validity is not established.
 
-Three limits on reading the negative sign. Only 10 first-instance judgments are flagged as appealed, 7 SICC and 3 ADGM, and none from DIFC, because the scraped corpus holds no DIFC Court of Appeal text; tribunal is therefore confounded with the metric. The 25 entries that are themselves appellate judgments (or lack a case number) are excluded, since their own text carries the case number. The match is a case-number string search over appellate filenames, which misses appeals reported under a different number.
+Limits. Of the 13 first-instance judgments flagged as appealed, nine are SICC, four are ADGM and none is DIFC, because the scraped corpus holds no DIFC Court of Appeal text. Entries that are themselves appellate judgments are excluded. A case number shared by several judgments in one matter credits a citation to each of them.
 
-**Correction to v0.2 as first released (2026-05-07).** That version reported ρ = +0.123 and ρ = +0.322 and stated that H8 passed. Both figures were computed with the shortcut 1 − 6Σd²/(n(n²−1)), which is valid only for untied ranks. Appeal status is a boolean and the score takes 13 values, so nearly every rank is tied and the shortcut returned the wrong sign. The appeal flag also matched any filename containing `_ca`, which includes `_Capital` and `_case`, and counted appellate entries as appealed on the strength of their own text. `scripts/external_correlate.py` now computes Pearson's r on average ranks, anchors the filename match, and excludes appellate entries. The claim that the rubric "correlates positively with an independent external property" is withdrawn.
+**This is the fourth set of values published for this test.** Which metric looks promising has changed each time, which is a reason to give any one of them little weight.
+
+| Version | Citations ρ | Appeal ρ | What changed |
+|---|---:|---:|---|
+| 7 May 2026 | +0.123 | +0.322 | first release |
+| 5 October 2026 | −0.04 | −0.26 | rank formula and appeal flag corrected |
+| 23 December 2026 | +0.19 | −0.08 | citation matching and case numbers corrected; first 39 re-scored |
+| 24 December 2026 | +0.04 | +0.10 | all 186 scored by the model |
+
+The May values used the shortcut 1 − 6Σd²/(n(n²−1)), which is valid only for untied ranks. Nearly every rank here is tied, and the shortcut returned the wrong sign. The appeal flag also matched any filename containing `_ca`, which includes `_Capital` and `_case`, and counted appellate entries as appealed on the strength of their own text. The October values counted citations by unbounded substring search, which counted a judgment's own second copy and its costs rulings, and 21 corpus entries carried wrong or malformed case numbers. `scripts/external_correlate.py` now computes Pearson's r on average ranks, compares parsed case numbers and neutral citations, and excludes documents from the same matter. The May claim that the rubric "correlates positively with an independent external property" is withdrawn.
 
 ## 5. Constructive results: seven traces
 
-The empirical layer measures whether the rules a tribunal applies have the right shape to be compiled. The constructive layer demonstrates the compilation. Each of the seven traces lifts a rule from the corpus into Catala source plus a Python predicate evaluator and runs it against an event log of the case facts. Traces #1–#4 span the original rule-shape spectrum (formula, deferred conditional, bounded discretion, arithmetic composition); traces #5–#7 extend the spectrum into Boolean composition over contractual interpretation, partial statutory refusal of NY Convention enforcement in a different legal family, and a third-party-jurisdiction disclosure gate over a digital-asset dispute. Three tribunals (DIFC + ADGM + SICC) and three legal families (DIFC own statutes, ADGM English-law-via-statute, Singapore IAA + NY Convention) all run through the same predicate engine.
+The empirical layer measures whether the rules a tribunal applies have the right shape to be compiled. The constructive layer demonstrates the compilation. Each of the seven traces lifts a rule from the corpus into Catala source plus a Python predicate evaluator and runs it against an event log of the case facts. Traces #1–#4 span the original rule-shape spectrum (formula, deferred conditional, bounded discretion, arithmetic composition); traces #5–#7 extend the spectrum into Boolean composition over contractual interpretation, partial statutory refusal of NY Convention enforcement, and a third-party-jurisdiction disclosure gate over a digital-asset dispute. All three courts are common-law courts. Each trace runs through the same predicate engine.
 
 ### 5.1 Trace #1 — Pure formula
 
 `spike/trace-01/`. *CFI 058/2024 — Atul Dhawan v Ramzi El Jaouhari* (Roger Stewart KC, 31 March 2026). Rules of the DIFC Courts (RDC) Part 38 standard-basis costs assessment: hours × hourly rate + court filing fee. Applied to the case facts (3 hours at AED 2,000/hr + AED 1,121.75 court fee), the predicate produces **AED 7,121.75**, matching the Schedule of Reasons exactly.
 
-The operative paragraph of the same order, however, states **AED 7,127.75** — a six-dirham gap. The protocol mechanically surfaces a clerical error a human reader would skim past.
+The operative paragraph of the same order, however, states **AED 7,127.75** — a six-dirham gap. Recomputing the schedule brings out the clerical error.
 
 ### 5.2 Trace #2 — Deferred conditional
 
@@ -281,13 +329,13 @@ The operative paragraph of the same order, however, states **AED 7,127.75** — 
 
 The predicate captures this asymmetry directly. We evaluate it against five scenarios — payment on time, at the deadline, one day late, sixty-one days unpaid, and ninety-two days late. At ninety-two days the protocol returns total owed = **AED 78,527.69** (principal AED 76,785.81 + interest AED 1,741.88 across 92 days). All five scenarios pass.
 
-The 80% discretion + 14-day deadline + 9% interest structure encoded here recurs *verbatim* across the adjacent DIFC arbitration costs orders we coded. The corpus has converged on a near-formula. The protocol codifies it once.
+The 80% discretion + 14-day deadline + 9% interest structure encoded here recurs *verbatim* across the adjacent DIFC arbitration costs orders in the corpus.
 
 ### 5.3 Trace #3 — Bounded discretion
 
 `spike/trace-03/`. *ENF 271/2025 — Taylor v Yao Affi* (Sir Jeremy Cooke, 1 April 2026). Indemnity-basis costs review. Cooke J. at §2 of the Schedule of Reasons: *"Where costs are ordered on the indemnity basis, there is no room for arguments of proportionality – only of reasonableness of the costs incurred."* In English costs law, the *standard basis* allows the court to disallow costs that are disproportionate even if reasonably incurred; the *indemnity basis* strips the proportionality filter and leaves only reasonableness, which is not formulaic.
 
-Trace #3 is the methodologically necessary case: the rule does not fully decide. The protocol's job is not to compute a single award figure, but to triage. The predicate sorts each defendant objection into one of four buckets:
+In Trace #3 the rule does not fully decide, so the predicate triages instead of computing one figure. It sorts each defendant objection into one of four buckets:
 
 1. **Mechanically disposed**: no specific element of the schedule is named (Cooke J. at §4: *"without any specific complaint about any element of them"*).
 2. **Held to zero on evidence**: a specific objection rejected on the facts.
@@ -307,7 +355,7 @@ The trace is methodologically distinct from the prior three. The rule is *doctri
 3. **Net principal** = withheld − counterclaim sum. **AED 766,287.15 − AED 755,786.19 = AED 10,500.96**.
 4. **Pre-judgment interest** = principal × 5% × days_to_judgment / 365.
 
-The predicate composes those steps and reproduces the court's principal of **AED 10,500.96 exactly**. On pre-judgment interest the predicate at calendar daycount (609 days from 29 February 2024 to 30 October 2025) is AED 876.04; the court's stated AED 877.48 corresponds to 610 days, indicating an inclusive-endpoint convention. The protocol surfaces the convention question for review — parallel to Trace #1's clerical-error finding, but for daycount methodology rather than arithmetic mistake.
+The predicate composes those steps and reproduces the court's principal of **AED 10,500.96 exactly**. On pre-judgment interest the predicate at calendar daycount (609 days from 29 February 2024 to 30 October 2025) is AED 876.04; the court's stated AED 877.48 corresponds to 610 days, indicating an inclusive-endpoint convention. This is a difference of convention and not an error by the court.
 
 The constructive claim of Trace #4 is that even on a fully substantive contract dispute — the kind of case the original Maxim brief proposed to handle by ad-hoc arbitration — the rule decomposes cleanly into (i) substantive determinations made by a judge and (ii) arithmetic composition the protocol can verify. The human-judgment region is bounded to the inputs; the composition is deterministic and auditable.
 
@@ -317,37 +365,37 @@ The constructive claim of Trace #4 is that even on a fully substantive contract 
 
 Trace #5 is the first whose rule is *structurally Boolean*. The predicate composes three conjunctive tests: (i) clause-alignment (3 of 3 clauses point to payment-before-IP-transfer), (ii) named-witness preponderance over the disputed factual question (6:2; both dissenters lacked relevant DevOps access), and (iii) the *Ladd v Marshall* three-prong test (fails on prong (a) — the fresh evidence could have been obtained with reasonable diligence — and short-circuits). The protocol reproduces the court's disposition exactly: **Judgment Sum GBP 409,870, costs USD 125,483.84, counterclaim dismissed**.
 
-The constructive claim is that the protocol does not replace contractual interpretation; it makes the *logical structure* of that interpretation auditable. Each conjunctive test is named, each test's input is named, and each test's outcome is recorded — so a disagreement between a human reader and the court can be located precisely at the test that turns over.
+The three clause readings are inputs taken from the judgment. The predicate checks how they combine. Each conjunctive test is named, each test's input is named, and each test's outcome is recorded — so a disagreement between a human reader and the court can be located precisely at the test that turns over.
 
-### 5.6 Trace #6 — Partial statutory refusal across legal families
+### 5.6 Trace #6 — Partial statutory refusal
 
 `spike/trace-06/`. *SIC/OA 9/2025 — GNC Holdings v ONI Global Pte Ltd* ([2025] SGHC(I) 25, Chua Lee Ming J, Simon Thorley IJ, James Allsop IJ). The first SICC trace and the first to express a *partial* refusal of New York Convention enforcement under Singapore International Arbitration Act s 31, read with the four-condition framework set out in *DKT v DKU*.[^dktdku]
 
 Of four pleaded grounds for refusal, three are dismissed in full and one is allowed in part — three named sub-paragraphs of the Tribunal's Order 3 are excised because the parties were not afforded an opportunity to be heard on their specific terms. The predicate composes the four-ground gate (s 31(2)(a)–(d) + s 31(4) public-policy backstop) with the four-condition partial-refusal framework and reproduces the court's disposition at para 185(a)–(c) exactly: application allowed in part; Order 3(d)(ii), (d)(iii), and (f) not enforced; the rest enforced.
 
-The constructive claim is that the protocol crosses legal-family boundaries. The same predicate engine that ran DIFC's RDC Part 38 and ADGM's CPR Rule 42 runs Singapore's IAA + NY Convention regime, with no engine-level changes — only new rule modules.
+Enforcement of an award was refused in part; the award itself was not set aside, which is a matter for the courts of the seat. The same predicate engine that ran DIFC's RDC Part 38 and ADGM's CPR Rule 42 runs Singapore's IAA and the Convention grounds with new rule modules and no change to the engine.
 
 ### 5.7 Trace #7 — Third-party-jurisdiction gate over a digital-asset dispute
 
-`spike/trace-07/`. *DEC 001/2025 — Techteryx Ltd v IG and others* (DIFC Digital Economy Court, Andrew Black KC, 3 April 2026). Norwich Pharmacal[^norwich] + Bankers Trust[^bankers] + DIFC RDC 28.52 third-party disclosure jurisdiction, applied to a USD 456 million stablecoin-reserves tracing dispute. The first trace in DIFC's purpose-built Digital Economy Court — the venue most directly aligned with the digital-commerce claim type the paper's framing has targeted from §1.
+`spike/trace-07/`. *DEC 001/2025 — Techteryx Ltd v IG and others* (DIFC Digital Economy Court, H.E. Justice Michael Black KC, 3 April 2026). Norwich Pharmacal[^norwich] + Bankers Trust[^bankers] + DIFC RDC 28.52 third-party disclosure jurisdiction, applied in a dispute alleging the diversion of USD 456 million of stablecoin reserves. It is the only trace from DIFC's Digital Economy Court.
 
-The rule has three independent routes, any one of which makes the order grantable: (i) does a wrong support a constructive-trust claim against the recipient of the misapplied funds (Bankers Trust threshold)? (ii) is the third party innocently mixed up in the transaction sufficient to trigger the Norwich Pharmacal duty? (iii) does RDC 28.52 supply the procedural route in DIFC? The court found all three made out. The predicate evaluates all three (nine substantive checks in total) and reproduces the court's reasoning at para 24 exactly. Disposition: orders granted under both heads against the named third parties; the disclosure injunction enforces.
+The rule has three independent routes, any one of which makes the order grantable: (i) does a wrong support a constructive-trust claim against the recipient of the misapplied funds (Bankers Trust threshold)? (ii) is the third party innocently mixed up in the transaction sufficient to trigger the Norwich Pharmacal duty? (iii) does RDC 28.52 supply the procedural route in DIFC? The court found all three made out. The predicate evaluates all three (nine substantive checks in total) and reproduces the operative order: disclosure granted against the named third parties. The order and the reasons do not match on the time allowed. The operative order allows 14 days for information and 21 for documents, and para 24 of the reasons gives them the other way round. The trace follows the operative order.
 
-The constructive claim is methodological coverage of the FinTech / digital-asset vertical the courts increasingly handle. Stablecoin-tracing, smart-contract custody disputes, and similar fact patterns route through exactly this combination of common-law equitable jurisdiction and the local procedural rule — and the protocol now demonstrates that route end-to-end.
+Stablecoin tracing often starts with this step, because the claimant needs information from an exchange or bank before it can plead against the recipient.
 
 ### 5.8 Across the seven traces
 
 | Trace | Tribunal | Shape | Tribunal action | Protocol output |
 |---|---|---|---|---|
-| #1 *Dhawan v El Jaouhari* | DIFC | Pure formula | AED 7,127.75 (operative); AED 7,121.75 (schedule) | AED 7,121.75 + flags 6 AED clerical error |
+| #1 *Dhawan v El Jaouhari* | DIFC | Pure formula | AED 7,127.75 (operative); AED 7,121.75 (schedule) | AED 7,121.75; 6 AED clerical gap |
 | #2 *Oberlin v Ovidiu* | DIFC | Deferred conditional | 14-day window, 9% p.a. retroactive if missed | "What is owed today?" deterministic across any as-of date |
 | #3 *Taylor v Yao Affi* | DIFC | Bounded discretion | AED 128,914.80 → AED 120,000 (–AED 8,914.80) | 1 disposed, 1 held to zero, 1 surfaced; AED 8,914.80 = structured residue |
 | #4 *Projeco v Ideacrate* | ADGM | Composition over findings | Net AED 10,500.96 + interest AED 877.48 | Net AED 10,500.96 exact; interest reveals +1-day daycount convention |
 | #5 *Xetech v Pulsar* | ADGM | Boolean composition | GBP 409,870 + USD 125,483.84 costs; counterclaim dismissed | Disposition reproduced; conjunctive structure auditable per test |
 | #6 *GNC Holdings v ONI Global* | SICC | Partial statutory refusal | Application allowed in part; Order 3(d)(ii),(d)(iii),(f) not enforced | Partial-refusal disposition reproduced exactly at para 185(a)–(c) |
-| #7 *Techteryx v IG* | DIFC (DEC) | Third-party-jurisdiction gate | Norwich Pharmacal + Bankers Trust orders granted (USD 456M tracing) | All 9 substantive checks reproduce para 24; disclosure injunction enforces |
+| #7 *Techteryx v IG* | DIFC (DEC) | Third-party-jurisdiction gate | Norwich Pharmacal + Bankers Trust orders granted (USD 456M alleged) | Operative order reproduced; all 9 checks pass |
 
-The seven traces cover the spectrum of rule shapes a digital tribunal must handle: static formulae, deferred conditionals, bounded discretion (the honest case for what rules cannot fully decide), arithmetic composition over substantive findings, Boolean composition over contractual-interpretation findings, partial statutory refusal of NY Convention enforcement, and third-party-jurisdiction disclosure gates. The protocol reproduces the court's central output exactly in six of seven; in the seventh (Trace #3) the protocol does not produce a single number by design but bounds the discretion residue to a computable percentage. Three of the seven traces (Trace #1, Trace #4, Trace #6) surface a clerical or methodological gap that the predicate makes mechanically visible. The discrepancy claim is now a structured, machine-verifiable record (`spike/trace-*/discrepancy.json`) checked in CI by `scripts/verify_trace_discrepancies.py`. All three tribunals and all three legal families run through one engine; only the rule modules are jurisdiction-specific.
+The seven traces cover the spectrum of rule shapes a digital tribunal must handle: static formulae, deferred conditionals, bounded discretion, arithmetic composition over substantive findings, Boolean composition over contractual-interpretation findings, partial statutory refusal of NY Convention enforcement, and third-party-jurisdiction disclosure gates. The protocol reproduces the court's central output exactly in six of seven; in the seventh (Trace #3) the protocol does not produce a single number by design but bounds the discretion residue to a computable percentage. Each trace's differences from the court are recorded in `spike/trace-*/discrepancy.json` and checked by `scripts/build_trace_discrepancies.py --verify`. Three traces carry a flag: Trace #1 a clerical gap in the order, Trace #4 a daycount convention, and Trace #6 a note that the refusal was partial, which is not a divergence. The rule modules are specific to each court; the engine is shared.
 
 ### 5.9 Boundary — what does not compile
 
@@ -392,24 +440,22 @@ The protocol is a calculator for the parts of the law that are
 arithmetic or Boolean composition over named findings, plus an auditor
 for the structure of the parts that are not. It is not a substitute for
 substantive judicial reasoning, and it is not pitched as one. The
-constructive contribution is the boundary itself: this is the cleanest
-articulation we have of where executable rule cores end and where the
-human-judgment region begins. Future rule modules will push the
+boundary is part of the contribution. Future rule modules will push the
 boundary outward where they can; the modules that fail the boundary
 will themselves be informative (they identify which doctrines lack
 structural decomposability under the present formulation of the rubric).
 
 ## 6. The Roblox-MDL counterfactual
 
-The companion empirical project at `roblox-forensics/` codes 46 publicly-identified legal proceedings against Roblox Corporation. The headline finding of that paper is that the litigation pressure concentrates almost entirely on prevention failures — age verification, real-time moderation, cross-platform predator signals — and not on dispute-resolution failures. Roblox's preventability matrix scores Layer 2 (human-in-loop arbitration review) at mean 0.23 and Layer 3 (Kleros arbitration) at mean 0.00 across the 44 child-harm proceedings.
+A separate companion study by the author, not distributed with this repository, codes 46 publicly-identified legal proceedings against Roblox Corporation as of 27 April 2026. The complaints concentrate on prevention failures (age verification, real-time moderation, cross-platform predator signals). In the author's preventability matrix, which scores whether a given safeguard could have prevented the alleged harm, human-in-loop review scores a mean of 0.23 and after-the-fact arbitration 0.00 across the 44 child-harm proceedings.
 
-The Roblox dataset is therefore the negative-space evidence for the Habeas Protocol claim. Where the constitutional primitives — versioned rules with specific binds, named identity for litigants, documented procedure with notice and opportunity to be heard — are absent, as in essentially every Roblox child-harm proceeding's allegations against the platform's internal moderation, the litigation pressure is intense and the dispute-resolution layer is irrelevant. Where the primitives are present at near-ceiling — as at DIFC, ADGM, and SICC — the litigation that does arrive is procedurally clean, the rules that apply are compilable, and the rulings that issue are machine-readable in principle.
+The dataset marks a limit of the Habeas Protocol. These are allegations in pleadings, coded by one author, and they were not selected to test a causal claim about tribunals and litigation. What they show is narrower: for this class of harm, better dispute resolution after the event would have changed little, because the alleged failures come before any dispute exists.
 
-The Habeas Protocol pitch and the Roblox Forensics pitch are two halves of the same argument. Where you have constitutional infrastructure, you can layer computation on top of it. Where you do not, no amount of dispute-resolution layering will help.
+The protocol therefore applies where a tribunal already has jurisdiction and a dispute can be put to it. It is not offered as a remedy for platform-safety failures.
 
 ## 7. Comparators
 
-The three operating tribunals coded above are the empirical anchor. Three further candidates fall on a spectrum:
+The three operating tribunals scored above are the empirical anchor. Three further candidates fall on a spectrum:
 
 **Estonia e-Residency.** A digital-jurisdiction case that anchors on a national EU member state but extends into a global commercial population. Estonian dispute resolution ultimately runs through Harju County Court for Estonian-law claims and through chosen-forum arbitration for international claims. The novel artefact is e-Residency's *identity* layer (PR1), which is the cleanest implementation of cryptographic identity-as-precondition for legal personhood currently operating at scale. Estonia is therefore a comparator on PR1, not on the tribunal layer.
 
@@ -417,7 +463,7 @@ The three operating tribunals coded above are the empirical anchor. Three furthe
 
 **VARA** (Virtual Assets Regulatory Authority, Dubai). Operating but regulator-issued rather than judicial. Useful as a comparator for what happens when rule-making and enforcement are partially merged — VARA scores 1 on both system properties.
 
-Notable absences from this list: VR/metaverse-native tribunals. Adoption of immersive metaverse environments has not panned out empirically; real digital-commerce legal volume is concentrated on cross-border SaaS, stablecoin-tracing, and AI-service-liability disputes, which DIFC, ADGM, and SICC are taking now.
+Notable absences from this list: VR/metaverse-native tribunals. They are outside the scope of this paper, which covers disputes the three courts already hear.
 
 ## 8. Verticals
 
@@ -425,50 +471,50 @@ Three commercial verticals are tractable from the three-tribunal anchor:
 
 **8.1 Cross-border SaaS contracts.** Most SaaS revenue flows across jurisdictional lines, and most SaaS contracts contain a forum-selection clause that is in tension with the actual user base. DIFC's Court of First Instance and SICC routinely hear cross-border digital commercial matters; ADGM's English-law-via-statute substrate gives the tribunal a single, predictable governing-law answer for any contract that selects "English law" or "ADGM law." A computational layer that compiles standard SaaS-contract clauses (renewal notice, pro-rated refund on early termination, material adverse change clauses, indemnity caps) into Catala source against the named governing law gives both sides a deterministic dispute-evaluation tool *before* litigation issues.
 
-**8.2 Stablecoin tracing.** DIFC's Digital Economy Court (operating since 2025) has heard tracing claims involving stablecoin transfers across multiple wallets and jurisdictions (the *Techteryx* line of cases). The substantive doctrine is conventional equity — proprietary tracing through mixed funds (first-in-first-out, lowest-intermediate-balance, *Clayton's Case*) — but the evidence layer is novel: blockchain transaction logs are PR2-perfect (dated, attributable, append-only). The protocol can compile the tracing rule into a predicate that runs against the on-chain log directly. The deterministic answer is the *starting point* for the human ruling.
+**8.2 Stablecoin tracing.** DIFC's Digital Economy Court (rules in force since December 2022) has heard tracing claims involving stablecoin transfers across multiple wallets and jurisdictions (the *Techteryx* line of cases). The substantive doctrine is conventional equity — proprietary tracing through mixed funds (first-in-first-out, lowest-intermediate-balance, *Clayton's Case*) — but the evidence layer is novel: blockchain transaction logs are PR2-perfect (dated, attributable, append-only). The protocol can compile the tracing rule into a predicate that runs against the on-chain log directly. The deterministic answer is the *starting point* for the human ruling.
 
-**8.3 AI-service liability.** Liability for harms caused by AI-service outputs is a doctrinal frontier that national courts are presently working through case-by-case. ADGM's English-law substrate gives the tribunal direct access to the *Donoghue* → *Caparo* line of duty-of-care reasoning, and to *Hedley Byrne* for negligent misstatement. SICC has recently issued AI-related judgments under Singapore common law. A computational layer that compiles the relevant test (proximity, foreseeability, fair-just-and-reasonable) into a structured evaluation against an event log of AI-service inputs and outputs gives the parties a predictable evaluation tool before the dispute hardens.
+**8.3 AI-service liability.** Liability for harms caused by AI-service outputs is a doctrinal frontier that national courts are presently working through case-by-case. ADGM's English-law substrate gives the tribunal direct access to the *Donoghue* → *Caparo* line of duty-of-care reasoning, and to *Hedley Byrne* for negligent misstatement. Singapore courts use the *Spandeck* test instead. A computational layer that compiles the relevant test (proximity, foreseeability, fair-just-and-reasonable) into a structured evaluation against an event log of AI-service inputs and outputs gives the parties a predictable evaluation tool before the dispute hardens.
 
 In each vertical the pitch is the same: the tribunal exists, the rule is articulable, the evidence is structured. The protocol is the bridge.
 
 ## 9. Limitations and next steps
 
-**Sample size and provenance.** The 188-entry corpus uses two grader types: an LLM grader (Claude Sonnet 4.5, `claude-sonnet-4-5-20250929`, temperature 0.0) on the 39-entry first-pass set, and a deterministic regex heuristic on the remaining 149 entries (16 ADGM heuristic-triage; 53 ADGM heuristic-graded; 80 SICC heuristic-graded). Per-entry provenance is pinned in each entry's `coding` block: for LLM-graded entries, model + version + temperature + prompt-template ID + system-prompt SHA + run date; for regex-graded entries, the producing script path + run date. Grader-type-specific means are reported separately throughout §4. The within-Claude robustness checks in §4.10 (test-retest, tribunal-blind, model-size, prompt rephrase) apply only to the 39 LLM-graded entries; the relevant concern for the 149 regex-graded entries is heuristic validity — whether the regex patterns capture the construct the rubric defines — and is exposed in §4.8 (adversarial self-sample) and corrected in §4.9 (SICC PR4 recode). None of these substitute for human inter-rater reliability against an independent coder. The IRR scaffolding under `data/irr/` ships a 20-judgment stratified sample, the original-procedure reference scores (`coder_a.json`), and a template for a human Coder B (`coder_b.template.json`); LLM-as-Coder-B is excluded by design, and Cohen's κ per primitive is the validation step that closes the methodological gap. Until that is done, the rubric's stability against an independent coder is unverified.
+**Grading.** This is the main weakness of the empirical part. All 186 scores come from one pass with one model, and both earlier sets of scores for the same judgments gave different numbers (§4.6). The scores also rise with the length of the text, which accounts for most of the difference between the courts (§4.1). The perturbation suite in §4.10, which would measure how stable the model is as a grader and whether it responds to the court's name, has not been run. The next step that matters most is for an independent human to score the 20-judgment sample in `data/irr/`, which ships with the model's scores (`coder_a.json`) and a blank sheet (`coder_b.template.json`). An LLM is excluded as Coder B by design. Until a human has done that, no score here is validated.
 
-**Heuristic limits.** Three primitives are particularly heuristic-vulnerable:
+**Rubric limits.** Three primitives depend on where a line is drawn:
 
-- **PR3 (Rule bind).** The grader counts numbered clause citations in the body. On older judgments where clauses are referenced by name without number ("the Application of English Law Regulations" without naming a section), the heuristic underscores. Hand coding catches these.
-- **PR5 (Ruling).** Depends on outcome verbs in the body. A judgment that uses idiosyncratic outcome language ("the matter is referred to the Registrar") is undercounted.
+- **PR1 (Identity).** Full marks need residence, incorporation or capacity as well as names. Courts often record those in the case file and not in the published text, so PR1 measures the publication and not what the court knew.
+- **PR2 (Evidence log).** Full marks need dated submissions. A judgment that leaves some of its evidence undated scores 1.
 - **PR6 (Enforcement bridge).** Rubric-bound: case-management orders score 1 by design. The cut-line between "explicit bridge" and "implicit bridge" is in places a judgment call.
 
-**Doctrinal coverage of traces.** Seven traces span the rule-shape spectrum (formula / conditional / bounded discretion / arithmetic composition / Boolean composition / partial statutory refusal / third-party-jurisdiction gate) and three legal families (DIFC own statutes, ADGM English-law-via-statute, Singapore IAA + NY Convention). Two doctrinal areas remain uncovered: (i) a duty-of-care decision where the rule itself turns on doctrinal lines like *Caparo* proximity (the `caparo_three_stage_test` module exists and ships with property tests, but is not yet anchored to a corpus case), and (ii) a true *meta-rule* decision — a jurisdictional challenge in which the rule applied is a rule about which rule applies. A future iteration would close both gaps.
+**Doctrinal coverage of traces.** Seven traces span the rule-shape spectrum (formula / conditional / bounded discretion / arithmetic composition / Boolean composition / partial statutory refusal / third-party-jurisdiction gate) in three common-law courts. Two doctrinal areas remain uncovered: (i) a duty-of-care decision where the rule itself turns on doctrinal lines like *Caparo* proximity (the `caparo_three_stage_test` module exists and ships with property tests, but is not yet anchored to a corpus case), and (ii) a true *meta-rule* decision — a jurisdictional challenge in which the rule applied is a rule about which rule applies. A future iteration would close both gaps.
 
-**Catala as runtime.** The Catala source files in this paper are syntactic. The executable layer is the Python evaluator, which mirrors the Catala scope structure exactly. A future iteration would close the loop and run both implementations against the same event log, demonstrating bisimilarity.
+**Two implementations.** Every rule module exists in Catala and in Python. `tests/differential_tests.py` sends the same random inputs through both and compares the results (192 comparisons, all equal at the time of writing). That is evidence of agreement on the inputs tried and not a proof of equivalence, and it says nothing about whether either version states the law correctly.
 
 **Related computational-law DSLs.** Catala[^catala] is one of two mature programming languages targeting law. The other is L4[^l4-deontics], developed by the Legalese group together with the SMU Centre for Computational Law in Singapore. L4 differs from Catala in target and operators: it encodes *contracts* (and statutory obligations directly addressed to private actors) using deontic operators (`must`, `may`, `mustnot`) and explicit temporal modalities (`upon`, `when`, `before`, `after`), with an executable semantics in Maude. Catala, by contrast, encodes default-and-exception decision logic of the kind that statutes and tribunal rules-of-decision exhibit. The two stacks are naturally complementary — L4 captures *the contract side* (what obligations a transaction places on private parties), the present library captures *the judgment side* (how a tribunal applies a rule-of-decision to a fact pattern). Singapore is the natural empirical intersection: trace-06 (Singapore IAA s 31 + the *DKT v DKU* four-condition framework) is the kind of judgment-side gate against which an L4-encoded contract could in principle be checked for bisimilarity.
 
 **Literate-programming methodology.** Following the methodology Merigoux et al. document at `book.catala-lang.org/en/3-5-lawyers-agile.html`, each `*.catala_en` rule module places the verbatim text of the source provision (statute, rule, or judicial passage) at the top of the file, with the Catala encoding annotated immediately alongside. A reader can read the file top-to-bottom and see the operative source text and its formalisation in one pass; correctness can be verified clause-by-clause rather than against a paraphrased summary. Each module's `_metadata.json` carries an `author`, `reviewers`, and `lawyer_of_record` field per `_certification.yaml`; the present submission ships every module at state `draft` (Hamza Qureshi as author) with the lawyer-of-record slot empty — the next workstream is pair-programming each module with a named admitted lawyer in the relevant jurisdiction, advancing modules through `submitted` → `reviewed` → `certified`.
 
-**SICC sample.** SICC reaches n=80 through a two-pass scrape: an initial Firecrawl pull (April 2026) and a direct elitigation.sg pull (May 2026, `scripts/fetch_sicc_direct.py`). All 80 entries are regex-heuristic-graded by `scripts/triage_sicc.py`. The PR4 regex heuristic underscores PR4 on narrative-style grounds-of-decision documents, producing PR4 = 1.55 across the n=80 set, which is the value entering the headline SICC mean of 1.85. A Claude recode procedure (`scripts/recode_sicc_pr4_claude.py`, prompt explicitly instructed to recognise narrative procedural form) is staged in §4.9; when run with API access, the corrected PR4 will replace the regex value.
+**SICC sample.** SICC reaches n=80 through a two-pass scrape: an initial Firecrawl pull (April 2026) and a direct elitigation.sg pull (May 2026, `scripts/fetch_sicc_direct.py`). Every judgment in the scrape was scored, so the sample is recent output (2023–2026) and not a selection by claim type as at DIFC.
 
 ## 9.A Author statement, conflicts of interest, and AI grader provenance
 
-**Author statement.** The author designed the v0.2 rubric, assembled the corpus by web scraping under a personal-research fair-dealing posture, performed all coding (using Claude Sonnet 4.5 as the AI grader), authored the predicate library, and authored this paper. No external coding, peer review, or independent replication has been performed at the time of writing. The IRR scaffolding under `data/irr/` ships the 20-judgment sample and grader template; closing it requires an independent human reviewer.
+**Author statement.** The author designed the v0.2 rubric, assembled the corpus by web scraping under a personal-research fair-dealing posture, ran the scoring (Claude Sonnet 5.6 on all 186 entries), authored the predicate library, and authored this paper. No external scoring, peer review, or independent replication has been performed at the time of writing. The IRR scaffolding under `data/irr/` ships the 20-judgment sample and grader template; closing it requires an independent human reviewer.
 
-**Conflict of interest.** The author is the founder of Maxim Labs, a venture whose commercial proposition depends on the empirical findings reported here. This is disclosed because it is a load-bearing fact about how the work should be read: the rubric was designed by, the corpus assembled by, and the predicates authored by the same person whose commercial story benefits from the saturation finding. The robustness checks in §4.6–§4.12 partially mitigate this by exposing decision points to procedure-tier comparison, perturbation, and external correlation; none of them substitute for independent replication.
+**Conflict of interest.** The author is the founder of Maxim Labs, a venture whose commercial proposition depends on the empirical findings reported here. This is disclosed because it is a load-bearing fact about how the work should be read: the rubric was designed by, the corpus assembled by, and the predicates authored by the same person whose commercial story benefits from high scores for these courts. The robustness checks in §4.6–§4.12 partially mitigate this by comparing graders on the same judgments, varying the scoring rules, and testing external correlation; none of them substitute for independent replication.
 
-**Grader provenance.** Two grader types, pinned per entry. The LLM grader (Claude Sonnet 4.5, `claude-sonnet-4-5-20250929`, Anthropic API, temperature 0.0, seed unspecified) was used for the 39-entry first-pass set; the system prompt at `scripts/ai_grade_prompt_v0_2.txt` is SHA-pinned in each entry. The regex-heuristic grader (deterministic Python; no LLM in the loop) was used for the remaining 149 entries; the producing script path is pinned per entry. Run dates: first-pass LLM 2026-04-27; ADGM regex heuristic-triage 2026-04-28; ADGM regex heuristic-graded 2026-04-12; SICC regex heuristic-graded 2026-04-29; SICC PR4 LLM recode (subset of the SICC entries, PR4 only) on the date `scripts/recode_sicc_pr4_claude.py` is run.
+**Grader provenance.** Claude Sonnet 5.6 scored all 186 entries on 23 December 2026: 39 first, then the other 147 in a run that stopped at 115 records on a usage limit and was resumed about four hours later with the same command. The prompt, the hash of each source text and every raw response are kept under `data/grading_runs/2026-12-23-sonnet-5-6/`. These scores replace two earlier sets. One is a pass of 27 April 2026 over the 39 that was attributed to Claude Sonnet 4.5 without a log; its model, temperature and prompt fields had been filled in on 7 May 2026, and versions of this paper before 23 December 2026 stated them as fact. The other is the output of deterministic Python scripts on the 147: ADGM on 28 April 2026, SICC on 28 April (13) and 3 May 2026 (67).
 
-**Training-data contamination — applies to the 39 LLM-graded entries.** Claude's training corpus likely includes published DIFC and ADGM judgments dated before its training cutoff. To the extent that the LLM grader's outputs reflect recall of the underlying judgments rather than independent application of the rubric, the 39 first-pass scores are not statistically independent of the judgments themselves. The tribunal-blind perturbation in §4.10 is the empirical probe of this concern, run on a stratified sample including the LLM-graded subset. The result of that probe is reported in §4.10 regardless of outcome.
+**AI in the writing and the code.** Claude was also used to draft and edit text in this paper, to write code in the rule library, API, tests and dashboard, and to check citations. The full statement is the AI use disclosure that accompanies each submission. The author is responsible for the content.
 
-**Heuristic validity — applies to the 149 regex-graded entries.** Training-data contamination does not apply to regex graders. The relevant concern is whether the regex patterns capture the construct the rubric defines. The SICC PR4 limitation documented in §4.1 / §4.9 is exactly this kind of failure: the regex pattern set fails on narrative-style grounds-of-decision documents and is corrected by an LLM recode of PR4 only. Other primitives in the regex graders are heuristic but have not been independently validated; the adversarial self-sample in §4.8 is the within-corpus check that surfaces where the regex graders systematically miss.
+**Training-data contamination.** Claude's training corpus may include some of these judgments. To the extent that the scores reflect recall of a judgment or of a court's reputation and not application of the rubric to the text, they are not independent of either. All 186 entries were scored with the court's name visible. The tribunal-blind perturbation in §4.10 is the empirical probe of this concern and has not been run.
 
 ## 10. Conclusion
 
 The narrow contribution of this paper is empirical and constructive:
-188 judgments scored against a six-primitive procedural-form rubric,
+186 judgments scored against a six-primitive procedural-form rubric,
 12 reusable rule modules compiled into Catala source plus pure-Python
-reference evaluators (with conformance tests cross-checking the two),
+reference evaluators (tested against each other on random inputs),
 seven case traces that exercise those modules against real court
 facts, a 30-instrument falsification set that demonstrates the rubric
 can fail (and which classes it fails on), and a 90-slot peer-court
@@ -481,13 +527,16 @@ formed commercial courts already exist with the structural properties
 deterministic computational layering on top of those courts is
 buildable today for arithmetic and Boolean composition over named
 findings (§5.1–§5.7) without claiming to replace substantive judicial
-reasoning (§5.9). The headline saturation pattern — DIFC, ADGM, and
-SICC at near-ceiling on per-ruling primitives and at ceiling on the
-two system properties — is robust to a falsification cross-check
-(§4.3) and survives the peer-court comparison (§4.4).
+reasoning (§5.9). All three courts score 2 on
+both system properties. On the per-ruling primitives they average
+between 1.33 and 1.58 out of 2 under one logged model run, so the typical
+judgment meets the rubric in part. The scores depend heavily on the
+grader (§4.6) and on the length of the text (§4.1), do not rank the
+courts, and have no established
+external validity (§4.12). The traces do not depend on these scores.
 
 The artifact does not, by itself, build a "legal operating system."
-It builds the rule library and the empirical scaffold that an honest
+It builds the rule library and the empirical scaffold that a
 legal-OS proposal would need to start from. Whether the same procedural
 form extends, under modified system properties, to non-tribunal
 authorities (regulators, registry-operators) and what happens at the
@@ -504,21 +553,32 @@ intent is to make visible what would otherwise be invisible to a reader
 of the final manuscript.
 
 **Coding-procedure framing.** No human inter-rater reliability has
-been performed on any subset. The corpus uses two grader types — an
-LLM grader (Claude Sonnet 4.5) on the 39-entry first-pass set and a
-deterministic regex heuristic on the remaining 149 entries — neither
-of which substitutes for an independent human coder. The headline
-numbers reflect the within-grader-type stability documented in §4.6
-plus the perturbation suite in §4.10 and the heuristic-validity probe
-in §4.8 / §4.9; they do not reflect human-validated measurement.
+been performed on any subset. One model scored all 186 entries, which
+does not substitute for an independent human coder. The checks in §4.10
+and §4.11 that would test the model as a grader have not been run.
 
-**SICC PR4 regex.** The original `scripts/triage_sicc.py` regex-based
-PR4 detection produced PR4 = 1.55 across the n=80 SICC corpus. The
-adversarial self-sample in §4.8 exposed that the lowest SICC scores
-were systematically artifacts of the regex's failure on narrative-style
-grounds-of-decision documents. The Claude-recoded PR4 in §4.9 is the
-corrected measurement; the regex result is preserved in
-`data/robustness/sicc_pr4_regex.json` as the known-flawed measurement.
+**Grader stability (H1) and the first headline.** Earlier versions
+reported DIFC 1.72, ADGM 1.91 and SICC 1.85, called the scores stable
+across graders and described all three courts as near the ceiling. One
+logged model run over all 186 entries gives 1.33, 1.50 and 1.58. On the 147
+judgments that regex scripts had scored, exact agreement is 56%
+(weighted κ = 0.03), and H1 fails its stop rule. The near-ceiling claim
+was a product of the regex grader and is withdrawn (§4.6).
+
+**Expected ordering (H6).** The analysis plan expected
+DIFC < SICC < ADGM. The order found is DIFC < ADGM < SICC, in the
+headline and in every variant except one tie (§4.7).
+
+**Differences between courts.** The gaps between the three court means
+exclude zero, but with the length of the text held fixed none of them
+does (§4.1). The scores give no evidence that one court meets the rubric
+better than another for documents of the same length.
+
+**SICC PR4 regex.** The regex in `scripts/triage_sicc.py` scored
+PR4 = 1.55 across the 80 SICC entries because it missed narrative-style
+grounds of decision. The model scores it 1.96. Correcting the known flaw
+did not raise the SICC mean, because the model scored the other five
+primitives lower.
 
 **Trace divergence stances.** Earlier drafts framed the trace-1, -4,
 and -6 divergences as "the protocol surfaces gaps in the court's order"
@@ -526,7 +586,7 @@ without distinguishing court errors from predicate scope limits. Each
 trace's `discrepancy.json` now carries an explicit `stance` field:
 - Trace #1: `court_clerical_error` — Schedule of Reasons sums to AED
   7,121.75; operative paragraph states AED 7,127.75; we conclude the
-  operative paragraph contains a 6-AED clerical transposition.
+  operative paragraph contains a 6-AED clerical error.
 - Trace #4: `predicate_scope_limit` — court applies an inclusive-
   endpoint daycount convention (610 days) that the predicate did not
   model (609 days). Recorded as a daycount convention the predicate
@@ -539,7 +599,7 @@ trace's `discrepancy.json` now carries an explicit `stance` field:
 
 **Inter-rater reliability.** The IRR protocol scaffolded under
 `data/irr/` is open work. No human Coder B has graded the 20-judgment
-sample. Within-Claude test-retest (§4.10) is grader stability, not
+sample. Test-retest (§4.10), once run, would measure grader stability, not
 inter-rater reliability against an independent observer.
 
 **Practitioner review of rule modules.** All 12 rule modules ship at
@@ -550,20 +610,19 @@ read but have not been validated against current practitioner usage in
 the relevant jurisdictions.
 
 **Construct validity.** External-correlate testing in §4.12 is the
-single test that connects the rubric to anything outside itself. The
-result of that test is reported in §4.12 regardless of outcome. It
-returned no positive correlate (citation count null, appeal status
-negative), so on present evidence the rubric measures internal
-consistency of procedural form and has no demonstrated external
-validity against an independent metric.
+single test that connects the rubric to anything outside itself. It
+returned no correlation with citations and a weak one with appeal status
+that is indistinguishable from chance within courts. On present evidence
+the rubric measures procedural form in the published text and has no
+demonstrated external validity against an independent metric.
 
 **Negative falsification cases.** The rubric does not separate every
-non-court from every court. Fourteen of the 30 falsification entries
-score above the lowest-scoring court ruling in the corpus (0.67, a
-DIFC procedural order). Five of the six regulator notices (class C)
+non-court from every court. Thirteen of the 30 falsification entries
+score above the lowest-scoring court ruling in the corpus (1.00, a
+DIFC costs order). Five of the six regulator notices (class C)
 score 2.00, above all three tribunal means, and the specialised panels
-(class E, the positive control) sit within ±0.20 of the court means.
-Classes C and E scoring level with courts is the designed control, but
+(class E, the positive control) average 1.78, also above all three.
+Classes C and E scoring high is the designed control, but
 it means the per-ruling primitives alone cannot tell a regulator from
 a court; that distinction rests on SP1. All 30 scores are
 author-assigned class defaults rather than per-instrument
@@ -579,8 +638,11 @@ pre-registration. The API-dependent analyses (H2 to H5, H7) had not
 been run when the plan was committed and have not been run since, so
 their stop rules do precede any result. Nothing is timestamped by a
 third party. Any result that fails its stop rule is reported as a
-failure of that stop rule, not omitted: H8 fails (§4.12) and S6
-records one ordering reversal (§4.7).
+failure of that stop rule, not omitted: S1 fails
+(§4.6), S6 records that the expected ordering does not hold (§4.7), and
+H8 clears its bar by 0.0006 on a result we do not treat
+as validation (§4.12). The later amendments, including the decision to
+score all 186 entries with the model, are in §6 of that file.
 
 **Stop rules** (full text in `PREREGISTRATION.md` §1; the eight
 hypotheses H1–H8 each map to a specific stop rule):
@@ -588,9 +650,9 @@ hypotheses H1–H8 each map to a specific stop rule):
 1. *(S1) Grader-type stability (H1).* Within ADGM, if LLM (n=7) and
    regex heuristic-graded (n=53) means differ by > 0.20 on the
    overall or > 0.30 on any single primitive, the headline ADGM mean
-   is re-reported per grader type rather than pooled. Underpowered
-   at n=7; reported as evidence consistent with stability rather
-   than proof of it.
+   is re-reported per grader type rather than pooled. Triggered: on the
+   same 53 judgments, 0.41 overall and more than 0.30 on PR1, PR2, PR5
+   and PR6 (§4.6).
 2. *(S2) Test-retest stability (H2).* If exact-match agreement
    (Claude vs Claude on identical prompt) is below 80% on any
    primitive, OR weighted Cohen's κ falls below 0.6, that primitive
@@ -609,7 +671,8 @@ hypotheses H1–H8 each map to a specific stop rule):
 6. *(S6) Internal robustness (H6).* If the DIFC < SICC < ADGM
    ordering reverses or collapses to a tie under any LOPO drop,
    threshold collapse, or single-tribunal LOTO falsification
-   baseline, the result is reported in §4.7.
+   baseline, the result is reported in §4.7. Triggered: the order
+   found is DIFC < ADGM < SICC.
 7. *(S7) Sub-rubric coherence (H7).* If the Claude-proposed
    alternative rubric (i) produces a different headline ordering, OR
    (ii) shifts any tribunal mean by more than 0.20, that divergence
@@ -618,66 +681,66 @@ hypotheses H1–H8 each map to a specific stop rule):
    correlations are null (|ρ| ≤ 0.10) and none reach |ρ| ≥ 0.20 in
    either direction, external validity is reported as not
    established by this analysis. A single ρ ≥ 0.10 in the predicted
-   direction on any of the three metrics passes.
+   direction on any of the three metrics passes. Passes at 0.1006;
+   external validity is still reported as not established (§4.12).
 
 **Open audit invitation.** Anyone who wishes to re-grade the corpus
-under their own rubric, or to replicate the AI-coding pipeline with a
-different procedure, is invited to do so. The Docker image at the
-project root runs the full corpus through `make test` in one command.
+under their own rubric, or to add a
+second run or a human one, is invited to do so. The Docker image at
+the project root runs `make test` in one command.
 Open a GitHub issue with the tag `replication-attempt` to coordinate.
 The author will accept co-authorship offers from any independent party
-who replicates the procedure end-to-end and publishes their results.
+who re-scores the corpus end-to-end and publishes their results.
 
 ---
 
 ## Appendix A — Numbers
 
-- Judgments coded: **188** (39 LLM-graded first-pass: 32 DIFC + 7 ADGM, scored by Claude Sonnet 4.5 `claude-sonnet-4-5-20250929` temperature 0.0; 16 ADGM regex heuristic-triage via `scripts/triage_adgm.py`; 53 ADGM regex heuristic-graded via `scripts/grade_borderline.py`; 80 SICC regex heuristic-graded via `scripts/triage_sicc.py` with PR4 corrected via `scripts/recode_sicc_pr4_claude.py`). Per-entry grader type, model/script identity, and run date pinned in `coding`.
-- DIFC overall mean: **1.72 / 2.00** (n=32)
-- ADGM overall mean: **1.91 / 2.00** (n=76; first-pass n=7 mean 1.93; heuristic-graded n=53 mean 1.91; heuristic-triage n=16 mean 1.93)
-- SICC overall mean: **1.85 / 2.00** (n=80, regex heuristic-graded; PR4 regex result 1.55 enters this headline; Claude-recoded PR4 will replace it once `scripts/recode_sicc_pr4_claude.py` is run — see §4.9)
-- Combined overall mean: **1.86 / 2.00** (n=188)
+- Entries scored: **186** (32 DIFC, 74 ADGM, 80 SICC), all by Claude Sonnet 5.6 in the logged run of 23 December 2026
+- DIFC overall mean: **1.33 / 2.00** (n=32) [1.28, 1.39]
+- ADGM overall mean: **1.50 / 2.00** (n=74) [1.46, 1.55]
+- SICC overall mean: **1.58 / 2.00** (n=80) [1.54, 1.61]
+- Combined overall mean: **1.51 / 2.00** (n=186)
+- Superseded scores: regex 1.88 on 147 entries, where the model gives 1.54; unlogged model pass 1.76 on 39 entries, where the logged run gives 1.38
+- Agreement with the regex: 56% exact, 98.4% within one point, weighted κ 0.03 (882 cells). With the unlogged pass: 52% exact, 98.7% within one point, weighted κ 0.25 (234 cells)
 - All three tribunals on system properties: **2 / 2**
-- ADGM PR2 / PR4: **2.00**; SICC PR2 / PR5: **2.00**
-- Trace #1 predicate: **AED 7,121.75** (operative AED 7,127.75 — 6 AED clerical error surfaced)
+- Trace #1 predicate: **AED 7,121.75** (operative AED 7,127.75 — 6 AED clerical gap)
 - Trace #2 predicate at 92 days late: **AED 78,527.69** (principal AED 76,785.81)
 - Trace #3 structured-discretion residue: **AED 8,914.80** (≈ 6.92% of AED 128,914.80 claimed)
 - Trace #4 net principal: **AED 10,500.96** (court matched exactly); interest at 609 calendar days = AED 876.04 vs court's 610-day inclusive-endpoint = AED 877.48
 - Trace #5 Xetech v Pulsar (ADGM, [2026] ADGMCFI 0006, Heath KC) — Boolean composition over Wood v Capita / Ladd v Marshall: judgment GBP 409,870 + costs USD 125,483.84, counterclaim dismissed — all reproduced
 - Trace #6 GNC Holdings v ONI Global ([2025] SGHC(I) 25, SICC) — partial NY Convention refusal under Singapore IAA s 31; para 185(a)–(c) reproduced exactly
-- Trace #7 Techteryx v IG (DIFC Digital Economy Court) — third-party-jurisdiction gate (Norwich Pharmacal + Bankers Trust + RDC 28.52); USD 456M stablecoin tracing; all 9 checks reproduce para 24
-- Saturation-pattern delta on 10× ADGM expansion: **−0.02** (1.93 → 1.91)
+- Trace #7 Techteryx v IG (DIFC Digital Economy Court) — third-party-jurisdiction gate (Norwich Pharmacal + Bankers Trust + RDC 28.52); USD 456M alleged; operative order reproduced
 - Rule library: **12 Catala modules** (16 named scopes), all green under `catala interpret --no-stdlib`; **1980 property-test invariants** pass under random inputs against conjunctive / monotonicity / disposition properties
-- Corpus linking after May 2026 sweep: SICC **100%** (26/26 raw docs linked), ADGM **90.8%** (316/348), DIFC **28.2%** (166/588 — structural ceiling: 32 coded of 142 discoverable)
+- Raw-document linking: all **186** entries are linked to source text on disk (of 549 judgments pulled: 295 DIFC, 174 ADGM, 80 SICC). Two DIFC orders (CFI 039/2025, CFI 007/2026) have a saved copy but no working public address
 
 ## Appendix B — Files
 
-- `data/judgments.json` — 188 entries (v0.1 + v0.2 scores where applicable)
+- `data/judgments.json` — 186 entries (v0.1 + v0.2 scores where applicable)
 - `data/primitives.json` — v0.2 rubric + v0.1→v0.2 mapping
 - `data/schema.json` — JSON Schema for entries
+- `data/grading_runs/` — prompt, settings and raw response for every entry
 - `data/sources.md` — corpus provenance
 - `data/falsification_set.json` + `data/falsification_results.md` — 30-instrument falsification check across 5 classes (§4.3); generated by `scripts/build_falsification_set.py` and `scripts/analyse_falsification.py`
 - `data/comparison_set.json` + `data/comparison_results.md` — 90-slot peer-court comparison across 3 courts × 30 case-type slots (§4.4); generated by `scripts/build_comparison_set.py` and `scripts/analyse_comparison.py`
 - `data/irr/` — 20-judgment stratified subsample for inter-rater-reliability check (`sample.json`, `coder_a.json`, `coder_b.template.json`); κ runner `scripts/score_irr.py`; protocol in `data/irr/README.md`
-- `data/sicc_stratification_plan.md` — gap analysis from initial n=13 to target n≥75 (executed: n=80 reached via `scripts/fetch_sicc_direct.py` + `scripts/triage_sicc.py` + `scripts/merge_sicc.py`)
-- `spike/trace-01/` through `spike/trace-07/` — Catala source, Python evaluator, event log, JSON output, and structured `discrepancy.json` per trace; CI-verified by `scripts/verify_trace_discrepancies.py` (3 of 7 flagged: trace-01 clerical, trace-04 daycount, trace-06 partial-finding)
-- `rules/` — 12 Catala rule modules (16 scopes), each with companion `<module>_eval.py` (pure-Python reference evaluator), `<module>_conformance.py` (cross-checks Catala spec vs Python eval; CI-blocking), `<module>_source.yaml` (version pin: source URL, retrieved sha256, in-force-from, expiry reminder), `<module>_metadata.json`, and `<module>__<scope>.schema.json` (auto-generated). Modules: `difc_rdc_part_38`, `difc_rdc_38_19_indemnity`, `difc_practice_direction_4_2017`, `difc_third_party_disclosure`, `adgm_cpr_admissions`, `adgm_cpr_summary_judgment`, `adgm_arbitration_regulations_2015` (two scopes: `ADGMRecognition`, `ADGM_S62_2_Adjournment`), `english_contract_interpretation`, `caparo_three_stage_test`, `ladd_v_marshall`, `sg_iaa_s_31` (four scopes: `IAA_S31_Refusal`, `DKTvDKUChallenge`, `IAA_S31_5_Adjournment`, `IAA_S31_2_c_InfraPetita`), `uae_civil_code_art_390`. Source-version drift checker at `scripts/check_rule_drift.py`. Certification spec at `rules/_certification.yaml`; claim-type registry at `rules/_claims.json`; jurisdiction map at `rules/_jurisdictions.json`. Pattern documentation in `rules/REFACTOR.md`.
+- `spike/trace-01/` through `spike/trace-07/` — Catala source, Python evaluator, event log, JSON output, and structured `discrepancy.json` per trace; verified by `scripts/build_trace_discrepancies.py --verify` (3 of 7 flagged: trace-01 clerical, trace-04 daycount, trace-06 partial-finding)
+- `rules/` — 12 Catala rule modules (16 scopes), each with companion `<module>_eval.py` (pure-Python reference evaluator), `<module>_conformance.py` (hand-written cases for the Python evaluator), `<module>_source.yaml` (version pin: source URL, retrieved sha256, in-force-from, expiry reminder), `<module>_metadata.json`, and `<module>__<scope>.schema.json` (auto-generated). Modules: `difc_rdc_part_38`, `difc_rdc_38_19_indemnity`, `difc_practice_direction_4_2017`, `difc_third_party_disclosure`, `adgm_cpr_admissions`, `adgm_cpr_summary_judgment`, `adgm_arbitration_regulations_2015` (two scopes: `ADGMRecognition`, `ADGM_S62_2_Adjournment`), `english_contract_interpretation`, `caparo_three_stage_test`, `ladd_v_marshall`, `sg_iaa_s_31` (four scopes: `IAA_S31_Refusal`, `DKTvDKUChallenge`, `IAA_S31_5_Adjournment`, `IAA_S31_2_c_InfraPetita`), `uae_civil_code_art_390`. Source-version drift checker at `scripts/check_rule_drift.py`. Certification spec at `rules/_certification.yaml`; claim-type registry at `rules/_claims.json`; jurisdiction map at `rules/_jurisdictions.json`. Pattern documentation in `rules/REFACTOR.md`.
 - `dashboard/` — 7 interactive pages: Atlas (`index.html`), single-rule playground, multi-rule dispute simulator, rule authoring wizard, evidence ingestion, cross-border conflict-of-laws routing, OpenAPI 3.0 reference (`api.html`).
-- `api/server.py` — 18-endpoint Postgres-backed read-only API; `api/openapi.yaml` — OpenAPI 3.0 spec.
+- `api/server.py` — 18-endpoint Postgres-backed API; `api/openapi.yaml` — OpenAPI 3.0 spec.
 - `clients/python/`, `clients/typescript/` — first-party clients wrapping every endpoint.
 - `db/schema.sql` — 8 tables, 3 views, FTS index; `rule_runs` audit table.
-- `tests/property_tests.py` — 1980 property invariants exercised against random inputs.
+- `tests/` — `property_tests.py` (1980 property checks on random inputs), `differential_tests.py` (Catala against Python), `api_tests.py`, and guard tests.
 - `LICENSE`, `LICENSES/`, `CONTRIBUTING.md`, `SECURITY.md`, `TRADEMARK.md`, `TAKEDOWN.md` — open-source governance: MIT (code) + Habeas Protocol Structured-Metadata Licence v1 (non-commercial research, takedown-respecting; `data/raw/` source judgments are gitignored on ToS grounds) + Mozilla/Rust-style trademark policy + private vulnerability disclosure + 7-day takedown commitment.
-- `scripts/{fetch_difc,fetch_adgm_firecrawl,fetch_adgm_pages,strip_html,migrate_to_postgres,triage_adgm,build_digests,grade_borderline,merge_adgm_codings,build_trace_outputs,build_rule_schemas,bootstrap_rule_metadata}.{py,sh}` — corpus pipeline and reproducibility scripts.
-- `scripts/{build_falsification_set,analyse_falsification,build_comparison_set,analyse_comparison,select_irr_sample,score_irr,plan_sicc_expansion,bootstrap_rule_sources,check_rule_drift,build_trace_discrepancies,verify_trace_discrepancies,add_dashboard_disclaimers}.py` — methodology and rule-library extensions added in this revision.
+- `scripts/` — corpus pipeline (`fetch_*`, `strip_html`, `triage_*`, `grade_borderline`, `merge_*`, `apply_metadata_corrections`, `validate_corpus`, `migrate_to_postgres`), analyses (`compute_bootstrap_ci`, `analyse_*`, `external_correlate`, `select_irr_sample`, `score_irr`) and rule tooling (`build_rule_schemas`, `bootstrap_rule_metadata`, `check_rule_drift`, `build_trace_outputs`, `build_trace_discrepancies`).
 
 ## References
 
 [^catala]: Merigoux, Denis; Chataing, Nicolas; Protzenko, Jonathan. "Catala: A Programming Language for the Law." *Proceedings of the ACM on Programming Languages* 5, ICFP (August 2021): 1–29. https://catala-lang.org
 
-[^l4-deontics]: Hsu, Meng-Luen; Lim, Jason; Wong, Meng Weng; Chun, Alexis; et al. "Deontics and Time in Contracts: An Executable Semantics for the L4 DSL." In *Legal Knowledge and Information Systems (JURIX 2023)*, IOS Press. The L4 DSL is developed by Legalese (`legalese.com`) together with the SMU Centre for Computational Law (`cclaw.smu.edu.sg`).
+[^l4-deontics]: Watt, S. J.; Goodenough, O.; Wong, M. W. "Deontics and Time in Contracts: An Executable Semantics for the L4 DSL." In *Legal Knowledge and Information Systems (JURIX 2023)*, IOS Press. https://doi.org/10.3233/FAIA230954. The L4 DSL is developed by Legalese (`legalese.com`) together with the SMU Centre for Computational Law (`github.com/smucclaw`).
 
-[^difc]: Dubai International Financial Centre Courts, *Rules of the DIFC Courts (RDC)* (as amended). Establishment via Dubai Law No. 12 of 2004 and Dubai Law No. 9 of 2004. Digital Economy Court launched May 2025. https://www.difccourts.ae
+[^difc]: Dubai International Financial Centre Courts, *Rules of the DIFC Courts (RDC)* (as amended). Establishment via Dubai Law No. 12 of 2004 and Dubai Law No. 9 of 2004. Digital Economy Court announced December 2021; its rules (RDC Part 58) in force from December 2022. https://www.difccourts.ae
 
 [^adgm-aelr]: Abu Dhabi Global Market, *Application of English Law Regulations 2015*. Establishment via Abu Dhabi Law No. 4 of 2013 (as amended by Abu Dhabi Law No. 12 of 2020). https://www.adgm.com
 
@@ -685,7 +748,7 @@ who replicates the procedure end-to-end and publishes their results.
 
 [^sicc]: Singapore International Commercial Court, established 2015 as a division of the Singapore High Court; *Singapore International Commercial Court Rules 2021*. https://www.judiciary.gov.sg/sicc
 
-[^uae-civil]: United Arab Emirates *Civil Transactions Law*, Federal Law No. 5 of 1985 (as amended), Article 390 (judicial variation of agreed compensation upon application).
+[^uae-civil]: United Arab Emirates *Civil Transactions Law*, Federal Law No. 5 of 1985 (as amended), Article 390 (judicial variation of agreed compensation upon application). Replaced from 1 June 2026 by Federal Decree-Law No. 25 of 2025; the judgment traced here applies the 1985 law.
 
 [^nyc]: *Convention on the Recognition and Enforcement of Foreign Arbitral Awards*, opened for signature 10 June 1958, 330 UNTS 3 (entered into force 7 June 1959). The "New York Convention." 172 contracting states as of 2026.
 
@@ -699,19 +762,19 @@ who replicates the procedure end-to-end and publishes their results.
 
 [^arnold]: *Arnold v Britton* [2015] UKSC 36, [2015] AC 1619. Principles of contractual interpretation; objective meaning + business common sense.
 
-[^wood]: *Wood v Capita Insurance Services Ltd* [2017] UKSC 24, [2017] AC 1173. Iterative process of contractual interpretation — language, business common sense, factual matrix; refines the *Rainy Sky* / *Arnold* framework. Applied wholesale by ADGM Courts via the AELR.
+[^wood]: *Wood v Capita Insurance Services Ltd* [2017] UKSC 24, [2017] AC 1173. Iterative process of contractual interpretation — language, business common sense, factual matrix; refines the *Rainy Sky* / *Arnold* framework. Applied by the ADGM Courts through the AELR.
 
 [^rainy]: *Rainy Sky SA v Kookmin Bank* [2011] UKSC 50, [2011] 1 WLR 2900. Where contract language has two possible meanings, the court adopts the one consistent with business common sense.
 
 [^ladd]: *Ladd v Marshall* [1954] EWCA Civ 1, [1954] 1 WLR 1489. Three-prong test for admitting fresh evidence on appeal: (i) reasonable diligence, (ii) important influence, (iii) presumably credible. Conjunctive — failure of any one prong defeats admission.
 
-[^iaa]: Singapore *International Arbitration Act* (Cap 143A, 1995 Rev Ed; subsequent revisions). Section 31 enacts the New York Convention Article V refusal grounds for foreign-arbitral-award enforcement in Singapore.
+[^iaa]: Singapore *International Arbitration Act 1994* (2020 Rev Ed). Section 31 enacts the New York Convention Article V refusal grounds for foreign-arbitral-award enforcement in Singapore.
 
 [^dktdku]: *DKT v DKU* [2025] SGCA 23, [2025] 1 SLR 806. Four-condition framework for "infra petita" challenges to arbitral awards under SG IAA s 31(2)(d), as restated by the Singapore Court of Appeal.
 
 [^gnc]: *GNC Holdings LLC v ONI Global Pte Ltd* [2025] SGHC(I) 25 (Chua Lee Ming J, Simon Thorley IJ, James Allsop IJ; 21 October 2025). SICC OA 9/2025. Partial refusal of enforcement of a foreign arbitral award under SG IAA s 31; first SICC trace in this corpus (Trace #6).
 
-[^techteryx]: *Techteryx Ltd v IG (BVI) Limited and others*, DIFC Digital Economy Court, Black KC (3 April 2026). USD 456M stablecoin-reserves tracing dispute; three independent disclosure routes (Norwich Pharmacal, Bankers Trust, RDC 28.52) over a non-party financial institution, all three made out. Trace #7; the first trace in DIFC's Digital Economy Court — purpose-built for digital-asset cross-border commercial disputes.
+[^techteryx]: *Techteryx Ltd v IG (BVI) Limited and others*, DIFC Digital Economy Court, Black KC (3 April 2026). Dispute alleging diversion of USD 456M of stablecoin reserves; three independent disclosure routes (Norwich Pharmacal, Bankers Trust, RDC 28.52) over a non-party financial institution, all three made out. Trace #7.
 
 [^norwich]: *Norwich Pharmacal Co v Customs and Excise Commissioners* [1974] AC 133 (HL). Equitable jurisdiction to compel a non-party who has become "mixed up" in wrongdoing to disclose information.
 
@@ -726,5 +789,5 @@ who replicates the procedure end-to-end and publishes their results.
 ```
 Maxim Labs, "Habeas Protocol: An Empirical Analysis of DIFC, ADGM, and
 Singapore SICC as Working Prototypes for Constitutional Digital Tribunals,"
-v0.2 (May 2026).
+v0.2 (May 2026, revised December 2026).
 ```

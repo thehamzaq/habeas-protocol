@@ -3,15 +3,15 @@
   "tribunals": {
     "DIFC": {
       "n": 32,
-      "per_ruling_mean": 1.724
+      "per_ruling_mean": 1.3281
     },
     "ADGM": {
-      "n": 76,
-      "per_ruling_mean": 1.9145
+      "n": 74,
+      "per_ruling_mean": 1.5045
     },
     "SICC": {
       "n": 80,
-      "per_ruling_mean": 1.8521
+      "per_ruling_mean": 1.5792
     }
   }
 }

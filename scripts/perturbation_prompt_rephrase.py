@@ -13,11 +13,12 @@ from __future__ import annotations
 import argparse
 import json
 import statistics
-import tempfile
 from pathlib import Path
 
 from _claude_grader import grade_judgment, per_primitive, PRIM_KEYS, DEFAULT_PROMPT_PATH
-from perturbation_test_retest import find_raw_text, stratified_sample
+from _corpus_files import find_raw_text
+from _files import write_json_atomic, write_text_atomic
+from perturbation_test_retest import print_plan, stratified_sample
 
 ROOT = Path(__file__).resolve().parent.parent
 JUDGMENTS = ROOT / "data" / "judgments.json"
@@ -65,11 +66,14 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    # Materialise the rephrased prompt
-    ALT_PROMPT.write_text(REPHRASED)
-
     judgments = json.loads(JUDGMENTS.read_text())
     sample = stratified_sample(judgments, args.n_per_tribunal, args.seed)
+    if args.dry_run:
+        print_plan(sample, 2)
+        return
+
+    # The grader reads its prompt from a file, so write the rephrased one out.
+    write_text_atomic(ALT_PROMPT, REPHRASED)
 
     results = []
     for entry in sample:
@@ -77,9 +81,6 @@ def main():
         text = find_raw_text(entry)
         if not text:
             results.append({"case": case, "status": "skipped_no_raw_text"})
-            continue
-        if args.dry_run:
-            results.append({"case": case, "status": "would_grade"})
             continue
         try:
             canonical = per_primitive(grade_judgment(text, prompt_template_path=DEFAULT_PROMPT_PATH))
@@ -95,11 +96,8 @@ def main():
             results.append({"case": case, "status": f"error: {e}"})
 
     raw_path = OUT_DIR / "prompt_rephrase.json"
-    raw_path.write_text(json.dumps(results, indent=2))
+    write_json_atomic(raw_path, results)
     print(f"Wrote {raw_path}")
-
-    if args.dry_run:
-        return
 
     summary = {"per_primitive_shift": {}}
     for pk in PRIM_KEYS:
@@ -118,7 +116,7 @@ def main():
         }
 
     sum_path = OUT_DIR / "prompt_rephrase_summary.json"
-    sum_path.write_text(json.dumps(summary, indent=2))
+    write_json_atomic(sum_path, summary)
     print(f"Wrote {sum_path}")
 
 

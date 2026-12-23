@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 007/2026",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:29+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0072026-1-bimal-gandhi-2-nishant-kaushik-v-1-muhanad-hisham-mohammed-azzeh-2-pcs-holiding-limited-3-i-d-centriq-digital-solu.txt",
+  "source_sha256": "dc568afb7a64d194de53729c0420c8b9922d560644f1e6fb3fc1727bacd6a250",
+  "source_chars": 8377,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3748,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2134
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names two Claimants and three Defendants, including \\\"PCS Holiding Limited\\\" and \\\"I D Centriq Digital Solutions – L.L.C\\\", but gives no capacity, residence, jurisdiction of incorporation or named counsel of record, and refers only generically to \\\"the Defendants' solicitors and counsel\\\".\",\n    \"pr2\": \"The claim form (2 February 2026), three witness statements (17, 23 and 30 March), acknowledgement of service (4 March) and RFI (17 March) are dated, but Application No. CFI-007-2026/1 and the Particulars of Claim are undated and the Gunson statement's filing party is not expressly stated.\",\n    \"pr3\": \"The order cites specific provisions, namely RDC Rule 4.2(1), RDC Part 12 and RDC Part 19, although it gives no version or revision date for the RDC and also uses the generic \\\"PURSUANT TO the RDC\\\".\",\n    \"pr4\": \"Notice is addressed in paragraph 3 (awareness from early February and acknowledgement of service on 4 March), both sides' positions appear through the supporting and reply witness statements and the Claimants' submission in paragraph 6, and a Schedule of Reasons is given.\",\n    \"pr5\": \"The numbered orders set clear deadlines (4pm GST on 13 and 21 April 2026), but costs are unquantified and left \\\"to be assessed if not agreed\\\", so part of the outcome depends on later agreement or assessment.\",\n    \"pr6\": \"The order is issued by the DIFC Court of First Instance through an Assistant Registrar but identifies no enforcement mechanism, treaty or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, consistent with the order applying the RDC as an existing instrument rather than making new rules.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, although this order mentions no appeal or permission-to-appeal route and \\\"liberty to apply\\\" is not an appeal.\"\n  },\n  \"notes\": \"Drafting defects: paragraph 2 reads \\\"Unless a Part 12 Application, the Defendants shall file...\\\", apparently omitting words such as \\\"is filed\\\", and \\\"Holiding\\\" appears to be a misspelling in the party name as published. The order never expressly states that the Application is granted in part or dismissed, so the outcome must be inferred from the new deadlines and paragraphs 5 and 11 of the reasons. The costs wording \\\"Claimants' costs\\\" is terse about who pays, although paragraph 11 indicates the award reflects the Defendants' failure to obtain the extension sought. SP1 and SP2 come from the rubric's fixed tribunal table, not from evidence in this order.\"\n}"
+}

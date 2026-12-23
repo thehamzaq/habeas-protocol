@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 10/2025",
+  "neutral_citation": "[2025] SGHC(I) 29",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:48+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_29.txt",
+  "source_sha256": "834c00ba174702f948452db3f6d75e46c0fc51e2a68b4f03a7dc3eac98e58779",
+  "source_chars": 158020,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 56383,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1984
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The anonymised parties keep stable identifiers and capacities (DPT and DPU as Applicants, incorporated in [Country A]; DPV and DPW as Founders with stated offices; DPX as joint venture and third respondent), and counsel and firms of record are listed for each side.\",\n    \"pr2\": \"The arbitral record is often dated and attributed (e.g. witness statements of 14 June 2023 and 2 October 2023, Tribunal e-mail of 16 February 2024), but the Originating Application, the supporting affidavit and the OA 10 written submissions are cited without filing dates, the Partial Award's exact date is redacted, and the footnote texts behind many citation markers are mostly not reproduced.\",\n    \"pr3\": \"The judgment binds to specific provisions and versions, including Art 34(2)(a)(ii) of the UNCITRAL Model Law, ss 3 and 24(b) of the International Arbitration Act 1994 (2020 Rev Ed), and O 23 r 7(3)(a) of the SICC Rules 2021.\",\n    \"pr4\": \"All three legs are visible: an 'exchange of written submissions', an Oral Hearing on 22 September 2025 with counsel for the Applicants and the Founders arguing, and a reserved judgment with full reasons delivered on 1 December 2025.\",\n    \"pr5\": \"The operative order is unambiguous ('we dismiss OA 10 in its entirety'), and although costs are reserved for separate hearing, that ancillary matter does not leave the setting-aside outcome open.\",\n    \"pr6\": \"Dismissal leaves the Partial Award, including the US$14,736,000 buyout order, undisturbed, but the judgment names no enforcement mechanism, New York Convention route or other cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal-level score of 2, consistent with the court applying the IAA and Model Law, instruments it is not shown to have made.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal-level score of 2, although this judgment itself states no appeal route or procedure for its own decision.\"\n  },\n  \"notes\": \"PR2 is the closest call: the arbitration chronology is detailed, but the court's own case file cannot be fully reconstructed from this text. The missing footnote texts may be an artefact of the web conversion, so the PDF could support a higher PR2 score. The appended Case Summary states that it is not a substitute for the court's reasons, and the scores rest on the judgment itself. SP1 and SP2 follow the rubric's tribunal table rather than findings made from this document.\"\n}"
+}

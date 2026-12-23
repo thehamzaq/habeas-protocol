@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 045/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:33+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0452025-stelian-gheorghe-v-1-bsa-ahmad-bin-hezeem-associates-llp-2-jimmy-haoula-2.txt",
+  "source_sha256": "f567cab64d67189f9f70d172d3d7624206bd58bad6071f98002df94817f9bb84",
+  "source_chars": 16174,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6489,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2063
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with procedural roles ('Claimant/Appellant', 'Defendants/Respondents') and claim number CFI 045/2025, but the order gives no jurisdiction of incorporation or residence and no counsel of record for any party.\",\n    \"pr2\": \"The key items are dated and attributed, including the Judgment of 28 October 2025, the Statements of Costs of 20 October and 3 November 2025, the Order of 16 December 2025 (both decisions by H.E. Justice Jhangiani) and the Appeal Notice of 27 January 2026, although the underlying 'Application' is not dated.\",\n    \"pr3\": \"Specific clauses of a named instrument are cited and partly quoted, including RDC 4.2, 38.2, 38.30(1), 44.5, 44.19 and 44.117, although no version or revision date of the RDC is stated.\",\n    \"pr4\": \"Reasons are given and the Claimant's grounds are set out verbatim, but the order records only that 'The Defendant has not issued a response', showing no service on the Defendants, invitation or deadline to respond, or hearing of the permission application.\",\n    \"pr5\": \"The outcome is unambiguous and numbered: 'The Claimant's Application for Permission to Appeal is refused' and 'There shall be no order as to costs', with the earlier AED 137,000.00 and AED 88,000.00 awards and 14-day payment terms restated in the reasons.\",\n    \"pr6\": \"The order is formally issued by an Assistant Registrar of the DIFC Courts but states no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the order shows a judge applying a separately named instrument, the RDC.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the order shows a defined route to the Court of Appeal with a permission requirement and test under RDC 44.5, 44.19 and 44.117.\"\n  },\n  \"notes\": \"Record anomalies: (1) The First Defendant's Statement of Costs is dated 20 October 2025, before the Judgment of 28 October 2025, yet para 12 says the Judgment directed the filing of costs submissions and para 13 says the points raised relate to submissions filed after the Judgment. The order does not explain this. (2) Para 5 refers to 'The Defendant' in the singular although there are two Defendants, so it is unclear whether it covers both. (3) The Appeal Notice gave the Order Date as 28-Oct-25, and the judge treated it as an appeal against the 16 December 2025 Order under RDC 4.2. (4) The permission application was decided by the same judge who made the Order under challenge. The website navigation text, including the 'Enforcement' menu item, was not treated as part of the order for PR6.\"\n}"
+}

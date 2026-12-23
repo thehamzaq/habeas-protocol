@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 20/2024",
+  "neutral_citation": "[2025] SGHC(I) 15",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:08+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_15.txt",
+  "source_sha256": "e906267f47a821fe14eaf0a4f98ef30b4a533b719fed47543a8de74f3b5d36c1",
+  "source_chars": 197594,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 64582,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2739
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are anonymised but keep stable identifiers and roles (DOI, claimant; DOJ, DOK and DOL, defendants), [5] gives their nature and nationality (an Indian-law special purpose vehicle, one Japanese company and Indian companies), and counsel of record are listed by name and firm.\",\n    \"pr2\": \"The principal steps are dated and attributable (RFA on 2 December 2021, OA 20 on 3 September 2024, defendants' statements on 26 November 2024, SUM 12 on 10 February 2025, supplementary submissions on 26 March and 16 April 2025) and prior decisions are cited by neutral citation, although some schedules, written submissions and directions are not individually dated.\",\n    \"pr3\": \"Specific provisions of identified and, where relevant, versioned instruments are applied, including s 24(b) of the International Arbitration Act 1994 (2020 Rev Ed), Art 34(2)(a)(ii), (a)(iv) and (b)(ii) of the Model Law, and O 7 r 4(2) of the SICC Rules 2021.\",\n    \"pr4\": \"The judgment records both sides' filings, hearings on 25–26 February 2025, permission for a responsive witness statement and supplementary submissions, an invitation to address DJO (CA), and full reasons.\",\n    \"pr5\": \"The operative order at [258] is unambiguous (\\\"The CTP-11 Award is set aside\\\"), SUM 12 costs are ordered against the defendants at [210], and only ancillary costs matters remain, with a 21-day period to agree before the court gives directions.\",\n    \"pr6\": \"The set-aside rests on the statutory supervisory jurisdiction over a Singapore-seated award, but the judgment names no explicit cross-border recognition mechanism, such as the New York Convention, for giving it effect outside Singapore, so the bridge is implicit.\",\n    \"sp1\": \"The judge applies instruments made by other bodies (the IAA, the UNCITRAL Model Law as given force by s 3(1) of the IAA, the SICC Rules and the ICC Rules), consistent with the rubric's SICC score of 2.\",\n    \"sp2\": \"A defined appellate route to the Court of Appeal is visible through DJP v DJO [2025] SGCA(I) 2, and [140] contemplates that this matter may go further, consistent with the rubric's SICC score of 2.\"\n  },\n  \"notes\": \"PR2 and PR5 are the most contestable scores. A strict 'every cited submission has a date' reading would lower PR2 to 1, and treating the unresolved costs as part of the operative outcome would lower PR5 to 1. Paragraph [152] says 'Ground 4 fails' in a passage that analyses Ground 3 (agreed arbitral procedure). This appears to be a drafting slip, since Ground 4 (public policy) is decided separately at [171]. The appended case summary was not relied on as a substitute for the judgment's own reasons.\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 6/2024",
+  "neutral_citation": "[2024] SGHC(I) 17",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:18+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_17.txt",
+  "source_sha256": "d588c9da78e15cc416ef34b9d5813c084937ba662b418f90f80c3e9ba5d3c031",
+  "source_chars": 56287,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 19296,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2371
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The Applicant is identified by full legal name as a Vietnamese real estate investment holding company incorporated in Vietnam, counsel of record are listed for it and for the non-party, and Mr Koh's clients are identified as the Initial Supporting Holders, although individual bondholders are not named.\",\n    \"pr2\": \"The Application (filed 11 April 2024), the '1st affidavit of Ng Teck Yow dated 11 April 2024' and the 26 April 2024 order are dated, but SIC/SUM 19/2024, the other 'supporting affidavits', counsel's arguments, the Gazette and newspaper notices and the Court's approval of creditor communication channels are not given dates, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"Specific provisions of identified instruments are applied, including IRDA (2020 Rev Ed) ss 63(3), 71(3) and 246(1)(d), SCJA s 18D(2)(c), O 23A r 2(2)(b)(ii) of the SICC Rules and r 14(1A)(a) and (1B) of the LP(RI)R.\",\n    \"pr4\": \"Materials were transmitted to creditors through Court-approved channels ([12]), a virtual Sanction Hearing was held on 26 April 2024 with counsel heard and no objection ([6]-[11], [69]), and written grounds followed, although compliance with the s 71(3)(b)-(c) notice steps is found only globally ([7]) without particulars or dates.\",\n    \"pr5\": \"The outcome is clear in that the Court sanctioned the Scheme and 'granted all prayers for the relief sought' ([7], [74]) and granted SUM 19/2024 ([69]), but the prayers, order terms and Scheme conditions, deadlines, amounts and rates are neither set out nor annexed.\",\n    \"pr6\": \"The judgment records submission to the SICC's jurisdiction ([16], [35]) but identifies no treaty, recognition regime or other explicit mechanism for giving the sanction effect in Vietnam, New York or elsewhere, leaving enforceability implicit.\",\n    \"sp1\": \"The rubric assigns the SICC a tribunal score of 2, consistent with the judge applying legislation and rules cited as external instruments (IRDA, SCJA, SICC Rules, LP(RI)R).\",\n    \"sp2\": \"The score of 2 rests on the rubric's tribunal-level score for the SICC, as the judgment itself does not mention any appeal route or procedure.\"\n  },\n  \"notes\": \"This is a grounds of decision explaining an uncontested sanction order entered on 26 April 2024, not the order itself, which limits the PR2 and PR5 scores. Para [17] calls the Applicant a 'foreign unincorporated company', which conflicts with its description elsewhere as incorporated in Vietnam and as a corporation; it appears to be a drafting error for 'unregistered' and was not treated as defeating PR1. The appended case summary states that it is not a substitute for the Court's reasons, so the scores rely primarily on the judgment text.\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 010/2024",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:00+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0102024-fursa-consulting-v-bay-gate-investment-llc.txt",
+  "source_sha256": "a5a3bc455eaf76eb8ff0b50bdae1cbf38657af77fa60ae4b48c12ecc424dffc6",
+  "source_chars": 4622,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2542,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2007
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named as 'Fursa Consulting' (Claimant) and 'Bay Gate Investment LLC' (Defendant), but no jurisdiction of incorporation or residence or counsel of record is given, and the 'Defendant's legal representatives' are unnamed.\",\n    \"pr2\": \"The key items are dated and attributable (the Judgment of H.E. Justice Thomas Bathurst of 21 August 2025, the Claimant's Application No. CFI-010-2024/7 of 19 November 2025, the witness statement of Nasir Hakim Salman Basheer of 7 November 2025 and the Bill of Costs served 16 October 2025), although 'all other relevant case documents' are not itemised.\",\n    \"pr3\": \"The order cites specific provisions of the Rules of the DIFC Courts (RDC 40.5, 40.15 and 40.17) and applies RDC 40.5 to dispose of the Application, although no version or revision date is stated.\",\n    \"pr4\": \"The Claimant's application, supporting evidence and written reasons are recorded, but nothing shows that the Defendant was given notice of the Application or an opportunity to respond, or that the Claimant could address the RDC 40.5 defect before dismissal.\",\n    \"pr5\": \"The numbered orders are unambiguous and leave nothing to be settled: 'The Application is dismissed' and 'The Claimant shall bear its own costs of the Application.'\",\n    \"pr6\": \"The order is issued by an Assistant Registrar of the DIFC Courts, so enforceability is implicit in ordinary court procedure, but no enforcement mechanism or external recognition bridge is stated.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, and the order shows an Assistant Registrar applying the separately identified Rules of the DIFC Courts.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, although this order itself mentions no appeal, review or permission-to-appeal route.\"\n  },\n  \"notes\": \"The reasoning has a gap. The quoted witness statement says Form P40/01 and cost schedules were served on 16 October 2025, yet the order finds non-compliance with RDC 40.5. Paragraph 5 suggests the defect was using a P23 Application Notice instead of commencing with Form P40/01 and paying the filing fee, but the order does not clearly say which required step was missed or address the evidence of service. It also does not say whether the Claimant may recommence detailed assessment. The SP1 and SP2 scores come from the rubric's tribunal table, not from anything this order demonstrates about appeal rights. The supplied text includes website navigation boilerplate, which was disregarded.\"\n}"
+}

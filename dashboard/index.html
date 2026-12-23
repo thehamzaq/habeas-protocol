@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habeas Protocol — Empirical Coding of DIFC + ADGM + SICC Judgments (v0.2, n=188)</title>
+<title>Habeas Protocol — 186 scored judgments from DIFC, ADGM and SICC (v0.2)</title>
+<meta name="description" content="Scores 186 judgments of the DIFC, ADGM and Singapore International Commercial Courts against six procedural primitives, and runs twelve of their rules as code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231a1a1a'/%3E%3Cpath d='M9 8v16M23 8v16M9 16h14' stroke='%23fafaf7' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +13,7 @@
 <style>
   /* ============ ATLAS (scoped) ============ */
   .atlas-scope {
-    --ink:#1a1a1a; --ink-2:#3a3a3a; --ink-3:#6b6b6b; --ink-4:#a3a3a3;
+    --ink:#1a1a1a; --ink-2:#3a3a3a; --ink-3:#6b6b6b; --ink-4:#6f6f6b;
     --paper:#fafaf7; --paper-2:#f3f1ea; --paper-3:#ece8db; --rule:#d8d4c7;
     --accent:#7a3b2e;
     --difc:#7a3b2e;
@@ -39,10 +41,11 @@
   .atlas-scope .legend .src.live{color:var(--good)}
 
   .atlas-scope .panel{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;padding:20px;background:var(--paper-2);border:1px solid var(--rule);margin-bottom:32px}
+  .atlas-scope .panel > *{min-width:0}
   @media (max-width:880px){.atlas-scope .panel{grid-template-columns:1fr}}
   .atlas-scope .panel h3{font-size:13px;font-family:'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;font-weight:600}
   .atlas-scope .panel p{font-size:14px;line-height:1.55;color:var(--ink-2);margin:0 0 8px}
-  .atlas-scope .anatomy{display:flex;align-items:center;gap:24px}
+  .atlas-scope .anatomy{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
   .atlas-scope .anatomy svg{flex-shrink:0}
   .atlas-scope .anatomy ol{font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;color:var(--ink-2);list-style:none;counter-reset:a;padding:0;margin:0}
   .atlas-scope .anatomy ol li{counter-increment:a;padding-left:24px;position:relative}
@@ -127,7 +130,7 @@
 <header class="hero">
   <div class="kicker">Maxim Labs · Working Paper v0.2 · <a href="#atlas" class="nav-link">Atlas ↓</a> · <a href="playground.html" class="nav-link">Playground →</a> · <a href="simulator.html" class="nav-link">Simulator →</a> · <a href="authoring.html" class="nav-link">Authoring →</a> · <a href="ingest.html" class="nav-link">Ingestion →</a> · <a href="conflicts.html" class="nav-link">Cross-border →</a> · <a href="api.html" class="nav-link">API →</a> <span class="source-badge" id="sourceBadge" title="Data source"></span></div>
   <h1>Habeas Protocol</h1>
-  <p class="subhead">A computational layer for three operating commercial tribunals — the <strong>DIFC Courts</strong> in Dubai, the <strong>ADGM Courts</strong> in Abu Dhabi, and the <strong>Singapore International Commercial Court (SICC)</strong>. <span class="muted">Updated May 3, 2026.</span></p>
+  <p class="subhead">A computational layer for three operating commercial courts: the <strong>DIFC Courts</strong> in Dubai, the <strong>ADGM Courts</strong> in Abu Dhabi, and the <strong>Singapore International Commercial Court (SICC)</strong>. <span class="muted">Updated 23 December 2026.</span></p>
 </header>
 
 <main id="main">
@@ -136,27 +139,27 @@
   <span class="howto-tag">Start here</span>
   <h2>What this is, in plain words</h2>
   <p>
-    When two businesses in different countries fall out — a Dubai fintech and a UK supplier, an Abu Dhabi DAO and a Singapore exchange — they take it to a specialist commercial court: <strong>DIFC</strong> (Dubai), <strong>ADGM</strong> (Abu Dhabi), or <strong>SICC</strong> (Singapore). Those courts publish rules and judgments, but only as PDFs. There is no way for software to ask <em>"what would this court do with this case?"</em> This dashboard is a working answer.
+    When two businesses in different countries fall out (a Dubai fintech and a UK supplier, say), they may take it to a specialist commercial court: <strong>DIFC</strong> (Dubai), <strong>ADGM</strong> (Abu Dhabi), or <strong>SICC</strong> (Singapore). Those courts publish rules and judgments as web pages and PDFs, written for people to read. Software cannot run them. This dashboard shows which parts of those rules can be computed, and which parts still need a judge.
   </p>
   <p>
-    <strong>188 real judgments</strong> are scored against six properties any digital tribunal must satisfy. <strong>Twelve real legal rules</strong> from those judgments are encoded in <strong>Catala</strong>, an open-source language for law, with pure-Python reference evaluators and conformance tests cross-checking the two. <strong>Seven worked examples</strong> run end-to-end, six of them reproducing the courts' principal output exactly and the seventh bounding a discretion residue by design (three of them flag clerical or methodological gaps the courts published, surfaced as structured records). A <strong>30-instrument falsification set</strong> across non-court instruments (sealed awards, on-chain DAOs, regulator notices, platform adjudicators, UDRP panels) shows the rubric measures procedural form, not pedigree. You can run the rules yourself, draft new ones, and route cross-border cases — no legalese required. The bet is the opposite of most "Web3 court" proposals: <em>the courts already exist; what's missing is the computational layer.</em>
+    <strong>186 judgments</strong> are scored against six properties a digital tribunal would need. <strong>Twelve legal rules</strong> that such cases turn on are encoded in <strong>Catala</strong>, an open-source language for law, each with a Python version; tests run the two against each other. <strong>Seven worked examples</strong> run end-to-end, six of them reproducing the courts' principal output exactly and the seventh leaving a gap where the judge used discretion. The recalculation turned up one clerical gap of AED 6 in a costs order and one AED 1.44 difference in how days are counted. A <strong>30-instrument falsification set</strong> across non-court instruments (sealed awards, on-chain DAOs, regulator notices, platform adjudicators, UDRP panels) tests whether the rubric can give low scores: 17 of the 30 score no higher than the lowest-scoring court ruling. You can run the rules yourself, draft new ones, and look up cross-border enforcement routes. The starting point differs from most "Web3 court" proposals: <em>the courts already exist; what is missing is the computational layer.</em>
   </p>
 
   <div class="howto-grid">
     <div class="howto-card">
       <div class="howto-card-h">Atlas <span style="color:var(--ink-soft);">(below)</span></div>
-      <a class="howto-card-link" href="#atlas">See the 188 fingerprints ↓</a>
+      <a class="howto-card-link" href="#atlas">See the 186 fingerprints ↓</a>
       <p>One sigil per judgment, generated from its primitive scores. Same scores → same shape. Click any cell for the full record.</p>
     </div>
     <div class="howto-card">
       <div class="howto-card-h">Playground</div>
       <a class="howto-card-link" href="playground.html">Run a rule →</a>
-      <p>Pick one of 12 encoded rules, fill in a fact pattern, see the verdict and the trace of why it reached that conclusion.</p>
+      <p>Pick one of 12 encoded rules, fill in the facts, and see the rule's output field by field.</p>
     </div>
     <div class="howto-card">
       <div class="howto-card-h">Simulator</div>
       <a class="howto-card-link" href="simulator.html">Run a full dispute →</a>
-      <p>Pick a claim type and tribunal. Every applicable rule fires against the same facts; the simulator aggregates a predicted disposition.</p>
+      <p>Pick a claim type and tribunal. Every applicable rule fires against the same facts; the simulator lists each result and a combined one.</p>
     </div>
     <div class="howto-card">
       <div class="howto-card-h">Cross-border / API / more</div>
@@ -169,8 +172,7 @@
 <section class="section">
   <h2>At a glance</h2>
   <div class="stats-row">
-    <div class="stat"><div class="stat-num" id="totalJudgments">—</div><div class="stat-label">Judgments coded</div></div>
-    <div class="stat"><div class="stat-num" id="goldSet">—</div><div class="stat-label">First-pass set (LLM-graded)</div></div>
+    <div class="stat"><div class="stat-num" id="totalJudgments">—</div><div class="stat-label">Judgments scored</div></div>
     <div class="stat"><div class="stat-num" id="difcCount">—</div><div class="stat-label">DIFC</div></div>
     <div class="stat"><div class="stat-num" id="adgmCount">—</div><div class="stat-label">ADGM</div></div>
     <div class="stat"><div class="stat-num" id="siccCount">—</div><div class="stat-label">SICC</div></div>
@@ -183,24 +185,24 @@
 
 <section class="section">
   <h2>Empirical findings</h2>
-  <p class="finding">All three tribunals score at near-ceiling on every per-ruling primitive, and 2/2 on both architectural system properties. The pattern is robust to two stress tests, and seven executable traces from the corpus demonstrate the protocol's methodological coverage across formula, deferred conditional, bounded discretion, arithmetic and Boolean composition, statutory partial-refusal, and a third-party-jurisdiction gate.</p>
-  <p class="finding"><strong>Inferential layer.</strong> Bootstrap 95% <em>case-resampling intervals</em> (10000 resamples of the judgments within each tribunal; they describe how much each mean moves with which cases are in the sample, and do not capture grader error): <strong>ADGM</strong> 1.91 [1.89,&nbsp;1.94], <strong>SICC</strong> 1.85 [1.80,&nbsp;1.90], <strong>DIFC</strong> 1.72 [1.62,&nbsp;1.81]. All three pairwise differences exclude zero at α=0.05 — the ranking is statistically supported, not point-estimate noise. Raw values: <code>data/bootstrap_ci.json</code>; computation: <code>scripts/compute_bootstrap_ci.py</code>.</p>
-  <p class="finding"><strong>Construct validity (external correlate, recomputed 2026-10-05).</strong> No positive external correlate was found, so hypothesis H8 is not satisfied. Per-judgment v0.2 mean against subsequent-citation count: <strong>Spearman ρ = −0.04</strong> (n=186, null). Against appeal status: <strong>ρ = −0.26</strong> (n=163): the 10 first-instance judgments later referenced by appellate output score lower (1.70) than the rest (1.90). Raw values: <code>data/robustness/external_correlate.json</code>. An earlier release reported +0.32 and +0.12; those came from a rank formula that is invalid for tied data and are withdrawn (paper §4.12).</p>
-  <p>Of the 188 judgments scored, <strong>39 form an LLM-graded first-pass set</strong> (32 DIFC + 7 ADGM, scored by Claude Sonnet 4.5); the remaining <strong>149 entries</strong> (69 ADGM + 80 SICC) are scored by deterministic regex heuristics — <em>no LLM in the loop for these 149</em>. Per-entry grader-type and provenance are recorded in <code>coding.grader_type</code>, <code>coding.coder</code>, and grader-type-specific fields (model + prompt SHA for LLM entries; producing-script path for regex entries).</p>
+  <p class="finding"><strong>These scores do not rank the courts.</strong> The means are DIFC 1.33, ADGM 1.50 and SICC 1.58 out of 2. One model scored all 186 judgments, so the grader no longer explains the gaps, but the length of the documents largely does. Longer texts score higher, and the median DIFC text is about 4,100 characters against 27,200 at ADGM and 59,300 at SICC. At equal length no gap between courts can be told from zero (<code>data/robustness/length.json</code>). All three courts score 2/2 on both system properties. The enforcement bridge is weak everywhere (1.01 to 1.10): only 11 of 186 judgments get full marks for naming a route to enforcement.</p>
+  <p class="finding"><strong>Inferential layer.</strong> Bootstrap 95% <em>case-resampling intervals</em> (10000 resamples of the judgments within each tribunal; they describe how much each mean moves with which cases are in the sample, and do not capture grader error): <strong>DIFC</strong> 1.33 [1.28,&nbsp;1.39], <strong>ADGM</strong> 1.50 [1.46,&nbsp;1.55], <strong>SICC</strong> 1.58 [1.54,&nbsp;1.61]. All three pairwise differences exclude zero before length is taken into account, and none does after. Raw values: <code>data/bootstrap_ci.json</code>; computation: <code>scripts/compute_bootstrap_ci.py</code>.</p>
+  <p class="finding"><strong>External validity: not established (recomputed 2026-12-24).</strong> Per-judgment mean against subsequent citations: <strong>Spearman ρ = +0.04</strong> (n=185, p = 0.73 within courts). Against appeal status: <strong>ρ = +0.10</strong> (n=160, p = 0.44): the 13 first-instance judgments mentioned in appellate output average 1.56 and the rest 1.51. The second value just reaches the 0.10 bar in the analysis plan and is no larger than chance. Three earlier sets of values are withdrawn; the reasons are in paper §4.12. Raw values: <code>data/robustness/external_correlate.json</code>.</p>
+  <p>Claude Sonnet 5.6 scored all <strong>186</strong> judgments from their full text on 23 December 2026, in one pass; the prompt, source hashes and every response are in <code>data/grading_runs/</code>. The run replaced earlier scores: 39 from an unlogged LLM pass and 147 from regex heuristics. No entry has been scored by a person. Per-entry provenance is in <code>coding</code>.</p>
   <ul>
-    <li><strong>Grader-type stability (ADGM, the only tribunal with both grader types).</strong> The LLM grader (n=7) scores ADGM at <strong>1.93</strong>; the regex heuristic-triage (n=16) scores <strong>1.93</strong>; the regex heuristic-graded (n=53) scores <strong>1.91</strong>. The two graders agree to within 0.02 on the overall mean — the within-corpus evidence that the saturation finding is a property of the tribunal rather than the grading instrument.</li>
-    <li><strong>SICC PR4 heuristic limitation.</strong> The regex grader produces PR4 = 1.55 for SICC because the four-marker triplet test fails on narrative grounds-of-decision documents. The headline SICC mean of 1.85 uses this regex result and is a known-flawed measurement on PR4. A Claude re-grade of PR4 with a prompt instructed to read narrative form is staged and has not been run.</li>
-    <li><strong>Falsification cross-check.</strong> A 30-instrument falsification set across five non-court instrument classes (sealed awards, on-chain DAOs, regulator notices, platform adjudicators, UDRP panels) separates sealed awards, on-chain tribunals and platform adjudicators from the courts (18 of 30 instruments score low). Regulator notices (1.92) and specialised panels (1.78, the positive control) score level with the courts (1.83) by design: the rubric measures procedural form, and pedigree does not enter it. These 30 scores are author-assigned class defaults, not per-instrument measurements.</li>
-    <li><strong>Cross-family replication.</strong> The protocol crosses legal-family boundaries — Singapore common law via the IAA, vs DIFC's own statutes and ADGM's English-law-via-statute — and translates to a civil-law foil under the peer-court comparison set. The protocol is not court-specific.</li>
-    <li><strong>Architectural system properties.</strong> All three tribunals score <strong>2/2</strong> on separation of powers (SP1) and a reviewable appeal path (SP2). These are the structural pre-conditions for plugging software into the bench.</li>
+    <li><strong>The level depends on the grader.</strong> The same 147 judgments average <strong>1.88</strong> by regex and <strong>1.54</strong> by the model. On the 53 ADGM entries used to test this, the shift is 0.41, twice the 0.20 limit in the analysis plan. Whether the model repeats its own scores has not been tested.</li>
+    <li><strong>The planned order did not hold.</strong> The analysis plan expected DIFC, then SICC, then ADGM. The result is DIFC, ADGM, SICC, and it stays that way whichever primitive is dropped.</li>
+    <li><strong>Falsification cross-check.</strong> A 30-instrument falsification set across five non-court instrument classes (sealed awards, on-chain DAOs, regulator notices, platform adjudicators, UDRP panels) puts sealed awards (0.67), on-chain tribunals (0.56) and platform adjudicators (0.81) well below the three-court average (1.47). Thirteen of the 30 instruments still score above the lowest court ruling. Regulator notices (1.92) and specialised panels (1.78, the positive control) score above the courts, as the rubric allows: the rubric measures procedural form, and pedigree does not enter it. These 30 scores are class defaults assigned by the author, while the courts were scored case by case by the model, so the gaps mix two scoring methods.</li>
+    <li><strong>Rule sources.</strong> The encoded rules come from three common-law courts with different instruments: DIFC's own statutes and court rules, English law applied by statute in ADGM, and Singapore's International Arbitration Act. The comparison set adds one civil-law court (Paris), scored by class default.</li>
+    <li><strong>Architectural system properties.</strong> All three tribunals score <strong>2/2</strong> on separation of powers (SP1) and a reviewable appeal path (SP2).</li>
     <li><strong>Methodological coverage.</strong> Seven executable traces from the corpus show the protocol covers (i) static-rule arithmetic, (ii) deferred conditionals, (iii) rule-bounded human judgment, (iv) arithmetic composition over substantive findings, (v) Boolean composition over contractual interpretation, (vi) NY-Convention partial refusal under Singapore IAA s 31, and (vii) a third-party-jurisdiction gate under <em>Norwich Pharmacal</em> + <em>Bankers Trust</em> + RDC 28.52.</li>
   </ul>
   <p class="finding">The tribunals already exist; what is missing is the computational layer.</p>
 </section>
 
 <section class="section" id="atlas">
-  <h2>The Atlas — 188 fingerprints</h2>
-  <p>One sigil per judgment. Each fingerprint below is generated deterministically from the primitive scores of a single ruling in the coded corpus. Same scores → same shape; different scores → different shape. Six concentric rings encode PR1–PR6, two outer arcs encode SP1–SP2, and a hash-seeded rosette gives every case ID its own face.</p>
+  <h2>The Atlas: 186 fingerprints</h2>
+  <p>One sigil per judgment. Each fingerprint below is generated deterministically from the primitive scores of a single ruling in the corpus. Same scores, same rings. Six concentric rings encode PR1–PR6, two outer arcs encode SP1–SP2, and a hash-seeded rosette gives every case ID its own face.</p>
 
   <div class="atlas-scope">
     <div class="atlas-header">
@@ -209,9 +211,9 @@
         <p class="lede">Read the rings, and you can read the court.</p>
       </div>
       <div class="legend">
-        <div class="swatch-row"><span class="swatch difc"></span><span><b>DIFC Courts</b> · 32 judgments</span></div>
-        <div class="swatch-row"><span class="swatch adgm"></span><span><b>ADGM Courts</b> · 76 judgments</span></div>
-        <div class="swatch-row"><span class="swatch sicc"></span><span><b>SICC</b> · 80 judgments</span></div>
+        <div class="swatch-row"><span class="swatch difc"></span><span><b>DIFC Courts</b> · <span data-c="DIFC">32</span> judgments</span></div>
+        <div class="swatch-row"><span class="swatch adgm"></span><span><b>ADGM Courts</b> · <span data-c="ADGM">74</span> judgments</span></div>
+        <div class="swatch-row"><span class="swatch sicc"></span><span><b>SICC</b> · <span data-c="SICC">80</span> judgments</span></div>
         <div class="src" id="src">loading judgments…</div>
       </div>
     </div>
@@ -219,7 +221,7 @@
     <div class="panel">
       <div>
         <h3>How to read a fingerprint</h3>
-        <p>Six concentric rings encode the per-ruling primitives, innermost to outermost: <b>PR1</b> rule source · <b>PR2</b> typed evidence · <b>PR3</b> machine-readable order · <b>PR4</b> procedural state · <b>PR5</b> reasoning trace · <b>PR6</b> replayability.</p>
+        <p>Six concentric rings encode the per-ruling primitives, innermost to outermost: <b>PR1</b> identity · <b>PR2</b> evidence log · <b>PR3</b> rule bind · <b>PR4</b> procedure · <b>PR5</b> ruling · <b>PR6</b> enforcement bridge.</p>
         <p>A full ring with eight tick-marks means a perfect score (2). A half-arc with four ticks means a partial score (1). A faint dashed circle means absent (0).</p>
         <p>Two outer arcs encode the system properties: <b>SP1</b> separation of powers (top), <b>SP2</b> appeal path (bottom). The central rosette is a hash-seeded ornament unique to the case ID — so two judgments with identical scores still wear different faces. A small dot at the upper-right marks one of the seven cases that became an executable trace.</p>
       </div>
@@ -227,12 +229,12 @@
     </div>
 
     <div class="controls">
-      <div class="filters">
+      <div class="filters" role="group" aria-label="Filter the atlas">
         <button class="on" aria-pressed="true" data-f="all">All · <span data-c="all">…</span></button>
-        <button data-f="DIFC">DIFC · <span data-c="DIFC">…</span></button>
-        <button data-f="ADGM">ADGM · <span data-c="ADGM">…</span></button>
-        <button data-f="SICC">SICC · <span data-c="SICC">…</span></button>
-        <button data-f="pinned">Trace cases</button>
+        <button aria-pressed="false" data-f="DIFC">DIFC · <span data-c="DIFC">…</span></button>
+        <button aria-pressed="false" data-f="ADGM">ADGM · <span data-c="ADGM">…</span></button>
+        <button aria-pressed="false" data-f="SICC">SICC · <span data-c="SICC">…</span></button>
+        <button aria-pressed="false" data-f="pinned">Trace cases</button>
       </div>
       <div class="meta" id="meta">loading…</div>
     </div>
@@ -253,24 +255,24 @@
 <section class="section">
   <h2>The six per-ruling primitives</h2>
   <p>Properties of any individual ruling, scored 0 (absent) / 1 (partial) / 2 (fully implemented). v0.2 of the framework. Definitions live in <code>data/primitives.json</code>.</p>
-  <table class="data-table" id="primitivesTable">
+  <div class="table-scroll"><table class="data-table" id="primitivesTable">
     <thead><tr><th>ID</th><th>Name</th><th>What it tests</th></tr></thead>
     <tbody></tbody>
-  </table>
+  </table></div>
 </section>
 
 <section class="section">
   <h2>System properties</h2>
-  <p>Architectural facts about the tribunal as a whole, not properties of individual rulings. Scored once per institution. The score-0 row is what you avoid by anchoring at DIFC or ADGM rather than at an ad-hoc Web3 arbitration project.</p>
-  <table class="data-table" id="systemPropsTable">
+  <p>Architectural facts about the tribunal as a whole, not properties of individual rulings. Scored once per institution. An ad-hoc on-chain arbitration project would typically score 0 on both.</p>
+  <div class="table-scroll"><table class="data-table" id="systemPropsTable">
     <thead><tr><th>Tribunal</th><th class="num">SP1 Separation of powers</th><th class="num">SP2 Appeal path</th></tr></thead>
     <tbody></tbody>
-  </table>
+  </table></div>
 </section>
 
 <section class="section">
   <h2>Seven working traces</h2>
-  <p>Each trace lifts a real rule from the corpus into Catala source plus a Python evaluator and runs it against the case's event log. The seven span the full methodological spectrum: formula, deferred conditional, bounded discretion, arithmetic composition, Boolean composition, partial statutory refusal under Singapore IAA s 31, and a third-party-jurisdiction gate (<em>Norwich Pharmacal</em> + <em>Bankers Trust</em>). Three tribunals, three legal families, one engine. <strong>Trace #3 is the honest one</strong> — it shows what the rules <em>cannot</em> fully decide.</p>
+  <p>Each trace takes a rule applied in the case, writes it as Catala source plus a Python evaluator, and runs it against the case's event log. The seven span the full methodological spectrum: formula, deferred conditional, bounded discretion, arithmetic composition, Boolean composition, partial statutory refusal under Singapore IAA s 31, and a third-party-jurisdiction gate (<em>Norwich Pharmacal</em> + <em>Bankers Trust</em>). All three are common-law courts. <strong>Trace #3</strong> shows what the rules <em>cannot</em> fully decide: it stops AED 8,914.80 short of the judge's figure.</p>
   <div class="trace-grid" id="tracesGrid"></div>
 </section>
 
@@ -278,7 +280,7 @@
   <h2>Trace viewer</h2>
   <p>Pick a trace. The left column is the <strong>rule</strong> as Catala source — the formal specification. The middle column is the <strong>event log</strong> — what happened, with the facts the human judge had to determine. The right column is the <strong>output</strong> — what the predicate produces when run against those facts, with assertions checked against the court's ruling.</p>
   <div class="viewer">
-    <div class="viewer-tabs" id="viewerTabs"></div>
+    <div class="viewer-tabs" id="viewerTabs" role="group" aria-label="Choose a trace"></div>
     <div class="viewer-meta" id="viewerMeta"></div>
     <div class="viewer-cols">
       <div class="viewer-col">
@@ -311,7 +313,7 @@
       <option value="">All claim types</option>
     </select>
   </div>
-  <table class="data-table" id="judgmentsTable">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="All judgments table"><table class="data-table" id="judgmentsTable">
     <thead>
       <tr>
         <th>Case</th>
@@ -323,17 +325,17 @@
       </tr>
     </thead>
     <tbody></tbody>
-  </table>
+  </table></div>
 </section>
 
 </main>
 
 <footer class="foot">
   <p><strong>Citation.</strong> Maxim Labs, “Habeas Protocol: An Empirical Analysis of DIFC, ADGM, and Singapore SICC as Working Prototypes for Constitutional Digital Tribunals,” v0.2 (May 2026).</p>
-  <p><strong>Primary sources.</strong> <a href="https://www.difccourts.ae/rules-decisions/judgments-orders">DIFC Courts judgments</a> · <a href="https://www.adgm.com/adgm-courts/judgments">ADGM Courts judgments</a>.</p>
-  <p><strong>Sibling stacks.</strong> The encoding language used here is <a href="https://catala-lang.org">Catala</a> (Merigoux, Chataing, Protzenko, <em>PACMPL</em> 5 ICFP, 2021) — a programming language for default-and-exception decision logic of statutes and tribunal rules. The contract-side counterpart in Singapore is the <a href="https://legalese.com">L4</a> DSL developed by Legalese with the <a href="https://cclaw.smu.edu.sg">SMU Centre for Computational Law</a> (Hsu, Lim, Wong, Chun et al., JURIX 2023). The two are the natural left- and right-hand of an end-to-end computational-law stack.</p>
+  <p><strong>Primary sources.</strong> <a href="https://www.difccourts.ae/rules-and-decisions/judgements-orders">DIFC Courts judgments</a> · <a href="https://www.adgm.com/adgm-courts/judgments">ADGM Courts judgments</a> · <a href="https://www.sicc.gov.sg">SICC</a>.</p>
+  <p><strong>Sibling stacks.</strong> The encoding language used here is <a href="https://catala-lang.org">Catala</a> (Merigoux, Chataing, Protzenko, <em>PACMPL</em> 5 ICFP, 2021) — a programming language for default-and-exception decision logic of statutes and tribunal rules. The contract-side counterpart in Singapore is the <a href="https://legalese.com">L4</a> DSL developed by Legalese with the <a href="https://github.com/smucclaw">SMU Centre for Computational Law</a> (Watt, Goodenough and Wong, JURIX 2023).</p>
   <p>License: code MIT, structured metadata under <a href="../LICENSES/HABEAS-METADATA.txt">Habeas Protocol Structured-Metadata Licence v1</a> (non-commercial research, takedown-respecting). Source judgments under <code>data/raw/</code> are not redistributed by this project. See <code>data/sources.md</code> for corpus provenance, <code>data/tos_audit.md</code> for the licensing rationale, and <code>data/primitives.json</code> for the full scoring rubric.</p>
-  <p style="font-size:11px;color:var(--ink-3);">No analytics, no tracking, no cookies. Static research artifact.</p>
+  <p style="font-size:11px;color:var(--ink-3);">No analytics and no cookies. Fonts load from Google Fonts, so Google sees your IP address when the page loads.</p>
 </footer>
 
 <script src="app.js"></script>
@@ -494,12 +496,12 @@ function fingerprint(j, opts){
     ${html}
     <ol>
       <li>nucleus · case-id rosette</li>
-      <li>PR1 · cited rule source</li>
-      <li>PR2 · typed evidence pipeline</li>
-      <li>PR3 · machine-readable order</li>
-      <li>PR4 · procedural state machine</li>
-      <li>PR5 · reasoning trace, facts→result</li>
-      <li>PR6 · counterfactual replayability</li>
+      <li>PR1 · identity</li>
+      <li>PR2 · evidence log</li>
+      <li>PR3 · rule bind</li>
+      <li>PR4 · procedure</li>
+      <li>PR5 · ruling</li>
+      <li>PR6 · enforcement bridge</li>
       <li>SP1 + SP2 · system property arcs</li>
     </ol>
   `;
@@ -609,12 +611,12 @@ function openModal(idx){
   const mean = total / j.scores.length;
   const safeUrl = u => { try { const url = new URL(u); return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : ''; } catch(_) { return ''; } };
   const labels = [
-    ['PR1','Cites a written rule the reader can look up'],
-    ['PR2','Treats evidence as structured, typed records'],
-    ['PR3','States the order in a form software can act on'],
-    ['PR4','Follows a procedure with named, ordered steps'],
-    ['PR5','Shows its working — facts → reasoning → result'],
-    ['PR6','Can be re-run with different facts'],
+    ['PR1','Identity: the parties are identified unambiguously'],
+    ['PR2','Evidence log: submissions and prior orders are dated and attributed'],
+    ['PR3','Rule bind: cites the specific clause and instrument applied'],
+    ['PR4','Procedure: notice, a chance to be heard, a reasoned decision'],
+    ['PR5','Ruling: the operative outcome is unambiguous'],
+    ['PR6','Enforcement bridge: the ruling can be enforced beyond the tribunal'],
   ];
   const rows = labels.map(([k,desc],i)=>{
     const s = j.scores[i];
@@ -646,7 +648,8 @@ function openModal(idx){
   const fieldsHtml = fields.length
     ? `<div class="field">${fields.map(f=>`<div class="k">${esc(f.k)}</div><div class="v">${f.v}</div>`).join('')}</div>`
     : '';
-  const notesHtml = (r.coding && r.coding.notes) ? `<div class="notes">${esc(r.coding.notes)}</div>` : '';
+  const notesHtml = [r.coding && r.coding.notes, r.coding && r.coding.provenance_note]
+    .filter(Boolean).map(n => `<div class="notes">${esc(n)}</div>`).join('');
   const pinnedTag = j.pinned ? `<span style="display:inline-block;margin-left:8px;padding:2px 8px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;background:var(--accent);color:var(--paper)">TRACE CASE</span>` : '';
 
   modalInfo.innerHTML = `

@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2020-005",
+  "neutral_citation": "[2020] ADGMCFI 0005",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:54+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI2020005_Erik_Rubingh_v_Veloqx_RSC_Limited_Judgment_of_Justice_Sir_Michael_Burton_GBE_11072020.txt",
+  "source_sha256": "ac5c8e3c3d4e7723f1749cee4bbf23edb99156b6700f5f324925dd0729d5fa0d",
+  "source_chars": 23169,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9108,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2588
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'Erik Rubingh' (Claimant) and 'Veloqx RSC Limited' (Defendant) with counsel and instructing firms, but expressly states neither the Claimant's residence nor the Defendant's jurisdiction of incorporation.\",\n    \"pr2\": \"Key documents are dated and attributable (offer letter of 19 March 2019, termination letter of 21 April 2020, Mr Ellahi's witness statement of 1 July 2020), but the application, Particulars of Claim, Defence, Skeleton and cost history are not fully dated, and the February 2019 emails are not individually identified, so the case file cannot be reconstructed from the judgment alone.\",\n    \"pr3\": \"The judgment cites 's. 3(2)' of the Compensation Awards and Limits Rules 2019 and 'section 39' of the 2015 Civil Evidence, Judgments, Enforcement and Judicial Appointments Regulations with Practice Direction 4, and construes specific contract clauses (4.2, 16.8, 16.9).\",\n    \"pr4\": \"A hearing took place on 9 July 2020 with counsel for both sides, the Defendant's witness statement and skeleton argument were considered and answered, and a reasoned judgment was issued on 13 July 2020.\",\n    \"pr5\": \"Numbered orders give judgment for US$1 million, pre-judgment interest of US$3,780.82 at 2%, post-judgment interest at 9% until payment, and dated deadlines for cost submissions, with only costs left for later summary assessment by the same court.\",\n    \"pr6\": \"The Enforcement Regulations 2015 are invoked only for the post-judgment interest rate, and no treaty, reciprocal-enforcement regime or other explicit external recognition mechanism is identified, leaving enforceability implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with the judgment applying instruments it did not itself make, including Employment Regulations described in the quoted 9 December 2019 letter as enacted by the ADGM Board of Directors.\",\n    \"sp2\": \"The rubric assigns ADGM Courts 2 as a tribunal-level property, although this judgment itself says nothing about appeal or permission to appeal.\"\n  },\n  \"notes\": \"Audit flags: (1) No court procedure rule or legal test for summary judgment is cited; para 12 refers only to 'well-known authorities', so the PR3 score of 2 rests on the remedy provisions and contract clauses, not on the basis for summary disposal. (2) The operative orders set no date for payment of the principal and do not expressly name the payer. (3) Para 28 says costs 'must follow the event' in principle, but the header Decision contains no express order as to liability for costs. (4) The December cover letter is dated 9 December 2019 in para 8 but apparently referred to as '19 December' in para 20. (5) Para 2 gives an 11 March 2019 email as attaching the offer letter, which is elsewhere dated 19 March 2019. (6) The pre-judgment interest figure is arithmetically consistent: US$1,000,000 at 2% for 69 days is US$3,780.82.\"\n}"
+}

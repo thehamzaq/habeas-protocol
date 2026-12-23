@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 15/2024",
+  "neutral_citation": "[2025] SGHC(I) 9",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:46+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_9.txt",
+  "source_sha256": "1b1443d99f4fe55b911508e240cb73022eda9a6aed7866c7edc1dda4b968192f",
+  "source_chars": 132722,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 50202,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2750
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names the claimant (Republic of Korea) and both defendants (Mason Capital L.P. and Mason Management LLC, the latter identified as 'the GP'), [2] describes Mason as a 'US investment fund', and counsel of record and their firms are listed for both sides, although no specific US state of formation is given for either defendant.\",\n    \"pr2\": \"Submissions are attributed and mostly dated (CWS and DWS of 20 December 2024, CRS and DRS of 10 January 2025, February 2025 letters, dated transcripts), and prior rulings are identified (Decision on Preliminary Objections of 22 December 2019, Award of 11 April 2024), although the filing dates of OA 15/2024, SUM 61/2024 and the Notice of Arbitration are not stated as such.\",\n    \"pr3\": \"The judgment binds its reasoning to specific provisions, including Arts 34(2)(a)(i)-(iii) MAL, ss 10(3) and 24(b) of the International Arbitration Act 1994 (with the 2020 Rev Ed identified), FTA Arts 11.1, 11.16 and 11.28, and O 22 rr 2(4) and 3 of the SICC Rules 2021.\",\n    \"pr4\": \"Both sides were represented, filed written submissions and replies, were heard on 16 and 17 January 2025 (with 28 February 2025 also listed), and were allowed to comment on the late 3 February 2025 Judgment before a reasoned decision was delivered on 20 March 2025.\",\n    \"pr5\": \"The outcome is explicit ('we dismiss ROK's application to set aside the Award' at [147]) and costs are itemised and totalled at [159] as £324,469.38, US$1,409,898.72 and S$34,629.91 in Mason's favour, although no payment deadline or interest rate is stated.\",\n    \"pr6\": \"The judgment leaves the Award standing and awards costs but names no enforcement or cross-border recognition mechanism, such as the New York Convention or a reciprocal-enforcement regime, for either, so compulsion is only implicit in standard court procedure.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, consistent with the judgment's application of instruments it cites as external to the bench (the MAL, the International Arbitration Act 1994, the FTA and the SICC Rules 2021).\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a score of 2, although this judgment does not itself state any appeal route or time limit for challenging its own ruling.\"\n  },\n  \"notes\": \"Audit observations that do not change the scores: (1) [4] says Mason commenced the Arbitration on 7 June 2018, but [34], recording Mason's submission, gives 13 September 2018 as the date of commencement and critical date; the discrepancy is not reconciled. (2) [142] and the case summary describe a decision 'not to admit' the 5 Feb 2024 Judgment, whereas [121(b)] and [133] indicate that the Tribunal closed proceedings before any application to admit it had been made. (3) ROK's application in SUM 61/2024 is allowed at [48] but that order is not restated in the concluding disposition. (4) The costs order at [159] totals are arithmetically consistent with its components, but it does not expressly name ROK as payer or apportion the sum between the two defendants. (5) The text supplied includes a case summary that states it is not a substitute for the Court's reasons; scoring relies on the judgment.\"\n}"
+}

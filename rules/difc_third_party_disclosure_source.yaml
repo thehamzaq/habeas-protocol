@@ -3,20 +3,21 @@ version_id: "rdc-2024-11-01+norwich-pharmacal+bankers-trust"
 source_authority:
   jurisdiction: DIFC
   instrument: "DIFC RDC 28.52 + Norwich Pharmacal v Customs and Excise [1974] AC 133 + Bankers Trust v Shapira [1980] 1 WLR 1274"
-  url: "https://www.difccourts.ae/rules-decisions/rules"
-  retrieved_at: 2026-04-15
-  retrieved_sha256: "77c8640f9699a9cab8e0742e4d2d74840f666847d71be1ee5c1e229c5bcb156c"    # populated by scripts/check_rule_drift.py
+  url: "https://www.difccourts.ae/rules-and-decisions/rules/part-28-production-of-documents"
+  retrieved_at: 2026-12-23
+  retrieved_sha256: "ed9309506e28eaf476b016dd2470393279df67cf0af60e3c61556d44e234d06a"    # populated by scripts/check_rule_drift.py
 amendment_window:
   in_force_from: 2024-11-01
   in_force_until: null      # current
 drift_check:
-  method: http_get
-  url: "https://www.difccourts.ae/rules-decisions/rules"
-  canonicalisation: strip-whitespace-and-html
+  method: difc_rdc
+  url: "https://www.difccourts.ae/rules-and-decisions/rules/part-28-production-of-documents"
+  pages: "https://www.difccourts.ae/rules-and-decisions/rules/part-25-i-interim-remedies-general https://www.difccourts.ae/rules-and-decisions/rules/part-28-production-of-documents"
+  labels: "25.1 28.51 28.52"
 case_law_doctrine: true
 expiry:
   reminder_at: 2027-04-15
   hard_expiry_at: 2028-04-15
 notes: |
   Composite rule: RDC 28.52 + two House of Lords / CA doctrines. Drift on
-  RDC checks via http_get; drift on doctrines is manual review.
+  RDC checks hashes the paragraphs themselves; drift on doctrines is manual review.

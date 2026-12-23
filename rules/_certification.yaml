@@ -277,8 +277,8 @@ distribution_tiers:
   - id: certified_authoring_seat
     description: |
       A reviewer seat in the certification process. Holders are listed
-      as authorised reviewers in `_certification.yaml`'s
-      `reviewer_qualifications` directory and can promote modules from
+      as authorised reviewers in a `reviewer_qualifications` section (not
+      yet written) of this file and can promote modules from
       `submitted` → `reviewed`. Annual fee.
     license: per-seat
     inclusion_default: full library

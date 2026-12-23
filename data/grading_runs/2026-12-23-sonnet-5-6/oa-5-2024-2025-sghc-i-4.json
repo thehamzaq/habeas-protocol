@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 5/2024",
+  "neutral_citation": "[2025] SGHC(I) 4",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:30+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_4.txt",
+  "source_sha256": "953e989a2d5583bf22353255f775e0c735df594121f566de8a2cd209dab4ed6d",
+  "source_chars": 62664,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 22790,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3049
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 2,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The sole applicant is named in full as Terraform Labs Pte. Ltd., described as incorporated in Singapore on 23 April 2018 as a limited exempt private company (para 45), with WongPartnership LLP counsel listed, although the three 'non-parties' in the appearance block are never named.\",\n    \"pr2\": \"Key materials are attributable and mostly dated (e.g. written submissions of 20 May 2024 and 7 January 2025, affidavits of 26 March and 13 November 2024, Notes of Evidence of 30 May 2024 and 28 January 2025, and the Confirmation Order of 20 September 2024), despite gaps such as the undated notice in footnote 4 and no filing date for SUM 56.\",\n    \"pr3\": \"The ruling applies specifically identified provisions, including Art 21(1) of the SG Model Law via s 252 and the Third Schedule of the IRDA 2018 (2020 Rev Ed), Arts 17(1)(a) and 22(1), s 36P of the Legal Profession Act 1966, and O 1 r 11(6)(a) of the SICC Rules.\",\n    \"pr4\": \"The record shows a set filing deadline of 7 January 2025 and a previously noticed hearing (paras 7 and 21), argument from the Beltran Parties both for adjournment and against relief (paras 16 and 27), and written grounds following oral judgment on 28 January 2025.\",\n    \"pr5\": \"Para 84 sets out five numbered operative orders that identify the Plan (18 September 2024) and Confirmation Order (20 September 2024) by date, carve out SIC/OA 3/2024 from the bar on proceedings, and grant liberty to apply.\",\n    \"pr6\": \"The order expressly recognises and gives effect in Singapore to a US Bankruptcy Court plan and confirmation order under the statutorily enacted UNCITRAL Model Law (paras 40 and 84), an explicit cross-jurisdictional bridge, though no mechanism for enforcing the SICC order outside Singapore is stated.\",\n    \"sp1\": \"The rubric's tribunal score for the SICC is 2, consistent with the judge applying separately identified instruments such as the IRDA 2018 and the SICC Rules 2021, although the judgment does not itself say who made them.\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal-level entry for the SICC, as the judgment itself describes no appeal route or procedure for this decision.\"\n  },\n  \"notes\": \"Audit caveats: (1) The Beltran Parties opposed the relief but are identified only by a group label, and the first to third non-parties are not matched to any named entity, so PR1 = 2 rests on the applicant being the only formal party identified. (2) Para 84's reproduced orders refer to the 'Claimant' while the grounds refer to TFL as the 'applicant'. (3) The scope of order 4 depends on which claims were 'compromised under the Plan', which must be read from the external Plan. (4) Any transfer of funds from Singapore to the US is left to possible further relief (para 39), but this does not leave the five orders themselves undetermined. (5) Para 60 relies partly on the judge's own prior US bankruptcy bench experience, which is not a logged item of evidence. (6) US counsel was heard despite non-compliance with O 23A requirements, which the court expressly waived (para 33). (7) The appended case summary states that it is not a substitute for the court's reasons, and the scores rest on the judgment text except for SP1 and SP2, which use the rubric's tribunal table.\"\n}"
+}

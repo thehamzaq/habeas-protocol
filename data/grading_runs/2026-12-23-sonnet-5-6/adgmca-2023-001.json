@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCA-2023-001",
+  "neutral_citation": "[2023] ADGMCA 0002",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:16+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCA-2023-001_-_Judgment_Appeal_17112023_SEALED.txt",
+  "source_sha256": "8b3a868e5901f104cf40ba0b2795c10456d78dfbee9603b3bed8db1c11895729",
+  "source_chars": 38607,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 15167,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2368
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"All five Appellants and eight Respondents are named, and counsel is listed for the Appellants and the 'First to Sixth and Eighth Respondents', but no party's jurisdiction of incorporation or residence is stated in the header and no representation or non-appearance is recorded for the Seventh Respondent.\",\n    \"pr2\": \"Key instruments and events are dated (Shareholders' Agreement of 29 October 2019, Drag Notice of 27 April 2020, CMS advice of 30 April 2020), but the first-instance judgment (ADGMCFI-2020-015) is cited without a date, and the grounds of appeal and counsel's submissions are undated, so the case file cannot be reconstructed from this ruling alone.\",\n    \"pr3\": \"The ruling quotes and applies Article 1(1) of the Application of English Law Regulations 2015, enacted on 3 March 2015, and identifies the binding case law, including Young v Bristol Aeroplane and Racing Partnership [2021] Ch 233.\",\n    \"pr4\": \"The ruling records hearing dates of 8 and 9 November 2023, representation by Mr Halpern KC for the Appellants and Mr Choo Choy KC for the respondents including Mr Hashemi, engagement with both sides' arguments, and a reasoned decision.\",\n    \"pr5\": \"Damages of US$779,500 and 5% simple interest from 27 April 2020 are specified, but costs are left 'to be assessed, if not agreed', no payment deadline is set, and the operative text refers to 'the First to Fourth Defendants' without naming them.\",\n    \"pr6\": \"The order is issued by the Registrar of the ADGM Courts, but it names no enforcement mechanism, reciprocal-enforcement regime or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with the ruling's statement that the ADGM Board of Directors enacted the Regulations that the ADGM judges are bound to apply.\",\n    \"sp2\": \"The rubric assigns ADGM Courts 2, and this ruling shows a Court of Appeal reviewing and reversing a Court of First Instance decision of Justice Stone on enumerated grounds.\"\n  },\n  \"notes\": \"Apparent drafting defects: (1) para 13 dates the transfer forms 3 May 2022, although the context suggests 2020; (2) ground 4, as quoted in para 20, states '$779,5000' against US$779,500 in the order; (3) para 39 refers to comments by Arnold and Phillips LJJ in 'paragraphs 18 and 21 above', but they appear in paras 37-38; (4) para 42 refers to Toulson LJ's agreement with 'Arnold LJ' at para 174 of Meretz, where Arden LJ appears to be meant. The order also switches between 'Respondent' and 'Defendant' styling for Mr Hashemi. PR5 is scored strictly: the principal damages award is determinate, but the costs quantum and the missing payment deadline prevent a score of 2.\"\n}"
+}

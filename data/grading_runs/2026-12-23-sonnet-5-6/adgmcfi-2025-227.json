@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-227",
+  "neutral_citation": "[2026] ADGMCFI 0002",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:59+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-227_and_257_Joint_Judgment_-2026-_ADGMCFI_0002_13012026_REDACTED.txt",
+  "source_sha256": "6a2c9536915e371bcc34fa680d082f8083427f5b15099f895653658e159de89e",
+  "source_chars": 80805,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 32200,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3284
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives stable anonymised identifiers (A23, B23, C23, D23, E23, A25, B25), their litigation roles and counsel of record with firms for each case, which falls within the rubric's score-2 example of anonymisation that preserves party identifiers, although no residence or incorporation jurisdiction is stated.\",\n    \"pr2\": \"Key items are dated and attributed (Answer of 18 May 2023, Termination Order of 17 April 2025, letter of 29 April 2025, Costs Award of 3 July 2025, Set Aside Application of 23 July 2025), but the Recognition, Stay and Dismissal Applications and Mr Mohtashami's skeleton argument are given no filing date, so the court file cannot be fully reconstructed from the judgment.\",\n    \"pr3\": \"Specific provisions of named and dated instruments are cited and applied, including ADGM Arbitration Regulations 2015 ss 33, 46(a), 56, 58(2)(a)(v), 61 and 62, and article 17(2) of the ICC Rules 2021.\",\n    \"pr4\": \"A hearing was held on 10 November 2025 with both sides represented by named counsel, their competing submissions are recorded and answered, and reasons precede the result at paragraphs 77-80.\",\n    \"pr5\": \"Paragraphs 77-79 enumerate the disposition of all four applications and specify payer, payee, USD 87,095.03, 5% simple interest from 3 July 2025 and USD 60,000 in ICC costs, with only the quantum of the court costs in paragraph 80 left to later summary determination by the same court and no payment deadline stated.\",\n    \"pr6\": \"Paragraphs 48 and 78 expressly make the Costs Award enforceable 'within the ADGM as if it were a judgment of the Court' under s 61, but this is an intra-jurisdictional route for an ADGM-seated award, with no New York Convention, UAE-wide or other external recognition mechanism identified.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a score of 2, consistent with the judge applying the separately cited ADGM Arbitration Regulations 2015 and ICC Rules 2021 rather than rules the judgment presents as his own.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a score of 2, and the citation of A30 & Ors v E30 & Ors [2025] ADGMCA 0002 shows an appellate court exists, although this judgment states no appeal or permission-to-appeal route from itself.\"\n  },\n  \"notes\": \"Borderline calls: PR1 would be 1 if residence or incorporation jurisdiction were strictly required despite the anonymisation example. PR2 would be 2 if dated references to prior arbitral orders were treated as sufficient on their own. PR6 would be 2 if the statutory s 61 recognition of an arbitral award were treated as an explicit bridge without any external reach.\\n\\nApparent drafting defects in the supplied text: (1) para 35 reproduces costs submission deadlines of April and May 2024, marked [sic], in an order dated 17 April 2025. (2) Para 50 and footnote 26 cross-refer to 's 62(2)' grounds and 'paragraph 47' in ways that do not match the quoted structure of s 62. (3) Para 73 cites 's 58(a)(v)' instead of s 58(2)(a)(v). (4) Para 72 refers to 's 56(1)' where the termination ground relied on is s 56(2)(c). (5) Footnote 61 calls the Termination Order a 'Termination Award', despite the holding that it is not an award. (6) The representation block refers to 'Claimants' in ADGMCFI-2025-227, although only A23 is named as claimant.\"\n}"
+}

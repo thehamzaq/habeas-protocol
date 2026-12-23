@@ -91,7 +91,7 @@ declaration enumeration Order3Para:
 declaration enumeration ApplicationDisposition:
   -- ApplicationDismissedEntirely
   -- ApplicationAllowedInPart
-  -- AwardSetAside
+  -- EnforcementRefused
 
 declaration structure GroundFinding:
   data ground content GroundId
@@ -145,7 +145,7 @@ scope CompositeJudgment:
     in
     let pleaded equals number of grounds in
     let app equals
-      if full > 0 then AwardSetAside
+      if full > 0 then EnforcementRefused
       else (if partial > 0 then ApplicationAllowedInPart
             else ApplicationDismissedEntirely)
     in

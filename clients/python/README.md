@@ -26,7 +26,7 @@ Then in Python:
 from habeas import HabeasClient
 
 c = HabeasClient()                       # default: http://127.0.0.1:5544
-print(c.health())                        # {'status': {'ok': True, 'judgments': 119}}
+print(c.health())                        # {'status': {'ok': True, 'judgments': 186}}
 print(c.tribunal_means())                # paper-headline means
 
 # Run a rule and get the JSON output
@@ -66,6 +66,7 @@ Every endpoint listed in [`api/openapi.yaml`](../../api/openapi.yaml) is mapped 
 | `c.jurisdictions()`             | `GET /api/jurisdictions`       |
 | `c.runs_recent(limit=)`         | `GET /api/runs/recent`         |
 | `c.runs_stats()`                | `GET /api/runs/stats`          |
+| `c.corpus_coverage()`           | `GET /api/corpus/coverage`     |
 | `c.certification_states()`      | `GET /api/certification_states`|
 | `c.certification_spec()`        | `GET /api/certification_spec`  |
 | `c.rule_run(module, scope, …)`  | `POST /api/rule_run`           |

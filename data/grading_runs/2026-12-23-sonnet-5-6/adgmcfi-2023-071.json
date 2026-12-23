@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2023-071",
+  "neutral_citation": "[2023] ADGMCFI 0023",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:20+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2023-071_-_Costs_Judgment_of_Justice_Stone_SBS_KC_12122023_SEALED.txt",
+  "source_sha256": "cbd54c496a845fcadbbcc2ad02175e264b73d770f915fc2711b5129f295c3479",
+  "source_chars": 15890,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6529,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1989
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'Elnaggar & Partners Limited' (Claimant) and 'Abu Dhabi Global Market Registration Authority' (Defendant) with counsel and firms of record ('Mr Hari Krishna of Nimble Legal'; 'Mr Patrick Dillon-Malone SC of Clyde & Co LLP'), and the Claimant is identified as an 'established ADGM person' (para 24), though no registration number is given.\",\n    \"pr2\": \"The October Order and Order Nisi (24 October 2023) and the Application (7 November 2023) are dated, but the four witness statements in para 3 are identified only by maker and sequence with no filing dates, and the 'costs submissions' (para 25) are undated, so the file cannot be fully reconstructed.\",\n    \"pr3\": \"Specific provisions are cited (Rule 206 of the Court Procedure Rules 2016; BOCR 2022 ss.18 and 26A(1)), but the operative costs discretion rests on an unnumbered 'general rule that costs follow the event' (para 18), supported by discussion of disclosure authority (Hoareau) with no clause of any costs instrument cited.\",\n    \"pr4\": \"The Claimant's Application of 7 November 2023, the Defendant's responsive witness statement, the Claimant's reply statement, consideration of both parties' costs submissions (para 25) and reasoned findings (paras 18-27) show notice, opportunity to be heard and a reasoned decision.\",\n    \"pr5\": \"The Defendant is awarded '50% of its costs', but the amount is left to be 'summarily assessed if not agreed', with no sum or payment deadline and with 'Liberty to apply', so further determination is required.\",\n    \"pr6\": \"The order is issued by the Registrar of the ADGM Courts but states no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge, leaving enforceability implicit in ordinary court procedure.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with the judgment showing a judge applying regulations that para 12 says were enacted by the ADGM Board of Directors.\",\n    \"sp2\": \"The rubric assigns ADGM Courts 2, and para 2 shows a defined appeal route in the invitation to seek permission to appeal under Rule 206, which the Claimant declined.\"\n  },\n  \"notes\": \"The header gives a 'Hearing Date' of 5 October 2023, which predates the Order Nisi (24 October 2023) and the Costs Application (7 November 2023). It therefore appears to be the substantive hearing, and the judgment does not say whether the costs issue was heard orally or decided on the papers. PR4 rests on the documented exchange of evidence and submissions. The amounts and dates of the underlying monetary penalty are not stated in this judgment.\"\n}"
+}

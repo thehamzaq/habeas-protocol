@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 15/2023",
+  "neutral_citation": "[2024] SGHC(I) 21",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:35+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_21.txt",
+  "source_sha256": "ff0de313bbc7268d58221f25592370d6e78580f88498c7ad41f22c9e616a5078",
+  "source_chars": 42318,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 15253,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2605
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"All four parties are named with their litigation capacities and counsel is listed for both defendants, but no residence or place of incorporation is expressly stated for Mr Hii, Mr Tiong or Everrise ('(PNG)' and 'Pte Ltd' appear only within company names), and no counsel is listed for the Claimants.\",\n    \"pr2\": \"Key items are dated (SUM 1 on 5 January 2024, the amended Counterclaim on 15 June 2023, HC/JUD 85/2023 on 10 March 2023, the First Defendant's affidavit of 24 January 2024), but the affidavits of Mr Ling and Mr Hii and both sides' written submissions are cited without dates.\",\n    \"pr3\": \"The judgment quotes O 16 r 4 of the Singapore International Commercial Court Rules 2021 verbatim, identifies sub-rules (1)(b) and (c) as the basis of the application, and cites s 216A of the Companies Act 1967 (2020 Rev Ed).\",\n    \"pr4\": \"The record shows the summons of 5 January 2024, opposing affidavits from the First Defendant and Mr Ling, submissions from both contesting defendants with counsel listed, and a reserved judgment with reasons following the 21 March 2024 date in the header.\",\n    \"pr5\": \"SUM 1 is clearly dismissed with costs against the Second Defendant in enumerated orders, but the costs amount is left to further written submissions within 14 days and the Case Management Conference date remains to be agreed with the Registry.\",\n    \"pr6\": \"The order issues from the Singapore International Commercial Court and is enforceable only implicitly through its ordinary procedure, with no treaty, reciprocal-enforcement regime or other cross-jurisdictional mechanism identified.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and the judgment shows an International Judge applying a named instrument (SICC Rules 2021) and statute (Companies Act 1967).\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal-level assignment for the Singapore International Commercial Court, as the judgment itself mentions no appeal route or permission requirement for this decision.\"\n  },\n  \"notes\": \"Drafting and consistency defects: (1) The appended case summary (para 14) says the Email could not be construed as authorising the majority directors not to defend, but the judgment (paras 55, 57, 64) expressly declines to decide that disputed issue on this application. The summary therefore overstates the holding, and the judgment text should control. (2) Para 62 refers to 'the First Defendant's application' where the Second Defendant's is evidently meant, and cites para 58 for the elements of issue estoppel, which are set out at para 43. (3) Para 61 cites para 43 for the 'complete precision' submission, which appears at para 44. (4) Order 66(b) refers to 'the First Defendants' although there is only one First Defendant.\"\n}"
+}

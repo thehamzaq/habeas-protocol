@@ -1,0 +1,3036 @@
+{
+  "note": "Metadata corrections to data/judgments.json, each checked against the court source quoted. Applied by scripts/apply_metadata_corrections.py, which is idempotent. Scores are not touched. Joint and consolidated matters list each number separated by \" + \".",
+  "verified_on": "2026-12-23",
+  "rows": [
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0002_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0002+Judgment+Summary.pdf/aaf6fbeaf53011f0a7effa33e29571a3",
+      "source": "data/raw/adgm/pages/page_06.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0002+Judgment+Summary.pdf/aaf6fbeaf53011f0a7effa33e29571a3"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0002_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0002",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0002_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0002"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0003_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0003+Judgment+Summary.pdf/ab0cf314f53011f084e862588226c5ea",
+      "source": "data/raw/adgm/pages/page_06.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0003+Judgment+Summary.pdf/ab0cf314f53011f084e862588226c5ea"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0003_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0003",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0003_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0003"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0005_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0005+Judgment+Summary.pdf/aaf812dcf53011f0a5c2def2925adb8b",
+      "source": "data/raw/adgm/pages/page_05.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0005+Judgment+Summary.pdf/aaf812dcf53011f0a5c2def2925adb8b"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0005_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0005",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0005_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0005"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0006_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0006+Judgment+Summary.pdf/8e93ea0cf5c711f09d47fa33e29571a3",
+      "source": "data/raw/adgm/pages/page_05.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0006+Judgment+Summary.pdf/8e93ea0cf5c711f09d47fa33e29571a3"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0006_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0006",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0006_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0006"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0008_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0008+Judgment+Summary.pdf/dd685a3cf5c711f09bdfe6cf7e37156f",
+      "source": "data/raw/adgm/pages/page_05.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0008+Judgment+Summary.pdf/dd685a3cf5c711f09bdfe6cf7e37156f"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0008_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0008",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0008_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0008"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0010_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0010+Judgment+Summary.pdf/26deeafaf5c811f0b932aadf0210b0cd",
+      "source": "data/raw/adgm/pages/page_05.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0010+Judgment+Summary.pdf/26deeafaf5c811f0b932aadf0210b0cd"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0010_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0010",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0010_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0010"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0011_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0011+Judgment+Summary.pdf/62a5943af5c811f0a7effa33e29571a3",
+      "source": "data/raw/adgm/pages/page_05.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0011+Judgment+Summary.pdf/62a5943af5c811f0a7effa33e29571a3"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0011_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0011",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0011_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0011"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0019_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0019+Judgment+Summary.pdf/8a3e8e70e7d111f086c046f62a93775c",
+      "source": "data/raw/adgm/pages/page_04.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0019+Judgment+Summary.pdf/8a3e8e70e7d111f086c046f62a93775c"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0019_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0019",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0019_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0019"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0022_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0022+Judgment+Summary.pdf/615cecaef5d211f0a5030a99ad6261ea",
+      "source": "data/raw/adgm/pages/page_04.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0022+Judgment+Summary.pdf/615cecaef5d211f0a5030a99ad6261ea"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0022_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0022",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0022_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0022"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0026_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0026+Judgment+Summary.pdf/82f63184e7ce11f08f6eca459d1e1009",
+      "source": "data/raw/adgm/pages/page_03.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0026+Judgment+Summary.pdf/82f63184e7ce11f08f6eca459d1e1009"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0026_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0026",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0026_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0026"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0028_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0028+Judgment+Summary.pdf/b98d52fee7ce11f0a2874af62bd698f0",
+      "source": "data/raw/adgm/pages/page_03.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0028+Judgment+Summary.pdf/b98d52fee7ce11f0a2874af62bd698f0"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0028_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0028",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0028_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0028"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0031_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0031+Judgment+Summary.pdf/91bce862fdb711f08c5632cfcd481276",
+      "source": "data/raw/adgm/pages/page_02.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0031+Judgment+Summary.pdf/91bce862fdb711f08c5632cfcd481276"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0031_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0031",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0031_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0031"
+    },
+    {
+      "match": {
+        "source_file": "-2026-_ADGMCFI_0002_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2026-+ADGMCFI+0002+Judgment+Summary.pdf/4f766686faa111f0adc87ed730d2dd51",
+      "source": "data/raw/adgm/pages/page_02.html",
+      "quote": "https://assets.adgm.com/download/assets/-2026-+ADGMCFI+0002+Judgment+Summary.pdf/4f766686faa111f0adc87ed730d2dd51"
+    },
+    {
+      "match": {
+        "source_file": "-2026-_ADGMCFI_0002_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2026] ADGMCFI 0002",
+      "source": "data/raw/adgm/text/-2026-_ADGMCFI_0002_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2026] ADGMCFI 0002"
+    },
+    {
+      "match": {
+        "source_file": "-2026-_ADGMCFI_0003_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2026-+ADGMCFI+0003+Judgment+Summary.pdf/0310bb1cfdb611f0b423e2f9ff4b015c",
+      "source": "data/raw/adgm/pages/page_02.html",
+      "quote": "https://assets.adgm.com/download/assets/-2026-+ADGMCFI+0003+Judgment+Summary.pdf/0310bb1cfdb611f0b423e2f9ff4b015c"
+    },
+    {
+      "match": {
+        "source_file": "-2026-_ADGMCFI_0003_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2026] ADGMCFI 0003",
+      "source": "data/raw/adgm/text/-2026-_ADGMCFI_0003_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2026] ADGMCFI 0003"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0012_Judgment_Summary.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0012+Judgment+Summary.pdf/40b68b9ef5c911f09dce0a713893db8b",
+      "source": "data/raw/adgm/pages/page_05.html",
+      "quote": "https://assets.adgm.com/download/assets/-2025-+ADGMCFI+0012+Judgment+Summary.pdf/40b68b9ef5c911f09dce0a713893db8b"
+    },
+    {
+      "match": {
+        "source_file": "-2025-_ADGMCFI_0012_Judgment_Summary.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0012",
+      "source": "data/raw/adgm/text/-2025-_ADGMCFI_0012_Judgment_Summary.txt",
+      "quote": "Neutral Citation [2025] ADGMCFI 0012"
+    },
+    {
+      "match": {
+        "source_file": "2019_ADGMCFI_0002_ADGMCFI-2018-011_-_Judgment_of_Justice_Sir_Michael_Burton_14032019.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/2019+ADGMCFI+0002+ADGMCFI-2018-011+-+Judgment+of+Justice+Sir+Michael+Burton+14032019.pdf/e8356bd087c811efaedc6e7563296549",
+      "source": "data/raw/adgm/pages/page_15.html",
+      "quote": "https://assets.adgm.com/download/assets/2019+ADGMCFI+0002+ADGMCFI-2018-011+-+Judgment+of+Justice+Sir+Michael+Burton+14032019.pdf/e8356bd087c811efaedc6e7563296549"
+    },
+    {
+      "match": {
+        "source_file": "2019_ADGMCFI_0002_ADGMCFI-2018-011_-_Judgment_of_Justice_Sir_Michael_Burton_14032019.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2019] ADGMCFI 0002",
+      "source": "data/raw/adgm/text/2019_ADGMCFI_0002_ADGMCFI-2018-011_-_Judgment_of_Justice_Sir_Michael_Burton_14032019.txt",
+      "quote": "Neutral Citation: [2019] ADGMCFI 0002"
+    },
+    {
+      "match": {
+        "source_file": "2019_ADGMCFI_0003_ADGMCFI2019003_Judgment_of_Justice_Stone_SBS_QC_27052019_30072019.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/2019+ADGMCFI+0003++ADGMCFI2019003++Judgment+of+Justice+Stone+SBS+QC+27052019+30072019.pdf/8b4e5d6287ca11efb9151ac427ea239a",
+      "source": "data/raw/adgm/pages/page_15.html",
+      "quote": "https://assets.adgm.com/download/assets/2019+ADGMCFI+0003++ADGMCFI2019003++Judgment+of+Justice+Stone+SBS+QC+27052019+30072019.pdf/8b4e5d6287ca11efb9151ac427ea239a"
+    },
+    {
+      "match": {
+        "source_file": "2019_ADGMCFI_0003_ADGMCFI2019003_Judgment_of_Justice_Stone_SBS_QC_27052019_30072019.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2019] ADGMCFI 0003",
+      "source": "data/raw/adgm/text/2019_ADGMCFI_0003_ADGMCFI2019003_Judgment_of_Justice_Stone_SBS_QC_27052019_30072019.txt",
+      "quote": "Neutral Citation: [2019] ADGMCFI 0003"
+    },
+    {
+      "match": {
+        "source_file": "2019_ADGMCFI_0004_ADGMCFI2019007_A3_v_B3_Judgment_of_Justice_Sir_Andrew_Smith_04072019_Redacted.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/2019+ADGMCFI+0004++ADGMCFI2019007++A3+v+B3++Judgment+of+Justice+Sir+Andrew+Smith++04072019++Redacted.pdf/83730c548a0011ef8c4972599212f26a",
+      "source": "data/raw/adgm/pages/page_14.html",
+      "quote": "https://assets.adgm.com/download/assets/2019+ADGMCFI+0004++ADGMCFI2019007++A3+v+B3++Judgment+of+Justice+Sir+Andrew+Smith++04072019++Redacted.pdf/83730c548a0011ef8c4972599212f26a"
+    },
+    {
+      "match": {
+        "source_file": "2019_ADGMCFI_0004_ADGMCFI2019007_A3_v_B3_Judgment_of_Justice_Sir_Andrew_Smith_04072019_Redacted.txt"
+      },
+      "field": "date_issued",
+      "from": "2017-10-25",
+      "to": "2019-07-04",
+      "source": "data/raw/adgm/text/2019_ADGMCFI_0004_ADGMCFI2019007_A3_v_B3_Judgment_of_Justice_Sir_Andrew_Smith_04072019_Redacted.txt",
+      "quote": "Decision Date: 4 July 2019"
+    },
+    {
+      "match": {
+        "source_file": "2019_ADGMCFI_0004_ADGMCFI2019007_A3_v_B3_Judgment_of_Justice_Sir_Andrew_Smith_04072019_Redacted.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2019] ADGMCFI 0004",
+      "source": "data/raw/adgm/text/2019_ADGMCFI_0004_ADGMCFI2019007_A3_v_B3_Judgment_of_Justice_Sir_Andrew_Smith_04072019_Redacted.txt",
+      "quote": "Neutral Citation: [2019] ADGMCFI 0004"
+    },
+    {
+      "match": {
+        "source_file": "2019_ADGMCFI_0007_ADGMCFI2019008_A4_v_B4_Judgment_of_Justice_Sir_Andrew_Smith_171019_Redacted_v.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/2019+ADGMCFI+0007++ADGMCFI2019008++A4+v+B4++Judgment+of+Justice+Sir+Andrew+Smith++171019++Redacted+v.pdf/d3d507c287eb11efbf21da1cab964337",
+      "source": "data/raw/adgm/pages/page_14.html",
+      "quote": "https://assets.adgm.com/download/assets/2019+ADGMCFI+0007++ADGMCFI2019008++A4+v+B4++Judgment+of+Justice+Sir+Andrew+Smith++171019++Redacted+v.pdf/d3d507c287eb11efbf21da1cab964337"
+    },
+    {
+      "match": {
+        "source_file": "2019_ADGMCFI_0007_ADGMCFI2019008_A4_v_B4_Judgment_of_Justice_Sir_Andrew_Smith_171019_Redacted_v.txt"
+      },
+      "field": "date_issued",
+      "from": "2018-07-19",
+      "to": "2019-10-08",
+      "source": "data/raw/adgm/text/2019_ADGMCFI_0007_ADGMCFI2019008_A4_v_B4_Judgment_of_Justice_Sir_Andrew_Smith_171019_Redacted_v.txt",
+      "quote": "Decision Date: 8 October 2019"
+    },
+    {
+      "match": {
+        "source_file": "2019_ADGMCFI_0007_ADGMCFI2019008_A4_v_B4_Judgment_of_Justice_Sir_Andrew_Smith_171019_Redacted_v.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2019] ADGMCFI 0007",
+      "source": "data/raw/adgm/text/2019_ADGMCFI_0007_ADGMCFI2019008_A4_v_B4_Judgment_of_Justice_Sir_Andrew_Smith_171019_Redacted_v.txt",
+      "quote": "Neutral Citation: [2019] ADGMCFI 0007"
+    },
+    {
+      "match": {
+        "source_file": "20200316_ADGMCFI_2019003_Judgment_of_Justice_Stone_SBS_QC_costs_final.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/20200316+ADGMCFI+2019003++Judgment+of+Justice+Stone+SBS+QC+costs+final.pdf/48be8c8a87cd11ef86aa064e6f3513dc",
+      "source": "data/raw/adgm/pages/page_13.html",
+      "quote": "https://assets.adgm.com/download/assets/20200316+ADGMCFI+2019003++Judgment+of+Justice+Stone+SBS+QC+costs+final.pdf/48be8c8a87cd11ef86aa064e6f3513dc"
+    },
+    {
+      "match": {
+        "source_file": "20200316_ADGMCFI_2019003_Judgment_of_Justice_Stone_SBS_QC_costs_final.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2020] ADGMCFI 0003",
+      "source": "data/raw/adgm/text/20200316_ADGMCFI_2019003_Judgment_of_Justice_Stone_SBS_QC_costs_final.txt",
+      "quote": "Neutral Citation: [2020] ADGMCFI 0003"
+    },
+    {
+      "match": {
+        "source_file": "28032021_ADGMCFI2020019_ADCB_v_KBBOBRS_Investments_Holdings_Limited_Anor_Judgment.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/28032021+ADGMCFI2020019++ADCB+v+KBBOBRS+Investments+Holdings+Limited++Anor++Judgment.pdf/3e3127f487e211ef8c5672599212f26a",
+      "source": "data/raw/adgm/pages/page_13.html",
+      "quote": "https://assets.adgm.com/download/assets/28032021+ADGMCFI2020019++ADCB+v+KBBOBRS+Investments+Holdings+Limited++Anor++Judgment.pdf/3e3127f487e211ef8c5672599212f26a"
+    },
+    {
+      "match": {
+        "source_file": "28032021_ADGMCFI2020019_ADCB_v_KBBOBRS_Investments_Holdings_Limited_Anor_Judgment.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "Justice Stone SBS QC",
+      "source": "data/raw/adgm/text/28032021_ADGMCFI2020019_ADCB_v_KBBOBRS_Investments_Holdings_Limited_Anor_Judgment.txt",
+      "quote": "Before: Justice Stone SBS QC"
+    },
+    {
+      "match": {
+        "source_file": "28032021_ADGMCFI2020019_ADCB_v_KBBOBRS_Investments_Holdings_Limited_Anor_Judgment.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2021] ADGMCFI 0002",
+      "source": "data/raw/adgm/text/28032021_ADGMCFI2020019_ADCB_v_KBBOBRS_Investments_Holdings_Limited_Anor_Judgment.txt",
+      "quote": "Neutral Citation: [2021] ADGMCFI 0002"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-2023-001_-_Judgment_Appeal_17112023_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCA-2023-001+-+Judgment++Appeal+17112023+SEALED.pdf/6367d45e863f11ef87bfc6ba27092047",
+      "source": "data/raw/adgm/pages/page_09.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCA-2023-001+-+Judgment++Appeal+17112023+SEALED.pdf/6367d45e863f11ef87bfc6ba27092047"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-2023-001_-_Judgment_Appeal_17112023_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2023] ADGMCA 0002",
+      "source": "data/raw/adgm/text/ADGMCA-2023-001_-_Judgment_Appeal_17112023_SEALED.txt",
+      "quote": "Neutral Citation: [2023] ADGMCA 0002"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-2025-001_-_Judgment_25062025_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCA-2025-001+-+Judgment+25062025+SEALED.pdf/84f07e24621b11f08042de5aada2b999",
+      "source": "data/raw/adgm/pages/page_05.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCA-2025-001+-+Judgment+25062025+SEALED.pdf/84f07e24621b11f08042de5aada2b999"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-2025-001_-_Judgment_25062025_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCA 0001",
+      "source": "data/raw/adgm/text/ADGMCA-2025-001_-_Judgment_25062025_SEALED.txt",
+      "quote": "Neutral Citation: [2025] ADGMCA 0001"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-2025-002_-_A30_Others_v._E30_Others_07102025_FINAL_-_Anonymised_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCA-2025-002+-+A30++Others+v.+E30++Others+07102025+FINAL+-+Anonymised+SEALED.pdf/751bfbeeb87511f0921dd2e40e5be569",
+      "source": "data/raw/adgm/pages/page_03.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCA-2025-002+-+A30++Others+v.+E30++Others+07102025+FINAL+-+Anonymised+SEALED.pdf/751bfbeeb87511f0921dd2e40e5be569"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-2025-002_-_A30_Others_v._E30_Others_07102025_FINAL_-_Anonymised_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2025-10-07",
+      "to": "2025-09-30",
+      "source": "data/raw/adgm/text/ADGMCA-2025-002_-_A30_Others_v._E30_Others_07102025_FINAL_-_Anonymised_SEALED.txt",
+      "quote": "Decision Date: 30 September 2025"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-2025-002_-_A30_Others_v._E30_Others_07102025_FINAL_-_Anonymised_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCA 0003",
+      "source": "data/raw/adgm/text/ADGMCA-2025-002_-_A30_Others_v._E30_Others_07102025_FINAL_-_Anonymised_SEALED.txt",
+      "quote": "Neutral Citation: [2025] ADGMCA 0003"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-APP-2019-001-Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC-Judgment-26012020.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCA-APP-2019-001-Skelmore+Hospitality+Group+Ltd+v+Rosewood+Hotel+Abu+Dhabi+LLC-Judgment-26012020.pdf/05b836bc86eb11ef8cd8da1cab964337",
+      "source": "data/raw/adgm/pages/page_14.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCA-APP-2019-001-Skelmore+Hospitality+Group+Ltd+v+Rosewood+Hotel+Abu+Dhabi+LLC-Judgment-26012020.pdf/05b836bc86eb11ef8cd8da1cab964337"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-APP-2019-001-Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC-Judgment-26012020.txt"
+      },
+      "field": "date_issued",
+      "from": "2019-11-17",
+      "to": "2020-01-26",
+      "source": "data/raw/adgm/text/ADGMCA-APP-2019-001-Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC-Judgment-26012020.txt",
+      "quote": "Decision Date: 26 January 2020"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-APP-2019-001-Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC-Judgment-26012020.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "His Honour Justice Stone SBS QC",
+      "source": "data/raw/adgm/text/ADGMCA-APP-2019-001-Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC-Judgment-26012020.txt",
+      "quote": "Before: His Honour Justice Stone SBS QC Case Number(s): ADGMCFI-2019-003"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-APP-2019-001-Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC-Judgment-26012020.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2020] ADGMCA 0001",
+      "source": "data/raw/adgm/text/ADGMCA-APP-2019-001-Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC-Judgment-26012020.txt",
+      "quote": "Neutral Citation: [2020] ADGMCA 0001"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-APP-2025-005-006-007_-_Joint_Judgment_-2025-_ADGMCA_0002_-_Permission_to_Appeal_Applications_-_06102025_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCA-APP-2025-005-006-007+-+Joint+Judgment+-2025-+ADGMCA+0002+-+Permission+to+Appeal+Applications+-+06102025+SEALED.pdf/0fb6750aa28511f0ada6ce269d033d01",
+      "source": "data/raw/adgm/pages/page_03.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCA-APP-2025-005-006-007+-+Joint+Judgment+-2025-+ADGMCA+0002+-+Permission+to+Appeal+Applications+-+06102025+SEALED.pdf/0fb6750aa28511f0ada6ce269d033d01"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA-APP-2025-005-006-007_-_Joint_Judgment_-2025-_ADGMCA_0002_-_Permission_to_Appeal_Applications_-_06102025_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCA 0002",
+      "source": "data/raw/adgm/text/ADGMCA-APP-2025-005-006-007_-_Joint_Judgment_-2025-_ADGMCA_0002_-_Permission_to_Appeal_Applications_-_06102025_SEALED.txt",
+      "quote": "Neutral Citation: [2025] ADGMCA 0002"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA2022001_ADGMCA2022002_Judgment_Appeal_03072023_ReIssued_06072023_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCA2022001+ADGMCA2022002++Judgment++Appeal+03072023+ReIssued+06072023+SEALED.pdf/76c3adb4864111ef8a5f32e4f598f50b",
+      "source": "data/raw/adgm/pages/page_09.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCA2022001+ADGMCA2022002++Judgment++Appeal+03072023+ReIssued+06072023+SEALED.pdf/76c3adb4864111ef8a5f32e4f598f50b"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA2022001_ADGMCA2022002_Judgment_Appeal_03072023_ReIssued_06072023_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2021-12-13",
+      "to": "2023-07-03",
+      "source": "data/raw/adgm/text/ADGMCA2022001_ADGMCA2022002_Judgment_Appeal_03072023_ReIssued_06072023_SEALED.txt",
+      "quote": "Decision Date: 3 July 2023"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA2022001_ADGMCA2022002_Judgment_Appeal_03072023_ReIssued_06072023_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2023] ADGMCA 0001",
+      "source": "data/raw/adgm/text/ADGMCA2022001_ADGMCA2022002_Judgment_Appeal_03072023_ReIssued_06072023_SEALED.txt",
+      "quote": "Neutral Citation: [2023] ADGMCA 0001"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCAAPP20190001Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCAAPP20190001Skelmore+Hospitality+Group+Ltd+v+Rosewood+Hotel+Abu+Dhabi+LLC++Judgment.pdf/73d5eacc86eb11ef9e99b25acffb668e",
+      "source": "data/raw/adgm/pages/page_14.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCAAPP20190001Skelmore+Hospitality+Group+Ltd+v+Rosewood+Hotel+Abu+Dhabi+LLC++Judgment.pdf/73d5eacc86eb11ef9e99b25acffb668e"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCAAPP20190001Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2019] ADGMCA 0001",
+      "source": "data/raw/adgm/text/ADGMCAAPP20190001Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment.txt",
+      "quote": "Neutral Citation: [2019] ADGMCA 0001"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCAAPP2019002_Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment_FINAL_3103.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCAAPP2019002++Skelmore+Hospitality+Group+Ltd+v+Rosewood+Hotel+Abu+Dhabi+LLC++Judgment+FINAL+3103.pdf/79f7770886ec11efb4d6c6fa47335938",
+      "source": "data/raw/adgm/pages/page_13.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCAAPP2019002++Skelmore+Hospitality+Group+Ltd+v+Rosewood+Hotel+Abu+Dhabi+LLC++Judgment+FINAL+3103.pdf/79f7770886ec11efb4d6c6fa47335938"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCAAPP2019002_Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment_FINAL_3103.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "His Honour Justice Stone SBS QC",
+      "source": "data/raw/adgm/text/ADGMCAAPP2019002_Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment_FINAL_3103.txt",
+      "quote": "Before: His Honour Justice Stone SBS QC Case Number(s): ADGMCFI-2019-003"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCAAPP2019002_Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment_FINAL_3103.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2020] ADGMCA 0003",
+      "source": "data/raw/adgm/text/ADGMCAAPP2019002_Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment_FINAL_3103.txt",
+      "quote": "Neutral Citation: [2020] ADGMCA 0003"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA_APP_2019_002_Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment_20200212.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCA+APP+2019+002++Skelmore+Hospitality+Group+Ltd+v+Rosewood+Hotel+Abu+Dhabi+LLC+Judgment+20200212.pdf/03a4dd2486ed11ef8cd8da1cab964337",
+      "source": "data/raw/adgm/pages/page_13.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCA+APP+2019+002++Skelmore+Hospitality+Group+Ltd+v+Rosewood+Hotel+Abu+Dhabi+LLC+Judgment+20200212.pdf/03a4dd2486ed11ef8cd8da1cab964337"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA_APP_2019_002_Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment_20200212.txt"
+      },
+      "field": "date_issued",
+      "from": "2020-03-04",
+      "to": "2020-02-12",
+      "source": "data/raw/adgm/text/ADGMCA_APP_2019_002_Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment_20200212.txt",
+      "quote": "Decision Date: 12 February 2020"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCA_APP_2019_002_Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment_20200212.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2020] ADGMCA 0002",
+      "source": "data/raw/adgm/text/ADGMCA_APP_2019_002_Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment_20200212.txt",
+      "quote": "Neutral Citation: [2020] ADGMCA 0002"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2018-013-Laktineh_Co_Ltd_v_Ahmed_Al_Hatti_Anor-Judgment_of_Lord_McGhie_FINAL_30012020.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2018-013-Laktineh+Co+Ltd+v+Ahmed+Al+Hatti++Anor-Judgment+of+Lord+McGhie+FINAL+30012020.pdf/842cc7f487c911efb9151ac427ea239a",
+      "source": "data/raw/adgm/pages/page_14.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2018-013-Laktineh+Co+Ltd+v+Ahmed+Al+Hatti++Anor-Judgment+of+Lord+McGhie+FINAL+30012020.pdf/842cc7f487c911efb9151ac427ea239a"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2018-013-Laktineh_Co_Ltd_v_Ahmed_Al_Hatti_Anor-Judgment_of_Lord_McGhie_FINAL_30012020.txt"
+      },
+      "field": "date_issued",
+      "from": "2019-02-28",
+      "to": "2020-01-30",
+      "source": "data/raw/adgm/text/ADGMCFI-2018-013-Laktineh_Co_Ltd_v_Ahmed_Al_Hatti_Anor-Judgment_of_Lord_McGhie_FINAL_30012020.txt",
+      "quote": "Decision Date: 30 January 2020"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2018-013-Laktineh_Co_Ltd_v_Ahmed_Al_Hatti_Anor-Judgment_of_Lord_McGhie_FINAL_30012020.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2020] ADGMCFI 0001",
+      "source": "data/raw/adgm/text/ADGMCFI-2018-013-Laktineh_Co_Ltd_v_Ahmed_Al_Hatti_Anor-Judgment_of_Lord_McGhie_FINAL_30012020.txt",
+      "quote": "Neutral Citation: [2020] ADGMCFI 0001"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2020-015_-_Judgment_-_Permission_to_Appeal_07062023_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2020-015+-+Judgment+-+Permission+to+Appeal+07062023+SEALED.pdf/be638a7e87e311ef9e99b25acffb668e",
+      "source": "data/raw/adgm/pages/page_10.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2020-015+-+Judgment+-+Permission+to+Appeal+07062023+SEALED.pdf/be638a7e87e311ef9e99b25acffb668e"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2020-015_-_Judgment_-_Permission_to_Appeal_07062023_SEALED.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "Justice William Stone SBS KC",
+      "source": "data/raw/adgm/text/ADGMCFI-2020-015_-_Judgment_-_Permission_to_Appeal_07062023_SEALED.txt",
+      "quote": "Before: Justice William Stone SBS KC"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2020-015_-_Judgment_-_Permission_to_Appeal_07062023_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2023] ADGMCFI 0012",
+      "source": "data/raw/adgm/text/ADGMCFI-2020-015_-_Judgment_-_Permission_to_Appeal_07062023_SEALED.txt",
+      "quote": "Neutral Citation: [2023] ADGMCFI 0012"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2020-051_-_Judgment_on_Security_for_Costs_Application_02052021.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2020-051+-+Judgment+on+Security+for+Costs+Application+02052021.pdf/ef13fc0287df11efac7046911e484347",
+      "source": "data/raw/adgm/pages/page_12.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2020-051+-+Judgment+on+Security+for+Costs+Application+02052021.pdf/ef13fc0287df11efac7046911e484347"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2020-051_-_Judgment_on_Security_for_Costs_Application_02052021.txt"
+      },
+      "field": "date_issued",
+      "from": "2021-05-02",
+      "to": "2021-04-27",
+      "source": "data/raw/adgm/text/ADGMCFI-2020-051_-_Judgment_on_Security_for_Costs_Application_02052021.txt",
+      "quote": "Decision Date: 27 April 2021"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2020-051_-_Judgment_on_Security_for_Costs_Application_02052021.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "Justice Sir Andrew Smith",
+      "source": "data/raw/adgm/text/ADGMCFI-2020-051_-_Judgment_on_Security_for_Costs_Application_02052021.txt",
+      "quote": "Before: Justice Sir Andrew Smith"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2020-051_-_Judgment_on_Security_for_Costs_Application_02052021.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2021] ADGMCFI 0005",
+      "source": "data/raw/adgm/text/ADGMCFI-2020-051_-_Judgment_on_Security_for_Costs_Application_02052021.txt",
+      "quote": "Neutral Citation: [2021] ADGMCFI 0005"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2021042_Judgment_of_Justice_Sir_Andrew_Smith_Claimants_Collateral_Use_Application_Issued_08.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI2021042++Judgment+of+Justice+Sir+Andrew+Smith++Claimants+Collateral+Use+Application+Issued+08.pdf/e54aa6dc87d811efb9151ac427ea239a",
+      "source": "data/raw/adgm/pages/page_10.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI2021042++Judgment+of+Justice+Sir+Andrew+Smith++Claimants+Collateral+Use+Application+Issued+08.pdf/e54aa6dc87d811efb9151ac427ea239a"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2021042_Judgment_of_Justice_Sir_Andrew_Smith_Claimants_Collateral_Use_Application_Issued_08.txt"
+      },
+      "field": "date_issued",
+      "from": "2023-06-08",
+      "to": "2023-06-06",
+      "source": "data/raw/adgm/text/ADGMCFI2021042_Judgment_of_Justice_Sir_Andrew_Smith_Claimants_Collateral_Use_Application_Issued_08.txt",
+      "quote": "Decision Date: 6 June 2023"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2021042_Judgment_of_Justice_Sir_Andrew_Smith_Claimants_Collateral_Use_Application_Issued_08.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2023] ADGMCFI 0013",
+      "source": "data/raw/adgm/text/ADGMCFI2021042_Judgment_of_Justice_Sir_Andrew_Smith_Claimants_Collateral_Use_Application_Issued_08.txt",
+      "quote": "Neutral Citation: [2023] ADGMCFI 0013"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2021-057_-_A5_v_B5_-_Judgment_19092021.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2021-057+-+A5+v+B5+-+Judgment+19092021.pdf/844d447887d011efbf21da1cab964337",
+      "source": "data/raw/adgm/pages/page_12.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2021-057+-+A5+v+B5+-+Judgment+19092021.pdf/844d447887d011efbf21da1cab964337"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2021-057_-_A5_v_B5_-_Judgment_19092021.txt"
+      },
+      "field": "date_issued",
+      "from": "2019-10-08",
+      "to": "2021-09-19",
+      "source": "data/raw/adgm/text/ADGMCFI-2021-057_-_A5_v_B5_-_Judgment_19092021.txt",
+      "quote": "Decision Date: 19 September 2021"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2021-057_-_A5_v_B5_-_Judgment_19092021.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "Justice Sir Andrew Smith",
+      "source": "data/raw/adgm/text/ADGMCFI-2021-057_-_A5_v_B5_-_Judgment_19092021.txt",
+      "quote": "Before: Justice Sir Andrew Smith"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2021-057_-_A5_v_B5_-_Judgment_19092021.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2021] ADGMCFI 0007",
+      "source": "data/raw/adgm/text/ADGMCFI-2021-057_-_A5_v_B5_-_Judgment_19092021.txt",
+      "quote": "Neutral Citation: [2021] ADGMCFI 0007"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-002_-_Judgment_Preliminary_Issue_04012023_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2022-002+-+Judgment+Preliminary+Issue+04012023+SEALED.pdf/cf4c023887c211efaedc6e7563296549",
+      "source": "data/raw/adgm/pages/page_11.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2022-002+-+Judgment+Preliminary+Issue+04012023+SEALED.pdf/cf4c023887c211efaedc6e7563296549"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-002_-_Judgment_Preliminary_Issue_04012023_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2023-01-25",
+      "to": "2023-01-04",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-002_-_Judgment_Preliminary_Issue_04012023_SEALED.txt",
+      "quote": "Decision Date: 4 January 2023"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-002_-_Judgment_Preliminary_Issue_04012023_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2023] ADGMCFI 0002",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-002_-_Judgment_Preliminary_Issue_04012023_SEALED.txt",
+      "quote": "Neutral Citation: [2023] ADGMCFI 0002"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-017_-_Judgment_of_Justice_Sir_Michael_Burton_GBE_22112022_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2022-017+-+Judgment+of+Justice+Sir+Michael+Burton+GBE+22112022+SEALED.pdf/3d70906887c211efb9151ac427ea239a",
+      "source": "data/raw/adgm/pages/page_11.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2022-017+-+Judgment+of+Justice+Sir+Michael+Burton+GBE+22112022+SEALED.pdf/3d70906887c211efb9151ac427ea239a"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-017_-_Judgment_of_Justice_Sir_Michael_Burton_GBE_22112022_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2022-05-18",
+      "to": "2022-11-08",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-017_-_Judgment_of_Justice_Sir_Michael_Burton_GBE_22112022_SEALED.txt",
+      "quote": "Decision Date: 8 November 2022"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-017_-_Judgment_of_Justice_Sir_Michael_Burton_GBE_22112022_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2022] ADGMCFI 0010",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-017_-_Judgment_of_Justice_Sir_Michael_Burton_GBE_22112022_SEALED.txt",
+      "quote": "Neutral Citation: [2022] ADGMCFI 0010"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-020_-_Judgment_Noor_Application_30012026_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2022-020+-+Judgment+%28Noor+Application%29+30012026+SEALED.pdf/ab22bae2003811f1b5504eb7c5de5bb4",
+      "source": "data/raw/adgm/pages/page_02.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2022-020+-+Judgment+%28Noor+Application%29+30012026+SEALED.pdf/ab22bae2003811f1b5504eb7c5de5bb4"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-020_-_Judgment_Noor_Application_30012026_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2026] ADGMCFI 0004",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-020_-_Judgment_Noor_Application_30012026_SEALED.txt",
+      "quote": "Neutral Citation: [2026] ADGMCFI 0004"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-111_-_Judgment_03102022.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2022-111+-+Judgment++03102022.pdf/13612fba87bf11efbf21da1cab964337",
+      "source": "data/raw/adgm/pages/page_11.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2022-111+-+Judgment++03102022.pdf/13612fba87bf11efbf21da1cab964337"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-111_-_Judgment_03102022.txt"
+      },
+      "field": "date_issued",
+      "from": "2022-10-03",
+      "to": "2022-09-30",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-111_-_Judgment_03102022.txt",
+      "quote": "Decision Date: 30 September 2022"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-111_-_Judgment_03102022.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2022] ADGMCFI 0007",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-111_-_Judgment_03102022.txt",
+      "quote": "Neutral Citation: [2022] ADGMCFI 0007"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-178_-_Judgment_of_Justice_Hayne_14092022_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2022-178+-+Judgment+of+Justice+Hayne+14092022+SEALED.pdf/5c3f3ef887a511efac7046911e484347",
+      "source": "data/raw/adgm/pages/page_11.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2022-178+-+Judgment+of+Justice+Hayne+14092022+SEALED.pdf/5c3f3ef887a511efac7046911e484347"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-178_-_Judgment_of_Justice_Hayne_14092022_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2022] ADGMCFI 0005",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-178_-_Judgment_of_Justice_Hayne_14092022_SEALED.txt",
+      "quote": "Neutral Citation: [2022] ADGMCFI 0005"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-225_-_Judgment_of_Justice_Sir_Michael_Burton_GBE_28032023_FINAL_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2022-225+-+Judgment+of+Justice+Sir+Michael+Burton+GBE+28032023+FINAL+SEALED.pdf/a8c11e988ac711efbea2527fa66073e1",
+      "source": "data/raw/adgm/pages/page_10.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2022-225+-+Judgment+of+Justice+Sir+Michael+Burton+GBE+28032023+FINAL+SEALED.pdf/a8c11e988ac711efbea2527fa66073e1"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-225_-_Judgment_of_Justice_Sir_Michael_Burton_GBE_28032023_FINAL_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2023] ADGMCFI 0007",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-225_-_Judgment_of_Justice_Sir_Michael_Burton_GBE_28032023_FINAL_SEALED.txt",
+      "quote": "Neutral Citation: [2023] ADGMCFI 0007"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-238_-_Judgment_of_Justice_Stone_SBS_KC_13032023_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2022-238+-+Judgment+of+Justice+Stone+SBS+KC+13032023+SEALED.pdf/4ab465ba87a411ef8ad1064e6f3513dc",
+      "source": "data/raw/adgm/pages/page_10.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2022-238+-+Judgment+of+Justice+Stone+SBS+KC+13032023+SEALED.pdf/4ab465ba87a411ef8ad1064e6f3513dc"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-238_-_Judgment_of_Justice_Stone_SBS_KC_13032023_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2023] ADGMCFI 0005",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-238_-_Judgment_of_Justice_Stone_SBS_KC_13032023_SEALED.txt",
+      "quote": "Neutral Citation: [2023] ADGMCFI 0005"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-299_-_Judgment_STR_Application_Internal_Reports_Application_26112025_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2022-299+-+Judgment+%28STR+Application%3B+Internal+Reports+Application%29+26112025+SEALED.pdf/c2230f78cb5211f0805942d86c517fe4",
+      "source": "data/raw/adgm/pages/page_03.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2022-299+-+Judgment+%28STR+Application%3B+Internal+Reports+Application%29+26112025+SEALED.pdf/c2230f78cb5211f0805942d86c517fe4"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-299_-_Judgment_STR_Application_Internal_Reports_Application_26112025_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2025-12-04",
+      "to": "2025-11-26",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-299_-_Judgment_STR_Application_Internal_Reports_Application_26112025_SEALED.txt",
+      "quote": "Decision Date: 26 November 2025"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-299_-_Judgment_STR_Application_Internal_Reports_Application_26112025_SEALED.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "Justice Sir Andrew Smith",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-299_-_Judgment_STR_Application_Internal_Reports_Application_26112025_SEALED.txt",
+      "quote": "Before: Justice Sir Andrew Smith"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-299_-_Judgment_STR_Application_Internal_Reports_Application_26112025_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0029",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-299_-_Judgment_STR_Application_Internal_Reports_Application_26112025_SEALED.txt",
+      "quote": "Neutral Citation: [2025] ADGMCFI 0029"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-013_-_Judgment_26062023_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2023-013+-+Judgment++26062023+SEALED.pdf/f8b5dd00879611efaedc6e7563296549",
+      "source": "data/raw/adgm/pages/page_09.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2023-013+-+Judgment++26062023+SEALED.pdf/f8b5dd00879611efaedc6e7563296549"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-013_-_Judgment_26062023_SEALED.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "Justice William Stone SBS KC",
+      "source": "data/raw/adgm/text/ADGMCFI-2023-013_-_Judgment_26062023_SEALED.txt",
+      "quote": "Before: Justice William Stone SBS KC"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-013_-_Judgment_26062023_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2023] ADGMCFI 0015",
+      "source": "data/raw/adgm/text/ADGMCFI-2023-013_-_Judgment_26062023_SEALED.txt",
+      "quote": "Neutral Citation: [2023] ADGMCFI 0015"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-021_-_Judgment_of_Justice_Stone_SBS_KC_-_22052024_-_Re-issued_23052024_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2023-021+-+Judgment+of+Justice+Stone+SBS+KC+-+22052024+-+Re-issued+23052024+SEALED.pdf/163f974a879611efbf21da1cab964337",
+      "source": "data/raw/adgm/pages/page_08.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2023-021+-+Judgment+of+Justice+Stone+SBS+KC+-+22052024+-+Re-issued+23052024+SEALED.pdf/163f974a879611efbf21da1cab964337"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-021_-_Judgment_of_Justice_Stone_SBS_KC_-_22052024_-_Re-issued_23052024_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2024-01-15",
+      "to": "2024-05-22",
+      "source": "data/raw/adgm/text/ADGMCFI-2023-021_-_Judgment_of_Justice_Stone_SBS_KC_-_22052024_-_Re-issued_23052024_SEALED.txt",
+      "quote": "Decision Date: 22 May 2024"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-021_-_Judgment_of_Justice_Stone_SBS_KC_-_22052024_-_Re-issued_23052024_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2024] ADGMCFI 0005",
+      "source": "data/raw/adgm/text/ADGMCFI-2023-021_-_Judgment_of_Justice_Stone_SBS_KC_-_22052024_-_Re-issued_23052024_SEALED.txt",
+      "quote": "Neutral Citation: [2024] ADGMCFI 0005"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-028_-_Judgment_of_Justice_Wiliam_Stone_SBS_KC_19102023_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2023-028+-+Judgment+of+Justice+Wiliam+Stone+SBS+KC+19102023+SEALED.pdf/2938a974879411ef9539b25acffb668e",
+      "source": "data/raw/adgm/pages/page_09.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2023-028+-+Judgment+of+Justice+Wiliam+Stone+SBS+KC+19102023+SEALED.pdf/2938a974879411ef9539b25acffb668e"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-028_-_Judgment_of_Justice_Wiliam_Stone_SBS_KC_19102023_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2023-01-04",
+      "to": "2023-10-19",
+      "source": "data/raw/adgm/text/ADGMCFI-2023-028_-_Judgment_of_Justice_Wiliam_Stone_SBS_KC_19102023_SEALED.txt",
+      "quote": "Decision Date: 19 October 2023"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-028_-_Judgment_of_Justice_Wiliam_Stone_SBS_KC_19102023_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2023] ADGMCFI 0018",
+      "source": "data/raw/adgm/text/ADGMCFI-2023-028_-_Judgment_of_Justice_Wiliam_Stone_SBS_KC_19102023_SEALED.txt",
+      "quote": "Neutral Citation: [2023] ADGMCFI 0018"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-071_-_Costs_Judgment_of_Justice_Stone_SBS_KC_12122023_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2023-071+-+Costs+Judgment+of+Justice+Stone+SBS+KC+12122023+SEALED.pdf/f5c959d6879211efbd9c72599212f26a",
+      "source": "data/raw/adgm/pages/page_08.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2023-071+-+Costs+Judgment+of+Justice+Stone+SBS+KC+12122023+SEALED.pdf/f5c959d6879211efbd9c72599212f26a"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-071_-_Costs_Judgment_of_Justice_Stone_SBS_KC_12122023_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2023] ADGMCFI 0023",
+      "source": "data/raw/adgm/text/ADGMCFI-2023-071_-_Costs_Judgment_of_Justice_Stone_SBS_KC_12122023_SEALED.txt",
+      "quote": "Neutral Citation: [2023] ADGMCFI 0023"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-130_-_Judgment_2024_ADGMCFI_0001_of_Justice_Sir_Michael_Burton_GBE_23012024_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2023-130+-+Judgment+2024+ADGMCFI+0001+of+Justice+Sir+Michael+Burton+GBE+23012024+SEALED.pdf/6529100c879111efaedc6e7563296549",
+      "source": "data/raw/adgm/pages/page_08.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2023-130+-+Judgment+2024+ADGMCFI+0001+of+Justice+Sir+Michael+Burton+GBE+23012024+SEALED.pdf/6529100c879111efaedc6e7563296549"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-130_-_Judgment_2024_ADGMCFI_0001_of_Justice_Sir_Michael_Burton_GBE_23012024_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2024] ADGMCFI 0001",
+      "source": "data/raw/adgm/text/ADGMCFI-2023-130_-_Judgment_2024_ADGMCFI_0001_of_Justice_Sir_Michael_Burton_GBE_23012024_SEALED.txt",
+      "quote": "Neutral Citation: [2024] ADGMCFI 0001"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-180_-_Judgment_2024_ADGMCFI_0002_of_Justice_Stone_SBS_KC_06022024_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2023-180+-+Judgment+2024+ADGMCFI+0002+of+Justice+Stone+SBS+KC+06022024+SEALED.pdf/8a762b14870b11efb4d6c6fa47335938",
+      "source": "data/raw/adgm/pages/page_08.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2023-180+-+Judgment+2024+ADGMCFI+0002+of+Justice+Stone+SBS+KC+06022024+SEALED.pdf/8a762b14870b11efb4d6c6fa47335938"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-180_-_Judgment_2024_ADGMCFI_0002_of_Justice_Stone_SBS_KC_06022024_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2024] ADGMCFI 0002",
+      "source": "data/raw/adgm/text/ADGMCFI-2023-180_-_Judgment_2024_ADGMCFI_0002_of_Justice_Stone_SBS_KC_06022024_SEALED.txt",
+      "quote": "Neutral Citation: [2024] ADGMCFI 0002"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-248_-_Judgment_ADGMCFI-2024-0011_29072024_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2023-248+-+Judgment+ADGMCFI-2024-0011+29072024+SEALED.pdf/e9dc4f5a86fe11efa2cf6e7563296549",
+      "source": "data/raw/adgm/pages/page_07.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2023-248+-+Judgment+ADGMCFI-2024-0011+29072024+SEALED.pdf/e9dc4f5a86fe11efa2cf6e7563296549"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-248_-_Judgment_ADGMCFI-2024-0011_29072024_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2019-07-15",
+      "to": "2024-07-29",
+      "source": "data/raw/adgm/text/ADGMCFI-2023-248_-_Judgment_ADGMCFI-2024-0011_29072024_SEALED.txt",
+      "quote": "Decision Date: 29 July 2024"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-248_-_Judgment_ADGMCFI-2024-0011_29072024_SEALED.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "Justice William Stone SBS KC",
+      "source": "data/raw/adgm/text/ADGMCFI-2023-248_-_Judgment_ADGMCFI-2024-0011_29072024_SEALED.txt",
+      "quote": "Before: Justice William Stone SBS KC"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2023-248_-_Judgment_ADGMCFI-2024-0011_29072024_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2024] ADGMCFI 0011",
+      "source": "data/raw/adgm/text/ADGMCFI-2023-248_-_Judgment_ADGMCFI-2024-0011_29072024_SEALED.txt",
+      "quote": "Neutral Citation: [2024] ADGMCFI 0011"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2024-073-_Judgment_ANONYMISED_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2024-073-+Judgment+ANONYMISED+SEALED.pdf/feb1dc8886f411ef94e51ac427ea239a",
+      "source": "data/raw/adgm/pages/page_07.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2024-073-+Judgment+ANONYMISED+SEALED.pdf/feb1dc8886f411ef94e51ac427ea239a"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2024-073-_Judgment_ANONYMISED_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2024-08-08",
+      "to": "2024-08-05",
+      "source": "data/raw/adgm/text/ADGMCFI-2024-073-_Judgment_ANONYMISED_SEALED.txt",
+      "quote": "Decision Date: 5 August 2024"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2024-073-_Judgment_ANONYMISED_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2024] ADGMCFI 0012",
+      "source": "data/raw/adgm/text/ADGMCFI-2024-073-_Judgment_ANONYMISED_SEALED.txt",
+      "quote": "Neutral Citation: [2024] ADGMCFI 0012"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2024-179_-_Judgment_Justice_Paul_Heath_KC_-_15092025_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2024-179+-+Judgment+%28Justice+Paul+Heath+KC%29+-+15092025+SEALED.pdf/f12a39e4920511f0a9869aa50854d3a9",
+      "source": "data/raw/adgm/pages/page_04.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2024-179+-+Judgment+%28Justice+Paul+Heath+KC%29+-+15092025+SEALED.pdf/f12a39e4920511f0a9869aa50854d3a9"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2024-179_-_Judgment_Justice_Paul_Heath_KC_-_15092025_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2024-06-04",
+      "to": "2025-09-15",
+      "source": "data/raw/adgm/text/ADGMCFI-2024-179_-_Judgment_Justice_Paul_Heath_KC_-_15092025_SEALED.txt",
+      "quote": "Decision Date: 15 September 2025"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2024-179_-_Judgment_Justice_Paul_Heath_KC_-_15092025_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0023",
+      "source": "data/raw/adgm/text/ADGMCFI-2024-179_-_Judgment_Justice_Paul_Heath_KC_-_15092025_SEALED.txt",
+      "quote": "Neutral Citation: [2025] ADGMCFI 0023"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2025-165_-_Costs_Judgment_-_Justice_Paul_Heath_KC_-_18122025_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2025-165+-+Costs+Judgment+-+Justice+Paul+Heath+KC+-+18122025+SEALED.pdf/68b3146edcba11f0a1f22292341fda95",
+      "source": "data/raw/adgm/pages/page_02.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2025-165+-+Costs+Judgment+-+Justice+Paul+Heath+KC+-+18122025+SEALED.pdf/68b3146edcba11f0a1f22292341fda95"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2025-165_-_Costs_Judgment_-_Justice_Paul_Heath_KC_-_18122025_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2025-07-28",
+      "to": "2025-12-18",
+      "source": "data/raw/adgm/text/ADGMCFI-2025-165_-_Costs_Judgment_-_Justice_Paul_Heath_KC_-_18122025_SEALED.txt",
+      "quote": "Decision Date: 18 December 2025"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2025-165_-_Costs_Judgment_-_Justice_Paul_Heath_KC_-_18122025_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0032",
+      "source": "data/raw/adgm/text/ADGMCFI-2025-165_-_Costs_Judgment_-_Justice_Paul_Heath_KC_-_18122025_SEALED.txt",
+      "quote": "Neutral Citation: [2025] ADGMCFI 0032"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2025-178_-_Judgment_Summary_Judgment_-_Strike_Out_Application_21102025_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2025-178+-+Judgment+%28Summary+Judgment+-+Strike+Out+Application%29+21102025+SEALED.pdf/b11527e0ae6311f0ad744e98d6781da3",
+      "source": "data/raw/adgm/pages/page_03.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2025-178+-+Judgment+%28Summary+Judgment+-+Strike+Out+Application%29+21102025+SEALED.pdf/b11527e0ae6311f0ad744e98d6781da3"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2025-178_-_Judgment_Summary_Judgment_-_Strike_Out_Application_21102025_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2026-06-20",
+      "to": "2025-10-21",
+      "source": "data/raw/adgm/text/ADGMCFI-2025-178_-_Judgment_Summary_Judgment_-_Strike_Out_Application_21102025_SEALED.txt",
+      "quote": "Decision Date: 21 October 2025"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2025-178_-_Judgment_Summary_Judgment_-_Strike_Out_Application_21102025_SEALED.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "Justice Paul Heath KC",
+      "source": "data/raw/adgm/text/ADGMCFI-2025-178_-_Judgment_Summary_Judgment_-_Strike_Out_Application_21102025_SEALED.txt",
+      "quote": "Before: Justice Paul Heath KC"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2025-178_-_Judgment_Summary_Judgment_-_Strike_Out_Application_21102025_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0025",
+      "source": "data/raw/adgm/text/ADGMCFI-2025-178_-_Judgment_Summary_Judgment_-_Strike_Out_Application_21102025_SEALED.txt",
+      "quote": "Neutral Citation: [2025] ADGMCFI 0025"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-PCA-2025-005_-_Judgment_Interim_Freezing_Injunction_01092025_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-PCA-2025-005+-+Judgment+%28Interim+Freezing+Injunction%29+01092025+SEALED.pdf/3e917e64894f11f0abdc6e5e881b7996",
+      "source": "data/raw/adgm/pages/page_04.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-PCA-2025-005+-+Judgment+%28Interim+Freezing+Injunction%29+01092025+SEALED.pdf/3e917e64894f11f0abdc6e5e881b7996"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-PCA-2025-005_-_Judgment_Interim_Freezing_Injunction_01092025_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2025-06-30",
+      "to": "2025-09-01",
+      "source": "data/raw/adgm/text/ADGMCFI-PCA-2025-005_-_Judgment_Interim_Freezing_Injunction_01092025_SEALED.txt",
+      "quote": "Decision Date: 1 September 2025"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-PCA-2025-005_-_Judgment_Interim_Freezing_Injunction_01092025_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0021",
+      "source": "data/raw/adgm/text/ADGMCFI-PCA-2025-005_-_Judgment_Interim_Freezing_Injunction_01092025_SEALED.txt",
+      "quote": "Neutral Citation: [2025] ADGMCFI 0021"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-PCA-2025-006_-_Judgment_Preliminary_Application_28112025_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-PCA-2025-006+-+Judgment+%28Preliminary+Application%29+28112025+SEALED.pdf/86631668d0f711f09e52cee2cbbbf6f5",
+      "source": "data/raw/adgm/pages/page_02.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-PCA-2025-006+-+Judgment+%28Preliminary+Application%29+28112025+SEALED.pdf/86631668d0f711f09e52cee2cbbbf6f5"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-PCA-2025-006_-_Judgment_Preliminary_Application_28112025_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2025] ADGMCFI 0030",
+      "source": "data/raw/adgm/text/ADGMCFI-PCA-2025-006_-_Judgment_Preliminary_Application_28112025_SEALED.txt",
+      "quote": "Neutral Citation: [2025] ADGMCFI 0030"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2020005_Erik_Rubingh_v_Veloqx_RSC_Limited_Judgment_of_Justice_Sir_Michael_Burton_GBE_11072020.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI2020005+Erik+Rubingh+v+Veloqx+RSC+Limited+Judgment+of+Justice+Sir+Michael+Burton+GBE+11072020.pdf/e2f578fa87ea11ef8ccdca0b2c1f6c13",
+      "source": "data/raw/adgm/pages/page_13.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI2020005+Erik+Rubingh+v+Veloqx+RSC+Limited+Judgment+of+Justice+Sir+Michael+Burton+GBE+11072020.pdf/e2f578fa87ea11ef8ccdca0b2c1f6c13"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2020005_Erik_Rubingh_v_Veloqx_RSC_Limited_Judgment_of_Justice_Sir_Michael_Burton_GBE_11072020.txt"
+      },
+      "field": "date_issued",
+      "from": "2020-04-21",
+      "to": "2020-07-13",
+      "source": "data/raw/adgm/text/ADGMCFI2020005_Erik_Rubingh_v_Veloqx_RSC_Limited_Judgment_of_Justice_Sir_Michael_Burton_GBE_11072020.txt",
+      "quote": "Decision Date: 13 July 2020"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2020005_Erik_Rubingh_v_Veloqx_RSC_Limited_Judgment_of_Justice_Sir_Michael_Burton_GBE_11072020.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2020] ADGMCFI 0005",
+      "source": "data/raw/adgm/text/ADGMCFI2020005_Erik_Rubingh_v_Veloqx_RSC_Limited_Judgment_of_Justice_Sir_Michael_Burton_GBE_11072020.txt",
+      "quote": "Neutral Citation: [2020] ADGMCFI 0005"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2020014Alvaro_Garcia_Torres_v_Veloqx_RSC_LimitedJudgment_of_Justice_Sir_Michael_Burton_GBE_22.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI2020014Alvaro+Garcia+Torres+v+Veloqx+RSC+LimitedJudgment+of+Justice+Sir+Michael+Burton+GBE+22.pdf/b4f661ac87e611efab77566677e14187",
+      "source": "data/raw/adgm/pages/page_13.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI2020014Alvaro+Garcia+Torres+v+Veloqx+RSC+LimitedJudgment+of+Justice+Sir+Michael+Burton+GBE+22.pdf/b4f661ac87e611efab77566677e14187"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2020014Alvaro_Garcia_Torres_v_Veloqx_RSC_LimitedJudgment_of_Justice_Sir_Michael_Burton_GBE_22.txt"
+      },
+      "field": "date_issued",
+      "from": "2020-05-20",
+      "to": "2020-09-21",
+      "source": "data/raw/adgm/text/ADGMCFI2020014Alvaro_Garcia_Torres_v_Veloqx_RSC_LimitedJudgment_of_Justice_Sir_Michael_Burton_GBE_22.txt",
+      "quote": "Decision Date: 21 September 2020"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2020014Alvaro_Garcia_Torres_v_Veloqx_RSC_LimitedJudgment_of_Justice_Sir_Michael_Burton_GBE_22.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2020] ADGMCFI 0007",
+      "source": "data/raw/adgm/text/ADGMCFI2020014Alvaro_Garcia_Torres_v_Veloqx_RSC_LimitedJudgment_of_Justice_Sir_Michael_Burton_GBE_22.txt",
+      "quote": "Neutral Citation: [2020] ADGMCFI 0007"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2020026_Judgment_of_Justice_Stone_SBS_QC_07042021_FINAL_Amended_04052021.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI2020026++Judgment+of+Justice+Stone+SBS+QC++07042021+FINAL+Amended+04052021.pdf/ce8efc6087e011efac7046911e484347",
+      "source": "data/raw/adgm/pages/page_12.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI2020026++Judgment+of+Justice+Stone+SBS+QC++07042021+FINAL+Amended+04052021.pdf/ce8efc6087e011efac7046911e484347"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2020026_Judgment_of_Justice_Stone_SBS_QC_07042021_FINAL_Amended_04052021.txt"
+      },
+      "field": "date_issued",
+      "from": "2021-03-23",
+      "to": "2021-04-07",
+      "source": "data/raw/adgm/text/ADGMCFI2020026_Judgment_of_Justice_Stone_SBS_QC_07042021_FINAL_Amended_04052021.txt",
+      "quote": "Decision Date: 7 April 2021"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2020026_Judgment_of_Justice_Stone_SBS_QC_07042021_FINAL_Amended_04052021.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2021] ADGMCFI 0003",
+      "source": "data/raw/adgm/text/ADGMCFI2020026_Judgment_of_Justice_Stone_SBS_QC_07042021_FINAL_Amended_04052021.txt",
+      "quote": "Neutral Citation: [2021] ADGMCFI 0003"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2021021_Samer_Yasser_Hilal_v_Haircare_Ltd_Judgment_of_Justice_Sir_Michael_Burton_GBE_070120.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI2021021++Samer+Yasser+Hilal+v+Haircare+Ltd++Judgment+of+Justice+Sir+Michael+Burton+GBE+070120.pdf/b3d50d8687dd11efac7046911e484347",
+      "source": "data/raw/adgm/pages/page_12.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI2021021++Samer+Yasser+Hilal+v+Haircare+Ltd++Judgment+of+Justice+Sir+Michael+Burton+GBE+070120.pdf/b3d50d8687dd11efac7046911e484347"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2021021_Samer_Yasser_Hilal_v_Haircare_Ltd_Judgment_of_Justice_Sir_Michael_Burton_GBE_070120.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2022] ADGMCFI 0001",
+      "source": "data/raw/adgm/text/ADGMCFI2021021_Samer_Yasser_Hilal_v_Haircare_Ltd_Judgment_of_Justice_Sir_Michael_Burton_GBE_070120.txt",
+      "quote": "Neutral Citation: [2022] ADGMCFI 0001"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2022129_Aldarmaki_v_Abu_Dhabi_Commercial_Bank_ADCB_Judgment_of_Lord_Hope_08082022_SEALED.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI2022129++Aldarmaki+v+Abu+Dhabi+Commercial+Bank+ADCB++Judgment+of+Lord+Hope+08082022+SEALED.pdf/d222fa8287a611efa534ca0b2c1f6c13",
+      "source": "data/raw/adgm/pages/page_12.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI2022129++Aldarmaki+v+Abu+Dhabi+Commercial+Bank+ADCB++Judgment+of+Lord+Hope+08082022+SEALED.pdf/d222fa8287a611efa534ca0b2c1f6c13"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2022129_Aldarmaki_v_Abu_Dhabi_Commercial_Bank_ADCB_Judgment_of_Lord_Hope_08082022_SEALED.txt"
+      },
+      "field": "date_issued",
+      "from": "2022-03-14",
+      "to": "2022-08-08",
+      "source": "data/raw/adgm/text/ADGMCFI2022129_Aldarmaki_v_Abu_Dhabi_Commercial_Bank_ADCB_Judgment_of_Lord_Hope_08082022_SEALED.txt",
+      "quote": "Decision Date: 8 August 2022"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2022129_Aldarmaki_v_Abu_Dhabi_Commercial_Bank_ADCB_Judgment_of_Lord_Hope_08082022_SEALED.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2022] ADGMCFI 0004",
+      "source": "data/raw/adgm/text/ADGMCFI2022129_Aldarmaki_v_Abu_Dhabi_Commercial_Bank_ADCB_Judgment_of_Lord_Hope_08082022_SEALED.txt",
+      "quote": "Neutral Citation: [2022] ADGMCFI 0004"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2023140_Judgment_2024_ADGMCFI_0009_of_Justice_Sir_Michael_Burton_GBE_04092024_REISSUED_SEALE.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI2023140++Judgment+2024+ADGMCFI+0009+of+Justice+Sir+Michael+Burton+GBE+04092024+REISSUED+SEALE.pdf/73f1af4c878f11ef9539b25acffb668e",
+      "source": "data/raw/adgm/pages/page_07.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI2023140++Judgment+2024+ADGMCFI+0009+of+Justice+Sir+Michael+Burton+GBE+04092024+REISSUED+SEALE.pdf/73f1af4c878f11ef9539b25acffb668e"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2023140_Judgment_2024_ADGMCFI_0009_of_Justice_Sir_Michael_Burton_GBE_04092024_REISSUED_SEALE.txt"
+      },
+      "field": "date_issued",
+      "from": "2024-09-04",
+      "to": "2024-07-22",
+      "source": "data/raw/adgm/text/ADGMCFI2023140_Judgment_2024_ADGMCFI_0009_of_Justice_Sir_Michael_Burton_GBE_04092024_REISSUED_SEALE.txt",
+      "quote": "Decision Date: 22 July 2024"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2023140_Judgment_2024_ADGMCFI_0009_of_Justice_Sir_Michael_Burton_GBE_04092024_REISSUED_SEALE.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2024] ADGMCFI 0009",
+      "source": "data/raw/adgm/text/ADGMCFI2023140_Judgment_2024_ADGMCFI_0009_of_Justice_Sir_Michael_Burton_GBE_04092024_REISSUED_SEALE.txt",
+      "quote": "Neutral Citation: [2024] ADGMCFI 0009"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFIPCA2021003_ADCB_v_Shetty_Ors_Judgment_22042021.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFIPCA2021003++ADCB+v+Shetty++Ors++Judgment++22042021.pdf/9201baf687c411efac7046911e484347",
+      "source": "data/raw/adgm/pages/page_12.html",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFIPCA2021003++ADCB+v+Shetty++Ors++Judgment++22042021.pdf/9201baf687c411efac7046911e484347"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFIPCA2021003_ADCB_v_Shetty_Ors_Judgment_22042021.txt"
+      },
+      "field": "date_issued",
+      "from": "2020-06-08",
+      "to": "2021-04-08",
+      "source": "data/raw/adgm/text/ADGMCFIPCA2021003_ADCB_v_Shetty_Ors_Judgment_22042021.txt",
+      "quote": "Decision Date: 8 April 2021"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFIPCA2021003_ADCB_v_Shetty_Ors_Judgment_22042021.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2021] ADGMCFI 0004",
+      "source": "data/raw/adgm/text/ADGMCFIPCA2021003_ADCB_v_Shetty_Ors_Judgment_22042021.txt",
+      "quote": "Neutral Citation: [2021] ADGMCFI 0004"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-fikry-26112017.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/adgmcfi-2017-003-judgment-afkar-capital-limited-v-fikry-26112017.pdf/d7b4ae3687c511efac7046911e484347",
+      "source": "data/raw/adgm/pages/page_15.html",
+      "quote": "https://assets.adgm.com/download/assets/adgmcfi-2017-003-judgment-afkar-capital-limited-v-fikry-26112017.pdf/d7b4ae3687c511efac7046911e484347"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-fikry-26112017.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "Justice Sir Andrew Smith",
+      "source": "data/raw/adgm/text/adgmcfi-2017-003-judgment-afkar-capital-limited-v-fikry-26112017.txt",
+      "quote": "Before: Justice Sir Andrew Smith"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.pdf/5dbc5c6887c611ef8b88c6fa47335938",
+      "source": "data/raw/adgm/pages/page_15.html",
+      "quote": "https://assets.adgm.com/download/assets/adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.pdf/5dbc5c6887c611ef8b88c6fa47335938"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.txt"
+      },
+      "field": "date_issued",
+      "from": "2017-12-07",
+      "to": "2018-05-02",
+      "source": "data/raw/adgm/text/adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.txt",
+      "quote": "Decision Date: 2 May 2018"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "Justice Sir Andrew Smith",
+      "source": "data/raw/adgm/text/adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.txt",
+      "quote": "Before: Justice Sir Andrew Smith"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.pdf/9852594487c711ef94a76e7563296549",
+      "source": "data/raw/adgm/pages/page_15.html",
+      "quote": "https://assets.adgm.com/download/assets/adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.pdf/9852594487c711ef94a76e7563296549"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.txt"
+      },
+      "field": "date_issued",
+      "from": "2018-05-01",
+      "to": "2018-04-20",
+      "source": "data/raw/adgm/text/adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.txt",
+      "quote": "Decision Date: 20 April 2018"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "His Honour Justice Sir Michael Burton",
+      "source": "data/raw/adgm/text/adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.txt",
+      "quote": "Before: His Honour Justice Sir Michael Burton"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2018-011-judgment-of-justice-sir-michael-burton-25022019.txt"
+      },
+      "field": "url",
+      "from": "",
+      "to": "https://assets.adgm.com/download/assets/adgmcfi-2018-011-judgment-of-justice-sir-michael-burton-25022019.pdf/641d20ea87c811ef8c5216fa9c8bd0b7",
+      "source": "data/raw/adgm/pages/page_15.html",
+      "quote": "https://assets.adgm.com/download/assets/adgmcfi-2018-011-judgment-of-justice-sir-michael-burton-25022019.pdf/641d20ea87c811ef8c5216fa9c8bd0b7"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2018-011-judgment-of-justice-sir-michael-burton-25022019.txt"
+      },
+      "field": "judge",
+      "from": null,
+      "to": "Justice Sir Michael Burton",
+      "source": "data/raw/adgm/text/adgmcfi-2018-011-judgment-of-justice-sir-michael-burton-25022019.txt",
+      "quote": "Before: Justice Sir Michael Burton"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2018-011-judgment-of-justice-sir-michael-burton-25022019.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2019] ADGMCFI 0001",
+      "source": "data/raw/adgm/text/adgmcfi-2018-011-judgment-of-justice-sir-michael-burton-25022019.txt",
+      "quote": "Neutral Citation: [2019] ADGMCFI 0001"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2023_SGCAI_10"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2023-12-15",
+      "source": "data/raw/sicc/text/2023_SGCAI_10.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 1 of 2023 / Sundaresh Menon CJ, Judith Prakash JCA, Steven Chong JCA, Jonathan Hugh Mance IJ, Robert French IJ / 30 June, 17 August 2023 / 15 December 2023\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2023_SGCAI_10"
+      },
+      "field": "neutral_citation",
+      "from": "[2023] SGHC(I) 7",
+      "to": "[2023] SGCA(I) 10",
+      "source": "data/raw/sicc/text/2023_SGCAI_10.txt",
+      "quote": "[2023] SGCA(I) 10"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2023_SGCAI_10"
+      },
+      "field": "case_no",
+      "from": "[2023] SGHC(I) 7",
+      "to": "CA 1/2023",
+      "source": "data/raw/sicc/text/2023_SGCAI_10.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 1 of 2023"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2023_SGCAI_10"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Sundaresh Menon CJ, Judith Prakash JCA, Steven Chong JCA, Jonathan Hugh Mance IJ, Robert French IJ",
+      "source": "data/raw/sicc/text/2023_SGCAI_10.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 1 of 2023 / Sundaresh Menon CJ, Judith Prakash JCA, Steven Chong JCA, Jonathan Hugh Mance IJ, Robert French IJ / 30 June, 17 August 2023 / 15 December 2023\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_10"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-12-17",
+      "source": "data/raw/sicc/text/2024_SGCAI_10.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 1 of 2024 / Sundaresh Menon CJ, Steven Chong JCA, Robert French IJ / 31 July 2024 / 17 December 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_10"
+      },
+      "field": "neutral_citation",
+      "from": "",
+      "to": "[2024] SGCA(I) 10",
+      "source": "data/raw/sicc/text/2024_SGCAI_10.txt",
+      "quote": "[2024] SGCA(I) 10"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_10"
+      },
+      "field": "case_no",
+      "from": "",
+      "to": "CA 1/2024",
+      "source": "data/raw/sicc/text/2024_SGCAI_10.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 1 of 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_10"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Sundaresh Menon CJ, Steven Chong JCA, Robert French IJ",
+      "source": "data/raw/sicc/text/2024_SGCAI_10.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 1 of 2024 / Sundaresh Menon CJ, Steven Chong JCA, Robert French IJ / 31 July 2024 / 17 December 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_2"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-05-16",
+      "source": "data/raw/sicc/text/2024_SGCAI_2.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 7 of 2023 / Sundaresh Menon CJ, Steven Chong JCA, Robert French IJ / 14 November 2023 / 16 May 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_2"
+      },
+      "field": "neutral_citation",
+      "from": "[2023] SGHC(I) 6",
+      "to": "[2024] SGCA(I) 2",
+      "source": "data/raw/sicc/text/2024_SGCAI_2.txt",
+      "quote": "[2024] SGCA(I) 2"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_2"
+      },
+      "field": "case_no",
+      "from": "[2023] SGHC(I) 6",
+      "to": "CA 7/2023",
+      "source": "data/raw/sicc/text/2024_SGCAI_2.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 7 of 2023"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_2"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Sundaresh Menon CJ, Steven Chong JCA, Robert French IJ",
+      "source": "data/raw/sicc/text/2024_SGCAI_2.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 7 of 2023 / Sundaresh Menon CJ, Steven Chong JCA, Robert French IJ / 14 November 2023 / 16 May 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_3"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-06-07",
+      "source": "data/raw/sicc/text/2024_SGCAI_3.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal Nos 2 and 3 of 2022 / Judith Prakash SJ, Jonathan Hugh Mance IJ and Bernard Rix IJ / 4 December 2023 / 7 June 2024 \u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_3"
+      },
+      "field": "neutral_citation",
+      "from": "[2022] SGHC(I) 1",
+      "to": "[2024] SGCA(I) 3",
+      "source": "data/raw/sicc/text/2024_SGCAI_3.txt",
+      "quote": "[2024] SGCA(I) 3"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_3"
+      },
+      "field": "case_no",
+      "from": "[2022] SGHC(I) 1",
+      "to": "CA 2/2022 + CA 3/2022",
+      "source": "data/raw/sicc/text/2024_SGCAI_3.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal Nos 2 and 3 of 2022"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_3"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Judith Prakash SJ, Jonathan Hugh Mance IJ and Bernard Rix IJ",
+      "source": "data/raw/sicc/text/2024_SGCAI_3.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal Nos 2 and 3 of 2022 / Judith Prakash SJ, Jonathan Hugh Mance IJ and Bernard Rix IJ / 4 December 2023 / 7 June 2024 \u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_4"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-06-24",
+      "source": "data/raw/sicc/text/2024_SGCAI_4.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 9 of 2023 / Sundaresh Menon CJ, Steven Chong JCA, David Neuberger IJ / 25 March 2024 / 24 June 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_4"
+      },
+      "field": "neutral_citation",
+      "from": "[2023] SGHC(I) 21",
+      "to": "[2024] SGCA(I) 4",
+      "source": "data/raw/sicc/text/2024_SGCAI_4.txt",
+      "quote": "[2024] SGCA(I) 4"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_4"
+      },
+      "field": "case_no",
+      "from": "[2023] SGHC(I) 21",
+      "to": "CA 9/2023",
+      "source": "data/raw/sicc/text/2024_SGCAI_4.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 9 of 2023"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_4"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Sundaresh Menon CJ, Steven Chong JCA, David Neuberger IJ",
+      "source": "data/raw/sicc/text/2024_SGCAI_4.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 9 of 2023 / Sundaresh Menon CJ, Steven Chong JCA, David Neuberger IJ / 25 March 2024 / 24 June 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_5"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-07-05",
+      "source": "data/raw/sicc/text/2024_SGCAI_5.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 10 of 2023 / Steven Chong JCA, Andrew Phang Boon Leong SJ, Robert French IJ / 8 April, 10 May 2024 / 5 July 2024\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_5"
+      },
+      "field": "neutral_citation",
+      "from": "",
+      "to": "[2024] SGCA(I) 5",
+      "source": "data/raw/sicc/text/2024_SGCAI_5.txt",
+      "quote": "[2024] SGCA(I) 5"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_5"
+      },
+      "field": "case_no",
+      "from": "",
+      "to": "CA 10/2023",
+      "source": "data/raw/sicc/text/2024_SGCAI_5.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 10 of 2023"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_5"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Steven Chong JCA, Andrew Phang Boon Leong SJ, Robert French IJ",
+      "source": "data/raw/sicc/text/2024_SGCAI_5.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 10 of 2023 / Steven Chong JCA, Andrew Phang Boon Leong SJ, Robert French IJ / 8 April, 10 May 2024 / 5 July 2024\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_6"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-09-13",
+      "source": "data/raw/sicc/text/2024_SGCAI_6.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal from the Singapore International Commercial Court No 11 of 2023 / Sundaresh Menon CJ, Steven Chong JCA and James Allsop IJ / 2 July 2024 / 13 September 2024\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_6"
+      },
+      "field": "neutral_citation",
+      "from": "[2023] SGHC(I) 22",
+      "to": "[2024] SGCA(I) 6",
+      "source": "data/raw/sicc/text/2024_SGCAI_6.txt",
+      "quote": "[2024] SGCA(I) 6"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_6"
+      },
+      "field": "case_no",
+      "from": "[2023] SGHC(I) 22",
+      "to": "CA 11/2023",
+      "source": "data/raw/sicc/text/2024_SGCAI_6.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal from the Singapore International Commercial Court No 11 of 2023"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_7"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-10-08",
+      "source": "data/raw/sicc/text/2024_SGCAI_7.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 2 of 2024 / Steven Chong JCA, Belinda Ang Saw Ean JCA and Bernard Rix IJ / 30 July 2024 / 8 October 2024\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_7"
+      },
+      "field": "neutral_citation",
+      "from": "[2024] SGHC(I) 6",
+      "to": "[2024] SGCA(I) 7",
+      "source": "data/raw/sicc/text/2024_SGCAI_7.txt",
+      "quote": "[2024] SGCA(I) 7"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_7"
+      },
+      "field": "case_no",
+      "from": "OA 9/2023",
+      "to": "CA 2/2024",
+      "source": "data/raw/sicc/text/2024_SGCAI_7.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 2 of 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_7"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Steven Chong JCA, Belinda Ang Saw Ean JCA and Bernard Rix IJ",
+      "source": "data/raw/sicc/text/2024_SGCAI_7.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 2 of 2024 / Steven Chong JCA, Belinda Ang Saw Ean JCA and Bernard Rix IJ / 30 July 2024 / 8 October 2024\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_8"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-10-29",
+      "source": "data/raw/sicc/text/2024_SGCAI_8.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal from the Singapore International Commercial Court No 12 of 2023 / Sundaresh Menon CJ, Steven Chong JCA, and Jonathan Hugh Mance IJ / 23 July 2024 / 29 October 2024\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_8"
+      },
+      "field": "neutral_citation",
+      "from": "",
+      "to": "[2024] SGCA(I) 8",
+      "source": "data/raw/sicc/text/2024_SGCAI_8.txt",
+      "quote": "[2024] SGCA(I) 8"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_8"
+      },
+      "field": "case_no",
+      "from": "OA 14/2023",
+      "to": "CA 12/2023",
+      "source": "data/raw/sicc/text/2024_SGCAI_8.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal from the Singapore International Commercial Court No 12 of 2023"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_8"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Sundaresh Menon CJ, Steven Chong JCA, and Jonathan Hugh Mance IJ",
+      "source": "data/raw/sicc/text/2024_SGCAI_8.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal from the Singapore International Commercial Court No 12 of 2023 / Sundaresh Menon CJ, Steven Chong JCA, and Jonathan Hugh Mance IJ / 23 July 2024 / 29 October 2024\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_9"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-11-27",
+      "source": "data/raw/sicc/text/2024_SGCAI_9.txt",
+      "quote": "Court of Appeal \u2014 Originating Application 3 of 2024 / Steven Chong JCA and David Neuberger IJ / 25 October 2024 / 27 November 2024\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_9"
+      },
+      "field": "neutral_citation",
+      "from": "[2024] SGHC(I) 27",
+      "to": "[2024] SGCA(I) 9",
+      "source": "data/raw/sicc/text/2024_SGCAI_9.txt",
+      "quote": "[2024] SGCA(I) 9"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_14"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-05-20",
+      "source": "data/raw/sicc/text/2024_SGHCI_14.txt",
+      "quote": "Singapore International Commercial Court \u2014 Suit No 4 of 2017 (Summons No 24 of 2023) / Kannan Ramesh JAD; Roger Giles IJ; Anselmo Reyes IJ / 24, 25 January, 23 February 2024 / 20 May 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_14"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Kannan Ramesh JAD; Roger Giles IJ; Anselmo Reyes IJ",
+      "source": "data/raw/sicc/text/2024_SGHCI_14.txt",
+      "quote": "Singapore International Commercial Court \u2014 Suit No 4 of 2017 (Summons No 24 of 2023) / Kannan Ramesh JAD; Roger Giles IJ; Anselmo Reyes IJ / 24, 25 January, 23 February 2024 / 20 May 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_15"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-05-28",
+      "source": "data/raw/sicc/text/2024_SGHCI_15.txt",
+      "quote": "Singapore International Commercial Court \u2014 Suit No 4 of 2017 (Summons No 59 of 2023) / Roger Giles IJ / 16 May 2024 / 28 May 2024\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_2"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-01-23",
+      "source": "data/raw/sicc/text/2024_SGHCI_2.txt",
+      "quote": "Singapore International Commercial Court \u2014 Suit No 3 of 2018 (Summonses Nos 9 and 22 of 2023) / Andre Maniam J, Dominique Hascher IJ and Christopher Scott Sontchi IJ / 6 September, 23 October 2023 / 23 January 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_22"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-07-15",
+      "source": "data/raw/sicc/text/2024_SGHCI_22.txt",
+      "quote": "General Division of the High Court \u2014 Originating Application No 9 of 2023 (Summons No 18 of 2024) and Originating Application No 7 of 2024 / Roger Giles IJ / 19 June 2024 / 15 July 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_25"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-08-29",
+      "source": "data/raw/sicc/text/2024_SGHCI_25.txt",
+      "quote": "Singapore International Commercial Court \u2014 Suit No 4 of 2017 (Summons No 24 of 2023) / Kannan Ramesh JAD, Anselmo Reyes IJ and Roger Giles IJ / 3 June 2024 / 29 August 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_25"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Kannan Ramesh JAD, Anselmo Reyes IJ and Roger Giles IJ",
+      "source": "data/raw/sicc/text/2024_SGHCI_25.txt",
+      "quote": "Singapore International Commercial Court \u2014 Suit No 4 of 2017 (Summons No 24 of 2023) / Kannan Ramesh JAD, Anselmo Reyes IJ and Roger Giles IJ / 3 June 2024 / 29 August 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_27"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-09-27",
+      "source": "data/raw/sicc/text/2024_SGHCI_27.txt",
+      "quote": "Singapore International Commercial Court \u2014Originating Application No 23 of 2023 (Summons No 27 of 2024) / Sir Henry Bernard Eder IJ / 22 August 2024 / 27 September 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_27"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Sir Henry Bernard Eder IJ",
+      "source": "data/raw/sicc/text/2024_SGHCI_27.txt",
+      "quote": "Singapore International Commercial Court \u2014Originating Application No 23 of 2023 (Summons No 27 of 2024) / Sir Henry Bernard Eder IJ / 22 August 2024 / 27 September 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_7"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2024-03-27",
+      "source": "data/raw/sicc/text/2024_SGHCI_7.txt",
+      "quote": "Singapore International Commercial Court \u2014 Suit No 4 of 2017 (Summons No 59 of 2023) / Roger Giles IJ / 19 February 2024 / 27 March 2024\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_1"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2025-01-31",
+      "source": "data/raw/sicc/text/2025_SGCAI_1.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeals Nos 4 and 5 of 2024 / Judith Prakash SJ, Robert French IJ and Bernard Rix IJ / 12 November 2024 / 31 January 2025\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_1"
+      },
+      "field": "neutral_citation",
+      "from": "[2024] SGHC(I) 14",
+      "to": "[2025] SGCA(I) 1",
+      "source": "data/raw/sicc/text/2025_SGCAI_1.txt",
+      "quote": "[2025] SGCA(I) 1"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_1"
+      },
+      "field": "case_no",
+      "from": "[2024] SGHC(I) 14",
+      "to": "CA 4/2024 + CA 5/2024",
+      "source": "data/raw/sicc/text/2025_SGCAI_1.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeals Nos 4 and 5 of 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_2"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2025-04-08",
+      "source": "data/raw/sicc/text/2025_SGCAI_2.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 6 of 2024 / Sundaresh Menon CJ, Steven Chong JCA, David Edmond Neuberger IJ / 23 January 2025 / 8 April 2025\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_2"
+      },
+      "field": "neutral_citation",
+      "from": "[2024] SGHC(I) 24",
+      "to": "[2025] SGCA(I) 2",
+      "source": "data/raw/sicc/text/2025_SGCAI_2.txt",
+      "quote": "[2025] SGCA(I) 2"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_2"
+      },
+      "field": "case_no",
+      "from": "OA 8/2024",
+      "to": "CA 6/2024",
+      "source": "data/raw/sicc/text/2025_SGCAI_2.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 6 of 2024"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_2"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Sundaresh Menon CJ, Steven Chong JCA, David Edmond Neuberger IJ",
+      "source": "data/raw/sicc/text/2025_SGCAI_2.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal No 6 of 2024 / Sundaresh Menon CJ, Steven Chong JCA, David Edmond Neuberger IJ / 23 January 2025 / 8 April 2025\u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_3"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2025-11-26",
+      "source": "data/raw/sicc/text/2025_SGCAI_3.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal from the Singapore International Commercial Court No 1 of 2025 / Steven Chong JCA, Belinda Ang Saw Ean JCA and Arjan Kumar Sikri IJ / 15 August 2025 / 26 November 2025"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_3"
+      },
+      "field": "neutral_citation",
+      "from": "[2024] SGHC(I) 32",
+      "to": "[2025] SGCA(I) 3",
+      "source": "data/raw/sicc/text/2025_SGCAI_3.txt",
+      "quote": "[2025] SGCA(I) 3"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_3"
+      },
+      "field": "case_no",
+      "from": "OA 7/2023",
+      "to": "CA 1/2025",
+      "source": "data/raw/sicc/text/2025_SGCAI_3.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal from the Singapore International Commercial Court No 1 of 2025"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_3"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Steven Chong JCA, Belinda Ang Saw Ean JCA and Arjan Kumar Sikri IJ",
+      "source": "data/raw/sicc/text/2025_SGCAI_3.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal from the Singapore International Commercial Court No 1 of 2025 / Steven Chong JCA, Belinda Ang Saw Ean JCA and Arjan Kumar Sikri IJ / 15 August 2025 / 26 November 2025"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGHCI_18"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2025-07-11",
+      "source": "data/raw/sicc/text/2025_SGHCI_18.txt",
+      "quote": "Singapore International Commercial Court \u2014Originating Application No 5 of 2024 (Summons No 26 of 2025) / James Michael Peck IJ / 6 May, 6 June 2025 / 11 July 2025"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2026_SGCAI_1"
+      },
+      "field": "date_issued",
+      "from": "2025-01-01",
+      "to": "2026-03-06",
+      "source": "data/raw/sicc/text/2026_SGCAI_1.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal from the Singapore International Commercial Court Nos 2 and 4 of 2025 and Originating Applications Nos 3 and 4 of 2025 and Summons No 29 of 2025 / Steven Chong JCA, Belinda Ang Saw Ean JCA, Beverley McLachlin PC IJ / 19 January 2026 / 6 March 2026 \u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2026_SGCAI_1"
+      },
+      "field": "neutral_citation",
+      "from": "[2025] SGHC(I) 17",
+      "to": "[2026] SGCA(I) 1",
+      "source": "data/raw/sicc/text/2026_SGCAI_1.txt",
+      "quote": "[2026] SGCA(I) 1"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2026_SGCAI_1"
+      },
+      "field": "case_no",
+      "from": "OA 3/2024",
+      "to": "CA 2/2025 + CA 4/2025 + OA 3/2025 + OA 4/2025",
+      "source": "data/raw/sicc/text/2026_SGCAI_1.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal from the Singapore International Commercial Court Nos 2 and 4 of 2025 and Originating Applications Nos 3 and 4 of 2025 and Summons No 29 of 2025"
+    },
+    {
+      "match": {
+        "url": "https://www.elitigation.sg/gd/sic/2026_SGCAI_1"
+      },
+      "field": "judge",
+      "from": "[unparsed]",
+      "to": "Steven Chong JCA, Belinda Ang Saw Ean JCA, Beverley McLachlin PC IJ",
+      "source": "data/raw/sicc/text/2026_SGCAI_1.txt",
+      "quote": "Court of Appeal \u2014 Civil Appeal from the Singapore International Commercial Court Nos 2 and 4 of 2025 and Originating Applications Nos 3 and 4 of 2025 and Summons No 29 of 2025 / Steven Chong JCA, Belinda Ang Saw Ean JCA, Beverley McLachlin PC IJ / 19 January 2026 / 6 March 2026 \u2003Judgment reserved."
+    },
+    {
+      "match": {
+        "case_no": "ADGMCFI-2025-283"
+      },
+      "field": "url",
+      "from": "https://www.adgm.com/adgm-courts/judgments",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2025-283+-+Judgment+%28Summary+Judgment%29+04022026+SEALED.pdf/01ca291601bf11f1a6fef29f17b2a3e2",
+      "source": "ADGM Courts judgments listing: full judgment, which replaced the summary as the scored text on 2026-12-23",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2025-283+-+Judgment+%28Summary+Judgment%29+04022026+SEALED.pdf/01ca291601bf11f1a6fef29f17b2a3e2"
+    },
+    {
+      "match": {
+        "case_no": "ADGMCFI-2024-158"
+      },
+      "field": "url",
+      "from": "https://www.adgm.com/adgm-courts/judgments",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2024-158+-+Judgment+of+Justice+Paul+Heath+KC+19022026+SEALED.pdf/ab4fcfb40d8a11f1ae708a32320582b0",
+      "source": "ADGM Courts judgments listing: full judgment, which replaced the summary as the scored text on 2026-12-23",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2024-158+-+Judgment+of+Justice+Paul+Heath+KC+19022026+SEALED.pdf/ab4fcfb40d8a11f1ae708a32320582b0"
+    },
+    {
+      "match": {
+        "case_no": "ADGMCFI-2025-198"
+      },
+      "field": "url",
+      "from": "https://www.adgm.com/adgm-courts/judgments",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2025-198+-+A22+Anor.+v.+C22+-+Judgment+%28Costs%29+Anonymised+SEALED.pdf/a65c846a163711f18e199a09b18b4658",
+      "source": "ADGM Courts judgments listing: full judgment, which replaced the summary as the scored text on 2026-12-23",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2025-198+-+A22+Anor.+v.+C22+-+Judgment+%28Costs%29+Anonymised+SEALED.pdf/a65c846a163711f18e199a09b18b4658"
+    },
+    {
+      "match": {
+        "case_no": "ADGMCFI-2024-322 + 323"
+      },
+      "field": "url",
+      "from": "https://www.adgm.com/adgm-courts/judgments",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2024-322+and+323+-+Joint+Judgment+%28Applications%29++23022026+-+%28Anonymised+Final+-+Re-issue+23032026%29+SEAL.pdf/9c0efcc6277c11f18bb42e24b6637d12",
+      "source": "ADGM Courts judgments listing: full judgment, which replaced the summary as the scored text on 2026-12-23",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2024-322+and+323+-+Joint+Judgment+%28Applications%29++23022026+-+%28Anonymised+Final+-+Re-issue+23032026%29+SEAL.pdf/9c0efcc6277c11f18bb42e24b6637d12"
+    },
+    {
+      "match": {
+        "case_no": "ADGMCFI-2023-249 + ADGMCFI-2024-047"
+      },
+      "field": "url",
+      "from": "https://www.adgm.com/adgm-courts/judgments",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2023-249+%26+ADGMCFI-2024-047+-+Joint+Judgment+-+Correction+to+Register+SEALED.pdf/4cf7685616f311f1a7bb925dbd42f6af",
+      "source": "ADGM Courts judgments listing: full judgment, which replaced the summary as the scored text on 2026-12-23",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2023-249+%26+ADGMCFI-2024-047+-+Joint+Judgment+-+Correction+to+Register+SEALED.pdf/4cf7685616f311f1a7bb925dbd42f6af"
+    },
+    {
+      "match": {
+        "case_no": "ADGMCFI-2022-265"
+      },
+      "field": "url",
+      "from": "https://www.adgm.com/adgm-courts/judgments",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2022-265+-+Judgment+%28Determination+of+Claim%29+06032026+SEALED.pdf/fbaa90301b8511f1ae1b12b391b8c30f",
+      "source": "ADGM Courts judgments listing: full judgment, which replaced the summary as the scored text on 2026-12-23",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2022-265+-+Judgment+%28Determination+of+Claim%29+06032026+SEALED.pdf/fbaa90301b8511f1ae1b12b391b8c30f"
+    },
+    {
+      "match": {
+        "case_no": "ADGMCFI-2020-020"
+      },
+      "field": "url",
+      "from": "https://www.adgm.com/adgm-courts/judgments",
+      "to": "https://assets.adgm.com/download/assets/ADGMCFI-2022-020+-+Judgment+%28Secure+Capital+Application%29+FINAL+15042026+SEALED.pdf/c581740a38b911f1a9195a3e46df0ca6",
+      "source": "ADGM Courts judgments listing: full judgment, which replaced the summary as the scored text on 2026-12-23",
+      "quote": "https://assets.adgm.com/download/assets/ADGMCFI-2022-020+-+Judgment+%28Secure+Capital+Application%29+FINAL+15042026+SEALED.pdf/c581740a38b911f1a9195a3e46df0ca6"
+    },
+    {
+      "match": {
+        "source_file": "20200316_ADGMCFI_2019003_Judgment_of_Justice_Stone_SBS_QC_costs_final.txt"
+      },
+      "field": "case_no",
+      "from": "20200316_ADGMCFI_2019003_Judgment_of_Justice_Stone_SBS_QC_costs_final.txt",
+      "to": "ADGMCFI-2019-003",
+      "source": "data/raw/adgm/text/20200316_ADGMCFI_2019003_Judgment_of_Justice_Stone_SBS_QC_costs_final.txt",
+      "quote": "20200316_ADGMCFI_2019003_Judgment_of_Justice_Stone_SBS_QC_costs_final.txt"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-PCA-2025-005_-_Judgment_Interim_Freezing_Injunction_01092025_SEALED.txt"
+      },
+      "field": "case_no",
+      "from": "ADGMCFI-PCA-2025-005_-_Judgment_Interim_Freezing_Injunction_01092025_SEALED.txt",
+      "to": "ADGMCFI-PCA-2025-005",
+      "source": "data/raw/adgm/text/ADGMCFI-PCA-2025-005_-_Judgment_Interim_Freezing_Injunction_01092025_SEALED.txt",
+      "quote": "ADGMCFI-PCA-2025-005_-_Judgment_Interim_Freezing_Injunction_01092025_SEALED.txt"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-PCA-2025-006_-_Judgment_Preliminary_Application_28112025_SEALED.txt"
+      },
+      "field": "case_no",
+      "from": "ADGMCFI-PCA-2025-006_-_Judgment_Preliminary_Application_28112025_SEALED.txt",
+      "to": "ADGMCFI-PCA-2025-006",
+      "source": "data/raw/adgm/text/ADGMCFI-PCA-2025-006_-_Judgment_Preliminary_Application_28112025_SEALED.txt",
+      "quote": "ADGMCFI-PCA-2025-006_-_Judgment_Preliminary_Application_28112025_SEALED.txt"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFIPCA2021003_ADCB_v_Shetty_Ors_Judgment_22042021.txt"
+      },
+      "field": "case_no",
+      "from": "ADGMCFIPCA2021003_ADCB_v_Shetty_Ors_Judgment_22042021.txt",
+      "to": "ADGMCFI-PCA-2021-003",
+      "source": "data/raw/adgm/text/ADGMCFIPCA2021003_ADCB_v_Shetty_Ors_Judgment_22042021.txt",
+      "quote": "ADGMCFIPCA2021003_ADCB_v_Shetty_Ors_Judgment_22042021.txt"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-fikry-26112017.txt"
+      },
+      "field": "case_no",
+      "from": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-fikry-26112017.txt",
+      "to": "ADGMCFI-2017-003",
+      "source": "data/raw/adgm/text/adgmcfi-2017-003-judgment-afkar-capital-limited-v-fikry-26112017.txt",
+      "quote": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-fikry-26112017.txt"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.txt"
+      },
+      "field": "case_no",
+      "from": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.txt",
+      "to": "ADGMCFI-2017-003",
+      "source": "data/raw/adgm/text/adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.txt",
+      "quote": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.txt"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.txt"
+      },
+      "field": "case_no",
+      "from": "adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.txt",
+      "to": "ADGMCFI-2017-004",
+      "source": "data/raw/adgm/text/adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.txt",
+      "quote": "adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.txt"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2018-011-judgment-of-justice-sir-michael-burton-25022019.txt"
+      },
+      "field": "case_no",
+      "from": "adgmcfi-2018-011-judgment-of-justice-sir-michael-burton-25022019.txt",
+      "to": "ADGMCFI-2018-011",
+      "source": "data/raw/adgm/text/adgmcfi-2018-011-judgment-of-justice-sir-michael-burton-25022019.txt",
+      "quote": "adgmcfi-2018-011-judgment-of-justice-sir-michael-burton-25022019.txt"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2021042_Judgment_of_Justice_Sir_Andrew_Smith_Claimants_Collateral_Use_Application_Issued_08.txt"
+      },
+      "field": "parties.claimant",
+      "from": null,
+      "to": "NMC HEALTHCARE LTD (IN ADMINISTRATION) AND OTHERS",
+      "source": "data/raw/adgm/text/ADGMCFI2021042_Judgment_of_Justice_Sir_Andrew_Smith_Claimants_Collateral_Use_Application_Issued_08.txt",
+      "quote": "(1) NMC HEALTHCARE LTD (IN ADMINISTRATION)"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI2021042_Judgment_of_Justice_Sir_Andrew_Smith_Claimants_Collateral_Use_Application_Issued_08.txt"
+      },
+      "field": "parties.defendant",
+      "from": null,
+      "to": "DUBAI ISLAMIC BANK PJSC AND OTHERS",
+      "source": "data/raw/adgm/text/ADGMCFI2021042_Judgment_of_Justice_Sir_Andrew_Smith_Claimants_Collateral_Use_Application_Issued_08.txt",
+      "quote": "(1) DUBAI ISLAMIC BANK PJSC"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2021-057_-_A5_v_B5_-_Judgment_19092021.txt"
+      },
+      "field": "parties.claimant",
+      "from": null,
+      "to": "A5",
+      "source": "data/raw/adgm/text/ADGMCFI-2021-057_-_A5_v_B5_-_Judgment_19092021.txt",
+      "quote": "A5 Claimant"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2021-057_-_A5_v_B5_-_Judgment_19092021.txt"
+      },
+      "field": "parties.defendant",
+      "from": null,
+      "to": "B5 AND C5",
+      "source": "data/raw/adgm/text/ADGMCFI-2021-057_-_A5_v_B5_-_Judgment_19092021.txt",
+      "quote": "B5 First Defendant C5 Second Defendant"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-002_-_Judgment_Preliminary_Issue_04012023_SEALED.txt"
+      },
+      "field": "parties.claimant",
+      "from": null,
+      "to": "SAYACORP B.S.C.",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-002_-_Judgment_Preliminary_Issue_04012023_SEALED.txt",
+      "quote": "SAYACORP B.S.C."
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-002_-_Judgment_Preliminary_Issue_04012023_SEALED.txt"
+      },
+      "field": "parties.defendant",
+      "from": null,
+      "to": "NMC HEALTHCARE LTD AND OTHERS",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-002_-_Judgment_Preliminary_Issue_04012023_SEALED.txt",
+      "quote": "NMC HEALTHCARE LTD (C) First Defendant"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-020_-_Judgment_Noor_Application_30012026_SEALED.txt"
+      },
+      "field": "parties.claimant",
+      "from": null,
+      "to": "NOOR CAPITAL PSC",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-020_-_Judgment_Noor_Application_30012026_SEALED.txt",
+      "quote": "NOOR CAPITAL PSC Applicant"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-020_-_Judgment_Noor_Application_30012026_SEALED.txt"
+      },
+      "field": "parties.defendant",
+      "from": null,
+      "to": "NMC HEALTHCARE LIMITED (IN ADMINISTRATION)",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-020_-_Judgment_Noor_Application_30012026_SEALED.txt",
+      "quote": "NMC HEALTHCARE LIMITED (IN ADMINISTRATION)"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-299_-_Judgment_STR_Application_Internal_Reports_Application_26112025_SEALED.txt"
+      },
+      "field": "parties.claimant",
+      "from": null,
+      "to": "NMC HEALTHCARE LIMITED (IN ADMINISTRATION) AND OTHERS",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-299_-_Judgment_STR_Application_Internal_Reports_Application_26112025_SEALED.txt",
+      "quote": "(1) NMC HEALTHCARE LIMITED (in administration)"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-2022-299_-_Judgment_STR_Application_Internal_Reports_Application_26112025_SEALED.txt"
+      },
+      "field": "parties.defendant",
+      "from": null,
+      "to": "BAVAGUTHU RAGHURAM SHETTY AND OTHERS",
+      "source": "data/raw/adgm/text/ADGMCFI-2022-299_-_Judgment_STR_Application_Internal_Reports_Application_26112025_SEALED.txt",
+      "quote": "(1) BAVAGUTHU RAGHURAM SHETTY (2) PRASANTH MANGHAT (3) BANK OF BARODA"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-PCA-2025-005_-_Judgment_Interim_Freezing_Injunction_01092025_SEALED.txt"
+      },
+      "field": "parties.claimant",
+      "from": "SKY PROPERTY HOLDINGS LTD Claimant/",
+      "to": "SKY PROPERTY HOLDINGS LTD",
+      "source": "data/raw/adgm/text/ADGMCFI-PCA-2025-005_-_Judgment_Interim_Freezing_Injunction_01092025_SEALED.txt",
+      "quote": "SKY PROPERTY HOLDINGS LTD Claimant/"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFI-PCA-2025-006_-_Judgment_Preliminary_Application_28112025_SEALED.txt"
+      },
+      "field": "parties.defendant",
+      "from": "AA (BENEFICIARY 1) First",
+      "to": "AA (BENEFICIARY 1) AND OTHERS",
+      "source": "data/raw/adgm/text/ADGMCFI-PCA-2025-006_-_Judgment_Preliminary_Application_28112025_SEALED.txt",
+      "quote": "AA (BENEFICIARY 1) First"
+    },
+    {
+      "match": {
+        "source_file": "ADGMCFIPCA2021003_ADCB_v_Shetty_Ors_Judgment_22042021.txt"
+      },
+      "field": "parties.defendant",
+      "from": "BAVAGUTHU RAGHURAM SHETTY First",
+      "to": "BAVAGUTHU RAGHURAM SHETTY AND OTHERS",
+      "source": "data/raw/adgm/text/ADGMCFIPCA2021003_ADCB_v_Shetty_Ors_Judgment_22042021.txt",
+      "quote": "BAVAGUTHU RAGHURAM SHETTY First"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-fikry-26112017.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2017] ADGMCFI 0001",
+      "source": "data/raw/adgm/text/adgmcfi-2017-003-judgment-afkar-capital-limited-v-fikry-26112017.txt",
+      "quote": "Neutral Citation: [2017] ADGMCFI 1"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2018] ADGMCFI 0002",
+      "source": "data/raw/adgm/text/adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.txt",
+      "quote": "Neutral Citation: [2018] ADGMCFI 2"
+    },
+    {
+      "match": {
+        "source_file": "adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.txt"
+      },
+      "field": "neutral_citation",
+      "from": null,
+      "to": "[2018] ADGMCFI 0001",
+      "source": "data/raw/adgm/text/adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-michael-burton-20042018.txt",
+      "quote": "Neutral Citation: [2018] ADGMCFI 1"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0582024-atul-dhawan-ashok-amir-chand-dhawan-v-ramzi-wahib-el-jaouhari-3.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0582024-atul-dhawan-ashok-amir-chand-dhawan-v-ramzi-wahib-el-jaouhari-3",
+      "to": "https://web.archive.org/web/20260415064319/https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0582024-atul-dhawan-ashok-amir-chand-dhawan-v-ramzi-wahib-el-jaouhari-3",
+      "source": "difccourts.ae site rebuild: this order was not found on the new site; the archived copy of the old address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://web.archive.org/web/20260415064319/https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0582024-atul-dhawan-ashok-amir-chand-dhawan-v-ramzi-wahib-el-jaouhari-3"
+    },
+    {
+      "match": {
+        "source_file": "arb-0082026-oberlin-v-ovidiu.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/arbitration/arb-0082026-oberlin-v-ovidiu",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/03/26/arb-0082026-oberlin-v-ovidiu",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/03/26/arb-0082026-oberlin-v-ovidiu"
+    },
+    {
+      "match": {
+        "source_file": "enf-2712025-timothy-hugh-christian-taylor-v-arlette-joelle-marie-madeleine-yao-affi.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/enforcement/enf-2712025-timothy-hugh-christian-taylor-v-arlette-joelle-marie-madeleine-yao-affi",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/01/enf-2712025-timothy-hugh-christian-taylor-v-arlette-joelle-marie-madeleine-yao-affi",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/01/enf-2712025-timothy-hugh-christian-taylor-v-arlette-joelle-marie-madeleine-yao-affi"
+    },
+    {
+      "match": {
+        "source_file": "cfi-1102025-karthi-keyan-venkataramana-v-ahmed-mohammad-abdul-rahman-ali.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-1102025-karthi-keyan-venkataramana-v-ahmed-mohammad-abdul-rahman-ali",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/07/cfi-1102025-karthi-keyan-venkataramana-v-ahmed-mohammad-abdul-rahman-ali",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/07/cfi-1102025-karthi-keyan-venkataramana-v-ahmed-mohammad-abdul-rahman-ali"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0792020-punjab-national-bank-difc-branch-v-nmc-healthcare-llc.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0792020-punjab-national-bank-difc-branch-v-nmc-healthcare-llc",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/11/25/cfi-0792020-punjab-national-bank-difc-branch-v-nmc-healthcare-llc",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/11/25/cfi-0792020-punjab-national-bank-difc-branch-v-nmc-healthcare-llc"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0722025-difc-investments-ltd-v-difc-registrar-companie.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0722025-difc-investments-ltd-v-difc-registrar-companie",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/07/16/cfi-0722025-difc-investments-ltd-v-difc-registrar-of-companie",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/07/16/cfi-0722025-difc-investments-ltd-v-difc-registrar-of-companie"
+    },
+    {
+      "match": {
+        "source_file": "arb-0242025-olympio-v-olwin-1.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/arbitration/arb-0242025-olympio-v-olwin-1",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/08/15/arb-0242025-olympio-v-olwin",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/08/15/arb-0242025-olympio-v-olwin"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0572021-khaled-salem-musabeh-humaid-al-mheiri-v-mr-john-cameron-2.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0572021-khaled-salem-musabeh-humaid-al-mheiri-v-mr-john-cameron-2",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/10/07/cfi-0572021-khaled-salem-musabeh-humaid-al-mheiri-v-mr-john-cameron",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/10/07/cfi-0572021-khaled-salem-musabeh-humaid-al-mheiri-v-mr-john-cameron"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0342022-icici-bank-limited-v-mr-bavaguthu-raghuram-shetty-1.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0342022-icici-bank-limited-v-mr-bavaguthu-raghuram-shetty-1",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/08/13/cfi-0342022-icici-bank-limited-v-mr-bavaguthu-raghuram-shetty",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/08/13/cfi-0342022-icici-bank-limited-v-mr-bavaguthu-raghuram-shetty"
+    },
+    {
+      "match": {
+        "source_file": "ca-0022025-01-olsen-02-obed-v-othmar.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/ca-0022025-01-olsen-02-obed-v-othmar",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/09/09/ca-0022025-01-olsen-02-obed-v-othmar",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/09/09/ca-0022025-01-olsen-02-obed-v-othmar"
+    },
+    {
+      "match": {
+        "source_file": "dec-0012025-techteryx-ltd-v-1-ig-limited-2-ig-markets-limited-3-ig-index-limited-4-ig-trading-and-investments-limited.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/digital-economy-court/dec-0012025-techteryx-ltd-v-1-ig-limited-2-ig-markets-limited-3-ig-index-limited-4-ig-trading-and-investments-limited",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/03/dec-0012025-techteryx-ltd-v-1-ig-limited-2-ig-markets-limited-3-ig-index-limited-4-ig-trading-and-investments-limited",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/03/dec-0012025-techteryx-ltd-v-1-ig-limited-2-ig-markets-limited-3-ig-index-limited-4-ig-trading-and-investments-limited"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0352025-eli-mydlarz-v-sadapay-technologies-ltd.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0352025-eli-mydlarz-v-sadapay-technologies-ltd",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/09/19/cfi-0352025-eli-mydlarz-v-sadapay-technologies-ltd",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/09/19/cfi-0352025-eli-mydlarz-v-sadapay-technologies-ltd"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0762024-aptiva-technologies-fze-v-liberty-steel-group-holdings-emea-ltd-1.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0762024-aptiva-technologies-fze-v-liberty-steel-group-holdings-emea-ltd-1",
+      "to": "https://web.archive.org/web/20260305083113/https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0762024-aptiva-technologies-fze-v-liberty-steel-group-holdings-emea-ltd-1",
+      "source": "difccourts.ae site rebuild: this order was not found on the new site; the archived copy of the old address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://web.archive.org/web/20260305083113/https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0762024-aptiva-technologies-fze-v-liberty-steel-group-holdings-emea-ltd-1"
+    },
+    {
+      "match": {
+        "source_file": "enf-0532025-standard-chartered-plc-v-standard-chartered-bank.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/enforcement/enf-0532025-standard-chartered-plc-v-standard-chartered-bank",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/04/30/enf-0532025-standard-chartered-plc-v-standard-chartered-bank",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/04/30/enf-0532025-standard-chartered-plc-v-standard-chartered-bank"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0532024-qatar-general-insurance-reinsurance-company-qspc-v-emrgent-risk-solutions-limited.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0532024-qatar-general-insurance-reinsurance-company-qspc-v-emrgent-risk-solutions-limited",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/08/29/c3d1fa1a-8da4-4501-a1c3-f6d0b2f664f7",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/08/29/c3d1fa1a-8da4-4501-a1c3-f6d0b2f664f7"
+    },
+    {
+      "match": {
+        "source_file": "tcd-0012024-architeriors-interior-design-llc-v-emirates-national-investment-co-llc-7.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/technology-and-construction-division/tcd-0012024-architeriors-interior-design-llc-v-emirates-national-investment-co-llc-7",
+      "to": "https://web.archive.org/web/20260305075228/https://www.difccourts.ae/rules-decisions/judgments-orders/technology-and-construction-division/tcd-0012024-architeriors-interior-design-llc-v-emirates-national-investment-co-llc-7",
+      "source": "difccourts.ae site rebuild: this order was not found on the new site; the archived copy of the old address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://web.archive.org/web/20260305075228/https://www.difccourts.ae/rules-decisions/judgments-orders/technology-and-construction-division/tcd-0012024-architeriors-interior-design-llc-v-emirates-national-investment-co-llc-7"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0102024-fursa-consulting-v-bay-gate-investment-llc.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0102024-fursa-consulting-v-bay-gate-investment-llc",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/01/23/cfi-0102024-fursa-consulting-v-bay-gate-investment-llc",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/01/23/cfi-0102024-fursa-consulting-v-bay-gate-investment-llc"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0922024-mag-development-services-limited-v-1-collection-club-restaurant-limited-2-laurent-buisine-3-hugo-valat.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0922024-mag-development-services-limited-v-1-collection-club-restaurant-limited-2-laurent-buisine-3-hugo-valat",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/04/22/30cd1710-cea6-4c2a-9b09-963cb317adc7",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/04/22/30cd1710-cea6-4c2a-9b09-963cb317adc7"
+    },
+    {
+      "match": {
+        "source_file": "arb-0322025-oswin-v-1-otila-2-ondray-1.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/arbitration/arb-0322025-oswin-v-1-otila-2-ondray-1",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/12/16/arb-0322025-oswin-v-1-otila-2-ondray",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/12/16/arb-0322025-oswin-v-1-otila-2-ondray"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0672025-coinmena-bsc-v-foloosi-technologies-ltd.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0672025-coinmena-bsc-v-foloosi-technologies-ltd",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/20/cfi-0672025-coinmena-bsc-v-foloosi-technologies-ltd",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/20/cfi-0672025-coinmena-bsc-v-foloosi-technologies-ltd"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0712025-agro-resource-tarim-gida-ic-ve-dis-ticaret-s-v-promising-international-trading-co-dmcc-1.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0712025-agro-resource-tarim-gida-ic-ve-dis-ticaret-s-v-promising-international-trading-co-dmcc-1",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/09/25/df95ba3d-4f72-4952-a065-31493ccfdaaf",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/09/25/df95ba3d-4f72-4952-a065-31493ccfdaaf"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0982025-bhanu-choudhrie-v-1-dhariya-choudhrie-2-anita-choudhrie.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0982025-bhanu-choudhrie-v-1-dhariya-choudhrie-2-anita-choudhrie",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/03/02/cfi-0982025-bhanu-choudhrie-v-1-dhariya-choudhrie-2-anita-choudhrie",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/03/02/cfi-0982025-bhanu-choudhrie-v-1-dhariya-choudhrie-2-anita-choudhrie"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0782025-capital-ventures-fzco-v-gfh-partners-manrre-reit-ceic-plc-1.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0782025-capital-ventures-fzco-v-gfh-partners-manrre-reit-ceic-plc-1",
+      "to": "https://web.archive.org/web/20251005152116/https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0782025-capital-ventures-fzco-v-gfh-partners-manrre-reit-ceic-plc-1",
+      "source": "difccourts.ae site rebuild: this order was not found on the new site; the archived copy of the old address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://web.archive.org/web/20251005152116/https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0782025-capital-ventures-fzco-v-gfh-partners-manrre-reit-ceic-plc-1"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0222025-tayseer-ali-v-sadapay-technologies-ltd-4.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0222025-tayseer-ali-v-sadapay-technologies-ltd-4",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/03/17/cfi-0222025-tayseer-ali-v-sadapay-technologies-ltd",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/03/17/cfi-0222025-tayseer-ali-v-sadapay-technologies-ltd"
+    },
+    {
+      "match": {
+        "source_file": "arb-0292025-ozan-v-owain.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/arbitration/arb-0292025-ozan-v-owain",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/09/arb-0292025-ozan-v-owain",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/09/arb-0292025-ozan-v-owain"
+    },
+    {
+      "match": {
+        "source_file": "difc-courts-order-no-3-2025-respect-difc-courts-small-claims-tribunal.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-administrative-orders/difc-courts-order-no-3-2025-respect-difc-courts-small-claims-tribunal",
+      "to": "https://web.archive.org/web/20251106122012/https://www.difccourts.ae/rules-decisions/judgments-orders/court-administrative-orders/difc-courts-order-no-3-2025-respect-difc-courts-small-claims-tribunal",
+      "source": "difccourts.ae site rebuild: this order was not found on the new site; the archived copy of the old address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://web.archive.org/web/20251106122012/https://www.difccourts.ae/rules-decisions/judgments-orders/court-administrative-orders/difc-courts-order-no-3-2025-respect-difc-courts-small-claims-tribunal"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0452025-stelian-gheorghe-v-1-bsa-ahmad-bin-hezeem-associates-llp-2-jimmy-haoula-2.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0452025-stelian-gheorghe-v-1-bsa-ahmad-bin-hezeem-associates-llp-2-jimmy-haoula-2",
+      "to": "https://web.archive.org/web/20260415075843/https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0452025-stelian-gheorghe-v-1-bsa-ahmad-bin-hezeem-associates-llp-2-jimmy-haoula-2",
+      "source": "difccourts.ae site rebuild: this order was not found on the new site; the archived copy of the old address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://web.archive.org/web/20260415075843/https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0452025-stelian-gheorghe-v-1-bsa-ahmad-bin-hezeem-associates-llp-2-jimmy-haoula-2"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0362025-stephan-karl-morgenstern-v-saif-sultan-al-mehrzi-lawyers-legal-consultancy-1.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0362025-stephan-karl-morgenstern-v-saif-sultan-al-mehrzi-lawyers-legal-consultancy-1",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/06/cfi-0362025-stephan-karl-morgenstern-v-saif-sultan-al-mehrzi-lawyers-legal-consultancy",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/06/cfi-0362025-stephan-karl-morgenstern-v-saif-sultan-al-mehrzi-lawyers-legal-consultancy"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0112025-five-holding-limited-difc-v-brij-dhirubhai-patel.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0112025-five-holding-limited-difc-v-brij-dhirubhai-patel",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/15/cfi-0112025-five-holding-limited-difc-v-brij-dhirubhai-patel",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/15/cfi-0112025-five-holding-limited-difc-v-brij-dhirubhai-patel"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0672024-edouard-mandelkern-v-sami-bennani.txt"
+      },
+      "field": "url",
+      "from": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0672024-edouard-mandelkern-v-sami-bennani",
+      "to": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/09/25/cfi-0672024-edouard-mandelkern-v-sami-bennani",
+      "source": "difccourts.ae site rebuild: the old address opens a different order or an empty list; the page at the new address has the same text as the scored file (compared 2026-12-23)",
+      "quote": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/09/25/cfi-0672024-edouard-mandelkern-v-sami-bennani"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0672024-edouard-mandelkern-v-sami-bennani.txt"
+      },
+      "field": "date_issued",
+      "from": "2026-04-13",
+      "to": "2025-09-25",
+      "source": "data/raw/text/cfi-0672024-edouard-mandelkern-v-sami-bennani.txt",
+      "quote": "Date of issue: 25 September 2025 At: 2pm "
+    },
+    {
+      "match": {
+        "source_file": "cfi-0672024-edouard-mandelkern-v-sami-bennani.txt"
+      },
+      "field": "judge",
+      "from": "H.E. Justice (per filename)",
+      "to": "H.E. Justice Nassir Al Nasser",
+      "source": "data/raw/text/cfi-0672024-edouard-mandelkern-v-sami-bennani.txt",
+      "quote": "ORDER WITH REASONS OF H.E. JUSTICE NASSIR AL NASSER"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0452025-stelian-gheorghe-v-1-bsa-ahmad-bin-hezeem-associates-llp-2-jimmy-haoula-2.txt"
+      },
+      "field": "judge",
+      "from": "H.E. Justice (per filename)",
+      "to": "H.E. Justice Sapna Jhangiani",
+      "source": "data/raw/text/cfi-0452025-stelian-gheorghe-v-1-bsa-ahmad-bin-hezeem-associates-llp-2-jimmy-haoula-2.txt",
+      "quote": "ORDER WITH REASONS OF H.E. JUSTICE SAPNA JHANGIANI"
+    },
+    {
+      "match": {
+        "source_file": "cfi-0452025-stelian-gheorghe-v-1-bsa-ahmad-bin-hezeem-associates-llp-2-jimmy-haoula-2.txt"
+      },
+      "field": "outcome",
+      "from": "other",
+      "to": "application_refused",
+      "source": "data/raw/text/cfi-0452025-stelian-gheorghe-v-1-bsa-ahmad-bin-hezeem-associates-llp-2-jimmy-haoula-2.txt",
+      "quote": "The Claimant's Application for Permission to Appeal is refused."
+    }
+  ]
+}

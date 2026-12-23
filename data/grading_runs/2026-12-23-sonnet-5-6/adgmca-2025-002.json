@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCA-2025-002",
+  "neutral_citation": "[2025] ADGMCA 0003",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:22+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCA-2025-002_-_A30_Others_v._E30_Others_07102025_FINAL_-_Anonymised_SEALED.txt",
+  "source_sha256": "117a88390f458008b3bcd29eedaef4b2c9e34d241dca6a05a43d67a65e60016a",
+  "source_chars": 17970,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7458,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2544
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties appear only as anonymised codes (A30 to H30) with their litigation and transactional roles and counsel for the Appellants ('Mr. Nicholas Craig KC and Mr. James McWilliams... instructed by Hadef & Partners'), but no jurisdiction of incorporation or residence is given for any party.\",\n    \"pr2\": \"Some events and orders are dated (the 28 September 2025 application, the 23 September 2022 arbitration claim, the Order 're-issued 29 September 2025'), but the defences, both Tribunal interim-relief decisions (only one placed in April 2025 by implication), the evidence of settlement, the proposed instruction letter to Party C Bank and counsel's submissions are not precisely dated, so the case file cannot be reconstructed from the ruling.\",\n    \"pr3\": \"The judgment cites and largely quotes specific provisions, including ss.8, 9, 31 and Schedule 2 of the ADGM Arbitration Regulations 2015, s.41 of the ADGM Courts, Civil Evidence, Judgments, Enforcement and Judicial Appointment Regulations 2015, and arts.14(2) and 25.3 of the LCIA Rules 2020.\",\n    \"pr4\": \"Reasons are given, but the application and appeal were heard without notice ('No appearance for the Respondents'), with the structural protections of 'Liberty to apply' and a reference to a 'return date', which is the rubric's ex parte case.\",\n    \"pr5\": \"The outcome includes numbered orders and a USD 250,000,000 cap for A30's benefit only, but the terms of the substituted 'Freezing Injunction and Provision of Information Order' are not reproduced, the return date is unstated, and further proceedings are remitted to the CFI with costs reserved.\",\n    \"pr6\": \"A 'worldwide freezing order' is granted by an ADGM court, but the judgment identifies no treaty, statute or reciprocal-enforcement mechanism by which it can be compelled outside ADGM, including in the Bahrain and Turkey destinations named in para 9.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with the Court of Appeal applying regulations and LCIA Rules identified as separate instruments rather than rules of its own making in this ruling.\",\n    \"sp2\": \"The rubric assigns ADGM Courts 2, and the ruling shows the path operating: a first-instance judge refused relief, granted permission to appeal, and a three-member Court of Appeal allowed the appeal.\"\n  },\n  \"notes\": \"PR1 is a judgment call: the rubric allows 2 for anonymised orders that preserve party identifiers, but it was scored 1 because jurisdiction of incorporation or residence is missing. PR5 and PR6 assess only this judgment; the separate sealed or issued freezing order, which was not provided, may contain fuller operative and enforcement terms. Although 'The Appeal is allowed' is stated for four Appellants, para 24 confines the freezing order to A30's benefit because only A30 gave the required undertakings. Apparent drafting errors include 'LICA Rules' (para 23), 'cause 25.3' of the CTA (para 4), and 'article 25(3)' where article 25.3 is meant (para 23).\"\n}"
+}

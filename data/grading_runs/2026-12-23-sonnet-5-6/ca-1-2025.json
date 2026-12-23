@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 1/2025",
+  "neutral_citation": "[2025] SGCA(I) 3",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:40+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGCAI_3.txt",
+  "source_sha256": "329ed2a4ce53fe57d37a8650e2708a5db70d89e52f3b7ef7b0ec2a9e8fe745f0",
+  "source_chars": 132183,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 45770,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2623
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and [3], [5]–[9] identify the parties by name and capacity, including Mr da Silveira as a UK citizen resident in Cyprus, Munchetty as a Cypriot-law company and Hashstacs (SG) as a Singapore company, with counsel of record listed for both sides, although Mr Soh's residence is not stated.\",\n    \"pr2\": \"The judgment dates the trial, the judgment below (16 December 2024), the costs order (16 January 2025), the appeal filing and a 5 July 2024 exhibit, and pinpoints witness statement paragraphs and tabs, but the witness statements, pleadings, appellant's case and amended respondent's case are cited largely without filing dates, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"Specific provisions are cited, namely O 21 r 22(1)(b) of the Singapore International Commercial Court Rules 2021 at [77] and ss 103(1) and 105 of the Evidence Act 1893 (2020 Rev Ed) at [100], and the governing tort test is pinned to Panatron at [14].\",\n    \"pr4\": \"The record shows the appeal filed on 10 January 2025, an oral hearing on 15 August 2025 with both sides represented, the respondent's ability to answer the new adoption point through its amended case ([77]), and full written grounds.\",\n    \"pr5\": \"The dismissal and the $130,000 all-in indemnity costs award are clear ([4], [140]), but no payment deadline, interest, currency designation or express payee is stated, and 'the usual consequential orders' are not enumerated.\",\n    \"pr6\": \"The orders come from the Court of Appeal of the Republic of Singapore and are implicitly enforceable through ordinary domestic procedure, but the judgment identifies no enforcement mechanism, treaty or reciprocal-enforcement route, despite the individual appellant residing in Cyprus and the corporate appellant being incorporated under Cypriot law.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, and the judges here apply instruments such as the SICC Rules 2021 and the Evidence Act 1893, consistent with rule-making being distinct from adjudication.\",\n    \"sp2\": \"This judgment is itself a Court of Appeal review of the International Judge's SICC decision, under a defined procedure that includes O 21 r 22 and an appellate intervention threshold ([139]).\"\n  },\n  \"notes\": \"PR2 and PR5 are the closest calls, each scored down for missing detail and not for any doubt about the outcome of the appeal. The pasted text includes a court-provided Case Summary stated not to be a substitute for the reasons, so scoring relies on the grounds of decision. SP2 reflects the appeal route from the SICC; the document does not address any further review of the Court of Appeal's own decision.\"\n}"
+}

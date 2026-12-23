@@ -160,12 +160,14 @@ def main():
     print("## Falsifiable prediction")
     print()
     print(
-        "All three peer courts score near-ceiling (≥ 1.85) on per-ruling "
-        "primitives, with PR3 specifically remaining at 2 for the civil-law "
-        "foil. If hand-validation against named cases yields a PR3 < 2 for "
-        "ICCP-CA Paris, the rubric requires explicit civil-law adaptation. "
-        "If hand-validation yields a per-ruling overall < 1.85 for any peer, "
-        "the rubric over-credits the DIFC/ADGM/SICC sample."
+        "All three peer courts sit near the ceiling (1.85 or above) by class "
+        "default. The defaults were set when regex scores put the three "
+        "courts near 1.9; the model now puts them at 1.33 to 1.58. We expect "
+        "named peer judgments scored by the same model to fall in that range "
+        "too, for texts of similar length. If they stay at 1.85 or above, "
+        "the DIFC, ADGM and SICC texts meet the rubric less fully than those "
+        "of older courts. If PR3 falls below 2 for ICCP-CA Paris, the rubric "
+        "needs explicit civil-law adaptation."
     )
 
 

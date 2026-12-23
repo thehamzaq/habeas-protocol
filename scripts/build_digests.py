@@ -18,6 +18,8 @@ import json
 import os
 import re
 
+from _files import write_json_atomic
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TRIAGE = os.path.join(HERE, "..", "data", "adgm_triage.json")
 TXT_DIR = os.path.join(HERE, "..", "data", "raw", "adgm", "text")
@@ -230,8 +232,7 @@ def main():
         }
         digests.append(digest)
 
-    with open(OUT, "w") as f:
-        json.dump({"n": len(digests), "digests": digests}, f, indent=2)
+    write_json_atomic(OUT, {"n": len(digests), "digests": digests})
     print(f"Wrote {OUT}")
     print(f"  cases: {len(digests)}")
     print(f"  summary kind: {sum(1 for d in digests if d['judgment_kind'] == 'summary')}")

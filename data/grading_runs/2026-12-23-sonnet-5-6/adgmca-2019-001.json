@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCA-2019-001",
+  "neutral_citation": "[2019] ADGMCA 0001",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:32+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCAAPP20190001Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment.txt",
+  "source_sha256": "2d4b342d6b743a3466fa51326ea2a47c5014854f939e40216a4d67f1f34bafd7",
+  "source_chars": 9363,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4076,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2234
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'Skelmore Hospitality Group Ltd.' (Applicant) and 'Rosewood Hotel Abu Dhabi LLC' (Respondent) with their representatives (LPA (Middle East) Limited; Freshfields Bruckhaus Deringer), but states no jurisdiction of incorporation or residence for either party, and none is inferred from their names.\",\n    \"pr2\": \"Several filings are dated and attributed (21 April, 15 May, 10 June, 25 June and 24 July 2019), but Rosewood's opposition to joinder, Skelmore's amendment response, the defence, the lease and Rosewood's costs submissions to this Court are undated, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"The judgment quotes Rule 56 of the ADGM Court Procedure Rules 2016 and Rule 208(4) on permission to appeal, and contrasts CPR r.19.5 of England and Wales.\",\n    \"pr4\": \"Reasons are given and Skelmore's 24 July 2019 application is recorded, but with 'No hearing' the judgment records no notice to Rosewood or dated response on this application, and Rosewood's position appears only indirectly through 'We have been invited' and 'Rosewood's complaint' (paras 11-12).\",\n    \"pr5\": \"Permission is clearly refused and Skelmore 'must pay Rosewood's costs of the application', but no amount, payment deadline, interest or method of assessment is stated, leaving quantum to further determination.\",\n    \"pr6\": \"The order is issued by the Registrar of the ADGM Courts, but it states no treaty, statute, Cabinet Resolution or other mechanism for enforcing the costs order, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric fixes ADGM Courts at 2, consistent with the judges applying the separately identified ADGM Court Procedure Rules 2016.\",\n    \"sp2\": \"The rubric fixes ADGM Courts at 2, and the judgment shows a defined permission-to-appeal route from Justice Stone to the Court of Appeal under the Rule 208(4) test.\"\n  },\n  \"notes\": \"Para 8 cites Rule 208(4) of the 'Court Procedure Rules 2009', which conflicts with the 2016 Rules cited elsewhere and appears to be a drafting error; Rule 208 is also missing from the 'Legislation Cited' header. The appellate-restraint principle in para 10 is called 'well established' with no authority ('No cases cited'), and no rule is cited for the costs order. PR1 is a strict reading: the parties are identifiable, but the jurisdiction element of the definition is missing.\"\n}"
+}

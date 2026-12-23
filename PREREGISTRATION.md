@@ -216,3 +216,126 @@ hypotheses and stop rules above must not be edited in place.
 3. *H6.* Re-reading `data/robustness/lopo.json` against S6: dropping PR4
    puts SICC (1.91) above ADGM (1.90), an ordering reversal that the
    first write-up did not report. Now reported in `paper.md` §4.7.
+
+**2026-12-23. LLM entries re-graded, S1 triggered, H8 recomputed again.**
+
+1. *Re-grade of the 39 LLM entries.* The first scores had no log and
+   their model, temperature and prompt fields were added ten days after
+   the scores were made. They were replaced by a logged run (Claude
+   Sonnet 5.6, one pass, responses in `data/grading_runs/`). Its rule for
+   silent primitives was fixed before the run. DIFC moved from 1.72 to
+   1.33 and the seven ADGM entries from 1.93 to 1.62. The two passes
+   match exactly on 52.1% of 234 cells (weighted kappa 0.25).
+2. *H1 fails and S1 is triggered.* LLM and heuristic-graded ADGM now
+   differ by 0.29 overall (limit 0.20), 0.71 on PR2 and 0.60 on PR6
+   (limit 0.30). As S1 requires, ADGM is reported per grader type and
+   the difference is described as a grader effect (`paper.md` §4.1,
+   §4.6). With the old scores H1 had passed.
+3. *H8.* Citations had been counted by unbounded substring search, which
+   counted a judgment's own second copy and its costs rulings, and 21
+   corpus entries had wrong or malformed case numbers. The script now
+   compares parsed numbers and excludes documents from the same matter.
+   With that fix and the new scores the result is ρ = +0.19 for citations
+   (n=185) and −0.08 for appeal status (n=160). **H8 passes on the letter
+   of S8 (one ρ ≥ 0.10). We do not claim external validity from it:**
+   shuffling within each court gives p = 0.17 and p = 0.74. The
+   within-court permutation test was added after seeing the pooled value.
+   Reported in `paper.md` §4.12.
+4. *Days to judgment.* The third H8 metric was never implemented. The
+   function always returned nothing and has been removed.
+5. *S6.* Dropping PR4 still puts SICC (1.91) above ADGM (1.86). With the
+   new scores that is the only reversal; the order holds under the
+   alternative scoring rules in `data/robustness/threshold.json`.
+6. *Duplicates removed.* Two ADGM judgments had been scored twice, once
+   from the court's summary and once from the full text. The second
+   copies were removed, so the corpus is 186 entries.
+7. *Two test designs.* `perturbation_test_retest.py` now makes both of
+   its passes fresh, and `perturbation_tribunal_blind.py` grades both the
+   original and the blinded text in the same run. Before, each compared
+   one fresh pass with the stored scores, which mixes the effect under
+   test with whatever differs between the stored pass and a new one. The
+   hypotheses and stop rules are unchanged. Neither script has been run.
+8. *H2 to H5.* These assume an LLM grader at temperature 0.0. The client
+   used for the logged run does not expose a temperature, so the staged
+   scripts test a grader close to, but not identical with, the one that
+   produced the 39 scores.
+9. *Removed scripts.* `relabel_coding_provenance.py` (§3, step 1) and
+   `fetch_adgm_firecrawl.py` (§2) are no longer in the repository. Their
+   work is done and recorded in the data.
+
+**2026-12-23 (22:50 PKT, 17:50 UTC). Plan for scoring the other 147 entries, written before the
+first of them was scored.** Each record's `graded_at` is later than this
+time. As with the rest of this file, no third party has timestamped it.
+
+1. *What runs.* The 147 regex-scored entries are scored by the procedure
+   that scored the 39: same model, prompt, rubric, client and settings,
+   under the same run id. The 39 are not run again. Each entry is scored
+   from the full judgment, including the 15 ADGM entries that the regex
+   scored from the court's summary.
+2. *What is kept.* One pass. A call is repeated only if it fails or the
+   reply is malformed, never because of its scores. No entry is dropped.
+   A silent primitive is stored as 0, as before.
+3. *Headline.* The model scores become the scores for all 186 entries,
+   whichever way they move. The regex scores stay in
+   `coding.superseded_scores`.
+4. *S1 again.* H1's power caveat asked for the regex-graded ADGM entries
+   to be re-graded by the model. S1 (0.20 overall, 0.30 per primitive) is
+   applied to the 53 heuristic-graded ADGM entries, now scored by both.
+   The same figures for SICC and for all 147 are reported as description.
+5. *Courts.* One grader removes the confound between grader and court. It
+   does not remove differences in the kinds of judgment sampled. Court
+   means are reported with bootstrap intervals, and again within costs
+   rulings only (DIFC 11, SICC 17; ADGM has 2, too few to use). They are not presented as a ranking of court quality.
+6. *S6 and S8* are recomputed by the existing scripts.
+
+**2026-12-24. Results of the run planned above.**
+
+1. *Run.* All 147 were scored, so one logged model run now covers the 186
+   entries. It stopped at 115 records when the plan's five-hour usage limit
+   was reached, and was resumed with the same command about four hours
+   later. Records already written were kept. Every record shows one
+   attempt, so no judgment was scored twice. No primitive was silent.
+2. *S1 is triggered.* On the 53 heuristic-graded ADGM entries, scored by
+   both, the mean falls from 1.91 (regex) to 1.50 (model), a shift of
+   −0.41 against a limit of 0.20. PR1, PR2, PR5 and PR6 each move by more
+   than 0.30. Exact agreement is 57% and quadratic kappa 0.15. S1 asks for
+   the ADGM mean to be reported per grader. The regex mean is reported in
+   `paper.md` §4.6, and the headline uses the model for every court, as
+   planned. For description: SICC moves by −0.27 and all 147 by −0.34.
+3. *Headline.* DIFC 1.33, ADGM 1.50, SICC 1.58, all 186 entries 1.51. All
+   three pairwise bootstrap intervals exclude zero. Within costs rulings,
+   DIFC is 1.32 (n=11) and SICC 1.51 (n=17). These are not a ranking of
+   court quality.
+4. *H6 fails and S6 is triggered.* The planned order (DIFC < SICC < ADGM)
+   does not hold in the headline or in any variant. The order found is
+   DIFC < ADGM < SICC. It holds under every primitive drop and under 1→0.
+   Under 1→2, ADGM and SICC tie at 2.00.
+5. *H8.* ρ = +0.04 for citations (n=185, within-court p = 0.73) and +0.10
+   for appeal status (n=160, p = 0.44). Appeal status is 0.1006 before
+   rounding, so H8 passes on the letter of S8 by 0.0006. We do not claim
+   external validity from it. This is the fourth set of values, and the
+   sign for appeal status has changed twice.
+6. *Falsification set.* With the courts baseline now 1.47, the gap to
+   on-chain tribunals is 0.92, below the 1.0 that
+   `scripts/analyse_falsification.py` lists as expected. The 30 class
+   scores were assigned by the author when the courts scored higher and
+   have not been re-scored by the model, so these gaps now compare two
+   scoring methods.
+7. *§3, step 4 is superseded.* The SICC PR4 recode was never run. The full
+   run scored PR4 for all 80 SICC entries from the judgment text: 1.96,
+   against 1.55 from the regex. `scripts/recode_sicc_pr4_claude.py` is
+   removed.
+8. *Correction to item 7 of the first 2026-12-23 entry.*
+   `perturbation_test_retest.py` makes one fresh pass and compares it with
+   the stored scores. It does not make two fresh passes, as that item
+   says. The stored scores now all come from the same model and prompt,
+   through a different client. `perturbation_tribunal_blind.py` does grade
+   both texts fresh. Neither has been run.
+9. *Human-coder sample.* `data/irr/` was redrawn from all 186 entries (7
+   DIFC, 7 ADGM, 6 SICC, same seed). No one had started on the old sample.
+10. *Exploratory check, not planned.* After seeing the scores we tested
+   whether text length goes with them (`scripts/analyse_length.py`). It
+   does: ρ = 0.60 over all entries and 0.44 to 0.59 inside each court. With
+   log length held fixed the gaps are ADGM − DIFC +0.02 [−0.05, 0.09],
+   SICC − ADGM +0.01 [−0.04, 0.06] and SICC − DIFC +0.03 [−0.05, 0.10]. The
+   differences in item 3 are therefore reported together with this result.

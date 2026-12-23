@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habeas Protocol — API reference</title>
+<title>Habeas Protocol: API reference</title>
+<meta name="description" content="Reference for the local Habeas Protocol API: 18 endpoints for the corpus, rules, routing and extraction.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231a1a1a'/%3E%3Cpath d='M9 8v16M23 8v16M9 16h14' stroke='%23fafaf7' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <style>
   /* Keep the Redoc embed in its own column; the page header above it
@@ -23,7 +25,7 @@
   }
   /* Redoc supplies its own styling; we only constrain the host. */
   redoc { display: block; width: 100%; }
-  /* Fallback view for environments without network access — links to the raw spec. */
+  /* Fallback view for environments without network access: links to the raw spec. */
   .api-fallback {
     padding: 24px; max-width: 800px; margin: 24px auto; background: #fafaf6;
     border: 1px solid var(--border); border-radius: 6px; font-family: "Source Serif 4", Georgia, serif;
@@ -32,39 +34,41 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div class="hp-disclaimer" role="note">
-  <strong>Research artifact</strong> — not legal advice, not court-endorsed.
+  <strong>Research artifact.</strong> Not legal advice and not endorsed by any court.
   Source judgments remain the property of the issuing court.
   See <a href="../data/tos_audit.md">data/tos_audit.md</a> and
   <a href="../LICENSE">LICENSE</a>.
 </div>
 
+<main id="main">
 <div class="api-header">
   <p class="api-back"><a href="index.html">← back to dashboard</a> · <a href="playground.html">playground</a> · <a href="simulator.html">simulator</a> · <a href="conflicts.html">cross-border</a></p>
   <h1>API reference</h1>
   <p class="api-blurb muted">
-    The API is local-dev-shaped: stdlib-only Python <code>http.server</code>, Postgres-backed, no auth (loopback only). Eighteen endpoints across six tags (corpus / rules / rule-runs / routing / authoring / ingestion). Every <code>POST /api/rule_run</code> writes a row to the audit log; module/scope/filename inputs are alphabet-restricted; <code>/api/rule_save</code> is gated by <code>HABEAS_ADMIN_MODE=1</code>.
+    The API is for local use: standard-library Python <code>http.server</code> with Postgres, no login, reachable from this machine only. It has eighteen endpoints. Every <code>POST /api/rule_run</code> writes a row to the audit log; <code>/api/rule_save</code> is gated by <code>HABEAS_ADMIN_MODE=1</code>.
   </p>
   <div class="api-meta">spec: <a href="../api/openapi.yaml">api/openapi.yaml</a> · base url: <code>http://127.0.0.1:5544</code></div>
 
   <aside class="howto" style="margin-top:24px;">
     <span class="howto-tag">How to read this page</span>
-    <h2>Everything on the dashboard is reachable through this API</h2>
+    <h2>The corpus and the rules, over HTTP</h2>
     <p>
-      The Habeas Protocol API is the bridge between the static dashboard and the running rule library. The spec below is rendered with <a href="https://github.com/Redocly/redoc">Redoc</a>; every endpoint shows its inputs, outputs, and an example response.
+      The spec below is rendered with <a href="https://github.com/Redocly/redoc">Redoc</a>; every endpoint shows its inputs, outputs, and an example response.
     </p>
     <h3>Three quick paths</h3>
     <ol>
-      <li><strong>Browse the corpus</strong> — start with <code>GET /api/corpus/coverage</code> for headline counts; then <code>GET /api/search?q=&lt;term&gt;</code> to search judgments.</li>
-      <li><strong>Run a rule</strong> — <code>GET /api/rule_modules</code> lists all 12 rules; <code>POST /api/rule_run</code> executes one with a JSON body of inputs and returns the disposition + trace.</li>
-      <li><strong>Route a cross-border dispute</strong> — <code>POST /api/conflict_route</code> with the four routing inputs returns the rule chain.</li>
+      <li><strong>Browse the corpus</strong>: start with <code>GET /api/corpus/coverage</code> for headline counts; then <code>GET /api/search?q=&lt;term&gt;</code> to search judgments.</li>
+      <li><strong>Run a rule</strong>: <code>GET /api/rule_modules</code> lists the 16 scopes in 12 modules; <code>POST /api/rule_run</code> runs one on your inputs and returns its result.</li>
+      <li><strong>Route a cross-border dispute</strong>: <code>POST /api/conflict_route</code> with the four routing inputs returns the rule chain.</li>
     </ol>
     <h3>Clients</h3>
     <p>
       First-party clients live under <code>clients/</code>: a stdlib-only <strong>Python</strong> client (<code>pip install -e clients/python</code>) and a zero-build <strong>TypeScript</strong> client that runs in browsers and Node directly. Both wrap every endpoint below.
     </p>
     <h3>If the spec doesn't render</h3>
-    <p style="font-size:13px;">Redoc loads from a CDN. Offline / CSP-blocked? The fallback link to the raw YAML appears below. The spec is also viewable with <code>npx @redocly/cli preview-docs api/openapi.yaml</code>.</p>
+    <p style="font-size:13px;">Redoc loads from a CDN. Offline / CSP-blocked? The fallback link to the raw YAML appears below.</p>
   </aside>
 </div>
 
@@ -81,18 +85,22 @@
     <p>This page renders the API reference using <a href="https://github.com/Redocly/redoc">Redoc</a>, which requires JavaScript. The raw spec is at <a href="../api/openapi.yaml"><code>api/openapi.yaml</code></a>.</p>
   </div>
 </noscript>
+</main>
 
 <script>
 // Redoc loads from a public CDN. If unreachable (offline / CSP / etc),
 // the page degrades to a link to the raw YAML.
 (function loadRedoc() {
   const s = document.createElement('script');
-  s.src = 'https://cdn.redoc.ly/redoc/latest/bundles/redoc.standalone.js';
+  // Pinned, and checked by the browser against the hash.
+  s.src = 'https://cdn.jsdelivr.net/npm/redoc@2.5.4/bundles/redoc.standalone.js';
+  s.integrity = 'sha384-w447zOpYfw/1Tv/5AK9NfHTlQIqE3RVR6KY62jCyy9zNDgO64cMwGGP1Fj0zJVf5';
+  s.crossOrigin = 'anonymous';
   s.async = true;
   s.onerror = function () {
     document.querySelector('.api-redoc-host').innerHTML =
       '<div class="api-fallback">' +
-      '<p>The Redoc bundle could not load (likely offline or CSP-blocked). The raw OpenAPI 3.0 spec is at <a href="../api/openapi.yaml"><code>api/openapi.yaml</code></a> — open it in any compatible viewer (e.g. <code>npx @redocly/cli preview-docs api/openapi.yaml</code>).</p>' +
+      '<p>The Redoc bundle could not load (likely offline or CSP-blocked). The raw OpenAPI 3.0 spec is at <a href="../api/openapi.yaml"><code>api/openapi.yaml</code></a>.</p>' +
       '</div>';
   };
   document.head.appendChild(s);
@@ -100,9 +108,8 @@
 </script>
 
 <div class="hp-footer-note">
-  Habeas Protocol v0.2 — research artifact. Code: MIT. Data: structured-metadata licence (see
-  <a href="../LICENSE">LICENSE</a>). Outputs computed against rule modules pinned in
-  <code>rules/&lt;module&gt;_source.yaml</code>; not a legal determination. Takedown:
+  Habeas Protocol v0.2 research artifact. Code: MIT. Data: structured-metadata licence (see
+  <a href="../LICENSE">LICENSE</a>). Outputs are not a legal determination. Takedown:
   see <code>SECURITY.md</code>.
 </div>
 </body>

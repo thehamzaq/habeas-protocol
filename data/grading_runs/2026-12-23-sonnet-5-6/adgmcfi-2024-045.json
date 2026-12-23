@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2024-045",
+  "neutral_citation": "[2025] ADGMCFI 0003",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:19+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2024-045_-_Judgment_07032025_FINAL_SEALED.txt",
+  "source_sha256": "2864098f84161dd4c6031c897a3ae87aadc350109f2266c696ddcf6c6b099756",
+  "source_chars": 151304,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 62366,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2400
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are fully named with identifying details (Mr Awad, 'a Lebanese citizen'; 3AM, an LLC 'incorporated in Abu Dhabi on 22 January 2008'; Mr Alhosani, its manager and Chairman, who 'gave his address as Abu Dhabi'), and counsel and their firms are listed under 'Parties and Representation'.\",\n    \"pr2\": \"Key items are dated and attributed (Defence of 10 May 2024, Reply of 31 May 2024, CMC of 23 September 2024, Alhosani Liability Particulars of 30 September 2024), but the Experts' Report, trial witness statements, closing submissions and the application to call Mr Ugge are undated, and the amendment order is dated '26 June 2023' in para 9 but '26 June 2024' in para 90.\",\n    \"pr3\": \"Specific provisions of identified instruments are applied, including Rule 117 of the ADGM Court Procedure Rules 2016, Section 41 of the 2015 Courts Regulations, Article 84 of Federal Decree Law 32/2021 and Article 473 of Federal Decree Law 18/1993.\",\n    \"pr4\": \"Pleadings were exchanged, a CMC was held, a three-day trial took place on 20 to 22 January 2025 with both sides represented and witnesses cross-examined, and reasons are given, including refusals to decide matters unfairly without notice (paras 77 and 164).\",\n    \"pr5\": \"The declarations and the AED 167,057,638.60 figure are stated, but the debt 'has not accrued due', no payment date or interest is ordered, and relief, a possible receiver, costs and consequential matters are all left to a further hearing (paras 205 and 206).\",\n    \"pr6\": \"The judgment is issued by the ADGM Court of First Instance through its Registrar but states no mechanism for compelling performance or securing recognition outside ADGM, and the Cabinet Resolution and Courts Regulations are invoked for jurisdiction and remedial power, not as an enforcement bridge.\",\n    \"sp1\": \"The judge applies instruments made by other bodies, such as the ADGM Court Procedure Rules 2016 and federal decree laws, consistent with the rubric's tribunal score of 2 for ADGM Courts.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal-level score of 2, although this judgment itself does not mention any appeal or permission-to-appeal procedure.\"\n  },\n  \"notes\": \"(1) The judgment determines liability and entitlement but not final relief; PR5 and PR6 should be reassessed against any later order on relief. (2) The amendment order date of '26 June 2023' in para 9 predates the ADGM claim of 7 March 2024, so it appears to be an error for 2024 (cf. para 90). (3) The header dismisses only the claim against the Second Defendant 'for monetary relief', whereas paras 204(e) and 203 reject the claims against him more broadly; an enforceable order should reconcile the wording. (4) The header records 'Date of Order: Following further submissions', which confirms that no operative order on relief is contained in this document. (5) SP2 rests on the rubric's tribunal table, not on anything in the judgment text.\"\n}"
+}

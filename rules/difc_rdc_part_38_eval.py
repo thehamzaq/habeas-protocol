@@ -3,9 +3,9 @@ Pure-Python reference evaluator for the `difc_rdc_part_38` Catala module.
 
 Mirrors the StandardBasisAssessment scope in difc_rdc_part_38.catala_en.
 This is the *runtime* — Catala source remains the *spec*. The conformance
-test (difc_rdc_part_38_conformance.py) asserts that running both gives
-identical results on canonical inputs, so users can rely on the Python
-evaluator without an opam toolchain on the host.
+test (difc_rdc_part_38_conformance.py) checks canonical inputs, and
+tests/differential_tests.py sends the same random inputs through both
+versions, so the Python evaluator can be used without an opam toolchain.
 
 This was lifted from spike/trace-01/evaluate.py — that trace bundles the
 event-log handling and the rule arithmetic; here only the rule arithmetic.

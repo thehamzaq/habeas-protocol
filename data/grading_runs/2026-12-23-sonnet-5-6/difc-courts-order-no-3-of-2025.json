@@ -1,0 +1,25 @@
+{
+  "case_no": "DIFC Courts Order No. 3 of 2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:28+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "difc-courts-order-no-3-2025-respect-difc-courts-small-claims-tribunal.txt",
+  "source_sha256": "7707a4dbc9817aa8fd97b1d99cef13105578adba3385eef12213accf3df9fe61",
+  "source_chars": 3202,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2011,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1768
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 0,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The issuer is identified as 'Chief Justice Wayne Martin', but the appointees ('Nourel Huda Al Marabta, Sarah Bassuni, Alia Al Shamsi and Leena Ouali') are given by name only, with no prior capacity, residence, jurisdiction or other identifier.\",\n    \"pr2\": \"The 'Having reviewed' list identifies instruments and a prior order ('DIFC Courts Order No. 1 of 2021') by number and year, but gives no full date or issuing judge for that order and refers to no dated or attributable submissions or materials on the appointees.\",\n    \"pr3\": \"The order cites specific provisions and instruments, namely 'Article 10(B)(10)' with reference to the DIFC Courts Law (Dubai Law No. 2 of 2025), 'Part 53 of the Rules of the DIFC Courts' and 'DIFC Courts Order No. 1 of 2021'.\",\n    \"pr4\": \"Recitals A to D give the legal background for the order, but the document shows no notice to anyone and no opportunity to be heard or respond.\",\n    \"pr5\": \"The operative directions are numbered and unambiguous: four named persons 'shall be appointed as additional members of the SCT', effective 'from the date of signature' (dated 03 November 2025), with Order No. 1 of 2021 preserved 'save as amended'.\",\n    \"pr6\": \"The order rests on the Chief Justice's authority under the DIFC Courts Law and 'shall take effect from the date of signature', but it states no explicit enforcement or external recognition mechanism, so enforceability is implicit only.\",\n    \"sp1\": \"The rubric fixes DIFC Courts at 2, and the order shows the Chief Justice acting under authority conferred by a separately identified instrument, Dubai Law No. 2 of 2025.\",\n    \"sp2\": \"The rubric fixes DIFC Courts at 2 as a tribunal-level property, although this order itself mentions no appeal or review route.\"\n  },\n  \"notes\": \"This is an administrative appointment order, not an adjudicative ruling: there are no litigants, dispute or evidence. PR1, PR2, PR4 and PR6 are therefore a poor fit, and their low scores should not be read as defects in DIFC adjudication. Consider excluding it from per-ruling aggregates or tagging it separately. SP1 is scored from the rubric's tribunal table; the order's recital that the Chief Justice may also 'authorise rules' for Tribunals suggests rule-making and administration are less separated here than the score of 2 implies. The order specifies no term of appointment for the new members. The citation '(Article 10(B)(10).' has an unbalanced parenthesis in the supplied text.\"\n}"
+}

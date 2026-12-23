@@ -1,5 +1,5 @@
 // Habeas Protocol — dashboard renderer.
-// Vanilla JS, hand-rolled SVG. No build step, no dependencies.
+// Vanilla JS. No build step, no dependencies.
 
 // Try the local read-only API first (api/server.py — Postgres-backed).
 // If it isn't running, fall back to the static JSON file. The static fallback
@@ -21,15 +21,6 @@ let dataSource = 'unknown';
 
 const PRIMITIVES = ['PR1', 'PR2', 'PR3', 'PR4', 'PR5', 'PR6'];
 
-const PRIMITIVE_SHORT = {
-  PR1: 'Identity',
-  PR2: 'Evidence log',
-  PR3: 'Rule bind',
-  PR4: 'Procedure',
-  PR5: 'Ruling',
-  PR6: 'Enforcement bridge',
-};
-
 const TRIBUNALS = ['DIFC Courts', 'ADGM Courts', 'Singapore International Commercial Court'];
 
 const TRIBUNAL_SHORT = {
@@ -45,7 +36,7 @@ const TRACES = [
     case_no: 'CFI 058/2024 — Atul Dhawan v Ramzi El Jaouhari',
     rule: 'RDC Part 38 standard-basis costs assessment: hours × rate + filing fee.',
     result: 'Predicate computes <strong>AED 7,121.75</strong>, matches the Schedule of Reasons exactly.',
-    finding: 'The operative paragraph states AED 7,127.75 — a 6 AED gap. The protocol mechanically surfaces a clerical error a human reader would skim past.',
+    finding: 'The operative paragraph states AED 7,127.75 — a 6 AED gap. Recomputing the components exposes a clerical difference that is easy to miss when reading.',
     path: '../spike/trace-01/',
     outputs: [
       { label: 'professional_time_aed', computed: '6,000.00', court: '6,000.00', match: true },
@@ -141,7 +132,7 @@ const TRACES = [
     case_no: 'ADGMCFI-2024-320 — Projeco v Ideacrate',
     rule: 'Substantive contract dispute. UAE Civil Transactions Law Art. 390 (LDs cap) + ADGM CPR r.42 (admissions) + ADGM Civil Evidence Regs §§181-182 (set-off). Rule arithmetically composes multiple substantive findings.',
     result: 'Predicate takes human findings (97 days delay, items proven, scope determinations) as inputs; composes LDs cap → counterclaim set-off → net principal → pre-judgment interest. Net principal <strong>AED 10,500.96</strong> matches the court exactly.',
-    finding: 'Pre-judgment interest at calendar 609 days = AED 876.04; court used inclusive-endpoint 610 days = AED 877.48 (delta AED 1.44). Protocol surfaces the daycount convention question, parallel to Trace #1\'s clerical error finding. Substantive contract dispute decomposes cleanly into human-judgment inputs and deterministic arithmetic composition.',
+    finding: 'Pre-judgment interest at calendar 609 days = AED 876.04; court used inclusive-endpoint 610 days = AED 877.48 (delta AED 1.44). This is a daycount convention, and neither figure is an error. Substantive contract dispute decomposes cleanly into human-judgment inputs and deterministic arithmetic composition.',
     path: '../spike/trace-04/',
     outputs: [
       { label: 'ld_was_capped',          computed: 'true',         court: 'true (10% cap applied)',     match: true },
@@ -211,7 +202,7 @@ const TRACES = [
     case_no: 'SIC/OA 9/2025 — GNC Holdings v ONI Global',
     rule: 'NY Convention recognition of a foreign arbitral award under Singapore IAA s 31. Four enumerated grounds for refusing enforcement (s 31(2)(c) natural justice, s 31(2)(d) outside scope, s 31(4)(b) public policy), plus the DKT v DKU four-condition framework for "infra petita" natural-justice challenges. Rule is Boolean disjunction over the grounds, with a per-paragraph excision list for the partial-refusal case.',
     result: 'Predicate evaluates each of the four pleaded grounds, then computes the application disposition and which sub-paragraphs of the Tribunal\'s Order 3 are excised. Disposition <strong>ApplicationAllowedInPart</strong>; three of nine paragraphs of Order 3 not enforced — exactly matches para 185(a)-(c).',
-    finding: 'First SICC trace and first to express a *partial* refusal of enforcement. Excises Order 3(d)(ii), Order 3(d)(iii), Order 3(f) — the sub-paragraphs the Tribunal did not put to the parties for submission on their specific terms (paras 103-105). The protocol crosses legal-family boundaries: the rule of decision is Singapore IAA + NY Convention, methodologically distinct from the English-law-via-statute reasoning of the DIFC/ADGM traces.',
+    finding: 'First SICC trace and first to express a *partial* refusal of enforcement. Excises Order 3(d)(ii), Order 3(d)(iii), Order 3(f) — the sub-paragraphs the Tribunal did not put to the parties for submission on their specific terms (paras 103-105). The rule of decision is a Singapore statute giving effect to the New York Convention, a different instrument from those behind the DIFC and ADGM traces and within the same common-law family.',
     path: '../spike/trace-06/',
     outputs: [
       { label: 'n_grounds_pleaded',         computed: '4',                          court: '4',                          match: true },
@@ -242,8 +233,8 @@ const TRACES = [
     title: 'Third-party-jurisdiction gate (DIFC Digital Economy Court)',
     case_no: 'DEC 001/2025 — Techteryx v IG (and others)',
     rule: 'Norwich Pharmacal + Bankers Trust + RDC 28.52 third-party disclosure. The Court extends its jurisdiction to a non-party financial institution to compel production of account statements and onward-transaction records, exercising the powers in DIFC Courts Law Articles 15(1) + 24(D), DIFC Damages Law Article 36, and RDC 25.1(10) / 28.51-52. Three independent routes, each conjunctive over its own elements. Any one makes the order grantable; the Court found all three made out.',
-    result: 'Predicate evaluates each of three gates over their conjunctive elements: Norwich Pharmacal (4/4 elements), Bankers Trust (3/3 elements), RDC 28.52 (2/2 conditions). All gates satisfied → <strong>order granted in full</strong> against four IG respondents, with an agreed 14-day window for confirmations and 21-day window for document production — exactly matching Black KC\'s order at para 24.',
-    finding: 'First trace in DIFC\'s <em>Digital Economy Court</em> and the first to encode a third-party-jurisdiction gate over a digital-asset dispute (USD 456 million in stablecoin reserves, allegedly misappropriated; USD 46 million traced onward to IG Accounts). Methodologically distinct from earlier traces because the predicate is not the substantive merits — it\'s the structural conditions for the Court to reach over to a non-party. On-thesis: the tribunal already exists; the rule of decision is auditable.',
+    result: 'Predicate evaluates each of three gates over their conjunctive elements: Norwich Pharmacal (4/4 elements), Bankers Trust (3/3 elements), RDC 28.52 (2/2 conditions). All gates satisfied → <strong>order granted in full</strong> against four IG respondents, with an agreed 14-day window for confirmations and 21-day window for document production — matching the operative order. Para 24 of the reasons gives the two periods the other way round; the trace follows the order.',
+    finding: 'First trace in DIFC\'s <em>Digital Economy Court</em> and the first to encode a third-party-jurisdiction gate over a digital-asset dispute (USD 456 million in stablecoin reserves, allegedly misappropriated; USD 46 million traced onward to IG Accounts). The earlier traces test the merits of a claim; this one tests the conditions under which the Court can order a non-party to disclose.',
     path: '../spike/trace-07/',
     outputs: [
       { label: 'nph_made_out (4/4 elements)',          computed: 'true',  court: 'true — para 23',     match: true,  note: 'wrong + mixed-up + possesses-info + necessary-in-interests-of-justice' },
@@ -253,8 +244,8 @@ const TRACES = [
       { label: 'order_granted',                        computed: 'true',  court: 'true — para 24',     match: true },
       { label: 'n_respondents',                        computed: '4',     court: '4',                  match: true,  note: 'IG Limited + IG Markets + IG Index + IG Trading and Investments' },
       { label: 'n_respondents_opposing_substance',     computed: '0',     court: '0 — Fisher WS',      match: true,  note: '"IG Respondents do not oppose the substance" — only confidentiality concerns absent a Court Order' },
-      { label: 'information_window_days',              computed: '14',    court: '14 — para 24(1)',    match: true },
-      { label: 'documents_window_days',                computed: '21',    court: '21 — para 24(2)',    match: true,  note: 'extended from initial 14d to 21d for transaction-volume reasons; modification agreed at para 19' },
+      { label: 'information_window_days',              computed: '14',    court: '14 — operative order', match: true,  note: 'para 24 of the reasons says 21 days here' },
+      { label: 'documents_window_days',                computed: '21',    court: '21 — operative order', match: true,  note: 'para 24 of the reasons says 14 days here; extended from initial 14d to 21d for transaction-volume reasons; modification agreed at para 19' },
     ],
     catala_cmd: 'catala interpret --no-stdlib spike/trace-07/rule.catala_en',
     catala_run: `┌─[RESULT]─ TestTechteryxVIG ─
@@ -322,14 +313,9 @@ async function load() {
   }
   renderStats();
   renderPrimitivesTable();
-  renderHeatmaps();
-  renderMeanComparison();
   renderSystemProps();
-  renderRules();
   renderTraces();
   renderTraceViewer();
-  renderConventionDivergences();
-  renderAuditPanel();
   renderJudgmentsTable();
 }
 
@@ -342,21 +328,12 @@ function meanScore(j) {
   return total / PRIMITIVES.length;
 }
 
-function tribunalMean(t, p) {
-  const slice = judgments.filter(j => j.tribunal === t);
-  return slice.reduce((sum, j) => sum + j.primitive_scores_v02[p], 0) / slice.length;
-}
-
 function renderStats() {
   const difc = judgments.filter(j => j.tribunal === 'DIFC Courts');
   const adgm = judgments.filter(j => j.tribunal === 'ADGM Courts');
   const sicc = judgments.filter(j => j.tribunal === 'Singapore International Commercial Court');
-  // Stat shows the LLM-graded first-pass set count (label updated to
-  // "First-pass set (LLM-graded)" in index.html).
-  const firstPass = judgments.filter(j => j.coding && (j.coding.first_pass || j.coding.gold_set));
   set('totalJudgments', judgments.length);
   set('tracesWorking', TRACES.length);
-  set('goldSet', firstPass.length);
   set('difcCount', difc.length);
   set('adgmCount', adgm.length);
   set('siccCount', sicc.length);
@@ -377,150 +354,6 @@ function renderPrimitivesTable() {
   });
 }
 
-function heatColor(v) {
-  if (v === 2) return 'var(--heat-2)';
-  if (v === 1) return 'var(--heat-1)';
-  return 'var(--heat-0)';
-}
-
-function renderHeatmaps() {
-  if (!document.getElementById('heatmapDIFC')) return;
-  const difc = judgments.filter(j => j.tribunal === 'DIFC Courts');
-  const adgm = judgments.filter(j => j.tribunal === 'ADGM Courts');
-  const sicc = judgments.filter(j => j.tribunal === 'Singapore International Commercial Court');
-  drawHeatmap('heatmapDIFC', difc, `DIFC Courts (n=${difc.length})`);
-  drawHeatmap('heatmapADGM', adgm, `ADGM Courts (n=${adgm.length})`);
-  drawHeatmap('heatmapSICC', sicc, `Singapore International Commercial Court (n=${sicc.length})`);
-}
-
-function drawHeatmap(id, rows, panelTitle) {
-  const target = document.getElementById(id);
-  if (!target) return;
-  target.innerHTML = '';
-  const labelW = 220;
-  const colW = 70;
-  const cellH = 18;
-  const headerH = 50;
-  const w = labelW + colW * PRIMITIVES.length + 24;
-  const h = headerH + rows.length * cellH + 12;
-
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.setAttribute('preserveAspectRatio', 'xMinYMin meet');
-
-  // panel title
-  const pt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-  pt.setAttribute('x', 0); pt.setAttribute('y', 14); pt.setAttribute('class', 'panel-title');
-  pt.textContent = panelTitle;
-  svg.appendChild(pt);
-
-  // column headers
-  PRIMITIVES.forEach((p, i) => {
-    const x = labelW + i * colW + colW / 2;
-    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    t.setAttribute('x', x); t.setAttribute('y', headerH - 22);
-    t.setAttribute('text-anchor', 'middle');
-    t.setAttribute('class', 'heat-label-col');
-    t.textContent = p;
-    svg.appendChild(t);
-    const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    sub.setAttribute('x', x); sub.setAttribute('y', headerH - 8);
-    sub.setAttribute('text-anchor', 'middle');
-    sub.setAttribute('class', 'heat-label-row');
-    sub.textContent = PRIMITIVE_SHORT[p];
-    svg.appendChild(sub);
-  });
-
-  // rows
-  rows.forEach((j, i) => {
-    const y = headerH + i * cellH;
-    const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    lbl.setAttribute('x', labelW - 10);
-    lbl.setAttribute('y', y + cellH / 2);
-    lbl.setAttribute('dominant-baseline', 'central');
-    lbl.setAttribute('class', 'heat-label-row');
-    lbl.textContent = j.case_no;
-    svg.appendChild(lbl);
-
-    PRIMITIVES.forEach((p, c) => {
-      const v = j.primitive_scores_v02[p];
-      const x = labelW + c * colW;
-      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-      r.setAttribute('x', x + 1);
-      r.setAttribute('y', y + 1);
-      r.setAttribute('width', colW - 2);
-      r.setAttribute('height', cellH - 2);
-      r.setAttribute('class', 'heat-cell');
-      r.setAttribute('fill', heatColor(v));
-      svg.appendChild(r);
-    });
-  });
-
-  target.appendChild(svg);
-}
-
-function renderMeanComparison() {
-  const target = document.getElementById('meanComparison');
-  if (!target) return;
-  target.innerHTML = '';
-  const w = 800;
-  const labelW = 200;
-  const valW = 60;
-  const rowH = 60;
-  const groupGap = 3;
-  const max = 2.0;
-  const h = PRIMITIVES.length * rowH + 24;
-
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.setAttribute('preserveAspectRatio', 'xMinYMid meet');
-  const barAreaW = w - labelW - valW - 32;
-
-  const tribClasses = ['bar-difc', 'bar-adgm', 'bar-sicc'];
-
-  PRIMITIVES.forEach((p, i) => {
-    const y = i * rowH + 10;
-    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    t.setAttribute('x', labelW - 10);
-    t.setAttribute('y', y + rowH / 2);
-    t.setAttribute('text-anchor', 'end');
-    t.setAttribute('dominant-baseline', 'central');
-    t.setAttribute('class', 'bar-label');
-    t.textContent = `${p} ${PRIMITIVE_SHORT[p]}`;
-    svg.appendChild(t);
-
-    const barH = (rowH - 8 - groupGap * 2) / TRIBUNALS.length;
-    TRIBUNALS.forEach((trib, ti) => {
-      const m = tribunalMean(trib, p);
-      const by = y + 4 + ti * (barH + groupGap);
-      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-      r.setAttribute('x', labelW); r.setAttribute('y', by);
-      r.setAttribute('width', Math.max((m / max) * barAreaW, 1));
-      r.setAttribute('height', barH);
-      r.setAttribute('class', tribClasses[ti]);
-      svg.appendChild(r);
-      const v = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      v.setAttribute('x', labelW + (m / max) * barAreaW + 6);
-      v.setAttribute('y', by + barH / 2);
-      v.setAttribute('dominant-baseline', 'central');
-      v.setAttribute('class', 'bar-value');
-      v.textContent = m.toFixed(2);
-      svg.appendChild(v);
-    });
-  });
-
-  target.appendChild(svg);
-
-  const legend = document.createElement('div');
-  legend.className = 'legend-row';
-  legend.innerHTML = `
-    <span><span class="legend-swatch" style="background:var(--bar-difc)"></span>DIFC Courts</span>
-    <span><span class="legend-swatch" style="background:var(--bar-adgm)"></span>ADGM Courts</span>
-    <span><span class="legend-swatch" style="background:var(--bar-sicc)"></span>SICC</span>
-  `;
-  target.appendChild(legend);
-}
-
 function renderSystemProps() {
   const tbody = document.querySelector('#systemPropsTable tbody');
   tbody.innerHTML = '';
@@ -532,64 +365,6 @@ function renderSystemProps() {
     tr.innerHTML = `<td>${escape(t)}</td><td class="num">${sp1[t] ?? '—'}</td><td class="num">${sp2[t] ?? '—'}</td>`;
     tbody.appendChild(tr);
   });
-}
-
-function renderRules() {
-  if (!document.getElementById('rulesChart')) return;
-  const counts = {};
-  judgments.forEach(j => (j.rules_cited || []).forEach(r => { counts[r] = (counts[r] || 0) + 1; }));
-  const data = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 14);
-  drawHBar('rulesChart', data, { maxValue: Math.max(...data.map(d => d[1])) });
-}
-
-function drawHBar(targetId, data, opts = {}) {
-  const target = document.getElementById(targetId);
-  if (!target) return;
-  target.innerHTML = '';
-  const rowH = 26;
-  const labelW = 320;
-  const valueW = 50;
-  const w = 800;
-  const barAreaW = w - labelW - valueW - 24;
-  const h = data.length * rowH + 16;
-  const max = opts.maxValue || Math.max(...data.map(d => d[1]));
-  const formatValue = opts.formatValue || (v => Math.round(v).toString());
-
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.setAttribute('preserveAspectRatio', 'xMinYMid meet');
-
-  data.forEach(([label, val], i) => {
-    const y = i * rowH + 8;
-    const barW = (val / max) * barAreaW;
-
-    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    t.setAttribute('x', labelW - 10);
-    t.setAttribute('y', y + rowH / 2);
-    t.setAttribute('text-anchor', 'end');
-    t.setAttribute('dominant-baseline', 'central');
-    t.setAttribute('class', 'bar-label');
-    t.textContent = label;
-    svg.appendChild(t);
-
-    const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    r.setAttribute('x', labelW);
-    r.setAttribute('y', y + 4);
-    r.setAttribute('width', Math.max(barW, 1));
-    r.setAttribute('height', rowH - 12);
-    r.setAttribute('class', opts.accentTop && i === 0 ? 'bar-accent' : 'bar');
-    svg.appendChild(r);
-
-    const v = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    v.setAttribute('x', labelW + barW + 6);
-    v.setAttribute('y', y + rowH / 2);
-    v.setAttribute('dominant-baseline', 'central');
-    v.setAttribute('class', 'bar-value');
-    v.textContent = formatValue(val);
-    svg.appendChild(v);
-  });
-
-  target.appendChild(svg);
 }
 
 function renderTraces() {
@@ -638,178 +413,22 @@ async function fetchTraceFile(path, name) {
   return null;
 }
 
-// Court-convention divergences: every trace row where the predicate's
-// reading differs from the court's operative figure, classified by
-// kind. Promotes the per-trace footnotes to a corpus-level finding —
-// the discrepancies are the protocol's machine-checkable contribution,
-// not a per-case curiosity.
-const DIVERGENCE_KIND_LABEL = {
-  clerical:    { label: 'Clerical',    blurb: 'A transcription gap inside the same judgment.' },
-  daycount:    { label: 'Daycount',    blurb: 'A counting-convention difference (inclusive vs exclusive endpoints, calendar vs business days).' },
-  rounding:    { label: 'Rounding',    blurb: 'A rounding policy that compounds at scale (e.g., per-line vs total).' },
-  substantive: { label: 'Substantive', blurb: 'A finding the predicate reads differently from the court.' },
-};
-
-function collectDivergences() {
-  const out = [];
-  TRACES.forEach(t => {
-    if (!Array.isArray(t.outputs)) return;
-    t.outputs.forEach(o => {
-      if (o.match === false && o.divergence) {
-        out.push({
-          n: t.n,
-          case_no: t.case_no,
-          label: o.label,
-          predicate: o.computed,
-          court: o.court,
-          kind: o.divergence.kind || 'substantive',
-          delta_label: o.divergence.delta_label || '',
-          delta_pct: o.divergence.delta_pct,
-          interpretation: o.divergence.interpretation || o.note || '',
-        });
-      }
-    });
-  });
-  return out;
-}
-
-function renderConventionDivergences() {
-  const root = document.getElementById('conventionDivergences');
-  if (!root) return;
-  const items = collectDivergences();
-  if (items.length === 0) {
-    root.innerHTML = '<p class="muted">No surfaced divergences in the current trace set.</p>';
-    return;
-  }
-  const byKind = items.reduce((acc, x) => {
-    (acc[x.kind] = acc[x.kind] || []).push(x); return acc;
-  }, {});
-  const order = ['clerical', 'daycount', 'rounding', 'substantive'];
-  let html = `
-    <p>Each row is a place where the predicate's mechanical reading diverged from the court's operative figure. The protocol's contribution is structural: the divergence is named, classified, and quantified — turning an unstated convention into a contestable parameter. ${items.length} surfaced ${items.length === 1 ? 'divergence' : 'divergences'} across the trace set, by kind:</p>
-  `;
-  html += '<div class="cd-grid">';
-  order.forEach(kind => {
-    const rows = byKind[kind];
-    if (!rows || !rows.length) return;
-    const meta = DIVERGENCE_KIND_LABEL[kind] || { label: kind, blurb: '' };
-    html += `<div class="cd-kind"><div class="cd-kind-h">${escape(meta.label)}<span class="cd-kind-n">${rows.length}</span></div>`;
-    html += `<div class="cd-kind-blurb">${escape(meta.blurb)}</div>`;
-    rows.forEach(r => {
-      const pct = (typeof r.delta_pct === 'number') ? `${r.delta_pct.toFixed(2)}%` : '';
-      html += `
-        <div class="cd-row">
-          <div class="cd-row-h"><span class="cd-trace">Trace #${r.n}</span><span class="cd-case">${escape(r.case_no)}</span></div>
-          <div class="cd-label">${escape(r.label)}</div>
-          <div class="cd-vals">
-            <span class="cd-pred"><span class="cd-vk">predicate</span> ${escape(r.predicate)}</span>
-            <span class="cd-court"><span class="cd-vk">court</span> ${escape(r.court)}</span>
-            <span class="cd-delta"><span class="cd-vk">Δ</span> ${escape(r.delta_label)}${pct ? ' · ' + pct + ' of court value' : ''}</span>
-          </div>
-          <div class="cd-interp">${escape(r.interpretation)}</div>
-        </div>
-      `;
-    });
-    html += '</div>';
-  });
-  html += '</div>';
-  root.innerHTML = html;
-}
-
-async function renderAuditPanel() {
-  const root = document.getElementById('auditPanel');
-  if (!root) return;
-  // Same API discovery as the data-source loader. If we already loaded
-  // judgments from the API, we know it's reachable; if we fell back to
-  // static, the audit table just isn't available — the panel says so.
-  if (dataSource !== 'api') {
-    root.innerHTML = `<p class="muted" style="font-size:12.5px;">Audit log only renders in <strong>live</strong> mode (Postgres + API). Currently running on the static JSON fallback. Start the API with <code>python3 api/server.py</code> to populate.</p>`;
-    return;
-  }
-  try {
-    const [recent, stats] = await Promise.all([
-      fetch('http://127.0.0.1:5544/api/runs/recent?limit=15').then(r => r.json()),
-      fetch('http://127.0.0.1:5544/api/runs/stats').then(r => r.json()),
-    ]);
-    let html = '';
-
-    // stats summary
-    if (Array.isArray(stats) && stats.length) {
-      const total = stats.reduce((a, s) => a + (s.runs || 0), 0);
-      const ok = stats.reduce((a, s) => a + (s.successes || 0), 0);
-      const successRate = total ? (100 * ok / total).toFixed(1) : '—';
-      html += `<div class="audit-summary">
-        <div class="audit-stat"><div class="audit-stat-num">${total}</div><div class="audit-stat-label">total runs</div></div>
-        <div class="audit-stat"><div class="audit-stat-num">${ok}</div><div class="audit-stat-label">successes</div></div>
-        <div class="audit-stat"><div class="audit-stat-num">${successRate}%</div><div class="audit-stat-label">success rate</div></div>
-        <div class="audit-stat"><div class="audit-stat-num">${stats.length}</div><div class="audit-stat-label">distinct (module, scope)</div></div>
-      </div>`;
-
-      html += '<h3 class="audit-h3">By module</h3>';
-      html += '<div class="audit-stats-grid">';
-      stats.forEach(s => {
-        const succRate = s.runs ? (100 * s.successes / s.runs).toFixed(0) : '—';
-        html += `<div class="audit-stats-row">
-          <span class="audit-mod">${escape(s.module)} · ${escape(s.scope)}</span>
-          <span class="audit-stats-meta">${s.runs} run${s.runs === 1 ? '' : 's'} · ${succRate}% ok · ${s.median_ms || 0}ms median · last ${formatTs(s.last_ts)}</span>
-        </div>`;
-      });
-      html += '</div>';
-    }
-
-    // recent runs
-    if (Array.isArray(recent) && recent.length) {
-      html += '<h3 class="audit-h3">Recent runs</h3>';
-      html += '<div class="audit-runs">';
-      recent.forEach(r => {
-        const ok = r.success;
-        const errSnip = (r.error || '').replace(/[┌-▀]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 100);
-        html += `<div class="audit-run ${ok ? 'audit-run-ok' : 'audit-run-err'}">
-          <div class="audit-run-h">
-            <span class="audit-run-id">#${r.id}</span>
-            <span class="audit-mod">${escape(r.module)}</span>
-            <span class="audit-stats-meta">${escape(r.scope)} · ${r.duration_ms}ms · ${formatTs(r.ts)}${r.source_label ? ' · ' + escape(r.source_label) : ''}</span>
-            <span class="audit-run-tag ${ok ? 'audit-run-tag-ok' : 'audit-run-tag-err'}">${ok ? 'success' : 'failure'}</span>
-          </div>
-          <div class="audit-run-sha">sha256: ${escape((r.inputs_sha256 || '').slice(0, 16))}…</div>
-          ${errSnip ? `<div class="audit-run-err-snip">${escape(errSnip)}</div>` : ''}
-        </div>`;
-      });
-      html += '</div>';
-    } else {
-      html += '<p class="muted" style="font-size:12.5px;">No rule runs yet. Try the <a href="playground.html">rule playground</a> or the <a href="simulator.html">dispute simulator</a>; both write to this log.</p>';
-    }
-
-    root.innerHTML = html;
-  } catch (e) {
-    root.innerHTML = `<p class="muted" style="font-size:12.5px;">Audit log unavailable: ${escape(String(e))}</p>`;
-  }
-}
-
-function formatTs(ts) {
-  if (!ts) return '—';
-  // The DB returns ISO-8601 with timezone — render a relative timestamp.
-  const t = new Date(ts);
-  if (isNaN(t.getTime())) return ts;
-  const dt = (Date.now() - t.getTime()) / 1000;
-  if (dt < 60) return `${Math.floor(dt)}s ago`;
-  if (dt < 3600) return `${Math.floor(dt / 60)}m ago`;
-  if (dt < 86400) return `${Math.floor(dt / 3600)}h ago`;
-  return t.toISOString().slice(0, 16).replace('T', ' ');
-}
-
 function renderTraceViewer() {
   const tabs = document.getElementById('viewerTabs');
   if (!tabs) return;
   tabs.innerHTML = '';
   TRACES.forEach((t, i) => {
     const b = document.createElement('button');
+    b.type = 'button';
     b.className = 'viewer-tab' + (i === 0 ? ' active' : '');
+    b.setAttribute('aria-pressed', String(i === 0));
     b.dataset.idx = i;
     b.textContent = `#${t.n} · ${t.title}`;
     b.addEventListener('click', () => {
-      tabs.querySelectorAll('.viewer-tab').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
+      tabs.querySelectorAll('.viewer-tab').forEach(x => {
+        x.classList.toggle('active', x === b);
+        x.setAttribute('aria-pressed', String(x === b));
+      });
       loadViewerFor(t);
     });
     tabs.appendChild(b);
@@ -817,7 +436,12 @@ function renderTraceViewer() {
   loadViewerFor(TRACES[0]);
 }
 
+// Bumped on every tab click so a slow load for an earlier tab cannot
+// overwrite the panels of the tab selected after it.
+let viewerRequest = 0;
+
 async function loadViewerFor(trace) {
+  const request = ++viewerRequest;
   const meta = document.getElementById('viewerMeta');
   const ruleEl = document.getElementById('viewerRule');
   const eventsEl = document.getElementById('viewerEvents');
@@ -836,6 +460,7 @@ async function loadViewerFor(trace) {
     fetchTraceFile(trace.path, 'rule.catala_en'),
     fetchTraceFile(trace.path, 'events.json'),
   ]);
+  if (request !== viewerRequest) return;
 
   // Rule column: raw Catala source.
   if (ruleSrc) {
@@ -865,7 +490,7 @@ async function loadViewerFor(trace) {
       const showing = !out.hasAttribute('hidden');
       if (showing) {
         out.setAttribute('hidden', '');
-        btn.innerHTML = 'Run <code>catala interpret</code>';
+        btn.textContent = 'Show saved text output';
       } else {
         out.removeAttribute('hidden');
         btn.textContent = 'Hide text output';
@@ -879,7 +504,7 @@ async function loadViewerFor(trace) {
       const showing = !panel.hasAttribute('hidden');
       if (showing) {
         panel.setAttribute('hidden', '');
-        btn.innerHTML = 'Run <code>catala interpret -F json</code>';
+        btn.textContent = 'Show saved JSON output';
         return;
       }
       panel.removeAttribute('hidden');
@@ -1042,7 +667,7 @@ function renderOutputPanel(trace) {
   const summaryText = hasResidue
     ? `BOUNDED, NOT REPRODUCED: the predicate disposes of the rule-governed objections and flags the rest for human judgment. It does not compute the court's final figure.`
     : allMatch
-    ? `PASS — predicate reproduces every line of the court's ruling.`
+    ? `PASS: every row checked above agrees with the court's order.`
     : `Predicate matches the court's substantive findings; surfaces a discrepancy on flagged rows above.`;
   html += `<div class="viewer-summary ${summaryCls}">${summaryText}</div>`;
 
@@ -1053,18 +678,18 @@ function renderOutputPanel(trace) {
       <div class="viewer-block viewer-catala">
         <div class="viewer-block-h">Catala 1.1.0 interpreter</div>
         <div class="viewer-runbtns">
-          <button class="viewer-runbtn" data-action="toggle-catala">Run <code>catala interpret</code></button>
-          <button class="viewer-runbtn" data-action="toggle-json">Run <code>catala interpret -F json</code></button>
+          <button class="viewer-runbtn" data-action="toggle-catala">Show saved text output</button>
+          <button class="viewer-runbtn" data-action="toggle-json">Show saved JSON output</button>
         </div>
         <div class="viewer-runout" hidden>
           <div class="viewer-runout-cmd">$ ${escape(cmd)}</div>
           <pre class="viewer-runout-pre">${escape(trace.catala_run)}</pre>
-          <div class="viewer-runout-note">Output is from the Catala 1.1.0 interpreter run against <code>rule.catala_en</code>. Every <code>assertion</code> in the test scope passed; the result struct above is the predicate's reading of the case.</div>
+          <div class="viewer-runout-note">Saved output of the Catala 1.1.0 interpreter run against <code>rule.catala_en</code>. Every <code>assertion</code> in the test scope passed; the result struct above is the predicate's reading of the case.</div>
         </div>
         <div class="viewer-jsonout" hidden data-trace-path="${escape(trace.path)}">
           <div class="viewer-runout-cmd">$ ${escape(jsonCmd)}</div>
           <div class="viewer-jsonbody"><span class="viewer-jsonloading">Loading…</span></div>
-          <div class="viewer-runout-note">JSON-mode output is the structural reading of the trace's predicate scopes. Fields shaded green match an entry in the predicate-vs-court table above; amber rows correspond to surfaced discrepancies. Regenerated by <code>scripts/build_trace_outputs.sh</code> on every push (CI checks for drift).</div>
+          <div class="viewer-runout-note">JSON-mode output is the structural reading of the trace's predicate scopes, saved in the repository. Fields shaded green match an entry in the predicate-vs-court table above; amber rows correspond to surfaced discrepancies. CI regenerates it with <code>scripts/build_trace_outputs.sh</code> and fails if the saved file differs.</div>
         </div>
       </div>
     `;
@@ -1107,21 +732,10 @@ function renderJudgmentsTable() {
           j.tribunal === 'DIFC Courts' ? 'tag-difc' :
           j.tribunal === 'ADGM Courts' ? 'tag-adgm' : 'tag-sicc';
         const tribShort = TRIBUNAL_SHORT[j.tribunal] || j.tribunal;
-        // grader_type chip — shows whether this row was scored by the LLM
-        // grader (Claude on the 39-entry first-pass) or the regex grader
-        // (149 entries; no LLM in the loop). Surfaced so a viewer can see
-        // provenance per record.
-        const gt = (j.coding && j.coding.grader_type) || 'unknown';
-        const gtLabel = gt === 'llm' ? 'LLM' : gt === 'regex_heuristic' ? 'regex' : gt;
-        const gtTitle =
-          gt === 'llm' ? 'LLM-graded (Claude Sonnet 4.5, temp 0.0)' :
-          gt === 'regex_heuristic' ? 'Regex-heuristic-graded (deterministic Python; no LLM)' :
-          'Unknown grader type';
-        const gtClass = gt === 'llm' ? 'tag-grader-llm' : 'tag-grader-regex';
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td><strong>${escape(j.case_no)}</strong><br><span class="muted" style="font-size:12px">${escape((j.parties && j.parties.claimant) || '')} v ${escape((j.parties && j.parties.defendant) || '')}</span></td>
-          <td><span class="tag ${tribClass}">${tribShort}</span> <span class="tag ${gtClass}" title="${escape(gtTitle)}" style="font-size:10px;margin-left:4px">${escape(gtLabel)}</span></td>
+          <td><span class="tag ${tribClass}">${tribShort}</span></td>
           <td>${escape(j.date_issued || '—')}</td>
           <td>${escape(j.judge || '—')}</td>
           <td class="num">${m.toFixed(2)}</td>

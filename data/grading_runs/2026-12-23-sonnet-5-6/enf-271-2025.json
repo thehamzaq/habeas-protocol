@@ -1,0 +1,25 @@
+{
+  "case_no": "ENF 271/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:17+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "enf-2712025-timothy-hugh-christian-taylor-v-arlette-joelle-marie-madeleine-yao-affi.txt",
+  "source_sha256": "9fbbc39e89acc76ed62baa91b3c9f8a6e696eadb10e536f5f17240debb580a2a",
+  "source_chars": 3864,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5928,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1786
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 0,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Full names and roles are given (\\\"TIMOTHY HUGH CHRISTIAN TAYLOR, Claimant\\\" and \\\"ARLETTE JOELLE MARIE MADELEINE YAO AFFI, Defendant\\\"), but neither party's residence or jurisdiction is stated and no counsel of record is listed, with \\\"Hadef & partners\\\" appearing only in the discussion of the bill of costs.\",\n    \"pr2\": \"The 11 March 2026 Order and the submissions of 18 and 25 March 2026 are dated and attributed, but the \\\"Schedule of Costs submitted\\\" and bill of costs are undated, and the \\\"evidence\\\" that both lawyers attended online is not identified by source, filer or date.\",\n    \"pr3\": \"No rule, practice direction, statute or case is cited, not even generically, and the indemnity-basis proposition (\\\"no room for arguments of proportionality\\\") and the deduction rest on unsupported statements of principle and assessment.\",\n    \"pr4\": \"The Defendant's written submissions on costs (18 March) and the Claimant's responsive submissions (25 March) show notice and opportunity to be heard, and a Schedule of Reasons records why the sum was awarded.\",\n    \"pr5\": \"The Defendant must pay the Claimant \\\"AED 120,000 within 14 days of the date of this order\\\", issued on 1 April 2026, which fixes payer, payee, amount and deadline.\",\n    \"pr6\": \"The page labels the matter \\\"Enforcement Orders\\\" under an ENF claim number, but the order states no mechanism, treaty, law or external recognition route for compelling payment, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, although this order cites no instrument through which the separation could be observed.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, although this order mentions no appeal route, permission requirement or time limit for appeal.\"\n  },\n  \"notes\": \"SP1 and SP2 come from the rubric's tribunal table, not from the text of the order. No post-judgment interest or consequence of non-payment is stated. The order is issued by an Assistant Registrar and records the decision of H.E. Justice Sir Jeremy Cooke. The reasoning for the reduction from AED 128,914.80 to AED 120,000 is brief and does not quantify the excess senior associate time. The reasons for awarding indemnity costs are in the 11 March 2026 Order, which was not provided.\"\n}"
+}

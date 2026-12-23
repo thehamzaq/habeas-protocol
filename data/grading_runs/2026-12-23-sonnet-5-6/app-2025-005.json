@@ -1,0 +1,25 @@
+{
+  "case_no": "APP-2025-005",
+  "neutral_citation": "[2025] ADGMCA 0002",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:24+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCA-APP-2025-005-006-007_-_Joint_Judgment_-2025-_ADGMCA_0002_-_Permission_to_Appeal_Applications_-_06102025_SEALED.txt",
+  "source_sha256": "a51a6e37073ee3c1cd80e9471d7bee4b560def6dece8e8072b6a93996c13bc75",
+  "source_chars": 10227,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5718,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2068
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with their litigation roles and representatives are listed per case (e.g. 'Ms Asha Bejoy of ATB Legal Consultancy FZ LLC'), but no party's residence or jurisdiction of incorporation is expressly stated, and names and case numbers are inconsistent ('Zaid Auisama' / 'Zaid Ausama'; '2024-007' / '2025-007').\",\n    \"pr2\": \"The judgment refers to Federal's 'applications for permission', its grounds and the orders of Justice Paul Heath KC, but dates none of them, identifies no respondent submissions or exhibits, and does not allow the case file to be reconstructed.\",\n    \"pr3\": \"Specific provisions are cited and applied, including section 24(f) and Part 4 Chapter 1 (sections 26-29) of the ADGM Real Property Regulations 2024, effective on Al Reem Island from 1 January 2025, although no rule is cited for the 'real prospect of success' permission test or for costs.\",\n    \"pr4\": \"Reasons are given and the matter was decided 'On the papers' with representatives listed for the applicant and the individual respondents, but no notice, filing dates or respondent answer is recorded, and the Third Respondent is noted only as 'No appearance' without any record of notice.\",\n    \"pr5\": \"Dismissal of each Permission Application is unambiguous, but costs are unquantified and have no deadline, being left 'to be summarily assessed on the standard basis if not agreed', with apportionment between the three proceedings also open.\",\n    \"pr6\": \"The orders are issued by the Registrar of ADGM Courts, but the judgment states no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with the court applying separately identified instruments, namely the ADGM Real Property Regulations 2024 and UAE Federal Decree Law No 35 of 2022.\",\n    \"sp2\": \"The rubric assigns ADGM Courts 2, and the judgment shows a permission-to-appeal gate from Justice Paul Heath KC to a three-member Court of Appeal applying a 'real prospect of success' test.\"\n  },\n  \"notes\": \"Drafting defects: the third matter is numbered ADGMCA-APP-2024-007 in the running header but ADGMCA-APP-2025-007 in the case-number and representation blocks; 'Federal Properies' is misspelled in the header; and the respondent in -006 appears as both 'Zaid Auisama Ibrahim' and 'Zaid Ausama Ibrahim'. The costs order favours 'each Respondent' without saying whether this includes the non-appearing DMT. The first-instance judgment is not identified by date or citation.\"\n}"
+}

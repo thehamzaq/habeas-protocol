@@ -1,0 +1,25 @@
+{
+  "case_no": "[2024] SGHC(I) 25",
+  "neutral_citation": "[2024] SGHC(I) 25",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:44+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_25.txt",
+  "source_sha256": "e9da5c82ad3667cc965500bc076d38d61e873570a0afb706ba46403c588da7dd",
+  "source_chars": 11418,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4907,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1925
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives full names, plaintiff and defendant capacity and counsel of record for all three parties, but states no jurisdiction of incorporation or residence for Kiri or Senda, and DyStar's is suggested only by '(Singapore)' in its name.\",\n    \"pr2\": \"The judgment cites SUM 24, the GD '[2024] SGHC(I) 14' with paragraph pinpoints and a case management conference on 24 August 2023, but gives no filing dates for any party's submissions and no date for the Buy-Out Order, so the case file cannot be reconstructed from this ruling alone.\",\n    \"pr3\": \"The only authority pinpointed for the costs test is case law, 'Comfort Management ... [2022] 5 SLR 525 at [28]', while 'the general rule that costs should follow the event' is stated without citing any rule of court, statutory provision or version.\",\n    \"pr4\": \"Paragraph 2 records that each party 'was represented and had made substantive submissions', paragraphs 5, 6, 10 and 11 set out the competing costs positions, paragraph 13 records an exchange with DyStar's counsel at the hearing, and reasons are given.\",\n    \"pr5\": \"Paragraphs 16 and 17 name payer and payee and fix exact costs and disbursement sums in S$ and US$, although no payment deadline or interest rate is stated.\",\n    \"pr6\": \"The ruling orders Senda and Kiri to pay specified sums but identifies no treaty, reciprocal-enforcement regime, statute or other mechanism for compelling payment, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric's tribunal-level score for the Singapore International Commercial Court is 2, although this judgment cites no procedural instrument through which the separation can be directly observed.\",\n    \"sp2\": \"The rubric's tribunal-level score for the Singapore International Commercial Court is 2, although this judgment does not itself mention any appeal route or permission requirement.\"\n  },\n  \"notes\": \"The percentage reductions in paragraphs 14 to 17 reconcile arithmetically with the sums claimed in paragraph 15. PR1 is scored 1 because of the missing incorporation jurisdictions, not because of any ambiguity about who the parties are. SP1 and SP2 rest on the rubric's tribunal table rather than on the text of the judgment.\"\n}"
+}

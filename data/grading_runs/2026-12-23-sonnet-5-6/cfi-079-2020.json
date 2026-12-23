@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 079/2020",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:17+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0792020-punjab-national-bank-difc-branch-v-nmc-healthcare-llc.txt",
+  "source_sha256": "235079f5e659dbc533659da75ec633180b42631cd267c210df0d85941033bd2d",
+  "source_chars": 2547,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5510,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1762
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 1,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The order names 'Punjab National Bank DIFC Branch' as Claimant and 'NMC Healthcare LLC' as Defendant but gives no jurisdiction of incorporation or counsel of record, and it refers to 'the First to Fifth Defendants' without identifying the other four.\",\n    \"pr2\": \"The Claim Form (28 September 2020) and Notice of Discontinuance (20 October 2025) are dated and attributed to the Claimant, but the 'Registry's email correspondence' is undated (only its 4 November 2025 response deadline is given) and nothing between 2020 and 2025 is recorded.\",\n    \"pr3\": \"The only authority invoked is 'PURSUANT TO the Rules of the DIFC Courts', with no rule number, Practice Direction or version.\",\n    \"pr4\": \"The order records a Registry request to the Claimant with a deadline and the Claimant's failure to respond, but shows no warning that closure would follow, no confirmed service on or opportunity for any Defendant, and only bare recitals as reasons.\",\n    \"pr5\": \"The operative outcome is unambiguous and unconditional: 'IT IS HEREBY ORDERED THAT the Claim be administratively closed', with nothing left for further determination.\",\n    \"pr6\": \"The order is issued by an Assistant Registrar of the DIFC Courts, so its effect rests implicitly on standard court procedure, with no enforcement mechanism or external recognition bridge stated.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, and the order shows an Assistant Registrar applying the 'Rules of the DIFC Courts', although it does not itself show who made those rules.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, although this order states no appeal, review or set-aside route.\"\n  },\n  \"notes\": \"PR2 is a borderline call: both cited party filings meet the 'date and filer' example for a score of 2, but the undated Registry email leaves the record incomplete. The case caption and parties block show one Defendant while the recitals refer to five, an internal inconsistency the order does not explain. The order also does not say whether the discontinuance took effect, or address costs or reinstatement. SP1 and SP2 come from the rubric's tribunal table rather than from the text of the order. The navigation menu text preceding the order was disregarded.\"\n}"
+}

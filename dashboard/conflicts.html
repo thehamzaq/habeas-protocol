@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habeas Protocol — Cross-Border Routing</title>
+<title>Habeas Protocol: Cross-Border Routing</title>
+<meta name="description" content="Which encoded rules are registered when a dispute touches more than one court.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231a1a1a'/%3E%3Cpath d='M9 8v16M23 8v16M9 16h14' stroke='%23fafaf7' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <style>
   .cb-wrap { max-width: 1200px; margin: 0 auto; padding: 28px 24px; }
@@ -61,63 +63,69 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="hp-disclaimer" role="note">
+  <strong>Research artifact.</strong> Not legal advice and not endorsed by any court.
+  Source judgments remain the property of the issuing court.
+  See <a href="../data/tos_audit.md">data/tos_audit.md</a> and
+  <a href="../LICENSE">LICENSE</a>.
+</div>
 
-<div class="cb-wrap">
+<main id="main" class="cb-wrap">
   <p class="cb-back"><a href="index.html">← back to dashboard</a> · <a href="simulator.html">simulator</a> · <a href="playground.html">playground</a></p>
   <h1>Cross-border dispute routing</h1>
   <p class="cb-blurb muted">
-    Pick the local forum (where the case is filed), the originating forum (where a foreign judgment / award came from, if any), the claim type, and the governing law. The resolver returns the rule chain — recognition gates first, then substantive rules, with public-policy overrides flagged. Driven by <code>rules/_jurisdictions.json</code> (per-tribunal posture, per-rule jurisdiction, cross-border path catalogue) plus the existing claim-type registry. Encodes the multi-jurisdiction tech of Stage 4: the protocol routes by tribunal-of-filing, and the rule modules tag which jurisdictions they apply in.
+    Pick the local forum (where the case is filed), the originating forum (where a foreign judgment / award came from, if any), the claim type, and the governing law. The router returns the encoded rules registered for that combination: recognition rules first, then substantive rules, with public-policy limbs flagged. It looks them up in <code>rules/_jurisdictions.json</code> and <code>rules/_claims.json</code>. It does not decide which law governs.
   </p>
 
   <aside class="howto">
     <span class="howto-tag">How to use this page</span>
-    <h2>Work out which rules apply when a case crosses borders</h2>
+    <h2>Find the encoded rules for a case that crosses borders</h2>
     <p>
-      Cross-border cases involve more than one legal system. A Singapore arbitral award being enforced in DIFC, for example, has to clear DIFC's <strong>recognition gates</strong> before any substantive rule even gets to apply. This page works out, given a fact pattern, the full <strong>rule chain</strong>: which gates have to be cleared, in what order, with which substantive rules behind them, and which public-policy overrides could trump the result.
+      Cross-border cases involve more than one legal system. A foreign arbitral award being enforced in ADGM, for example, has to pass the <strong>recognition rules</strong> before anything else matters. For the inputs you pick, this page lists the rules in this library that are registered as relevant. Where nothing is encoded, it says so.
     </p>
     <h3>Four inputs</h3>
     <ol>
-      <li><strong>Local forum</strong> — where the case is being filed (DIFC, ADGM, or SICC).</li>
-      <li><strong>Originating forum</strong> — where a foreign judgment or arbitral award came from, if any. Leave blank for purely local disputes.</li>
-      <li><strong>Claim type</strong> — what kind of dispute (e.g. enforcement of a foreign award, summary judgment, fresh-evidence application).</li>
-      <li><strong>Governing law</strong> — the law that governs the substantive contract or instrument, if relevant.</li>
+      <li><strong>Local forum</strong>: where the case is being filed (DIFC, ADGM, or SICC).</li>
+      <li><strong>Originating forum</strong>: where a foreign judgment or arbitral award came from, if any. Leave blank for purely local disputes.</li>
+      <li><strong>Claim type</strong>: what kind of dispute (e.g. recognition of a foreign award, summary judgment).</li>
+      <li><strong>Governing law</strong>: the law that governs the substantive contract or instrument, if relevant.</li>
     </ol>
     <h3>What you get back</h3>
     <ul>
-      <li><strong>Recognition gates</strong> — the threshold rules that decide whether the foreign instrument is even admitted (e.g. New York Convention enforceability, public-policy gates).</li>
-      <li><strong>Substantive rules</strong> — the rules that actually decide the dispute, listed in the order the local forum applies them.</li>
-      <li><strong>Public-policy overrides</strong> — any rules flagged as capable of overriding the chain on local-policy grounds. These are highlighted.</li>
-      <li><strong>Source citations</strong> — every rule in the chain links back to its source and its Catala module in the library.</li>
+      <li><strong>Recognition rules</strong>: whether the foreign decision can be recognised. The New York Convention covers arbitral awards only. Foreign court judgments follow separate rules, which are not encoded here.</li>
+      <li><strong>Substantive rules</strong>: the rules registered for the claim type at that court, in registry order.</li>
+      <li><strong>Public-policy limbs</strong>: rules that let the court refuse recognition of an award on public-policy grounds.</li>
     </ul>
-    <p style="font-size:13px;margin-top:10px;">The routing graph is curated. Currently three tribunals and a handful of cross-border paths; will expand as the corpus grows.</p>
+    <p style="font-size:13px;margin-top:10px;">The table behind this page is hand-written: three courts and five cross-border paths.</p>
   </aside>
 
   <div class="cb-grid">
     <div class="cb-panel">
       <h3>Inputs</h3>
       <div class="cb-field">
-        <label>local forum (tribunal of filing)</label>
+        <label for="cbForum">local forum (court of filing)</label>
         <select id="cbForum"></select>
       </div>
       <div class="cb-field">
-        <label>originating forum (where the foreign judgment / award came from — leave blank for purely local disputes)</label>
+        <label for="cbOriginating">originating forum (where the foreign judgment or award came from; leave blank for local disputes)</label>
         <select id="cbOriginating">
-          <option value="">— none / local —</option>
-          <option value="FOREIGN_ARBITRAL_TRIBUNAL">FOREIGN_ARBITRAL_TRIBUNAL</option>
-          <option value="HONG_KONG_HIGH_COURT">HONG_KONG_HIGH_COURT</option>
+          <option value="">none (local dispute)</option>
+          <option value="FOREIGN_ARBITRAL_TRIBUNAL">Foreign arbitral tribunal</option>
+          <option value="HONG_KONG_HIGH_COURT">Hong Kong High Court</option>
           <option value="DIFC">DIFC</option>
           <option value="ADGM">ADGM</option>
           <option value="SICC">SICC</option>
         </select>
       </div>
       <div class="cb-field">
-        <label>claim type</label>
+        <label for="cbClaim">claim type</label>
         <select id="cbClaim"></select>
       </div>
       <div class="cb-field">
-        <label>governing law (substantive law of decision; defaults to forum's own)</label>
+        <label for="cbLaw">governing law (defaults to the forum's own)</label>
         <select id="cbLaw">
-          <option value="">— forum default —</option>
+          <option value="">forum default</option>
           <option value="ENG">ENG · English common law</option>
           <option value="DIFC">DIFC · DIFC own statutes</option>
           <option value="ADGM">ADGM · ADGM regulations</option>
@@ -128,12 +136,12 @@
       <div class="cb-actions">
         <button id="resolveBtn">Resolve routing</button>
       </div>
-      <div id="cbErr" class="cb-error"></div>
+      <div id="cbErr" class="cb-error" role="alert"></div>
     </div>
 
     <div class="cb-panel">
       <h3>Routing</h3>
-      <div id="cbResult"><p class="muted" style="font-size:12.5px;">Pick inputs on the left and click Resolve.</p></div>
+      <div id="cbResult" aria-live="polite"><p class="muted" style="font-size:12.5px;">Pick inputs and click Resolve routing.</p></div>
     </div>
   </div>
 
@@ -141,39 +149,25 @@
     <h3>Tribunal posture catalogue</h3>
     <div id="cbTribunals"></div>
   </div>
+</main>
+
+<div class="hp-footer-note">
+  Habeas Protocol v0.2 research artifact. Code: MIT. Data: structured-metadata licence (see
+  <a href="../LICENSE">LICENSE</a>). Outputs are not a legal determination. Takedown:
+  see <code>SECURITY.md</code>.
 </div>
 
+<script src="common.js"></script>
 <script>
-// Probe the loopback API only when this page is itself served from loopback.
-const API_BASE_CANDIDATES = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)
-  ? ['http://127.0.0.1:5544', '/api'] : [];
 let API_BASE = null;
 let CLAIMS = null;
 let JURIS = null;
 
-const escape = s => String(s)
-  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-
-async function findApi() {
-  for (const base of API_BASE_CANDIDATES) {
-    const root = base.endsWith('/api') ? base.slice(0, -4) : base;
-    try {
-      const r = await fetch(`${root}/api/health`);
-      if (r.ok) return root;
-    } catch (e) {}
-  }
-  return null;
-}
-
 async function load() {
   API_BASE = await findApi();
   if (!API_BASE) {
-    document.body.insertAdjacentHTML('afterbegin',
-      '<div style="padding:14px 18px;background:#fff7e0;border:1px solid #d4b952;color:#4a3a00;font-family:sans-serif;font-size:13px;line-height:1.55">' +
-      '<strong>The conflict-of-laws router needs the local API.</strong> ' +
-      'Static GitHub Pages can\'t serve it; clone the repo, run <code>make api-docker</code>, then <code>python3 -m http.server 8001</code> from the repo root and open <code>http://127.0.0.1:8001/dashboard/conflicts.html</code>.' +
-      '</div>');
+    document.getElementById('cbResult').innerHTML = apiNotice('The router', 'conflicts.html');
+    document.getElementById('resolveBtn').disabled = true;
     return;
   }
   const [c, j] = await Promise.all([
@@ -190,8 +184,8 @@ function populateInputs() {
   const forum = document.getElementById('cbForum');
   const claim = document.getElementById('cbClaim');
   forum.innerHTML = (JURIS.tribunals || []).map(t => `<option value="${escape(t.code)}">${escape(t.code)} · ${escape(t.label)}</option>`).join('');
-  claim.innerHTML = '<option value="">— any (governing-law-only routing) —</option>' +
-    (CLAIMS.claim_types || []).map(c => `<option value="${escape(c.claim_type)}">${escape(c.claim_type)} — ${escape(c.label)}</option>`).join('');
+  claim.innerHTML = '<option value="">any</option>' +
+    (CLAIMS.claim_types || []).map(c => `<option value="${escape(c.claim_type)}">${escape(c.claim_type)}: ${escape(c.label)}</option>`).join('');
 }
 
 function renderTribunals() {
@@ -243,7 +237,7 @@ function ruleTag(role) {
 }
 
 function policyTag(rule) {
-  return rule.public_policy_gate ? '<span class="cb-step-tag cb-tag-policy">public-policy override</span>' : '';
+  return rule.public_policy_gate ? '<span class="cb-step-tag cb-tag-policy">public-policy limb</span>' : '';
 }
 
 function renderResult(d) {
@@ -269,8 +263,10 @@ function renderResult(d) {
     </div>`;
   }
 
-  if (d.recognition_chain && d.recognition_chain.length) {
-    html += `<div class="cb-section"><h4>Recognition chain (must clear before substantive rules bind)</h4>`;
+  if (d.cross_border_path && !d.recognition_chain.length) {
+    html += `<div class="cb-section"><p><strong>No recognition rule is encoded for this path.</strong> The rules below, if any, do not cover recognition.</p></div>`;
+  } else if (d.recognition_chain && d.recognition_chain.length) {
+    html += `<div class="cb-section"><h4>Recognition rules (considered first)</h4>`;
     html += `<div class="cb-flow">`;
     d.recognition_chain.forEach((r, i) => {
       html += `<div class="cb-step">
@@ -288,7 +284,7 @@ function renderResult(d) {
   }
 
   if (d.applicable_rules && d.applicable_rules.length) {
-    html += `<div class="cb-section"><h4>Substantive rules (applicable_rules from claim registry, filtered by forum + governing law)</h4>`;
+    html += `<div class="cb-section"><h4>Substantive rules</h4>`;
     html += `<div class="cb-flow">`;
     d.applicable_rules.forEach((r, i) => {
       html += `<div class="cb-step">
@@ -305,12 +301,12 @@ function renderResult(d) {
     });
     html += `</div></div>`;
   } else if (!d.recognition_chain || !d.recognition_chain.length) {
-    html += `<div class="cb-section"><p class="muted" style="font-size:12.5px;">No rules registered for this combination. Try: (a) a different claim type, (b) adding the originating forum, or (c) selecting a governing law that differs from the forum to lift in cross-border interpretation rules.</p></div>`;
+    html += `<div class="cb-section"><p class="muted" style="font-size:12.5px;">No rules registered for this combination. Try: (a) a different claim type, (b) adding the originating forum, or (c) choosing a governing law other than the forum's own.</p></div>`;
   }
 
   if (d.public_policy_overrides && d.public_policy_overrides.length) {
-    html += `<div class="cb-section"><h4>Public-policy overrides</h4>
-      <p class="muted" style="font-size:12.5px;">These rules carry the last-resort refusal limb (NY Convention Article V(2)(b) or its statutory parallels). The forum may refuse to recognize a foreign judgment / award even where the recognition chain otherwise clears.</p>`;
+    html += `<div class="cb-section"><h4>Public-policy limbs</h4>
+      <p class="muted" style="font-size:12.5px;">These rules include the public-policy ground for refusing a foreign arbitral award (New York Convention Article V(2)(b) or the local statute that mirrors it). They apply to awards, not to court judgments.</p>`;
     html += `<div class="cb-flow">`;
     d.public_policy_overrides.forEach(r => {
       html += `<div class="cb-step" style="border-left-color:#c0492c;">

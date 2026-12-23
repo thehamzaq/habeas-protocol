@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 1/2024",
+  "neutral_citation": "[2024] SGHC(I) 13",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:11+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_13.txt",
+  "source_sha256": "b61863cceb282b4b6dd2d2c8dca291c5f6011f5a49ad63634e11396de9641009",
+  "source_chars": 60291,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 22562,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1936
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives both parties' full legal names (including Phoenix's alias), their roles as Claimant and Defendant and counsel of record (Prolegis LLC; Rev Law LLC), while [1] states Phoenix is incorporated and based in the Philippines and [56] identifies PIMD as 'a Singapore company'.\",\n    \"pr2\": \"Key filings, orders and events are attributed and dated (e.g. OA 1 and SUM 2 on 12 January 2024, SUM 8 on 17 February 2024, SUM 10 on 4 March 2024, the Philippines order of 14 March 2024, ORC 69 dated 18 December 2023), although the ACCRALAW opinion is relied on without a date.\",\n    \"pr3\": \"The court identifies specific provisions of named instruments, including O 2 r 3(5)(b), O 5 r 1(1) and O 23 r 3(1) of the SICC Rules 2021, s 18D(2)(a) SCJA (2020 Rev Ed), s 19B IAA and Art 34 of the Model Law.\",\n    \"pr4\": \"Both sides were represented and made oral submissions at the 19 April 2024 hearing with written reasons issued on 26 April 2024 ([25]), and the earlier ex parte ORC 5 followed informal notice, attendance by Phoenix's representative and liberty to apply ([14]).\",\n    \"pr5\": \"The dispositions of the prayers are enumerated and clear ([69]-[70]), but the SUM 8 costs are 'to be assessed if not agreed' and part of the SUM 10 costs awaits a Registry statement of accounts, so the amounts and net set-off require further determination.\",\n    \"pr6\": \"The ruling keeps an anti-suit injunction in force against a Philippines company and finds it in breach ([34], [69]), but names no treaty or reciprocal mechanism for enforcing these orders abroad, and its New York Convention references ([50], [67]) concern the Award rather than this ruling.\",\n    \"sp1\": \"The rubric's tribunal table assigns the Singapore International Commercial Court 2, consistent with a judge applying statutes and rules cited as distinct instruments (IAA, SCJA, SICC Rules 2021).\",\n    \"sp2\": \"The rubric's tribunal table assigns the Singapore International Commercial Court 2, although this judgment does not itself describe any appeal route from these orders.\"\n  },\n  \"notes\": \"PR5 is the closest call: the substantive outcome is unambiguous and only costs quantification is left open, but the strict further-determination rule was applied. PR6 is weak in practice because the Philippines Court granted a conflicting injunction on 14 March 2024 ([23]) and no committal application was before the SICC despite its contempt observation ([34]). SP1 and SP2 rest on the rubric's tribunal-level assignments rather than on an analysis in the judgment.\"\n}"
+}

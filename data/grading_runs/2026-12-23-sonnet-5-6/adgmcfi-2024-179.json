@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2024-179",
+  "neutral_citation": "[2025] ADGMCFI 0023",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:43+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2024-179_-_Judgment_Justice_Paul_Heath_KC_-_15092025_SEALED.txt",
+  "source_sha256": "47108a75cd29f5a951ab004a177a837fcd9c454519668705339c483ec95fba87",
+  "source_chars": 76750,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 32103,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3644
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Both claimants and both defendants are named with their procedural capacity, counsel and firms are listed (with 'No appearance' for the Second Defendant), and the text identifies the claimants as Venezuelan nationals living in the UAE and Seven Eye as an Abu Dhabi-based LLC broker, although the First Defendant's nationality and residence are not expressly stated.\",\n    \"pr2\": \"Several items are dated and attributed (Defence of 3 October 2024, Order of 30 December 2024, expert report of 12 February 2025, application of 29 April 2025, submissions of 28 May 2025), but the witness statements, including Mr Ebrahim's, are undated, the IMKAN Documents are expressly 'not dated', and there is no systematic exhibit index from which the case file could be rebuilt.\",\n    \"pr3\": \"Specific provisions of identified, year-versioned instruments are applied, including section 43 of the Courts Regulations 2015, sections 36, 37 and 64(2) of the Real Property Regulations 2024, section 1 of the Application of English Law Regulations 2015, and ADGM Court Procedure Rules 2016 sections 39–40A.\",\n    \"pr4\": \"The First Defendant's side shows a two-day hearing, evidence, representation, written submissions and reasons, but default judgment is entered against Seven Eye, which 'has taken no steps', without any recorded service of the claim or default application on it (the 28 June 2024 legal notice was pre-action).\",\n    \"pr5\": \"Paragraphs 98–99 give a precise Settlement Sum, deadline and per diem adjustment, but the Seven Eye award in paragraphs 103–104 adds 'post-judgment interest and the filing fee' without stating a rate or amount, and the costs order is only nisi.\",\n    \"pr6\": \"Compulsion rests on intra-ADGM mechanisms (specific performance, section 43 substituted execution and transfer on the ADGM Register), with no external or cross-jurisdictional recognition bridge invoked, and paragraph 90 says no order requiring onshore authorities is needed.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying Regulations and Rules cited as separate legislative instruments.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment itself describes no appeal procedure and mentions only costs reconsideration and liberty to apply.\"\n  },\n  \"notes\": \"PR4 and PR5 are marked down mainly because of the Second Defendant default limb; assessed on the contested claim against the First Defendant alone, PR4 would merit 2 and PR5 would be close to 2. The stated Settlement Sum of AED 529,318.79 differs by AED 0.01 from the subtraction of the listed figures (AED 529,318.78), apparently a rounding discrepancy. Party names are rendered inconsistently (Lozada/Lozado, Guzman Garcia/Garcia Guzman), though identity remains clear. The separate Order dated 15 September 2025 is referenced but not included, so it was not assessed.\"\n}"
+}

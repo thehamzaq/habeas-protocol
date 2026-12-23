@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 3/2025",
+  "neutral_citation": "[2025] SGHC(I) 22",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:32+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_22.txt",
+  "source_sha256": "b66a44137d30195d07b42c74dfbe1448a240b17a8adfde934b81a32a43a64a59",
+  "source_chars": 77621,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 27293,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2789
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with litigation roles (\\\"Novo Nordisk A/S … Claimant\\\", \\\"KBP Biosciences Pte. Ltd.\\\" and \\\"Huang Zhenhua … Defendants\\\") and counsel of record are listed, but no jurisdiction of incorporation is expressly stated for either company and no residence for Dr Huang, and company suffixes are not treated as a substitute.\",\n    \"pr2\": \"Key events and filings are dated (originating application 10 February 2025, order 14 February 2025, summons 10 March 2025, Otsuka emails of 25 August and 7 September 2021), but affidavits, expert reports and written submissions are largely undated and unidentified in the text, and the footnote markers have no accompanying footnotes, so the case file cannot be reconstructed from this copy.\",\n    \"pr3\": \"Specific provisions of identified and versioned instruments are applied, including s 12A(3), (4) and (6) of the IAA 1994 (2020 Rev Ed), O 18 r 1(7) of the SICC Rules 2021, para 71(2) of the Supreme Court Practice Directions 2021, Art 29(5) of the ICC Rules and s 4.8(h) and s 12.8 of the APA.\",\n    \"pr4\": \"Although the order was first made ex parte without notice, the defendants filed a set-aside summons on 10 March 2025, both sides were represented and heard on 7, 9 and 11 July 2025, and a reasoned judgment was issued on 12 August 2025.\",\n    \"pr5\": \"Paragraph 115 dismisses the set-aside application and varies the disclosure order to cover only assets exceeding US$10,000, leaving in place a freezing order of up to US$730m against each defendant, with only costs reserved.\",\n    \"pr6\": \"Compulsion rests implicitly on the Singapore court's authority over the defendants and their assets, and the remark that New York courts have enforced foreign Mareva injunctions (para 107) goes to appropriateness under s 12A(3) without establishing an explicit recognition or enforcement mechanism for this order.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, consistent with the judge applying separately identified instruments such as the IAA, the SICC Rules 2021 and the Practice Directions.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, although this judgment does not itself set out any appeal or permission-to-appeal procedure for this decision.\"\n  },\n  \"notes\": \"SP1 and SP2 rely on the rubric's tribunal-level table rather than on findings from this judgment alone. PR1 is a strict reading: the parties are not ambiguous, but the jurisdiction and residence element of the definition is not expressly met. PR2 may be affected by the web conversion, so the PDF with footnotes should be checked before the score is treated as final. Textual issues: the appended case summary refers to 'US$128m in fixed reports', while para 88 refers to a US$218m fixed deposit. The order is called 'worldwide', but para 1 and the summary describe it as restraining removal of assets 'in Singapore'; the actual order text should be checked to confirm its territorial scope. The summary also says Dr Huang 'was not a signatory to the arbitration agreement', while para 95 holds that he is prima facie a party to it by express extension; these are reconcilable but easy to misread.\"\n}"
+}

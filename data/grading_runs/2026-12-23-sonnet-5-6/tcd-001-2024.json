@@ -1,0 +1,25 @@
+{
+  "case_no": "TCD 001/2024",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:58+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "tcd-0012024-architeriors-interior-design-llc-v-emirates-national-investment-co-llc-7.txt",
+  "source_sha256": "68741f47a99518fddfc0f27f0c0cbd18808e24ae2171302760a9d1af264c9875",
+  "source_chars": 3888,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2277,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2044
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 0,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with corporate suffix and role ('ARCHITERIORS INTERIOR DESIGN (L.L.C) Claimant'; 'EMIRATES NATIONAL INVESTMENT CO (L.L.C) Defendant'), but no jurisdiction of incorporation or counsel of record is given.\",\n    \"pr2\": \"The Claim Form (24 April 2024), Judgment (31 July 2025), prior Orders (22 August, 23 September and 16 October 2025), both Appeal Notices (2 September and 6 November 2025) and the submissions of 27 November 2025 are each dated, with filer or judge identifiable from the recitals or headings, although the background is incorporated by reference to the September Order.\",\n    \"pr3\": \"No rule, Practice Direction, statute or case authority is cited for the 'no realistic prospects of success' test or for the costs decision, and 'Part 7 Claim Form' only labels the originating process.\",\n    \"pr4\": \"Reasons are given and the Defendant's Appeal Notice and submissions are recorded, but no notice to the Claimant, Claimant submission or hearing appears, and the statement that 'the Claimant did not need to respond' does not show that an opportunity to respond was given.\",\n    \"pr5\": \"The outcome is set out in numbered, unambiguous orders: permission to appeal 'is refused' and there is 'no order as to the costs' of the application.\",\n    \"pr6\": \"The order is issued by the Assistant Registrar of the DIFC Courts with a date and time, but it identifies no enforcement, recognition or cross-jurisdictional mechanism, so enforceability is implicit only.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, although this order cites no instrument through which the separation can be observed.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, and the order itself determines an application for permission to appeal, showing a permission gate.\"\n  },\n  \"notes\": \"Drafting anomalies: (1) The recitals describe the 27 November 2025 filing as the 'Defendant's submissions in response', although the Defendant is the applicant. This may be an error for reply submissions or for another party, and the document does not resolve it. (2) The heading says 'IN THE COURT OF APPEAL' under a TCD claim number, while the order is made by the same judge who made the Order of 16 October 2025 under challenge. The document does not explain the capacity in which he determines this application, which is relevant to independent review on these facts even though SP2 is scored at tribunal level. (3) The reasoning on the merits is a single incorporation by reference ('for the same reasons as set out in the Order of 16 October 2025'), so it cannot be assessed from this document alone.\"\n}"
+}

@@ -56,6 +56,10 @@ class TestCorpusEndpoints(_SkipIfNoApi):
         for row in adgm:
             self.assertEqual(row["tribunal"], "ADGM Courts")
 
+    def test_corpus_coverage(self):
+        rows = self.client.corpus_coverage()
+        self.assertEqual({r["tribunal_code"] for r in rows}, {"DIFC", "ADGM", "SICC"})
+
     def test_tribunal_means(self):
         means = self.client.tribunal_means()
         codes = {m["tribunal_code"] for m in means}

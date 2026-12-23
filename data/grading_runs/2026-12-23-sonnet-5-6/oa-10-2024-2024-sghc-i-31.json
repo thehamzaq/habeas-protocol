@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 10/2024",
+  "neutral_citation": "[2024] SGHC(I) 31",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:06+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_31.txt",
+  "source_sha256": "9115a8e6fb613ac0fe7e1903300751af5bd372e223e88fbe75ee1e6c06e7cd8e",
+  "source_chars": 21331,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8871,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2401
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The anonymised identifiers 'DKB' (Claimant and Assignee of the B Award) and 'DKC' (Defendant) are consistent and counsel of record are listed, but neither party's jurisdiction of incorporation or residence is stated.\",\n    \"pr2\": \"Several items are dated and attributed (summonses of 24 April, 29 May and 23 September 2024; submissions of 5 July, 26 July and 14 October 2024), but the Lomas and Ng expert reports are undated and the ex parte order is dated both '29 December 2023' (para 1) and '22 December 2023' (para 2).\",\n    \"pr3\": \"The dispositive reasoning applies a specific, versioned provision, 'Order 16 r 8(1)' of the Singapore International Commercial Court Rules 2021 (para 30), and the background cites ss 6 and 29 of the International Arbitration Act 1994 (2020 Rev Ed).\",\n    \"pr4\": \"Both sides' written submissions of 14 October 2024 are cited and answered, DKC's opposition is recorded, hearing dates of 14 and 18 October 2024 appear in the header, and reasons are given at paras 30–31.\",\n    \"pr5\": \"The dismissal of SUM 46 is unambiguous, but 'dismissed with costs' (para 32) gives no amount, deadline or express payer and payee, leaving the costs quantum undetermined on the face of the document.\",\n    \"pr6\": \"The document identifies no mechanism for compelling compliance with this interlocutory dismissal or costs order, so enforceability rests only implicitly on the court's ordinary procedure.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and the judge applies a named instrument, the SICC Rules 2021, rather than a rule announced as his own.\",\n    \"sp2\": \"The score of 2 follows the rubric's tribunal-level assignment for the Singapore International Commercial Court; this document states no appeal route for the order and cites the Court of Appeal only as authority.\"\n  },\n  \"notes\": \"PR1 is a judgment call: the rubric accepts anonymisation that preserves identifiers as a 2, but that does not supply the missing jurisdiction of incorporation or residence. Apparent textual defects to check against the PDF: (1) the ex parte order is dated 29 December 2023 in para 1 and 22 December 2023 in para 2; (2) DKB's later submissions are dated 26 July 2024 in para 10 and 24 July 2024 in para 12; (3) para 19 refers to an otherwise unintroduced 'TAL', possibly an anonymisation error; (4) para 29 has 'Mr Cordova KC' where para 14 has 'Mr Roderick Cordara KC'; (5) para 4 says 'the Award' is governed by English law under cl 6.1 of the Settlement Deed, where the Deed appears to be meant. The appended case summary was not treated as independent evidence for any score.\"\n}"
+}

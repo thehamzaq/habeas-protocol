@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2019-007",
+  "neutral_citation": "[2019] ADGMCFI 0004",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:01+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2019_ADGMCFI_0004_ADGMCFI2019007_A3_v_B3_Judgment_of_Justice_Sir_Andrew_Smith_04072019_Redacted.txt",
+  "source_sha256": "17d0be0099d2f9d183e69337837f81995a1b8e558ad4071edce2fbf8180f9be5",
+  "source_chars": 27762,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11013,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2403
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties appear only as 'A3' (Claimant) and 'B3' (Defendant), with Norton Rose Fulbright as claimant's representative, but no legal names, jurisdiction of incorporation or residence, or anonymisation order is stated.\",\n    \"pr2\": \"Key items are dated and attributed (claim form of 16 May 2019, A3's letter of 25 November 2018, ICC request of 9 December 2018, A3's submissions of 25 March 2019), but the application for judgment is undated and 'the evidence before me' (para 21) identifies no witness statement or exhibit by date or filer.\",\n    \"pr3\": \"The judgment applies specifically identified provisions, including rules 30(4), 36, 37, 39 and 231 of the ADGM Court Procedure Rules 2016, section 13 of the Arbitration Regulations 2015, and ICC Rules articles 5(1) and 6.\",\n    \"pr4\": \"Service of the claim on 16 May 2019, a hearing on 27 June 2019 and full reasons are recorded, but B3 did not participate, notice of the hearing is not expressly recorded, and B3 had no notice of the reworded declaration (para 29), which is mitigated by a 14-day standstill and liberty to apply.\",\n    \"pr5\": \"The Decision sets out two numbered operative orders: a declaration specifying the ICC Rules and an ADGM seat, and a bar on enforcement or arbitral steps until 14 days after service on B3.\",\n    \"pr6\": \"The order contemplates enforcement ('must not seek to enforce paragraph 1') but names no treaty, statute, reciprocal regime or other cross-jurisdictional mechanism for compelling B3.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with a judge applying separately identified instruments (the 2016 Rules, the 2015 Regulations and the ICC Rules).\",\n    \"sp2\": \"The rubric assigns ADGM Courts 2 as a tribunal-level property, although this judgment itself describes no appeal route.\"\n  },\n  \"notes\": \"PR1 is a judgment call. The rubric gives 2 to anonymisation orders that preserve party identifiers, but this document records no such order and gives no jurisdiction for either party. Drafting defects: NB Three Shipping v Harebell is cited as [2004] EWHC 2001 (Comm) in the header and [2004] EWHC 2110 (Comm) at para 19; paragraph 12 is missing from the numbering; and 'charges' at para 25 appears to mean 'changes'. B3's liberty to apply appears in para 29 but not in the header Decision. The text shows no costs determination.\"\n}"
+}

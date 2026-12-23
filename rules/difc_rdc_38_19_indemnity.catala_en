@@ -49,16 +49,21 @@ The structure of the review is:
    one of four buckets:
      Mechanically_disposed    — no specific line item named; the
                                 objection cannot move the sum.
-     Held_to_zero             — held to zero on evidence (e.g. line
-                                item is unsupported).
+     Held_to_zero             — objection rejected on the evidence, so
+                                the reduction it asks for is held to
+                                zero.
      Deterministic_reduction  — named amount reduced by named amount.
      Requires_human_judgment  — proportionality-style argument that
                                 does not fall through the
                                 reasonableness gate alone.
 
-2. The award is the original claim minus the deterministic reductions
-   and the held-to-zero items. The residue is the sum reachable only
-   through human judgment.
+2. The award is the original claim minus the deterministic reductions.
+   A rejected objection takes nothing off. If any objection needs human
+   judgment, the rule gives a range instead of a figure.
+
+Corrected 2026-12-23: this module previously also subtracted the amount
+named in a rejected objection, so the paying party gained from an
+objection the court had thrown out. The Python evaluator never did.
 
 This rule is the canonical *bounded-discretion* shape: the predicate
 says exactly what it can decide and exactly what it cannot.
@@ -92,6 +97,9 @@ declaration scope IndemnityBasisReview:
   output review content IndemnityReview
 
 scope IndemnityBasisReview:
+  assertion claim_aed >= 0.00
+  assertion for all o among objections we have o.named_amount_aed >= 0.00
+  assertion review.deterministic_reductions_aed <= claim_aed
   definition review equals
     let mech equals
       sum decimal of (map each o among objections
@@ -112,9 +120,10 @@ scope IndemnityBasisReview:
       (number of (list of o among objections
                   such that o.bucket = Requires_human_judgment)) > 0
     in
-    let upper equals claim_aed - zero - det in
-    ## Lower bound is the same upper bound *if* no human-judgment
-    ## objections were raised — the rule has nothing more to subtract.
+    let upper equals claim_aed - det in
+    ## With no human-judgment objection the two bounds coincide: there
+    ## is nothing more to subtract. Otherwise the rule claims no lower
+    ## bound above zero.
     let lower equals
       if human then 0.00 else upper
     in
@@ -144,7 +153,8 @@ scope TestRDC38_19Taylor:
   definition review equals composite.review
   ## Claim AED 128,914.80; objections from Taylor v Yao Affi:
   ## (1) generic "fees too high" — mechanically disposed.
-  ## (2) duplicated paralegal hours — held to zero AED 0.
+  ## (2) attendance of two counsel at the hearing — rejected on the
+  ##     evidence, reduction held to AED 0.
   ## (3) excess senior associate time — proportionality-style,
   ##     requires human judgment.
   definition composite.claim_aed equals 128914.80
@@ -158,4 +168,22 @@ scope TestRDC38_19Taylor:
   assertion review.requires_human_judgment = true
   assertion review.residual_upper_aed = 128914.80
   assertion review.residual_lower_aed = 0.00
+
+## A rejected objection leaves the claim untouched even when it names an
+## amount: the reduction is what is held to zero, not the costs.
+#[test] declaration scope TestRDC38_19RejectedObjectionTakesNothingOff:
+  composite scope IndemnityBasisReview
+  output review content IndemnityReview
+
+scope TestRDC38_19RejectedObjectionTakesNothingOff:
+  definition review equals composite.review
+  definition composite.claim_aed equals 100.00
+  definition composite.objections equals [
+    Objection { -- objection_no: 1 -- bucket: Held_to_zero            -- named_amount_aed: 30.00 };
+    Objection { -- objection_no: 2 -- bucket: Deterministic_reduction -- named_amount_aed: 10.00 }
+  ]
+  assertion review.requires_human_judgment = false
+  assertion review.held_to_zero_aed = 30.00
+  assertion review.residual_upper_aed = 90.00
+  assertion review.residual_lower_aed = 90.00
 ```

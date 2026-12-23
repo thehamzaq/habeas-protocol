@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 2/2024",
+  "neutral_citation": "[2024] SGCA(I) 7",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:44+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGCAI_7.txt",
+  "source_sha256": "23e61252c2ce11f6ecaf0b0d86e625b5c085ed59fd1a15e9a7cc995af42c04ef",
+  "source_chars": 101009,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 35977,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2560
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and [1] name 'Liberty Engineering Group Pte Ltd' (appellant guarantor) and 'Renault SAS' (respondent lender) and the end of the judgment lists counsel, firms and registered foreign lawyers for each side, although neither party's jurisdiction of incorporation is expressly stated.\",\n    \"pr2\": \"Key items are dated (FSA of 28 May 2018, Guarantee of 5 July 2018, e-mails of 15 May 2019 and 18 May 2020, proof of claim of 6 July 2021, the decision below of 14 February 2024), but the Agreed Statement of Facts, the appeal Cases, the SIC 1 pleadings, the French-law submissions and the O 16 r 8(1) orders are cited without dates, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"The court applies specific, identified provisions, including Articles 1113, 1172 and 1216 of the French Civil Code, cl 2.1(b)(i) of the Guarantee, Articles 1, 4, 5, 10, 13 and 16 of the FSA, and O 16 r 8(1) of the SICC Rules 2021.\",\n    \"pr4\": \"The judgment records a hearing on 30 July 2024 with both parties represented, sets out each side's case and LEG's reply at [27]-[43], upholds the unpleaded-case objection at [90]-[92], and gives full reasons.\",\n    \"pr5\": \"The appeal is clearly dismissed at [99] and costs shares are allocated at [100]-[101], but quantum and interest are only incorporated by reference to '[131] of the Judgment' without restating the rate, and costs amounts remain to be agreed or assessed.\",\n    \"pr6\": \"The ruling identifies no treaty, reciprocal-enforcement regime or other mechanism for compelling performance beyond the tribunal, leaving enforceability implicit in standard Singapore court procedure.\",\n    \"sp1\": \"The judges apply instruments they are not shown to have authored in this ruling (the SICC Rules 2021, the French Civil Code and the parties' contracts), consistent with the rubric's tribunal score of 2 for the Singapore International Commercial Court.\",\n    \"sp2\": \"This judgment is itself a Court of Appeal review of an SICC judge's decision in OA 9, with a different outcome on the reasoning, which demonstrates a defined appeal path to a separate decision-maker.\"\n  },\n  \"notes\": \"The deciding body is the Singapore Court of Appeal hearing an appeal from the SICC, so SP1 and SP2 use the rubric's SICC tribunal entry. The appended 'Case summary' states it is not a substitute for the court's reasons and was not relied on to raise any score. PR1 is the closest call on the positive side: a strict requirement that jurisdiction of incorporation be expressly stated would reduce it to 1.\"\n}"
+}

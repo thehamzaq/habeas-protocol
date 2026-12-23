@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 8/2025",
+  "neutral_citation": "[2025] SGHC(I) 23",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:35+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_23.txt",
+  "source_sha256": "7dc24131ec7cce721b9d0d41a104618c137cbacab5192d21a0ad81179b3b6a78",
+  "source_chars": 73781,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 25642,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2740
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The four Applicants and two Respondents are named, given roles and matched with counsel of record (Rajah & Tann; Drew & Napier), but the judgment never expressly states any party's jurisdiction of incorporation or residence, and company suffixes are not treated as a substitute.\",\n    \"pr2\": \"The arbitral record is well dated (Statement of Claim 27 May 2024, Defence 8 July 2024, Reply 27 July 2024, Rejoinder 1 August 2024, Openings 24 and 25 August 2024), but the parties' Written Submissions in OA 8 and the foreign counsel submissions of Mr Arora and Mr Jagtiani are undated, and footnote markers appear without their reference text.\",\n    \"pr3\": \"The ruling names specific provisions and instruments, including s 24(b) and s 3 of the International Arbitration Act 1994, Art 34(2)(a)(ii) of the Model Law and O 16 r 8 of the SICC Rules 2021.\",\n    \"pr4\": \"The application was filed on 31 January 2025 and amended on 13 March 2025, both sides filed submissions and appeared by Senior Counsel, the matter was heard (10 July 2025 in the header), and a reasoned judgment was delivered on 5 September 2025.\",\n    \"pr5\": \"The operative outcome at [90], 'The application is dismissed with costs', fully disposes of the relief sought, and [92]-[93] set 14-day deadlines for the costs submissions, although the costs quantum is left for this court to fix.\",\n    \"pr6\": \"The judgment states no mechanism for compelling performance of its dismissal or costs order and no recognition regime such as the NY Convention or a reciprocal enforcement instrument, so enforceability is only implicit in ordinary court procedure.\",\n    \"sp1\": \"The rubric assigns the SICC a score of 2, consistent with the court applying a statute (IAA 1994) and procedural rules (SICC Rules 2021) cited as distinct instruments.\",\n    \"sp2\": \"The rubric assigns the SICC a score of 2 as a system property, although this judgment does not itself mention any appeal route from its decision.\"\n  },\n  \"notes\": \"Judgment calls: (1) PR5 would fall to 1 if the unquantified costs award were treated as part of the operative outcome needing further settlement; it is scored 2 because the substantive application is finally decided and only ancillary quantum remains with the same court. (2) SP2 rests on the rubric's tribunal table rather than on the judgment text. (3) The appended case summary is described as not a substitute for the court's reasons and was not relied on for scoring.\"\n}"
+}

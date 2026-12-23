@@ -7,9 +7,9 @@
 
 | Court                                          |  n |  PR1 |  PR2 |  PR3 |  PR4 |  PR5 |  PR6 | Mean |
 |------------------------------------------------|----|------|------|------|------|------|------|------|
-| DIFC Courts (primary)                          | 32 | 1.81 | 1.78 | 1.69 | 1.75 | 1.88 | 1.44 | 1.72 |
-| ADGM Courts (primary)                          | 76 | 1.97 | 2.00 | 1.93 | 2.00 | 1.96 | 1.62 | 1.91 |
-| SICC (primary)                                 | 80 | 1.82 | 2.00 | 1.96 | 1.55 | 1.96 | 1.81 | 1.85 |
+| DIFC Courts (primary)                          | 32 | 1.00 | 1.44 | 1.41 | 1.34 | 1.72 | 1.06 | 1.33 |
+| ADGM Courts (primary)                          | 74 | 1.42 | 1.27 | 1.88 | 1.85 | 1.59 | 1.01 | 1.50 |
+| SICC (primary)                                 | 80 | 1.54 | 1.26 | 1.93 | 1.96 | 1.69 | 1.10 | 1.58 |
 | English Commercial Court (peer)                | 30 | 2.00 | 2.00 | 2.00 | 2.00 | 2.00 | 1.80 | 1.97 |
 | Delaware Court of Chancery (peer)              | 30 | 2.00 | 2.00 | 2.00 | 2.00 | 2.00 | 1.80 | 1.97 |
 | ICCP-CA Paris [civil-law foil] (peer)          | 30 | 2.00 | 2.00 | 2.00 | 2.00 | 2.00 | 2.00 | 2.00 |
@@ -20,9 +20,9 @@ PR3 is 'specific clause + version cited'. The diagnostic question is whether the
 
 | Family               | Court                                  | PR3  |
 |----------------------|----------------------------------------|------|
-| Common-law (DIFC own) | DIFC Courts                            | 1.69 |
-| Common-law (English-via-statute) | ADGM Courts                            | 1.93 |
-| Common-law (Singapore) | SICC                                   | 1.96 |
+| Common-law (DIFC own) | DIFC Courts                            | 1.41 |
+| Common-law (English-via-statute) | ADGM Courts                            | 1.88 |
+| Common-law (Singapore) | SICC                                   | 1.93 |
 | Common-law (English) | English Commercial Court               | 2.00 |
 | Common-law (US/Delaware) | Delaware Court of Chancery             | 2.00 |
 | Civil-law (French)   | ICCP-CA Paris                          | 2.00 |
@@ -86,4 +86,4 @@ PR6 differs by claim type (intra-jurisdictional orders score 1; cross-border ord
 
 ## Falsifiable prediction
 
-All three peer courts score near-ceiling (≥ 1.85) on per-ruling primitives, with PR3 specifically remaining at 2 for the civil-law foil. If hand-validation against named cases yields a PR3 < 2 for ICCP-CA Paris, the rubric requires explicit civil-law adaptation. If hand-validation yields a per-ruling overall < 1.85 for any peer, the rubric over-credits the DIFC/ADGM/SICC sample.
+All three peer courts sit near the ceiling (1.85 or above) by class default. The defaults were set when regex scores put the three courts near 1.9; the model now puts them at 1.33 to 1.58. We expect named peer judgments scored by the same model to fall in that range too, for texts of similar length. If they stay at 1.85 or above, the DIFC, ADGM and SICC texts meet the rubric less fully than those of older courts. If PR3 falls below 2 for ICCP-CA Paris, the rubric needs explicit civil-law adaptation.

@@ -70,6 +70,10 @@ declaration scope StandardBasisAssessment:
   output award content StandardBasisAward
 
 scope StandardBasisAssessment:
+  assertion
+    claim.hours_worked >= 0.0
+    and claim.hourly_rate_aed >= 0.0
+    and claim.reasonable_disbursements_aed >= 0.0
   definition award equals
     let pt equals claim.hours_worked * claim.hourly_rate_aed in
     let db equals claim.reasonable_disbursements_aed in

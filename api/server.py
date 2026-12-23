@@ -18,17 +18,20 @@ Run
     eval $(./scripts/postgres_local.sh env)
     python3 api/server.py            # listens on 127.0.0.1:5544
 
-CORS is open (`*`) since this is local-dev only.
+CORS answers loopback origins only (see Handler._cors).
 """
 from __future__ import annotations
 
 import hashlib
+import html.parser
 import json
 import os
 import re
 import secrets
+import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import traceback
@@ -44,11 +47,14 @@ API_HOST = os.environ.get("HABEAS_API_HOST", "127.0.0.1")
 API_PORT = int(os.environ.get("HABEAS_API_PORT", "5544"))
 
 # Largest request body read into memory. The per-field limits further down
-# (200 KB of rule source, 1 MB of ingest text) only apply after the read.
+# (200 KB of rule source, 200 KB of ingest text) only apply after the read.
 MAX_BODY_BYTES = 2_000_000
 # Each request can spawn psql and catala; cap how many run at once.
 MAX_CONCURRENT_REQUESTS = 8
 _request_slots = threading.BoundedSemaphore(MAX_CONCURRENT_REQUESTS)
+# One rule save at a time: backup and replace must not interleave.
+_save_lock = threading.Lock()
+API_VERSION = "0.2"
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
 # Host names the server answers to. Loopback always; add others explicitly
 # (comma-separated) when the API is deliberately reachable under another name.
@@ -85,7 +91,6 @@ RULES_DIR = REPO_ROOT + "/rules"
 def _find_catala() -> str | None:
     """Locate the catala binary even when the API is launched without
     opam env sourced. Defers any error to the request that needs it."""
-    import shutil
     explicit = os.environ.get("HABEAS_CATALA")
     if explicit:
         return explicit if os.path.exists(explicit) else None
@@ -151,7 +156,7 @@ def handle_health(_qs):
             "academic study only. Source judgments remain the property of "
             "the issuing court. See /data/tos_audit.md and /SECURITY.md."
         ),
-        "version": "v0.2",
+        "version": API_VERSION,
     }
 
 
@@ -194,8 +199,7 @@ def handle_tribunal_means(_qs):
     return psql_json("""
         SELECT coalesce(json_agg(t), '[]') FROM (
           SELECT tribunal_code, n_judgments,
-                 round(mean_pr_score::numeric, 2) AS mean_pr,
-                 round(mean_sp_score::numeric, 2) AS mean_sp
+                 round(mean_pr_score::numeric, 2) AS mean_pr
           FROM tribunal_means_v02
           ORDER BY mean_pr DESC NULLS LAST
         ) t;
@@ -217,9 +221,18 @@ def handle_search(qs):
     limit = _clamp_int(qs.get("limit", [None])[0], 10, 1, 50)
     # LEFT JOIN keeps unlinked-but-searchable raw docs in the result set.
     # `case_no` falls back to the document's inferred case number, so
-    # callers can tell coded-and-linked rows from raw-only rows by the
-    # presence of `gold_set` / `is_coded`.
+    # callers tell scored entries from raw-only rows by `is_coded`.
+    # ts_headline re-parses the whole judgment, so it runs only on the rows
+    # that are returned.
     return psql_json(f"""
+        WITH q AS (SELECT plainto_tsquery('english', {q_lit}) AS query),
+        top AS (
+          SELECT d.id, ts_rank(d.text_tsv, q.query) AS rank
+          FROM documents d, q
+          WHERE d.text_tsv @@ q.query
+          ORDER BY rank DESC, d.id
+          LIMIT {limit}
+        )
         SELECT coalesce(json_agg(t), '[]') FROM (
           SELECT
             coalesce(j.case_no, d.case_no_inferred, '(unknown)') AS case_no,
@@ -227,18 +240,15 @@ def handle_search(qs):
             j.date_issued,
             d.filename,
             (j.id IS NOT NULL) AS is_coded,
-            j.gold_set,
-            ts_rank(to_tsvector('english', d.text_extracted),
-                    plainto_tsquery('english', {q_lit})) AS rank,
-            ts_headline('english', d.text_extracted,
-                        plainto_tsquery('english', {q_lit}),
+            j.grader_type,
+            top.rank,
+            ts_headline('english', d.text_extracted, q.query,
                         'StartSel=<<,StopSel=>>,MaxFragments=2,MaxWords=18,MinWords=6') AS snippet
-          FROM documents d
+          FROM top
+          CROSS JOIN q
+          JOIN documents d ON d.id = top.id
           LEFT JOIN judgments j ON j.id = d.judgment_id
-          WHERE to_tsvector('english', coalesce(d.text_extracted, ''))
-                @@ plainto_tsquery('english', {q_lit})
-          ORDER BY rank DESC
-          LIMIT {limit}
+          ORDER BY top.rank DESC, d.id
         ) t;
     """)
 
@@ -300,7 +310,7 @@ def handle_certification_spec(_qs):
     /api/certification_states is enough.)"""
     path = f"{RULES_DIR}/_certification.yaml"
     if not os.path.exists(path):
-        return {"error": "no certification spec on disk"}
+        raise ClientError("no certification spec on disk", 404)
     with open(path) as f:
         return {"yaml": f.read()}
 
@@ -343,9 +353,9 @@ def handle_conflict_route(_qs, body: bytes):
         governing_law = str(governing_law).upper()
 
     if forum not in _TRIBUNAL_CODES:
-        raise RuntimeError(f"unknown forum: {forum!r}")
+        raise ClientError(f"unknown forum: {forum!r}")
     if originating_forum and originating_forum not in _TRIBUNAL_CODES:
-        raise RuntimeError(f"unknown originating_forum: {originating_forum!r}")
+        raise ClientError(f"unknown originating_forum: {originating_forum!r}")
 
     juris = _load_json(f"{RULES_DIR}/_jurisdictions.json", {"tribunals": [], "rule_jurisdictions": [], "cross_border_paths": []})
     claims = _load_json(f"{RULES_DIR}/_claims.json", {"claim_types": []})
@@ -369,7 +379,7 @@ def handle_conflict_route(_qs, body: bytes):
             for mod_name in cb_match.get("recognition_chain", []):
                 rule = next((r for r in juris.get("rule_jurisdictions", []) if r["module"] == mod_name), None)
                 if rule:
-                    recognition_chain.append({**rule, "reason": f"recognition gate for {originating_forum} → {forum}"})
+                    recognition_chain.append({**rule, "reason": f"gate to clear for {originating_forum} → {forum}"})
 
     # Layer (2): substantive rules from the claim registry, filtered by forum + governing law
     applicable_rules: list[dict] = []
@@ -443,14 +453,17 @@ def handle_rule_validate(_qs, body: bytes):
         raise RuntimeError("catala binary not found")
     req = _json_object(body)
     source = req.get("source")
-    if not isinstance(source, str) or len(source) > 200_000:
-        raise RuntimeError("source must be a string under 200KB")
+    source = _rule_source(source)
+    # Catala reads text outside a code fence as commentary, so a source with
+    # no fence would typecheck as an empty module.
+    if not re.search(rb"^```catala(?:-metadata)?\s*$", source, re.MULTILINE):
+        return {"ok": False, "stage": "typecheck",
+                "errors": "no Catala code found: put the rule inside a ```catala block"}
 
-    import tempfile
-    with tempfile.NamedTemporaryFile("w", suffix=".catala_en", delete=False) as f:
-        f.write(source)
-        tmp_path = f.name
+    fd, tmp_path = tempfile.mkstemp(suffix=".catala_en")
     try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(source)
         tc = subprocess.run(
             [CATALA_BIN, "typecheck", "--no-stdlib", tmp_path],
             capture_output=True, text=True, timeout=15,
@@ -470,6 +483,16 @@ def handle_rule_validate(_qs, body: bytes):
         except OSError: pass
 
 
+def _rule_source(source) -> bytes:
+    """Validate a client-supplied rule source and return it as UTF-8."""
+    if not isinstance(source, str) or len(source) > 200_000:
+        raise ClientError("source must be a string under 200KB")
+    try:
+        return source.encode("utf-8")
+    except UnicodeEncodeError:  # a lone surrogate from a JSON \u escape
+        raise ClientError("source contains characters that are not valid Unicode text")
+
+
 _FILENAME_RE = re.compile(r"^[a-z][a-z0-9_]+\.catala_en$")
 
 
@@ -478,16 +501,15 @@ def handle_rule_save(_qs, body: bytes):
     module to rules/<filename>. Refuses unless HABEAS_ADMIN_MODE=1.
     Filename whitelisted to `^[a-z][a-z0-9_]+\\.catala_en$`."""
     if os.environ.get("HABEAS_ADMIN_MODE") != "1":
-        raise RuntimeError("save-back is disabled. Start the API with HABEAS_ADMIN_MODE=1 to enable.")
+        raise ClientError("save-back is disabled. Start the API with HABEAS_ADMIN_MODE=1 to enable.", 403)
     if CATALA_BIN is None:
         raise RuntimeError("catala binary not found")
     req = _json_object(body)
     filename = str(req.get("filename", ""))
     source = req.get("source")
     if not _FILENAME_RE.match(filename):
-        raise RuntimeError(f"bad filename: must match {_FILENAME_RE.pattern}")
-    if not isinstance(source, str) or len(source) > 200_000:
-        raise RuntimeError("source must be a string under 200KB")
+        raise ClientError(f"bad filename: must match {_FILENAME_RE.pattern}")
+    encoded = _rule_source(source)
 
     # Validate first; refuse to save anything that does not typecheck.
     res = handle_rule_validate(_qs, body)
@@ -495,16 +517,24 @@ def handle_rule_save(_qs, body: bytes):
         return {"saved": False, "validation": res}
 
     dest = f"{RULES_DIR}/{filename}"
-    overwrote = os.path.exists(dest)
-    if overwrote:
-        # Keep the previous version (*.bak is gitignored) so an overwrite
-        # of an existing module is recoverable.
-        os.replace(dest, dest + ".bak")
-    # Write-then-rename: a crash mid-write cannot leave a truncated rule.
-    tmp = dest + ".tmp"
-    with open(tmp, "w") as f:
-        f.write(source)
-    os.replace(tmp, dest)
+    # Write-then-rename: a crash mid-write cannot leave a truncated rule, and
+    # the module never disappears while a run is reading it.
+    with _save_lock:
+        fd, tmp = tempfile.mkstemp(dir=RULES_DIR, prefix=".save-", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(encoded)
+            os.chmod(tmp, 0o644)
+            overwrote = os.path.exists(dest)
+            if overwrote:
+                # Keep the previous version (*.bak is gitignored) so an
+                # overwrite of an existing module is recoverable.
+                shutil.copy2(dest, dest + ".bak")
+            os.replace(tmp, dest)
+        except BaseException:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+            raise
     return {"saved": True, "path": f"rules/{filename}", "overwrote_existing": overwrote}
 
 
@@ -637,12 +667,12 @@ def handle_rule_run(_qs, body: bytes):
     inputs = req.get("inputs", {})
     source_label = str(req.get("source_label", "")) or None
     if not _MODULE_RE.match(module):
-        raise RuntimeError(f"bad module name: {module!r}")
+        raise ClientError(f"bad module name: {module!r}")
     if not _SCOPE_RE.match(scope):
-        raise RuntimeError(f"bad scope name: {scope!r}")
+        raise ClientError(f"bad scope name: {scope!r}")
     rule_file = f"{RULES_DIR}/{module}.catala_en"
     if not os.path.exists(rule_file):
-        raise RuntimeError(f"unknown rule module: {module}")
+        raise ClientError(f"unknown rule module: {module}", 404)
     cmd = [
         CATALA_BIN, "interpret",
         "-F", "json",
@@ -661,7 +691,9 @@ def handle_rule_run(_qs, body: bytes):
     if out.returncode != 0:
         err = out.stderr.strip() or "catala failed"
         _audit_log(module, scope, inputs, None, False, err, duration_ms, source_label)
-        raise RuntimeError(err)
+        # Catala rejected the inputs or a rule assertion failed. The request
+        # was understood but cannot be evaluated.
+        raise ClientError(err, 422)
     raw = out.stdout.strip()
     if not raw:
         _audit_log(module, scope, inputs, {}, True, None, duration_ms, source_label)
@@ -689,7 +721,7 @@ _MONTHS = {m: i for i, m in enumerate(
 _MONTHS_SHORT = {m[:3].lower(): i for m, i in _MONTHS.items()}
 # Currency / amount: AED 12,345.67 / USD 1,000 / GBP 12.5 million / £150,000
 _AMOUNT_RE = re.compile(
-    r"(AED|USD|GBP|EUR|SGD|HKD|US\$|£|\$|€|S\$)\s*([\d]{1,3}(?:[,]\d{3})*(?:\.\d{1,4})?(?:\s*(?:million|billion|m|bn))?)\b",
+    r"(AED|USD|GBP|EUR|SGD|HKD|US\$|£|\$|€|S\$)\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,4})?(?:\s*(?:million|billion|m|bn))?)\b",
     re.IGNORECASE,
 )
 # Citation: [2025] SGHC(I) 25 / [2026] ADGMCFI 0006 / [1990] UKHL 2 / CFI 058/2024
@@ -707,7 +739,7 @@ _PARTIES_RE = re.compile(
     r"([A-Z][A-Za-z0-9&.,\-' ]{2,120}?)"
     r"\s+(?:v|vs\.?|versus)\.?\s+"
     r"((?:\(\d+\)\s*)?[A-Z][A-Za-z0-9&.,\-'() ]{2,200}?)"
-    r"(?=\s+(?:and|in|where|on|of|claim|order|judgment|application|appeal|the court|para)\b|[\.,\n\[]|$)",
+    r"(?=\s+(?:and|in|where|on|of|claim|order|judgment|application|appeal|the court|para|dated)\b|[\.,\n\[]|$)",
     re.IGNORECASE,
 )
 # Statutes / RDC / etc.
@@ -747,6 +779,64 @@ def _parse_date_match(m) -> str | None:
     return None
 
 
+# A long judgment is about 150,000 characters.
+MAX_INGEST_CHARS = 200_000
+_VERSUS_RE = re.compile(r"\s(?:v|vs|versus)\.?\s", re.IGNORECASE)
+
+
+class _TextExtractor(html.parser.HTMLParser):
+    _SKIP = {"script", "style"}
+    # Inline tags join their text with a space; everything here ends a line,
+    # so a party name cannot run on into the next paragraph.
+    _BREAKS = {"br", "p", "div", "li", "tr", "table", "ul", "ol", "section",
+               "article", "header", "footer", "title",
+               "h1", "h2", "h3", "h4", "h5", "h6"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self._skipping = 0
+
+    def handle_starttag(self, tag, attrs):
+        self._skipping += tag in self._SKIP
+        self.parts.append("\n" if tag in self._BREAKS else " ")
+
+    def handle_endtag(self, tag):
+        if tag in self._SKIP and self._skipping:
+            self._skipping -= 1
+        self.parts.append("\n" if tag in self._BREAKS else " ")
+
+    def handle_data(self, data):
+        if not self._skipping:
+            self.parts.append(data)
+
+
+def _visible_text(markup: str) -> str:
+    parser = _TextExtractor()
+    parser.feed(markup)
+    parser.close()
+    return "".join(parser.parts)
+
+
+def _in_text_order(patterns, text: str, value_of) -> list[str]:
+    """Distinct values matched by any of `patterns`, in text order."""
+    found = sorted(((m.start(), m) for r in patterns for m in r.finditer(text)),
+                   key=lambda pair: pair[0])
+    values = (value_of(m) for _, m in found)
+    return list(dict.fromkeys(v for v in values if v))
+
+
+def _party_matches(text: str):
+    """Party pairs, searched only around each `v`. Running the pattern over
+    the entire text took time quadratic in its length."""
+    end = 0
+    for v in _VERSUS_RE.finditer(text):
+        m = _PARTIES_RE.search(text, max(end, v.start() - 125), v.end() + 210)
+        if m:
+            end = m.end()
+            yield m
+
+
 def handle_ingest(_qs, body: bytes):
     """POST /api/ingest — heuristic regex sweep over pasted plain text
     or HTML. Returns an `events.json`-shaped skeleton: detected dates,
@@ -756,35 +846,23 @@ def handle_ingest(_qs, body: bytes):
     the result before saving alongside a Catala rule."""
     req = _json_object(body)
     text = req.get("text", "")
-    if not isinstance(text, str) or len(text) > 1_000_000:
-        raise RuntimeError("text must be a string under 1MB")
+    if not isinstance(text, str) or len(text) > MAX_INGEST_CHARS:
+        raise ClientError(f"text must be a string of at most {MAX_INGEST_CHARS:,} characters")
 
     # Strip HTML tags if it looks like HTML.
     if "<" in text and ">" in text and ("<html" in text.lower() or "<p" in text.lower() or "<div" in text.lower()):
-        text = re.sub(r"<script[^>]*>.*?</script>", " ", text, flags=re.IGNORECASE | re.DOTALL)
-        text = re.sub(r"<style[^>]*>.*?</style>", " ", text, flags=re.IGNORECASE | re.DOTALL)
-        text = re.sub(r"<[^>]+>", " ", text)
-        text = re.sub(r"&nbsp;", " ", text)
-        text = re.sub(r"&amp;", "&", text)
-        text = re.sub(r"&[a-z]+;", " ", text)
+        text = _visible_text(text)
 
-    text = re.sub(r"[ \t]+", " ", text).strip()
+    text = re.sub(r"[ \t\u00a0]+", " ", text).strip()
 
-    # Dates
-    dates: list[str] = []
-    for r in _DATE_RES:
-        for m in r.finditer(text):
-            iso = _parse_date_match(m)
-            if iso and iso not in dates:
-                dates.append(iso)
-
-    # Citations
-    citations: list[str] = []
-    for r in _CITATION_RES:
-        for m in r.finditer(text):
-            full = m.group(0).strip()
-            if full not in citations:
-                citations.append(full)
+    # Dates and citations are listed in the order they appear in the text,
+    # whichever pattern found them.
+    dates = _in_text_order(_DATE_RES, text, _parse_date_match)
+    # `dates` keeps the first mention of each date. The decision date is
+    # usually the last one mentioned, even if the heading already gave it.
+    mentions = sorted((m.start(), d) for r in _DATE_RES for m in r.finditer(text)
+                      if (d := _parse_date_match(m)))
+    citations = _in_text_order(_CITATION_RES, text, lambda m: m.group(0).strip())
 
     # Amounts
     amounts: list[dict] = []
@@ -814,7 +892,7 @@ def handle_ingest(_qs, body: bytes):
     # Parties (the V vs. pattern)
     parties: list[dict] = []
     seen_pairs = set()
-    for m in _PARTIES_RE.finditer(text):
+    for m in _party_matches(text):
         c = m.group(1).strip().rstrip(",.; ")
         d = m.group(2).strip().rstrip(",.; ")
         # Filter out obvious non-party matches: short noun phrases, all-cap roles
@@ -851,7 +929,7 @@ def handle_ingest(_qs, body: bytes):
         "neutral_citation": next((c for c in citations if c.startswith("[")), ""),
         "tribunal": tribunal or "",
         "judge": "",
-        "decision_date": dates[-1] if dates else "",  # heuristic: last date is often decision
+        "decision_date": mentions[-1][1] if mentions else "",  # heuristic
         "parties": parties[0] if parties else {"claimant": "", "defendant": ""},
         "all_parties": parties,
         "amounts": amounts,
@@ -884,11 +962,10 @@ def handle_corpus_coverage(_qs):
               tribunals.code AS tribunal_code,
               tribunals.full_name AS tribunal_name,
               (SELECT count(*) FROM judgments WHERE tribunal_code = tribunals.code) AS coded_judgments,
-              (SELECT count(*) FROM judgments WHERE tribunal_code = tribunals.code AND gold_set) AS gold_set,
               (SELECT count(*) FROM documents WHERE tribunal_code = tribunals.code) AS raw_docs,
               (SELECT count(*) FROM documents WHERE tribunal_code = tribunals.code AND judgment_id IS NOT NULL) AS linked_docs,
               (SELECT count(DISTINCT case_no_inferred) FROM documents
-                 WHERE tribunal_code = tribunals.code AND case_no_inferred IS NOT NULL
+                 WHERE tribunal_code = tribunals.code AND judgment_id IS NULL AND case_no_inferred IS NOT NULL
                    AND case_no_inferred NOT IN (SELECT case_no FROM judgments WHERE tribunal_code = tribunals.code)
               ) AS discovered_uncoded_cases
             FROM tribunals
@@ -897,7 +974,6 @@ def handle_corpus_coverage(_qs):
             tribunal_code,
             tribunal_name,
             coded_judgments,
-            gold_set,
             raw_docs,
             linked_docs,
             CASE WHEN raw_docs > 0 THEN round(100.0 * linked_docs / raw_docs, 1) ELSE NULL END AS link_pct,
@@ -966,7 +1042,7 @@ POST_ROUTES = {
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "habeas-api/0.1"
+    server_version = "habeas-api/" + API_VERSION
     timeout = 30  # seconds a client may stall a connection
 
     def _cors(self):
@@ -998,7 +1074,7 @@ class Handler(BaseHTTPRequestHandler):
             "research artifact; not legal advice; not court-endorsed; "
             "see /data/tos_audit.md and /SECURITY.md",
         )
-        self.send_header("X-Habeas-Version", "v0.2")
+        self.send_header("X-Habeas-Version", API_VERSION)
         self._cors()
         self.end_headers()
         self.wfile.write(payload)
@@ -1041,6 +1117,17 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             _request_slots.release()
 
+    def _method_not_allowed(self):
+        self.close_connection = True  # an unread body must not be parsed as a request
+        return self._json(405, {"error": f"{self.command} is not supported"})
+
+    do_PUT = do_PATCH = do_DELETE = _method_not_allowed
+
+    def do_HEAD(self):
+        self.send_response(405)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
     def do_GET(self):
         if not self._host_ok():
             return self._json(403, {"error": "unexpected Host header"})
@@ -1065,6 +1152,9 @@ class Handler(BaseHTTPRequestHandler):
         ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
         if ctype != "application/json":
             return self._json(415, {"error": "Content-Type must be application/json"})
+        if self.headers.get("Transfer-Encoding"):
+            self.close_connection = True
+            return self._json(411, {"error": "chunked bodies are not supported; send Content-Length"})
         try:
             n = int(self.headers.get("Content-Length") or 0)
         except ValueError:

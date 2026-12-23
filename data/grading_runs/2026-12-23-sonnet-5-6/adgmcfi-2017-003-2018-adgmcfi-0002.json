@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2017-003",
+  "neutral_citation": "[2018] ADGMCFI 0002",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:17+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-saifallah-fikry-justice-sir-andrew-smith-02052018.txt",
+  "source_sha256": "74ddbe7bb0254c4784a3af1c8c6ffbbfb0beea67c19da2144cc22abf8a66cfc9",
+  "source_chars": 55537,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 20409,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2520
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Afkar Capital Limited, Saifallah Mohamed Amin Mahmoud Fikry and Sylvain Vieujot are named with their capacities (claimant, defendant, costs respondent and director) and representation, and the Company's ADGM incorporation on 16 December 2015 and ownership are stated (para 3), although neither individual's residence is given.\",\n    \"pr2\": \"The record is largely reconstructible from dated and attributed items, including application notices of 18 December 2017 and 15 January 2018, witness statements of 5 February, 21 February and 14 March 2018, directions of 14 February and 20 March 2018, and the 26 November 2017 judgment, although several written submissions and Curtis's objection are undated.\",\n    \"pr3\": \"Specific provisions are cited and applied, namely CPR rules 172(1) and 197 to 199 of the ADGM Court Procedure Rules 2016 and article 49 of the ADGM Courts, Civil Evidence, Judgments, Enforcement and Judicial Appointments Regulations 2015.\",\n    \"pr4\": \"Both application notices, exchanged written submissions and evidence, a determination without a hearing that the parties supported or did not object to (para 2), Mr Vieujot's consent to that course (para 48) and full reasons make notice, opportunity to be heard and a reasoned decision visible.\",\n    \"pr5\": \"The liability orders in para 68 are clear (the Company pays Mr Fikry's costs to 7 December 2017 on the standard basis, and the claim against Mr Vieujot is refused), but the amount is left to a later assessment and no payment deadline or interest is stated.\",\n    \"pr6\": \"The order is issued by the Registrar of the ADGM Courts and cites a Regulations instrument whose title covers enforcement, but it identifies no mechanism or cross-jurisdictional route for compelling payment, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying separately enacted instruments (the 2015 Regulations and the ADGM Court Procedure Rules 2016).\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment itself mentions no appeal route, permission requirement or time limit for challenging the order.\"\n  },\n  \"notes\": \"PR1 and PR2 are the most contestable scores: individual residence is missing and not every submission is dated. Drafting defects in the text: the Company appears as 'Akfar' in para 1 but 'Afkar' elsewhere; para 35 dates the termination letter 18 September 2018, apparently meaning 2017, since the reply is dated 19 September 2017; para 39 refers to a '31 July 3017' meeting; and para 38 calls 18 October 2017 'the day after' the interim ruling, while para 7 dates the ruling itself to 18 October. The header's decision summary and para 68 also order the items differently, without any apparent difference in substance.\"\n}"
+}

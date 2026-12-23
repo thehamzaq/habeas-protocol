@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2022-020",
+  "neutral_citation": "[2026] ADGMCFI 0004",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:58+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2022-020_-_Judgment_Noor_Application_30012026_SEALED.txt",
+  "source_sha256": "0d3c73d28cf442567073465c97cbfaba5190cdf04a53c5115f6c1d33a680f42f",
+  "source_chars": 76316,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 32495,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2183
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with their roles ('Noor Capital PSC', Applicant; 'NMC Healthcare Limited (in administration)', Respondent) and counsel of record, but the judgment does not expressly state either company's jurisdiction of incorporation or residence, which the PR1 definition requires.\",\n    \"pr2\": \"Para 1 dates and attributes the application (3 October 2025) and the witness statements (2 October, 20 October and 10 November 2025), and prior orders and judgments are identified by date and judge (e.g. 27 September 2020, 6 October 2022, and Justice Hayne's order of 8 June 2023).\",\n    \"pr3\": \"The judgment cites and applies specific provisions of identified, versioned instruments, including s.45(5) of the ADGM Insolvency Regulations 2022 (quoted in paras 5 and 48), ss.78(3) and 82, and clauses 4.2, 8.1(c), 9.11 and 13.4 of the NMCH DOCA.\",\n    \"pr4\": \"Both sides filed evidence (para 1) and were represented at the 16 January 2026 hearing (para 2), NMCH having resisted the application, and the decision is given with detailed reasons (paras 35 to 81).\",\n    \"pr5\": \"The operative outcome is unambiguous and enumerated ('Noor's application is refused'), with only consequential matters left to be dealt with in writing unless otherwise ordered.\",\n    \"pr6\": \"The judgment refers to the existing moratorium and anti-suit injunction and to earlier contempt findings, but it names no treaty, statute or reciprocal-enforcement mechanism by which this refusal would be recognised or compelled outside the ADGM.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying the ADGM Insolvency Regulations as an existing legislative instrument rather than rules made in this judgment.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment itself sets out no permission-to-appeal or appeal procedure.\"\n  },\n  \"notes\": \"PR1 is a strict call: names, roles and counsel are clear, so a reading that treats these as sufficient would score it 2. SP1 and SP2 rest on the rubric's tribunal-level table, not on findings made in the judgment. Costs and other consequential matters are not determined (para 82). The text has minor drafting inconsistencies, such as 'EPM Re-Run', 'ERM Re-Run' and 'EPR Re-Run' (paras 41 and 42), which do not affect the operative outcome.\"\n}"
+}

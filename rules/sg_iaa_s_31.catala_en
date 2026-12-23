@@ -88,7 +88,9 @@ The court's disposition is one of:
   - *ApplicationDismissedEntirely* — no ground made out
   - *ApplicationAllowedInPart* — at least one ground partially made out;
     the relevant order is excised per-paragraph but the award stands
-  - *AwardSetAside* — at least one ground fully made out; no enforcement
+  - *EnforcementRefused* — at least one ground fully made out;
+    Singapore refuses enforcement. Only a court at the seat can set
+    the award aside
 
 ## Encoding
 
@@ -111,7 +113,7 @@ declaration enumeration GroundOutcome:
 declaration enumeration ApplicationDisposition:
   -- ApplicationDismissedEntirely
   -- ApplicationAllowedInPart
-  -- AwardSetAside
+  -- EnforcementRefused
 
 declaration structure GroundFinding:
   data ground content IAAGroundId
@@ -162,7 +164,7 @@ scope IAA_S31_Refusal:
     in
     let full_dispositive equals full - full_with_severability_relief in
     let app equals
-      if full_dispositive > 0 then AwardSetAside
+      if full_dispositive > 0 then EnforcementRefused
       else (if partial > 0 or full_with_severability_relief > 0 then
               ApplicationAllowedInPart
             else ApplicationDismissedEntirely)
@@ -396,7 +398,7 @@ scope TestIAA_S31_SeverabilityRelief:
   ## ApplicationAllowedInPart with the award still enforced (the
   ## in-scope decisions). Compare TestIAA_S31_FullSetAside_NoSeverability
   ## below where the same fact-pattern without severability yields
-  ## AwardSetAside.
+  ## EnforcementRefused.
   definition composite.grounds equals [
     GroundFinding { -- ground: S31_2_d_OutsideScope -- court_outcome: AllowedInFull -- is_severable: true }
   ]
@@ -410,11 +412,11 @@ scope TestIAA_S31_SeverabilityRelief:
 scope TestIAA_S31_FullSetAside_NoSeverability:
   definition disposition equals composite.disposition
   ## Same OutsideScope ground but NOT severable: no s 31(3) relief,
-  ## the award is set aside.
+  ## enforcement is refused.
   definition composite.grounds equals [
     GroundFinding { -- ground: S31_2_d_OutsideScope -- court_outcome: AllowedInFull -- is_severable: false }
   ]
-  assertion disposition.application_disposition = AwardSetAside
+  assertion disposition.application_disposition = EnforcementRefused
   assertion disposition.award_enforced = false
 
 #[test] declaration scope TestIAA_S31_NaturalJusticeNotSeverable:
@@ -425,10 +427,10 @@ scope TestIAA_S31_NaturalJusticeNotSeverable:
   definition disposition equals composite.disposition
   ## Even with `is_severable: true`, a fully-allowed natural-justice
   ## ground (s 31(2)(c)) does not get severability relief — the
-  ## proviso in s 31(3) applies only to ground (d). Award is set aside.
+  ## proviso in s 31(3) applies only to ground (d). Enforcement is refused.
   definition composite.grounds equals [
     GroundFinding { -- ground: S31_2_c_NaturalJustice -- court_outcome: AllowedInFull -- is_severable: true }
   ]
-  assertion disposition.application_disposition = AwardSetAside
+  assertion disposition.application_disposition = EnforcementRefused
   assertion disposition.award_enforced = false
 ```

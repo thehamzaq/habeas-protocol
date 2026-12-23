@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 7/2023",
+  "neutral_citation": "[2024] SGCA(I) 2",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:42+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGCAI_2.txt",
+  "source_sha256": "90cc3a7ec0c34c67b721de1f53b74c61119de6f0d09ae545e559aeb7cfe5e8f0",
+  "source_chars": 37733,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 14316,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2932
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The anonymised identifiers CNA, CNB and CNC are used with stated roles (appellant and respondents), CNB and CNC are identified as Korean-incorporated at [3], and counsel of record are listed for both sides, although CNA's jurisdiction of incorporation is not stated.\",\n    \"pr2\": \"The awards, agreements and several procedural events are dated (e.g. 8 June 2020, 31 July 2021, CNA's opening submissions on 27 May 2019), but the written cases on appeal are undated and [1] leaves the detailed factual record to the SICC Judgment, so the case file cannot be reconstructed from this ruling alone.\",\n    \"pr3\": \"The document identifies Art 34(2)(a)(i) and/or (ii) of the UNCITRAL Model Law, as enacted in the International Arbitration Act 1994 (2020 Rev Ed), at [37] as the basis of the challenge, and the court construes cl 2 of the 30 June 2017 Extension Agreement at [47]–[48].\",\n    \"pr4\": \"Both sides filed written cases and were represented by named counsel, oral argument was heard (hearing date 14 November 2023), and reasons were delivered on 16 May 2024.\",\n    \"pr5\": \"Paragraph [49] enumerates the orders: CA/CAS 7/2023 is dismissed and the appellant is to pay the respondents' costs of $85,000 inclusive of disbursements, though no currency code, payment deadline or interest is stated.\",\n    \"pr6\": \"The dismissal and costs order rely on the court's ordinary authority, and the document names no treaty, reciprocal-enforcement regime or other explicit cross-border mechanism for compelling performance.\",\n    \"sp1\": \"The court applies an instrument enacted as legislation (the International Arbitration Act 1994) that it did not itself make, although the rubric's tribunal table does not list the Singapore Court of Appeal separately.\",\n    \"sp2\": \"The document shows a defined review chain from the ICC Tribunal's awards to set-aside applications before the SICC and then to an appeal before a different panel in the Court of Appeal.\"\n  },\n  \"notes\": \"Judgment calls a stricter auditor could score differently: (1) PR1 could be 1 because CNA's jurisdiction of incorporation is missing; 2 follows the rubric's allowance for anonymisation that preserves party identifiers. (2) PR3 could be 1 because Art 34 appears in the account of CNA's case, while the court's own reasoning at [45]–[48] cites no statute, rule or case authority, including for the fiduciary-duty finding. Drafting defect: [27] says 'CND and CNC had breached the SLA', which from the context appears to mean CND and CNE. The appended Case Summary states it is not a substitute for the court's reasons.\"\n}"
+}

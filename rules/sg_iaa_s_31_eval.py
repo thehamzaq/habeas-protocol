@@ -3,13 +3,13 @@ Pure-Python reference evaluator for sg_iaa_s_31.
 
 Mirrors the Catala scopes IAA_S31_Refusal (NY Convention Article V
 grounds via Singapore IAA s 31) and DKTvDKUChallenge (the four-condition
-framework for s 31(2)(b) refusals on natural-justice grounds).
+framework for s 31(2)(c) refusals on natural-justice grounds).
 
 Composite walk:
   - Count grounds pleaded
   - Count grounds dismissed / allowed-in-part / allowed-in-full
   - Disposition is:
-      AwardSetAside              if any ground fully allowed
+      EnforcementRefused              if any ground fully allowed
       ApplicationAllowedInPart   if any ground partially allowed
       ApplicationDismissedEntirely otherwise
   - Track which paragraphs of the tribunal's Order are excised vs enforced.
@@ -70,7 +70,7 @@ def iaa_s31_disposition(grounds: List[dict]) -> dict:
     n_full_dispositive = n_full - n_full_severable_relief
 
     if n_full_dispositive > 0:
-        application = "AwardSetAside"
+        application = "EnforcementRefused"
     elif n_partial > 0 or n_full_severable_relief > 0:
         application = "ApplicationAllowedInPart"
     else:
@@ -112,6 +112,17 @@ def iaa_s31_5_adjournment(inputs: dict) -> dict:
     }
 
 
+def dkt_v_dku_challenge(conditions: dict) -> bool:
+    """Mirrors Catala scope DKTvDKUChallenge: all four conditions must hold."""
+    found = [as_bool(conditions, key) for key in (
+        "point_properly_before_tribunal",
+        "point_essential_to_dispute",
+        "tribunal_completely_failed_to_consider",
+        "prejudice_demonstrated",
+    )]
+    return all(found)
+
+
 def iaa_s31_2_c_infra_petita(conditions: dict, court_outcome_on_31_2_c: str) -> dict:
     """Mirrors Catala scope IAA_S31_2_c_InfraPetita.
 
@@ -127,12 +138,7 @@ def iaa_s31_2_c_infra_petita(conditions: dict, court_outcome_on_31_2_c: str) -> 
         raise ValueError(
             f"court_outcome_on_31_2_c must be one of {sorted(OUTCOMES)}, "
             f"got {court_outcome_on_31_2_c!r}")
-    challenge_succeeds = (
-        as_bool(conditions, "point_properly_before_tribunal")
-        and as_bool(conditions, "point_essential_to_dispute")
-        and as_bool(conditions, "tribunal_completely_failed_to_consider")
-        and as_bool(conditions, "prejudice_demonstrated")
-    )
+    challenge_succeeds = dkt_v_dku_challenge(conditions)
     if challenge_succeeds:
         consistent = (court_outcome_on_31_2_c == "AllowedInFull")
     else:
@@ -147,6 +153,7 @@ def iaa_s31_2_c_infra_petita(conditions: dict, court_outcome_on_31_2_c: str) -> 
 
 __all__ = [
     "iaa_s31_disposition",
+    "dkt_v_dku_challenge",
     "iaa_s31_5_adjournment",
     "iaa_s31_2_c_infra_petita",
 ]

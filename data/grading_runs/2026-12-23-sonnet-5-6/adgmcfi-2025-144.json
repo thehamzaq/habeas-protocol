@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-144",
+  "neutral_citation": "[2025] ADGMCFI 0011",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:37+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-144_-_Judgment_Variation_Application_04062025_SEALED.txt",
+  "source_sha256": "8e131920d2a36a65ba46a2661ef57ba4156cce6d27d0c4dacf3e560880f315ec",
+  "source_chars": 25918,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10809,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2994
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties and counsel are named ('Andriy Sheremet', 'CQT Investment Group Ltd', 'Jordana Dray, ACD Law', 'David McCoy, ADG Legal'), but the judgment states neither Mr Sheremet's residence nor CQT's jurisdiction of incorporation.\",\n    \"pr2\": \"Many items are dated and attributed (Alubeid affidavit of 14 April 2025; McCoy statements of 30 April, 21 May and 27 May 2025; prior orders), but Ms Dray's 'detailed witness statement' (para 16) and the Claimant's statements on the extension application are undated, so the file cannot be fully reconstructed.\",\n    \"pr3\": \"Specific provisions of the 'ADGM Court Procedure Rules 2016' are cited and largely quoted (rules 2(2)-(3), 8, 44, 46 and 7(2) and (4)), together with Abu Dhabi Commercial Bank PJSC v Prasanth Manghat [2022] ADGMCFI-0007 at paragraph 14.\",\n    \"pr4\": \"The opposed Variation Application was decided 'On the papers' after Mr McCoy's supporting and reply witness statements and Ms Dray's witness statement for the Claimant, and reasons are given at paras 22-35.\",\n    \"pr5\": \"The application is dismissed and the enumerated orders fix the sum (USD 216,000), payee (into Court), deadlines (19 June and 30 June 2025) and the consequence of non-payment, although costs remain to be agreed or assessed.\",\n    \"pr6\": \"Enforceability rests implicitly on the ADGM Court's own procedure, including liberty to seek default judgment, and no treaty, reciprocal-enforcement regime or other external bridge is identified despite the earlier worldwide freezing order.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with a judge applying the separately named 'ADGM Court Procedure Rules 2016'.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment does not itself mention any appeal or permission-to-appeal route ('Liberty to apply' is not an appeal).\"\n  },\n  \"notes\": \"Borderline calls: (1) PR2 would be 2 if the prior orders and mostly dated filings were treated as sufficient despite the undated Claimant statements. (2) PR5 would be 1 if the unquantified costs order, which needs agreement or later assessment and states no payment deadline, were treated as part of the core operative outcome. Drafting point: para 32 describes rule 8(4) as covering money paid under a conditional order, but the quoted text of rule 8(4) refers to orders under rule 8(3) (failure without good reason to comply with a rule or practice direction), while the general power to impose conditions is in rule 8(2). The judgment does not expressly reconcile this.\"\n}"
+}

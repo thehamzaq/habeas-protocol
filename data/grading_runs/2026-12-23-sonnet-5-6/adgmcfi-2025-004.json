@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-004",
+  "neutral_citation": "[2025] ADGMCFI 0031",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:44+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-004_017_-_Judgment_of_Justice_Paul_Heath_KC_10122025_SEALED.txt",
+  "source_sha256": "690c4fd240ff4f950e79926b98d65afd1006dbf3c535c42352685d8d4a06a4c5",
+  "source_chars": 26902,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 12638,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2854
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives full names, procedural roles and counsel of record, but no party's residence, nationality or jurisdiction, and paragraph 2 calls the Al Samerai defendant 'Mohamed' where the caption and orders say 'Mohanad'.\",\n    \"pr2\": \"Key events are dated (claims issued 6 and 15 January 2025, trial 29 September 2025, closings 13 October 2025, Attachment Orders 13 February 2024), but the witness evidence of Ms Tejrar, Ms Umer, Mr Khan and Mr Mirza is undated, exhibits are not indexed and the onshore cancellation and appeal decisions have no dates, so the file cannot be reconstructed from the judgment.\",\n    \"pr3\": \"The judgment applies and quotes sections 22(b), 23 and 24(f) of the ADGM Real Property Regulations 2024, dates their application to Al Reem Island from 1 January 2025, and identifies articles 396(2) and 399 of the UAE Civil Code as the provisions relied on and displaced.\",\n    \"pr4\": \"A trial on 29 September 2025 with counsel for the Claimants and Mr Alghanim, followed by written closings and a reasoned judgment, shows the triplet for the contested claims, although no notice to the non-appearing defendants is recorded and the claims against them are stayed rather than decided.\",\n    \"pr5\": \"Paragraph 28 sets out enumerated declarations identifying each unit and owner and the stays, and paragraph 31 allocates costs on the standard basis, with only the costs amount left to agreement or summary fixing, without a deadline.\",\n    \"pr6\": \"The judgment relies on ADGM's exclusive jurisdiction (Article 13(7) of the Founding Law) and mentions Cabinet Resolution No. 41 of 2023 only regarding Al Reem Island joining ADGM, with no stated mechanism for giving effect to the declarations against the onshore Attachment Orders, the Onshore Court or any registry.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with this judgment applying regulations and federal and Abu Dhabi instruments as external sources of law.\",\n    \"sp2\": \"The rubric assigns ADGM Courts 2, and the judgment's citation of the Court of Appeal's permission decision in Federal Properties [2025] ADGMCA 0002 shows an appellate tier, although this judgment states no appeal route or time limit of its own.\"\n  },\n  \"notes\": \"PR5 is the closest call: it scores 2 because the principal declarations need no further determination, but a strict reading that counts unquantified costs as part of the operative outcome would give 1. Drafting defects include 'Mohamed' versus 'Mohanad' (para 2), 'Inshore Courts' (para 6), 'Maria Square Unit' (para 27), a reference to 'three proceedings' where two claims were heard (para 32(b)), and 'Abbas' versus 'Abbass' for the same counsel.\"\n}"
+}

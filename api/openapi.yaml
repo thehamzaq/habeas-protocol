@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Habeas Protocol API
-  version: "0.1.0"
+  version: "0.2"
   description: |
     Read + write API over the Habeas Protocol corpus and rule library.
 
@@ -63,7 +63,7 @@ paths:
               example:
                 status:
                   ok: true
-                  judgments: 188
+                  judgments: 186
 
   /api/judgments:
     get:
@@ -119,10 +119,9 @@ paths:
       tags: [corpus]
       summary: Per-tribunal mean primitive scores
       description: |
-        Reproduces the paper's headline numbers:
-          - SICC ≈ 1.95 / 2.00
-          - ADGM ≈ 1.91
-          - DIFC ≈ 1.72
+        Reproduces the paper's table: DIFC 1.33, ADGM 1.50, SICC 1.58. One
+        logged model run scored all three. The means do not rank the courts:
+        the samples hold different kinds of ruling.
       responses:
         "200":
           description: Per-tribunal aggregate scores under v0.2.
@@ -136,7 +135,6 @@ paths:
                     tribunal_code: { type: string }
                     n_judgments: { type: integer }
                     mean_pr: { type: number }
-                    mean_sp: { type: number, nullable: true }
 
   /api/search:
     get:
@@ -169,6 +167,8 @@ paths:
                     tribunal_code: { type: string }
                     date_issued: { type: string, format: date, nullable: true }
                     filename: { type: string }
+                    is_coded: { type: boolean, description: "False for documents that are on disk but not scored" }
+                    grader_type: { type: string, nullable: true, description: "Null for documents that are not scored" }
                     rank: { type: number }
                     snippet: { type: string, description: "ts_headline output with <<>> markers around matched terms" }
 
@@ -343,8 +343,11 @@ paths:
                   professional_time_aed: 6000.0
                   disbursements_aed: 1121.75
                   total_aed: 7121.75
-        "500":
-          description: Catala raised a typecheck or interpret error.
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404":
+          description: No such rule module.
+        "422":
+          description: Catala rejected the inputs, or a rule assertion failed.
           content:
             application/json:
               schema:
@@ -381,6 +384,7 @@ paths:
                   stage: { type: string, enum: [typecheck, interpret], nullable: true }
                   errors: { type: string, nullable: true }
                   interpret_output: { type: string, nullable: true }
+        "400": { $ref: "#/components/responses/BadRequest" }
 
   /api/rule_save:
     post:
@@ -413,6 +417,9 @@ paths:
                   path: { type: string, nullable: true }
                   overwrote_existing: { type: boolean, nullable: true }
                   validation: { type: object, nullable: true }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403":
+          description: The server was not started with HABEAS_ADMIN_MODE=1.
 
   /api/ingest:
     post:
@@ -436,10 +443,11 @@ paths:
               type: object
               required: [text]
               properties:
-                text: { type: string, maxLength: 1000000 }
+                text: { type: string, maxLength: 200000 }
       responses:
         "200":
           description: Extracted events.json skeleton.
+        "400": { $ref: "#/components/responses/BadRequest" }
 
   /api/conflict_route:
     post:
@@ -491,6 +499,7 @@ paths:
                   applicable_rules: { type: array, items: { $ref: "#/components/schemas/RuleRef" } }
                   public_policy_overrides: { type: array, items: { $ref: "#/components/schemas/RuleRef" } }
                   narrative: { type: array, items: { type: string } }
+        "400": { $ref: "#/components/responses/BadRequest" }
 
   /api/certification_spec:
     get:
@@ -504,11 +513,13 @@ paths:
         and open questions.
       responses:
         "200":
-          description: Certification spec (YAML rendered as JSON).
+          description: The specification file, as one YAML string.
           content:
             application/json:
               schema:
                 type: object
+                properties:
+                  yaml: { type: string }
 
   /api/certification_states:
     get:
@@ -520,21 +531,20 @@ paths:
         lawyer_of_record, certification.state).
       responses:
         "200":
-          description: Per-module certification state.
+          description: The metadata file of every module, keyed by module name.
           content:
             application/json:
               schema:
-                type: array
-                items:
+                type: object
+                additionalProperties:
                   type: object
                   properties:
-                    module: { type: string }
-                    state: { type: string, enum: [draft, submitted, reviewed, certified, deprecated] }
-                    author: { type: string, nullable: true }
-                    reviewers:
-                      type: array
-                      items: { type: string }
-                    lawyer_of_record: { type: string, nullable: true }
+                    module_name: { type: string }
+                    certification:
+                      type: object
+                      properties:
+                        state: { type: string, enum: [draft, submitted, reviewed, certified, deprecated] }
+                  additionalProperties: true
 
   /api/corpus/coverage:
     get:
@@ -557,11 +567,6 @@ paths:
                     tribunal_code: { type: string, enum: [DIFC, ADGM, SICC] }
                     tribunal_name: { type: string }
                     coded_judgments: { type: integer }
-                    gold_set:
-                      type: integer
-                      description: >
-                        Legacy column name. Counts the LLM first-pass set
-                        (grader_type llm). These entries are not human-coded.
                     raw_docs: { type: integer }
                     linked_docs: { type: integer }
                     link_pct: { type: number, nullable: true }
@@ -569,6 +574,15 @@ paths:
                     total_known_cases: { type: integer }
 
 components:
+  responses:
+    BadRequest:
+      description: The request body is not valid (malformed JSON, a wrong type or an unknown code).
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: { type: string }
   schemas:
     Judgment:
       type: object
@@ -605,7 +619,9 @@ components:
           properties:
             coder: { type: string }
             coded_on: { type: string, format: date }
-            gold_set: { type: boolean, description: "Legacy name. True for the LLM first-pass set; not human-coded." }
+            grader_type: { type: string, enum: [llm, regex_heuristic], description: "llm for all 186 entries since the logged run of 2026-12-23. None are human-graded." }
+            run_log: { type: string, description: "Path to the kept model response" }
+            superseded_scores: { type: object, description: "The scores this entry carried before the logged run" }
             notes: { type: string }
 
     RuleRef:
@@ -624,4 +640,5 @@ components:
         public_policy_gate: { type: boolean, nullable: true }
         is_recognition_gate: { type: boolean, nullable: true }
         applied_via: { type: string, nullable: true }
+        reason: { type: string, nullable: true, description: "Set on recognition_chain entries" }
         when: { type: string, nullable: true }

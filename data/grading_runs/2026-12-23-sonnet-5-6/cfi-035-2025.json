@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 035/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:44+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0352025-eli-mydlarz-v-sadapay-technologies-ltd.txt",
+  "source_sha256": "26ee472a4cf7ab08c12024ea7869a572f86fe35273d13814ef593602687eca46",
+  "source_chars": 4231,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2358,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1775
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The order names 'Eli Mydlarz' (Claimant) and 'Sadapay Technologies Ltd' (Defendant) but gives no residence or jurisdiction of incorporation and refers only to unnamed 'Counsel for the Claimant and Counsel for the Defendant'.\",\n    \"pr2\": \"The Application (30 June 2025), the Claimant's evidence (14 July 2025) and the Hearing (3 September 2025) are dated, but 'all documents filed in support of the Application and their respective responses', the Claimant's amendment and the judgment in CFI-025-2025 are undated.\",\n    \"pr3\": \"'Article 22 of the DIFC Employment Law' is cited without a law number or version, while the six-year limitation period actually applied rests only on 'DIFC law (or English law)' and a cross-reference to CFI-025-2025, and no provision is cited for jurisdiction or costs.\",\n    \"pr4\": \"The order records the Defendant's Application, the Claimant's evidence in answer, a hearing at which counsel for both sides were heard, and a Schedule of Reasons.\",\n    \"pr5\": \"The numbered orders dismiss the Application and require the Defendant to pay the Claimant AED 47,000 in costs, which is unambiguous as to outcome, amount, payer and payee, although no payment deadline or interest is stated.\",\n    \"pr6\": \"The document is a DIFC Court of First Instance order issued by an Assistant Registrar, but it states no enforcement mechanism, treaty or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, consistent with the judge applying the DIFC Employment Law, a legislative instrument distinct from the court's ruling.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, although this order itself mentions no appeal, permission to appeal or time limit.\"\n  },\n  \"notes\": \"Drafting defects: (1) reason 1(g) says the Claimant 'has successfully defeated the Claim', which is apparently an error for 'the Application'; (2) reason 1(i) gives the overall quantum as AED 48,300 and calls costs generally reasonable, but 1(j) awards AED 47,000 without explaining the AED 1,300 reduction; (3) reason 1(d) imports the reasoning of CFI-025-2025, so the basis for the contractual characterisation cannot be reconstructed from this order alone. No time for payment of the costs is stated in the order. Website navigation text preceding the order was disregarded.\"\n}"
+}

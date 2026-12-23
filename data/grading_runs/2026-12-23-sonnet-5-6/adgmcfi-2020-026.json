@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2020-026",
+  "neutral_citation": "[2021] ADGMCFI 0003",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:59+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI2020026_Judgment_of_Justice_Stone_SBS_QC_07042021_FINAL_Amended_04052021.txt",
+  "source_sha256": "dfa02e1a7caef4e1d95b0f9a9448664cee92ffee652ec8756ec0b75344a815a8",
+  "source_chars": 19753,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7855,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2301
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'AEFO Technical Services LLC' (Claimant), 'Aquarius Global Limited' (Defendant) and counsel with their firms, but gives no jurisdiction of incorporation or residence for either party, or for Mr Richard Parish beyond describing him as 'sole director of the Defendant company'.\",\n    \"pr2\": \"The applications, orders and most emails are dated and attributed (e.g. 20 January, 14 February, 4, 18 and 24 March, 1 and 6 April 2021), but Mr Parish's witness statement in the 'unless order' application, relied on at para 33, is undated, so the record is not fully findable by date.\",\n    \"pr3\": \"The judgment cites and quotes specific provisions of dated instruments, including ADGM Court Procedure Rules 2016 r 287 and Regulation 96(2)(c) and (3) of the 2015 Regulations, plus Rule 2(2) of the 2020 Fines Rules.\",\n    \"pr4\": \"The Claimant's application of 4 March 2021 was supported by Ms Malik's witness statement, the Defendant's solicitor stated on 24 March 2021 that it 'had elected not to file evidence', and reasons are set out at paras 27 to 37.\",\n    \"pr5\": \"The outcome is enumerated and operative: 'The Application be dismissed', with an order nisi of no order as to costs that becomes absolute unless an application to vary is issued within 7 days.\",\n    \"pr6\": \"The order is issued by the Registrar of the ADGM Courts, but the judgment identifies no explicit recognition or enforcement mechanism beyond the tribunal, leaving enforceability implicit in ordinary court procedure.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with a judge applying separately titled Regulations and Court Procedure Rules.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment itself mentions no appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"PR2 is borderline between 1 and 2: the procedural chronology is detailed, and the score of 1 reflects strict application of the dating requirement to the undated Parish witness statement. PR4: the judgment does not show that Mr Parish, the alleged contemnor, was personally served or separately represented; it records only that he 'elected not to file evidence' and that the Court had not heard from him. No oral hearing is mentioned. Para 36 also records that the underlying orders contained no penal notice. SP2 rests on the rubric's tribunal-level table, not on the text of the judgment. Para 14 quotes Regulation 96(3)(b) as referring to the 'Attorney General of Dubai', while the relief sought refers to the Attorney General of Abu Dhabi; the judgment does not address the discrepancy.\"\n}"
+}

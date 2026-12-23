@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 002/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:35+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ca-0022025-01-olsen-02-obed-v-othmar.txt",
+  "source_sha256": "fa3f877749bc8826e4cdb2aa6c682f8fc637b0053e6e5304355fedc5a16c1a4b",
+  "source_chars": 4049,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2353,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2132
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties appear only as '(01) OLSEN (02) OBED' and 'OTHMAR' with procedural capacities ('Judgment Creditors/Appellants', 'Second Judgment Debtor/Respondent'), with no full legal names, residence or incorporation, or counsel of record, and the text does not say that the names are anonymised.\",\n    \"pr2\": \"The recitals date and attribute the 26 June 2025 Order of Chief Justice Martin, the Registry's 5 August email, the 13 August Statement of Costs, both sides' 22 August submissions and the 3 September reply.\",\n    \"pr3\": \"The only specific provision invoked is 'Order 7 of the 26 June Order', and no RDC rule, Practice Direction or statute is cited for the costs assessment or for the 5% interest, which is justified only as 'the rate requested'.\",\n    \"pr4\": \"The Registry's 5 August directions for filing, the costs submissions from both sides on 22 August, the 3 September reply and the 'Schedule of Reasons' show notice, opportunity to be heard and a reasoned decision.\",\n    \"pr5\": \"The order fixes costs at AED 116,574.60 payable to the Judgment Creditors/Appellants, with 14 days to pay and interest thereafter at 5% per annum compounded annually, the paying party being identifiable from the recital of the 26 June Order.\",\n    \"pr6\": \"The document is a DIFC Court of Appeal order issued by an Assistant Registrar but names no execution mechanism, reciprocal-enforcement instrument or other explicit bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric's tribunal-level score for DIFC Courts is 2, although this order cites no rule instrument through which the separation could be observed.\",\n    \"sp2\": \"The rubric's tribunal-level score for DIFC Courts is 2, although this order, itself made in the Court of Appeal, states no further route of review.\"\n  },\n  \"notes\": \"PR3 is borderline between 0 and 1: it gets 1 because a specific, dated clause of a prior order is cited, but that is not a rule instrument, and the reduction from AED 209,972.85 rests on evaluative factors with no stated legal test. The reasons do not set out or answer either side's costs arguments; this does not change PR4 under the rubric's visibility test. Paragraph 3 of the reasons reads 'made up as to AED 26,574.60 and professional cost of AED 90,000', apparently omitting what the first figure represents, though the two figures sum correctly to AED 116,574.60. Paragraph 2 of the order provides for annual compounding, which paragraph 4 of the reasons does not mention.\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2022-111",
+  "neutral_citation": "[2022] ADGMCFI 0007",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:02+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2022-111_-_Judgment_03102022.txt",
+  "source_sha256": "d948c5e5d9c47f9d00993389c50f17761bf70f29d7f355ffd06042bc0b880c50",
+  "source_chars": 52771,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 20192,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2468
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The claimant is identified as 'Abu Dhabi Commercial Bank PJSC', a bank incorporated in the UAE (para 1), the defendant as Mr Prasanth Manghat, an India national with his corporate offices and dates set out (para 5), and counsel for both sides appears in the header and para 12, although the header omits the words 'for the Defendant'.\",\n    \"pr2\": \"The key items are attributed and mostly dated (Honey affidavits of 10 May and 5 August 2022, the Zo'mot affidavit of 1 December 2020, the Manghat statement of 7 July 2022, and orders of 13 June and 9 September 2022), though the Particulars of Claim, the skeleton argument and Mr Honey's 'second witness statement' are cited without dates.\",\n    \"pr3\": \"Rule 141 of the ADGM Court Procedure Rules 2016 is cited only on the admissibility of the J S Held report (para 68), while no clause or instrument is named for the freezing power itself, with jurisdiction incorporated by reference to Shetty (para 13) and the three-limb test drawn from English case law (para 14).\",\n    \"pr4\": \"Service was resolved by a consent order of 9 September 2022 (para 10), evidence followed a directed timetable (paras 66 and 68), both parties were represented by counsel at the 30 September 2022 hearing (para 12), and reasons are given on each contested issue.\",\n    \"pr5\": \"A worldwide freezing order with a US$1 billion limit is clearly granted, but its terms are stated only as 'essentially in the terms proposed by ADCB' (para 73) and are not reproduced or annexed, and costs are left to 'liberty to apply'.\",\n    \"pr6\": \"The judgment is issued by the ADGM Courts Registrar and grants worldwide relief, but it names no treaty, statute or recognition mechanism by which the order can be compelled outside ADGM, including in India where the defendant is.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with a judge here applying the separately identified ADGM Court Procedure Rules 2016.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment itself does not mention any appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"Drafting defects that a reader should check against the official record: (1) para 5 gives Mr Manghat's CFO tenure at NMC Health plc as 'between April 2021 and the end of 2014', which is impossible and probably means April 2012; (2) para 19 dates the meeting with Mr Manghat to 18 December 2018, after a report of 17 December 2019, whereas para 37 gives 18 December 2019; (3) the Shetty citation in para 13 is truncated ('[202 ADGMCFI 0004'); (4) para 56 says 'Private Prosecutor' where 'Public Prosecutor' appears intended; (5) Mr Honey's evidence is described both as affidavits (para 9) and as a 'second witness statement' (para 65). PR3 is the closest call: a lenient reading could give 2 on the strength of the Rule 141 citation and the pinpoint case citations. PR5 might also change if the separate sealed order of 30 September 2022 were reviewed.\"\n}"
+}

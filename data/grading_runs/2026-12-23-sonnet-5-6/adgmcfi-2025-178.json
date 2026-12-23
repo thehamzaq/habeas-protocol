@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-178",
+  "neutral_citation": "[2025] ADGMCFI 0025",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:42+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-178_-_Judgment_Summary_Judgment_-_Strike_Out_Application_21102025_SEALED.txt",
+  "source_sha256": "3db9f67dd44ff276f5d5d7be79720c42bedc80e19e3c0aaddefd0c155624dc6a",
+  "source_chars": 12357,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5785,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2346
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Full names, litigation roles and counsel are given, but no jurisdiction of incorporation or residence is stated for the parties (LLJ Property's Abu Dhabi commercial licence is the nearest indication), and counsel is listed only for 'Claimant' and an unspecified 'Defendant'.\",\n    \"pr2\": \"The SPA (13 May 2008) and Agency Agreement (6 August 2007) are dated and Ms Lubna Al Ruzeiqi's evidence is attributed, but the Claim, the applications, her evidence, the opposition and the legal notice are undated, so the case file cannot be reconstructed from the ruling.\",\n    \"pr3\": \"The judgment cites and quotes Rules 9(2)(a) and 68(1)(a) of the ADGM Court Procedure Rules 2016, and applies UAE Federal Law No. (5) of 1985, with Articles 153, 250 and 252 appearing in the quoted Dubai Court Decision.\",\n    \"pr4\": \"The record shows that the Third Defendant applied, that 'Mr Al Nashef opposes the applications' and put forward authority through his legal representatives, and that reasoned judgment was given on the papers, although no notice or filing dates appear.\",\n    \"pr5\": \"Summary judgment for LLJ Property and strike-out of the claim against it are clear, but the costs award has no amount or payment deadline and depends on later agreement or summary assessment.\",\n    \"pr6\": \"The order is issued by the Registrar of the ADGM Courts, but it identifies no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a score of 2, consistent with the judge applying the separately cited ADGM Court Procedure Rules 2016 and federal legislation.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a score of 2, although this judgment does not itself mention any appeal or permission-to-appeal route ('Liberty to apply' is not an appeal path).\"\n  },\n  \"notes\": \"Defects on the face of the text: (1) RA v TLA (Case No. 553 of 2015), which is central to the reasoning, is dated 20 June 2026, after this judgment's date of 21 October 2025; the date appears erroneous and should be checked against the source. (2) Paragraph 13 refers to 'LLP Property' instead of 'LLJ Property'. (3) The Agency Agreement's counterparty is named as 'Empire Holdings', which is not a party; paragraph 9 assumes in the Claimant's favour that Empire Island or Empire International was intended. (4) The outcome disposes of the claim against the Third Defendant only; paragraph 14 leaves any remedies against the First and Second Defendants open.\"\n}"
+}

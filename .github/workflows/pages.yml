@@ -27,18 +27,19 @@ jobs:
         uses: actions/configure-pages@v5
 
       # The dashboard fetches `../data/judgments.json` and `../spike/trace-*/`
-      # relative to itself, so we publish the whole repo. A landing page at
-      # the root redirects to dashboard/.
+      # relative to itself, so those directories are published beside it, with
+      # openapi.yaml for the API docs page. The root redirects to dashboard/.
       - name: Stage site
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp -r dashboard data spike rules api LICENSE LICENSES SECURITY.md _site/
+          cp -r dashboard data spike rules LICENSE LICENSES SECURITY.md _site/
+          mkdir _site/api && cp api/openapi.yaml _site/api/
           cat > _site/index.html <<'HTML'
           <!doctype html><meta charset="utf-8">
           <title>Habeas Protocol</title>
           <meta http-equiv="refresh" content="0; url=dashboard/">
-          <p><a href="dashboard/">Habeas Protocol — dashboard</a></p>
+          <p><a href="dashboard/">Habeas Protocol dashboard</a></p>
           HTML
 
       - name: Upload artifact

@@ -14,9 +14,6 @@ enacted version) and returns:
 from typing import List
 
 
-VALID_OUTCOMES = {"Dismissed", "AllowedInPart", "AllowedInFull"}
-
-
 import os
 import sys
 
@@ -37,6 +34,8 @@ def adgm_recognition(
     s58_was_or_could_have_been_available: s 62(3) carve-out. When True,
         the s 62 application is barred regardless of grounds.
     """
+    if not isinstance(s58_was_or_could_have_been_available, bool):
+        raise ValueError("s58_was_or_could_have_been_available must be true or false")
     for g in grounds:
         as_choice(g, "court_outcome", OUTCOMES)
         if "is_severable" in g:

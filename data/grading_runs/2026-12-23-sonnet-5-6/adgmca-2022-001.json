@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCA-2022-001",
+  "neutral_citation": "[2023] ADGMCA 0001",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:30+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCA2022001_ADGMCA2022002_Judgment_Appeal_03072023_ReIssued_06072023_SEALED.txt",
+  "source_sha256": "c539107a90f34bd3b6a14f0f39a69c70245eb01cd7ba93d214e43ccef4cad4ee",
+  "source_chars": 66493,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 25539,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2108
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives party names, appellate roles, counsel and instructing firms, but states no jurisdiction of incorporation or residence for any party, and gives company numbers (HRB 94266, HRB 171487) only for XL and Swiss Re without naming the register.\",\n    \"pr2\": \"The prior order is identified by date (13 December 2021, paragraph 6) and judge (Sir Andrew Smith), but the 'updating affidavit', the experts' 'joint report' and the 'written submissions' carry no filing dates, and the affidavit's filer is not named, so the case file cannot be reconstructed from the judgment.\",\n    \"pr3\": \"The judgment cites 'Application of English Law Regulations 2015, article 1' for the governing law, applies identified policy provisions (Section One clauses 1.1 to 1.5 and the extra expenses clause and schedule), and cites authority with paragraph pinpoints.\",\n    \"pr4\": \"Hearings on 7 and 8 June 2023, leading and junior counsel for both sides, detailed accounts of GPI's and the insurers' submissions, and a reasoned unanimous judgment show notice, opportunity to be heard and recorded reasons.\",\n    \"pr5\": \"The numbered orders clearly dispose of both appeals and declare a USD 600,000 cap, but costs in both cases are left 'as agreed or to be assessed', so quantum needs further agreement or determination and no payment deadline or interest rate is stated.\",\n    \"pr6\": \"The judgment is a Court of Appeal ruling of the ADGM Courts, re-issued by the Registrar, but it names no treaty, Cabinet Resolution, Federal Law or other mechanism for enforcement outside the tribunal, leaving enforceability implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the court here applying a separately titled instrument (Application of English Law Regulations 2015) and English case law.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, and this judgment is itself an appellate review 'On appeal from: ADGMCFI-2020-051' that sets aside part of the trial order.\"\n  },\n  \"notes\": \"PR1 and PR5 are the closest calls. PR1 would merit 2 if names, roles and counsel were treated as sufficient without stated jurisdictions. PR5 would merit 2 if the open costs quantum were treated as ancillary to the fully determined substantive relief. SP2 is a tribunal-level score: the document shows no further appeal route from this Court of Appeal judgment.\"\n}"
+}

@@ -1,0 +1,62 @@
+{
+  "description": "Per-court mean of each primitive, and the number of rulings the grader called silent (stored as 0)",
+  "tribunals": {
+    "DIFC": {
+      "n": 32,
+      "mean": {
+        "PR1": 1,
+        "PR2": 1.4375,
+        "PR3": 1.4062,
+        "PR4": 1.3438,
+        "PR5": 1.7188,
+        "PR6": 1.0625
+      },
+      "silent": {
+        "PR1": 0,
+        "PR2": 0,
+        "PR3": 0,
+        "PR4": 0,
+        "PR5": 0,
+        "PR6": 0
+      }
+    },
+    "ADGM": {
+      "n": 74,
+      "mean": {
+        "PR1": 1.4189,
+        "PR2": 1.2703,
+        "PR3": 1.8784,
+        "PR4": 1.8514,
+        "PR5": 1.5946,
+        "PR6": 1.0135
+      },
+      "silent": {
+        "PR1": 0,
+        "PR2": 0,
+        "PR3": 0,
+        "PR4": 0,
+        "PR5": 0,
+        "PR6": 0
+      }
+    },
+    "SICC": {
+      "n": 80,
+      "mean": {
+        "PR1": 1.5375,
+        "PR2": 1.2625,
+        "PR3": 1.925,
+        "PR4": 1.9625,
+        "PR5": 1.6875,
+        "PR6": 1.1
+      },
+      "silent": {
+        "PR1": 0,
+        "PR2": 0,
+        "PR3": 0,
+        "PR4": 0,
+        "PR5": 0,
+        "PR6": 0
+      }
+    }
+  }
+}

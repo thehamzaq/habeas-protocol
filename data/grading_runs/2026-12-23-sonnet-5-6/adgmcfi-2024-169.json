@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2024-169",
+  "neutral_citation": "[2025] ADGMCFI 0010",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:23+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2024-169_-_Judgment_Preliminary_Issues_23052025_SEALED_REDACTED_.txt",
+  "source_sha256": "3eaff05d81837d2a54d9b3c3b35bbf724658d2da3ee235bffd03f9b39e30426f",
+  "source_chars": 22366,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 13319,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 3144
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Both parties are named with their roles and counsel of record, and Dijllah is 'registered in the Jebel Ali Free Zone', but AVA Trade Middle East Limited is described only as a broker, with no jurisdiction of incorporation or registration stated.\",\n    \"pr2\": \"Several items are dated (orders of 12 December 2024 and 3, 4 and 15 April 2025, the 24 March 2025 Further Particulars, closings by 12 May 2025), but the witness statements of Mr Alabid, Ms Priyadarshini and Mr Khan, the skeleton arguments, the Particulars of Claim and the Defence are referred to without filing dates.\",\n    \"pr3\": \"The ruling applies and quotes specific contractual provisions, namely clause 46.1 of the 2015 Terms (dated 26 November 2015) and clause 25.1 of the General Conditions, which it holds 'constitute the 2015 Terms', and it gives pinpoint authority for the adverse inference from Mr Mansour's absence.\",\n    \"pr4\": \"Notice and hearing are visible through the 3 and 15 April 2025 orders, evidence and argument from both sides, the 29 April 2025 oral hearing with cross-examination of Mr Khan, written closings received by 12 May 2025, and a reasoned decision.\",\n    \"pr5\": \"The two preliminary determinations are unambiguous and the filing deadline is precise (12.00 pm on 30 May 2025), but the amendments to the Expert Issues Order and Case Management Order remain to be agreed or decided on the papers, and costs are reserved.\",\n    \"pr6\": \"The judgment is issued by the Registrar of the ADGM Courts but identifies no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge, so enforceability is implicit only.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal-level score of 2, although this judgment cites no court procedure instrument through which the separation could be independently observed.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal-level score of 2; the judgment itself does not mention appeal or permission to appeal, and 'Liberty to apply' is not an appeal route.\"\n  },\n  \"notes\": \"Drafting inconsistency: header order 2 requires the Claimant to file a Draft Order setting out agreed amendments, whereas paragraph 32 asks counsel to confer and provide a proposed consent order. Header order 4 says 'Costs reserved' and paragraph 33 defers costs until the substantive outcome is known. No ADGM Court Procedure Rule or statute is cited for the preliminary-issue procedure or the governing-law determination; PR3=2 rests on the contractual clauses applied. PR1 is a borderline call: the parties are identifiable, but the defendant's jurisdiction is missing. SP1 and SP2 come from the rubric's tribunal table, not from the judgment text.\"\n}"
+}

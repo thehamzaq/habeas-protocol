@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 18/2023",
+  "neutral_citation": "[2024] SGHC(I) 9",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:36+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_9.txt",
+  "source_sha256": "3239a9951680ced6e78fb52cd1eb77bc570d52c5383ca04048dc4b7eaea0bd56",
+  "source_chars": 48247,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 17828,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2821
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 2,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with their roles ('Government of the Lao People's Democratic Republic … Claimant', 'Lao Holdings NV … Respondent') and counsel of record are listed, but the judgment never states Lao Holdings NV's jurisdiction of incorporation or residence, and it cannot be inferred from the 'NV' suffix.\",\n    \"pr2\": \"Key items are attributable and dated, including the written submissions of 4 January 2024, DJB-1 of 19 September 2023, DDP-2 of 26 September 2023, the February Report of 19 February 2020 and the enforcement order of 12 May 2023, although the arbitral costs submissions relied on are not dated.\",\n    \"pr3\": \"The court cites specific provisions of identified instruments, including Articles 34(3), 36(1)(a)(iii), 36(1)(a)(iv) and 36(1)(b)(ii) of the Model Law, O 69A r 2 of the Rules of Court (2014 Rev Ed) and the IAA 1994 (2020 Rev Ed).\",\n    \"pr4\": \"Although the 12 May 2023 enforcement order was made 'without notice', the respondent applied to set it aside, both sides filed evidence and written submissions and made oral submissions at a hearing, and the court gave reasons.\",\n    \"pr5\": \"Paragraph 71 unambiguously dismisses the application to set aside the enforcement order, and paragraph 72 gives dated directions of 9, 23 and 30 May 2024 for the ancillary question of costs, which remains open.\",\n    \"pr6\": \"The judgment leaves in place an express court order granting leave to enforce in Singapore the ICSID Award, which states the sums of US$481,622.95 and US$1,467,483.72, after rejecting the Model Law Article 36 grounds for refusing enforcement.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, consistent with the court here applying legislation, the Model Law and Rules of Court cited as instruments distinct from its own ruling.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a score of 2, and paragraph 7 records that an earlier decision in this dispute was taken on appeal ([2023] 1 SLR 55), although this judgment does not state the appeal route for itself.\"\n  },\n  \"notes\": \"PR1 is the closest call: it would be 2 if unambiguous names, roles and counsel were enough without the respondent's jurisdiction. PR6 rests on the Singapore leave-to-enforce order and the Model Law framework; the judgment does not invoke the New York Convention or any mechanism for enforcing this ruling outside Singapore. The appended case summary (para 6) says the conditional element covered amounts awarded by the 'ICSID Tribunal', whereas the evidence quoted in the judgment (paras 32 and 40) refers to the 'BIT I Tribunals'; scoring relies on the judgment text.\"\n}"
+}

@@ -1,0 +1,147 @@
+{
+  "note": "Exploratory, chosen after the scores were known. Length may be a cause of the gaps or a sign of the kind of ruling.",
+  "median_chars": {
+    "DIFC": 4097.5,
+    "ADGM": 27248.5,
+    "SICC": 59333.0
+  },
+  "spearman_score_length": {
+    "all": 0.6027,
+    "DIFC": 0.5894,
+    "ADGM": 0.4437,
+    "SICC": 0.446
+  },
+  "unadjusted_gaps": {
+    "ADGM_minus_DIFC": 0.1764,
+    "SICC_minus_ADGM": 0.0747,
+    "SICC_minus_DIFC": 0.251
+  },
+  "bands": [
+    {
+      "from": 0,
+      "below": 9000,
+      "DIFC": {
+        "n": 26,
+        "mean": 1.2949
+      },
+      "ADGM": {
+        "n": 7,
+        "mean": 1.381
+      },
+      "SICC": {
+        "n": 0,
+        "mean": null
+      }
+    },
+    {
+      "from": 9000,
+      "below": 25000,
+      "DIFC": {
+        "n": 5,
+        "mean": 1.4667
+      },
+      "ADGM": {
+        "n": 25,
+        "mean": 1.4533
+      },
+      "SICC": {
+        "n": 15,
+        "mean": 1.4556
+      }
+    },
+    {
+      "from": 25000,
+      "below": 60000,
+      "DIFC": {
+        "n": 1,
+        "mean": 1.5
+      },
+      "ADGM": {
+        "n": 27,
+        "mean": 1.537
+      },
+      "SICC": {
+        "n": 25,
+        "mean": 1.5533
+      }
+    },
+    {
+      "from": 60000,
+      "below": 1000000,
+      "DIFC": {
+        "n": 0,
+        "mean": null
+      },
+      "ADGM": {
+        "n": 15,
+        "mean": 1.5889
+      },
+      "SICC": {
+        "n": 40,
+        "mean": 1.6417
+      }
+    }
+  ],
+  "log10_length": {
+    "slope": 0.2174,
+    "slope_ci": [
+      0.1615,
+      0.2774
+    ],
+    "gaps": {
+      "ADGM_minus_DIFC": {
+        "delta": 0.0192,
+        "ci": [
+          -0.0522,
+          0.0865
+        ]
+      },
+      "SICC_minus_ADGM": {
+        "delta": 0.0075,
+        "ci": [
+          -0.0414,
+          0.0571
+        ]
+      },
+      "SICC_minus_DIFC": {
+        "delta": 0.0267,
+        "ci": [
+          -0.0527,
+          0.1014
+        ]
+      }
+    }
+  },
+  "rank_of_length": {
+    "slope": 0.3459,
+    "slope_ci": [
+      0.2514,
+      0.4429
+    ],
+    "gaps": {
+      "ADGM_minus_DIFC": {
+        "delta": 0.0552,
+        "ci": [
+          -0.0121,
+          0.1217
+        ]
+      },
+      "SICC_minus_ADGM": {
+        "delta": 0.0081,
+        "ci": [
+          -0.0417,
+          0.058
+        ]
+      },
+      "SICC_minus_DIFC": {
+        "delta": 0.0634,
+        "ci": [
+          -0.0123,
+          0.1371
+        ]
+      }
+    }
+  },
+  "resamples": 10000,
+  "seed": 20260505
+}

@@ -4,7 +4,7 @@
 # These files are committed (so the dashboard's static-fallback view
 # works on GitHub Pages without an interpreter), but they must stay in
 # sync with the rule files and event facts. CI re-runs this script and
-# checks `git diff` is empty — any drift fails the build.
+# checks that git sees no change; any drift fails the build.
 #
 # Usage:
 #     eval $(opam env --switch=catala)   # or whatever your switch is
@@ -24,7 +24,7 @@ fi
 cd "$ROOT"
 
 PYSCRIPT='
-import json, sys
+import json, os, sys
 out_path = sys.argv[1]
 raw = sys.stdin.read()
 chunks, buf, depth = [], "", 0
@@ -41,9 +41,11 @@ if not chunks:
     sys.exit(f"catala produced no JSON; raw={raw!r}")
 parsed = [json.loads(c) for c in chunks]
 final = parsed[0] if len(parsed) == 1 else parsed
-with open(out_path, "w") as f:
+# Temp file then rename: an interrupted run keeps the old output.
+with open(out_path + ".tmp", "w") as f:
     json.dump(final, f, indent=2)
     f.write("\n")
+os.replace(out_path + ".tmp", out_path)
 '
 
 for d in spike/trace-*/; do

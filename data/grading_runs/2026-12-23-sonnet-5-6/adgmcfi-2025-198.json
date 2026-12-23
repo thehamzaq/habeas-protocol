@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-198",
+  "neutral_citation": "[2026] ADGMCFI 0007",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:52+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-198_-_A22_Anor._v._C22_-_Judgment_Costs_Anonymised_SEALED.txt",
+  "source_sha256": "7d7874ab40cee6b7d08da71000e81a8262d034a7160d79c654b15eee276b5c87",
+  "source_chars": 18291,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7832,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2127
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header identifies \\\"(1) A22 (2) B22 Claimants\\\" and \\\"C22 Defendant\\\" with counsel of record (Holman Fenwick Willan Middle East LLP; Clyde & Co LLP), which matches the rubric's score-2 example of anonymisation that preserves party identifiers, although no jurisdiction of incorporation or residence is stated.\",\n    \"pr2\": \"The claim (10 June 2025), Jurisdiction Application (8 July 2025), orders (13 August 2025), reasons (1 September 2025) and Notice of Discontinuance (8 September 2025) are dated, but the Interim Injunction Application, both costs applications and counsel's \\\"helpful submissions\\\" are undated, and no evidence or exhibits are itemised.\",\n    \"pr3\": \"The judgment quotes and applies specific provisions, namely section 49(1) and (3) of the Courts Regulations 2015 and rules 172(1), 195, 198 and 199 of the ADGM Court Procedure Rules 2016.\",\n    \"pr4\": \"Both sides made \\\"cross applications for costs\\\", the judge received submissions from counsel for both and addressed their arguments, and the matter was decided \\\"On the papers\\\" with reasons, although the dates of notice and of the costs submissions are not given.\",\n    \"pr5\": \"Paragraph 29 enumerates clear orders on incidence and basis of costs, but it fixes no amount or payment deadline and leaves quantum to agreement or to summary assessment after \\\"further directions\\\".\",\n    \"pr6\": \"The order is formally issued by the Registrar of the ADGM Courts, and the Judgments and Enforcement Regulations 2015 appear in the legislation cited, but no explicit enforcement or cross-jurisdictional recognition mechanism is invoked, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying separately named instruments (the 2015 Regulations and the 2016 Rules).\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, and the quoted section 49(1)(a) refers to a Court of Appeal distinct from the Court of First Instance, although this judgment sets out no appeal procedure or permission route.\"\n  },\n  \"notes\": \"PR1 has a tension within the rubric: the definition asks for legal name and jurisdiction of incorporation or residence, neither of which appears, but the score-2 examples expressly include A22 v C22, and that example was followed. A strict reading of the definition alone would give 1. Separately, order 29(b) sets the costs cut-off at service of the Notice of Discontinuance, but the text gives only its filing date (8 September 2025), not its service date.\"\n}"
+}

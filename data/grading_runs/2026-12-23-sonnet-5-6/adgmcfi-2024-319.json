@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2024-319",
+  "neutral_citation": "[2025] ADGMCFI 0002",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:16+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2024-319_-_Judgment_on_Costs_27022025.txt",
+  "source_sha256": "743fbb930c52d4a636b68a96d6d3bffe9cef1ea51eda382777066cf6954d2077",
+  "source_chars": 23224,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 13474,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1882
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named in full with their roles and the claimant's representative (\\\"Ahmed Tony of Matouk Bassiouny\\\") is listed, with \\\"No appearance\\\" for the Defendants, but no residence, nationality or jurisdiction is given for any of the three individuals.\",\n    \"pr2\": \"The key items are dated and attributable, including the Agreement (3 July 2023), Letter of Engagement (28 October 2024), proceeding (28 November 2024), default judgment application (14 January 2025), the judge's own 28 January 2025 judgment and reasons, and Mr Turcon's witness statement (4 February 2025).\",\n    \"pr3\": \"Specific provisions are cited, including sections 49(1) and (3) of the 2015 Regulations, Rules 40A, 195(1) and 198 of the ADGM Court Procedure Rules 2016, PD 7 paragraph 7.22 and PD 9 paragraphs 9.21 and 9.22.\",\n    \"pr4\": \"Reasons are full, the claimant's opportunity to be heard is documented and the Defendants \\\"took [no] steps to defend\\\", but the document records no service or notice of the claim, the default application or the costs submissions on the Defendants.\",\n    \"pr5\": \"The order is unambiguous as to amount, payers, payee and liability basis (USD 35,000 to Mr Turcon from both Defendants, jointly and severally), although it states no payment deadline or interest on the costs.\",\n    \"pr6\": \"The judgment is issued by the ADGM Court of First Instance through its Registrar, but it identifies no treaty, reciprocal-enforcement regime or other explicit mechanism for compelling payment, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying separately identified Regulations, Court Procedure Rules and Practice Directions.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment does not itself mention any appeal route, permission requirement or time limit for this costs order.\"\n  },\n  \"notes\": \"The header's \\\"Legislation Cited\\\" lists \\\"ADGM Court Procedure Rules 2026\\\", while the body applies the 2016 Rules; this appears to be a typographical error, but it is a version-identification defect for machine extraction. The header list also omits the Practice Directions relied on in the body. SP1 and SP2 come from the rubric's per-tribunal table rather than from analysis of this document. The judge states that the costs award has no precedential value of itself, but that the reasons offer guidance on assessing default judgment costs.\"\n}"
+}

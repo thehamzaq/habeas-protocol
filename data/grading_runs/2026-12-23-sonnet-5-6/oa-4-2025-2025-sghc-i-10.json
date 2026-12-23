@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 4/2025",
+  "neutral_citation": "[2025] SGHC(I) 10",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:50+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_10.txt",
+  "source_sha256": "fbb9d07dc000fe073d0bc04c07936cb8953944dd89dc2f985756bdd813a41afb",
+  "source_chars": 34025,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11432,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2542
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The anonymisation order of 27 March 2025 (para 1), the labels DNO and DNP and the listed counsel preserve some identifiers, and DNO is described as a private limited company converted under India's Companies Act 2013, but DNP's legal form and jurisdiction of incorporation are never stated (an officer's business address in India at para 7 does not establish them).\",\n    \"pr2\": \"Key items are dated and attributed (Mr [A]'s affidavit of 18 October 2024, Mr [Z]'s affidavit filed 7 November 2024, the Case Management Plan of 26 March 2025), but Mr [Z]'s second affidavit, the written submissions, the solicitor's affidavit, the four case conferences and the GST forms are not individually dated, so the file cannot be fully reconstructed.\",\n    \"pr3\": \"The ruling cites specific provisions of identified instruments, including O 7 r 4(2) and O 1 r 3 of the SICC Rules 2021, O 6 rr 12(6) and 13 of the ROC 2021, and s 24 of the IAA 1994 (2020 Rev Ed) read with Art 34 of the Model Law.\",\n    \"pr4\": \"The application was on notice, both parties filed written submissions and made oral submissions through counsel (paras 15, 19, 22 and 43), and reasons dated 14 April 2025 address each side's case.\",\n    \"pr5\": \"Para 50 enumerates the orders: leave to file the executed affidavit by 14 April 2025, leave to file a responsive affidavit by 18 April 2025, an express reservation of the respondent's rights, and costs reserved to the hearing.\",\n    \"pr6\": \"This is an interlocutory procedural order of the SICC that is enforceable only implicitly through the court's ordinary procedure, with no explicit external recognition or enforcement mechanism stated.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and the judge here applies the IAA, ROC 2021 and SICC Rules as cited external instruments.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, although this judgment does not itself describe an appeal route for the order.\"\n  },\n  \"notes\": \"PR1 and PR2 are judgement calls scored strictly: a more lenient reading could give 2 for PR1 (the rubric accepts anonymisation that preserves identifiers) or for PR2 (the principal affidavits and the prior order are identified). The appended Case Summary was not relied on where it differs from the reasons: its para 9(a) says the court accepted the respondent's proposition that all relevant evidence had to be in the supporting affidavit, whereas para 35 of the judgment says the court did not accept it without qualification.\"\n}"
+}

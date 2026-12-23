@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2020-014",
+  "neutral_citation": "[2020] ADGMCFI 0007",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:55+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI2020014Alvaro_Garcia_Torres_v_Veloqx_RSC_LimitedJudgment_of_Justice_Sir_Michael_Burton_GBE_22.txt",
+  "source_sha256": "d65dc219a2de158e4aaccf0e963396e39f04e0a43f60158cdaca180bcee933de",
+  "source_chars": 7160,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3435,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2164
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with their roles and representation ('Mr Alvaro Torres, the Claimant (self-represented)'; 'Mr Imran Ellahi, Director of the Defendant' for Veloqx RSC Limited), but neither the Claimant's residence nor the Defendant's jurisdiction of incorporation is stated.\",\n    \"pr2\": \"Some items are dated (the Employment Agreement of 7 April 2020, Ms Johnson's email of 21 April, the termination letter of 6 May), but the Defence, the Claimant's witness statement, the claim form, the summary judgment application, the directions and the internal email reporting the 29 April call are referenced without their own dates, so the case file cannot be reconstructed from the ruling.\",\n    \"pr3\": \"The ruling cites specific provisions, namely clauses 6.5, 4.1 and 20 of the Employment Agreement dated 7 April 2020 and 'Rule 200 of the ADGM Court Procedure Rules 2016', although no instrument is cited for the summary judgment test or the 2% and 9% interest rates.\",\n    \"pr4\": \"A hearing was held on 21 September 2020 with 'full argument at the hearing by both parties', the Defence and the Claimant's witness statement were before the court in connection with directions, and reasons were given at the hearing and recorded in the judgment.\",\n    \"pr5\": \"The enumerated orders specify payer, payee, US$9,680.73 with its components, a 19 October 2020 deadline, 2% pre-judgment and 9% post-deadline interest, and costs of US$1,442.99.\",\n    \"pr6\": \"The order is a judgment of the ADGM Court of First Instance issued by the Registrar, but it names no execution mechanism, reciprocal-enforcement regime or cross-jurisdictional instrument, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with a judge applying the separately identified ADGM Court Procedure Rules 2016.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment itself does not mention any appeal route or permission to appeal.\"\n  },\n  \"notes\": \"Drafting defect: order 2(d) calculates interest on 'paragraphs 1(a), (b) and (c) above', but the amounts are in paragraphs 2(a)-(c). The arithmetic is consistent: the components total US$9,680.73, costs total US$1,442.99, and 2% on US$9,615.40 for 124 days is US$65.33. The costs order (paragraph 4) states no express payment deadline of its own. SP1 and SP2 come from the rubric's tribunal-level table rather than from findings within this document.\"\n}"
+}

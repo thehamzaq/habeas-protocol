@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 022/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:20+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0222025-tayseer-ali-v-sadapay-technologies-ltd-4.txt",
+  "source_sha256": "6f7e2ca4c3e3c792437393fa0295f456d6ebd0f3d91f5c126c7847c917fe2b16",
+  "source_chars": 4826,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2519,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2597
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The order names 'Tayseer Ali' (Claimant/Respondent) and 'Sadapay Technologies Ltd' (Defendant/Appellant), but gives neither party's residence or jurisdiction of incorporation and names no counsel, describing the two practitioners only as 'senior counsel with 13 years' experience'.\",\n    \"pr2\": \"The prior orders (18 September 2025, 20 November 2025, 29 January 2026) and the Renewed Application (12 December 2025) are dated, but the Claimant's statement of costs, the central document for this assessment, and the skeleton arguments relied on in paragraph 4 are undated.\",\n    \"pr3\": \"The order applies paragraph 6 ('Order 6') of the 29 January Order and specifically cites 'Registrar's Practice Direction No. 1 of 2023' for the hourly-rate ranges, although it cites no paragraph of that Direction and no rule for the 'reasonable and proportionate' test.\",\n    \"pr4\": \"The procedure set by the 29 January Order, the Claimant's filed statement of costs, the Defendant's unused 'opportunity to file submissions in opposition' and a Schedule of Reasons make all three legs visible, although no service date or response deadline is stated.\",\n    \"pr5\": \"The costs are fixed at 'AED 45,000' with nothing left to determine, and the reasons identify the Defendant as payer and the Claimant as payee, but this order states no payment deadline or interest rate.\",\n    \"pr6\": \"The order is issued by an Assistant Registrar of the DIFC Courts but states no enforcement mechanism, recognition regime or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the judge here applies a separately titled instrument, the Registrar's Practice Direction No. 1 of 2023, although the text does not itself show how rule-making is separated from adjudication.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the recitals show a permission-to-appeal process (refused on 20 November 2025, then renewed and dismissed on 29 January 2026), although this costs order states no onward appeal route.\"\n  },\n  \"notes\": \"(1) The heading reads 'IN THE COURT OF APPEAL', while the claim number is CFI 022/2025 and the page label reads 'court of first instance - Orders'; the document does not reconcile these. (2) The reduction from AED 59,600 to AED 45,000 (AED 14,600, about 24.5%) is not split between the excessive hourly rate and the excessive hours, so the figure cannot be reconstructed from the order. (3) The AED 3,700 rate is said to be within the partner range but above the AED 3,298 ceiling for practitioners with more than 10 years' experience. (4) 'A statement of costs climbing to AED 59,600' appears to be a drafting or transcription error, possibly for 'claiming' or 'amounting'. (5) The PR5 score of 2 rests on the fixed quantum; a stricter reading that requires a payment deadline would give 1. (6) The SP1 and SP2 scores come from the rubric's tribunal table, not from this document alone.\"\n}"
+}

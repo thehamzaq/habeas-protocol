@@ -1,0 +1,25 @@
+{
+  "case_no": "[2024] SGHC(I) 28",
+  "neutral_citation": "[2024] SGHC(I) 28",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:58+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_28.txt",
+  "source_sha256": "7682d7b34be4c20e9a095def4901fbce8012c4ac310585f52feaf3237050edf6",
+  "source_chars": 31032,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 12500,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3213
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with their litigation roles (\\\"Navayo International AG\\\", \\\"MEHIB – Hungarian Export Credit Insurance Pte Ltd\\\", \\\"Ministry of Defence, Government of Indonesia\\\") and representation is recorded (Drew & Napier LLC; \\\"defendant unrepresented\\\"), but no jurisdiction of incorporation or residence is stated for either plaintiff, and the MOD's legal capacity is left without a definitive decision (paras 16–17).\",\n    \"pr2\": \"The costs submissions, correspondence, directions and prior Judgment are dated and attributed (e.g. 15 July, 9, 19 and 22 August and 10 September 2024; 22 April 2024), but the MOD's \\\"five supporting affidavits\\\", the plaintiffs' \\\"combined affidavit in reply\\\", the Proposed Case Management Plan, the enforcement order and the transfer order are referred to without dates, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"Specific provisions are cited with their editions, including O 5 r 6(2), O 1 r 9(2), O 64 r 3 and O 110 r 46 of the Rules of Court (2014 Rev Ed), Appendix G of the Supreme Court Practice Directions 2013 and para 52 of the SICC Practice Directions (effective 2 June 2021).\",\n    \"pr4\": \"The MOD was told on 13 June 2024 of the representation requirement, directions of 1 July 2024 set a timetable for both sides, the court had regard to the MOD's submissions although they \\\"should not be received for filing\\\", and reasons are given at paras 30–43.\",\n    \"pr5\": \"Para 43 fixes a specific sum of $233,887.70 payable by the MOD to the Plaintiffs, built from stated components ($33,000, $192,865.18 and $8,022.52), although no payment deadline, interest, currency designation beyond \\\"$\\\" or split between the two plaintiffs is stated.\",\n    \"pr6\": \"The costs determination names no treaty, reciprocal-enforcement regime or other mechanism for compelling payment by a foreign government ministry, and the leave to enforce the arbitral award in para 1 is not an explicit enforcement bridge for this costs order.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and the judgment shows the court applying separately identified instruments such as the Rules of Court and the State Immunity Act 1979.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and although this judgment states no appeal route for this costs determination, it relies on Court of Appeal authority on the SICC costs regime (Senda).\"\n  },\n  \"notes\": \"PR1 and PR2 are borderline between 1 and 2 and were scored down under a strict reading of the definitions. SP1 and SP2 rest mainly on the rubric's tribunal-level table rather than on express statements in the judgment. The component figures in para 43 reconcile to the stated total of $233,887.70. The court expressly declined to decide whether the MOD could make submissions without a solicitor (para 17).\"\n}"
+}

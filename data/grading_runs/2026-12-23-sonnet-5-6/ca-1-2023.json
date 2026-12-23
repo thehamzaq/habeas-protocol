@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 1/2023",
+  "neutral_citation": "[2023] SGCA(I) 10",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:26+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2023_SGCAI_10.txt",
+  "source_sha256": "3cbc67f46e9701929a4e45717c1d892a07883e4a66dc43369cc50609772cbeff",
+  "source_chars": 181400,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 64648,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2962
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 2,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are identified by name and capacity ('The appellant is the State of India'; DT is 'a multinational company incorporated under the laws of the Federal Republic of Germany'), and counsel and firms of record for both sides are listed (Drew and Napier LLC; WongPartnership LLP).\",\n    \"pr2\": \"Applications, orders, awards and foreign decisions are carefully dated (e.g. SUM 4 on 2 March 2023, the Leave Order on 3 September 2021), but the expert reports of Prof Müller and Mr Tschanz, on which the finality finding turns, and the parties' further submissions are attributed but not dated, so the file cannot be fully reconstructed from the ruling.\",\n    \"pr3\": \"Specific provisions of identified instruments are applied, including ss 3(1) and 11(1) of the State Immunity Act 1979 (2020 Rev Ed), ss 31(2)(b) and (d) of the IAA 1994 (2020 Rev Ed), Art V(1)(e) of the New York Convention and O 22 r 3 of the SICC Rules 2021, together with the Merck Sharp test.\",\n    \"pr4\": \"Notice and opportunity to be heard are visible from the hearings on 30 June and 17 August 2023, the directed further submissions and representation of both sides by counsel, and majority and concurring reasons were delivered on 15 December 2023.\",\n    \"pr5\": \"The dismissal and the fixed costs ($130,000 and $6,000) are clear, but the disbursements are left 'to be agreed', failing which the parties 'may write in' for the court to fix them, so part of the operative outcome needs further determination, and no payment deadline or interest is stated for the fixed sums.\",\n    \"pr6\": \"Dismissing the appeal leaves in place the Leave Order permitting enforcement of the Final Award in Singapore under the IAA, which the judgment states gives effect to the New York Convention, so compulsion through the Singapore courts rests on an explicit cross-border regime.\",\n    \"sp1\": \"The court applies instruments made by others (the IAA, the State Immunity Act and the New York Convention), although it also develops common law here by holding that transnational issue estoppel applies to seat court decisions.\",\n    \"sp2\": \"The ruling shows a defined appellate route in operation, with the SICC's decision of 30 January 2023 reviewed by the Court of Appeal in CA/CAS 1/2023, consistent with the rubric's score of 2 for the SICC system.\"\n  },\n  \"notes\": \"PR2 and PR5 are the closest calls and are scored strictly: the procedural history is otherwise richly dated, and the unresolved item under PR5 concerns only disbursements, not the dismissal. PR6 rests on the enforcement of the underlying award; the judgment states no separate external recognition mechanism for its own costs orders, and does not address execution against State assets. The rubric's tribunal table does not list the Singapore Court of Appeal separately, so the SICC system is used as the reference for SP1 and SP2; this judgment itself shows no further appeal from the Court of Appeal. The discussion of the Primacy Principle is obiter and is disputed by Mance IJ's concurrence, so it should not be treated as part of the binding rule. The supplied text includes an appended court case summary, which was not relied on for scoring.\"\n}"
+}

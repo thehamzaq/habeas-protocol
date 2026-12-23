@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 23/2023",
+  "neutral_citation": "[2024] SGHC(I) 27",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:53+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_27.txt",
+  "source_sha256": "f66aee6502f7889948a8a6263f3bfbd8e4fc477c54219abe8755a56eadde0223",
+  "source_chars": 39440,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 14219,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2703
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The judgment gives full names (including Phoenix's alias), roles (\\\"Claimant\\\", \\\"Defendants\\\", Udenna as \\\"third-party guarantor\\\") and counsel for the claimant and 2nd defendant, but never expressly states any party's jurisdiction of incorporation, and company suffixes and addresses are not treated as a substitute.\",\n    \"pr2\": \"Some items are dated (SIC/ORC 69/2023 on 18 December 2023, the HSC Request on 27 December 2023, SIC/SOD 2/2024 on 11 January 2024, the Certificate on 23 April 2024, the JS Held reports of 3 and 23 July 2024), but the evidence of Mr Abarquez, Attorney Villaruz and Ms Prodigalidad and the parties' submissions are undated, so the case file cannot be reconstructed from the ruling.\",\n    \"pr3\": \"Specific provisions are cited and applied, including O 5 r 12 and O 13 r 8(3)-(4) of the SICC Rules 2021, Art 5(b) of the HSC, and Rule 14, Section 9 of the Philippine Rules of Court.\",\n    \"pr4\": \"Udenna brought SUM 27, both sides adduced evidence and submissions through named counsel, the header shows 22 August 2024 and 27 September 2024, and reasons are set out at [13]-[43].\",\n    \"pr5\": \"SUM 27 is dismissed, service on 22 April 2024 is declared valid with the Court seised of jurisdiction over OA 23, and Udenna must pay costs on a stated submissions timetable (21 days, then seven days), with only the costs amount left for this Court to determine.\",\n    \"pr6\": \"The ruling arises in proceedings to recognise and enforce a SIAC award under s 19 of the International Arbitration Act, but it names no mechanism for compelling compliance with its own declaration or costs order abroad, and the HSC is invoked only as a bridge for service.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and the judge is seen applying codified instruments such as the SICC Rules 2021 and the HSC.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, although this judgment itself does not mention any appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"PR1 is the closest call: the parties are unambiguous, but the definition's jurisdiction element is not expressly met. SP1 and SP2 rest on the rubric's tribunal-level table rather than on findings in the judgment. The supplied text omits the content of the Certificate quoted at [8] and the website screenshot at [38], apparently lost in conversion, so neither could be checked. [7] refers to the \\\"Sheriff of the Philippines Supreme Court\\\", while [8]-[9] describe the Sheriff as acting for the Regional Trial Court, Davao City.\"\n}"
+}

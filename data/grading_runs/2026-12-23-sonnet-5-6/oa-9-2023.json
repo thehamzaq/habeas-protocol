@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 9/2023",
+  "neutral_citation": "[2024] SGHC(I) 22",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:36+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_22.txt",
+  "source_sha256": "16b01441cbc12deeedb1416a3923f52751707e2cd02d60da146923f93fe2fd59",
+  "source_chars": 28772,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10878,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2449
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Renault SAS and Liberty Engineering Group Pte Ltd are named in full with their capacities in both originating applications, Renault is stated to be 'incorporated in France' ([20]) and LEG 'incorporated in Singapore' ([18]), and counsel and their firms are listed for each side.\",\n    \"pr2\": \"The correspondence, appeal, applications and prior judgment are dated and attributed ([4]-[5]), but Mr Howard's first affidavits, the actual filing date of Mr Moustacchi's affidavit, the 'prior written submissions' and Mr Liu's post-hearing confirmation are undated ([6]-[7], [10]), so the file cannot be fully reconstructed.\",\n    \"pr3\": \"The judgment cites specific provisions of identified and versioned instruments, including O 21 r 6(1) and O 24 r 2(1) of the SICC Rules 2021, O 22 r 13(1) of the Rules of Court 2021 and s 45 of the SCJA 1969 (2020 Rev Ed) ([11]-[13]).\",\n    \"pr4\": \"Both sides filed affidavit evidence and prior written submissions, were represented by lead counsel at the hearing on 19 June 2024, and received a decision with written reasons ([6]-[8], [26]).\",\n    \"pr5\": \"The conditional stay and no order as to costs are clear ([27]), but the operative paragraph states no payment deadline, interest rate, quantified total or end point for the stay, leaving the sum to be derived from the earlier judgment and the duration from [1] and [25].\",\n    \"pr6\": \"Enforceability rests implicitly on ordinary Singapore court process, such as payment into court and the Sheriff enforcement discussed at [20]-[22], with no explicit treaty, reciprocal-enforcement regime or other cross-jurisdictional bridge identified.\",\n    \"sp1\": \"The rubric assigns SICC a tribunal score of 2, and the judge is shown applying external instruments, namely the SCJA statute and the SICC Rules 2021, to the dispute ([11]-[14]).\",\n    \"sp2\": \"The rubric assigns SICC a tribunal score of 2, and the judgment shows a pending appeal from the principal decision to the Court of Appeal, fixed for the sitting of 29 July to 8 August 2024 ([5(d)]).\"\n  },\n  \"notes\": \"Renault's undertaking not to file a winding-up application pending the appeal is recited at [10] but does not appear in the operative conclusion at [27]. The appended case summary, which states it is not a substitute for the reasons, has apparent errors: it cites the principal judgment as '[2004] SGHC(I) 6' instead of [2024], attributes O 22 r 13(1) to the SICC Rules rather than the Rules of Court, and links the injunction becoming unnecessary to the grant of the conditional stay, whereas [9]-[10] rest it on Renault's position and undertaking. The body also gives Cathay Theatres with inconsistent party order and page references ([3] and [9]), and the header refers to the General Division of the High Court alongside the SICC designation.\"\n}"
+}

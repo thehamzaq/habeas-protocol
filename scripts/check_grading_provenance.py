@@ -3,6 +3,12 @@
 data/falsification_set.json, data/comparison_set.json. Reports per-entry
 which provenance fields are missing for each grader_type.
 
+An LLM-graded entry also needs `run_log`, the path to a kept record of the
+model call, and that file must exist. scripts/grade_first_pass.py check
+compares the scores with the record.
+
+Exits 1 when an entry lacks a required field or has an unknown grader_type.
+
 Run: python3 scripts/check_grading_provenance.py
 """
 import json
@@ -20,11 +26,11 @@ REQUIRED_CLASS_DEFAULT = ["coder", "grader_type", "scoring_basis", "run_date"]
 
 def audit_file(path, container_key=None):
     if not path.exists():
-        return f"[skip-missing] {path}"
+        return f"[missing file] {path}", 1
     raw = json.loads(path.read_text())
     items = raw[container_key] if container_key and isinstance(raw, dict) else raw
     if not isinstance(items, list):
-        return f"[skip-shape] {path}"
+        return f"[unexpected shape] {path}", 1
 
     missing = defaultdict(Counter)
     n_total = 0
@@ -40,7 +46,14 @@ def audit_file(path, container_key=None):
         required = (REQUIRED_LLM if gt == "llm"
                     else REQUIRED_REGEX if gt == "regex_heuristic"
                     else REQUIRED_CLASS_DEFAULT if gt == "author_class_default"
-                    else [])
+                    else None)
+        if required is None:
+            missing[gt]["a known grader_type"] += 1
+            n_unknown += 1
+            continue
+        if gt == "llm" and not (c.get("run_log") and (ROOT / c["run_log"]).is_file()):
+            missing[gt]["run_log pointing at a file"] += 1
+            n_unknown += 1
         for k in required:
             if k not in c or c[k] in (None, "", "unknown"):
                 missing[gt][k] += 1
@@ -51,14 +64,19 @@ def audit_file(path, container_key=None):
         if missing[gt]:
             for k, c in missing[gt].most_common():
                 out.append(f"    missing '{k}': {c}")
-    return "\n".join(out)
+    return "\n".join(out), n_unknown
 
 
 def main():
     print("# Grading-provenance audit")
-    print(audit_file(ROOT / "data" / "judgments.json"))
-    print(audit_file(ROOT / "data" / "falsification_set.json", "entries"))
-    print(audit_file(ROOT / "data" / "comparison_set.json", "entries"))
+    problems = 0
+    for name, key in (("judgments.json", None), ("falsification_set.json", "entries"),
+                      ("comparison_set.json", "entries")):
+        report, n = audit_file(ROOT / "data" / name, key)
+        print(report)
+        problems += n
+    print(f"\n{problems} missing fields")
+    sys.exit(1 if problems else 0)
 
 
 if __name__ == "__main__":

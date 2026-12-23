@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 071/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:14+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0712025-agro-resource-tarim-gida-ic-ve-dis-ticaret-s-v-promising-international-trading-co-dmcc-1.txt",
+  "source_sha256": "ad3df0164a4e9a2224c013a35ed7bdb95cab51ba674538de098d1c50ecde3076",
+  "source_chars": 4319,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2457,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2103
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'Agro Resource Tarim Gida IC VE DIS Ticaret A.S.' as Claimant and 'Promising International Trading CO. DMCC' as Defendant, but states no jurisdiction of incorporation or counsel of record, and corporate suffixes are not treated as a substitute.\",\n    \"pr2\": \"The cited items are attributable and dated (the Order of Justice Al Nasser of 18 September 2025, Application No. CFI-071-2025/1 of 19 August 2025 and the Claimant's Statement of Costs of 18 September 2025), although 'all other relevant documents' are not identified.\",\n    \"pr3\": \"The order cites Part 38 of the RDC, RDC 38.8, 38.23 and 38.40, and Practice Direction No. 4 of 2017, although it gives no revision date for the RDC.\",\n    \"pr4\": \"Reasons are recorded and the Defendant had brought the underlying application, but nothing shows that the Statement of Costs was served on the Defendant or that it had any opportunity to respond before the award, so the triplet is incomplete.\",\n    \"pr5\": \"Payer, payee, 14-day deadline and 9% interest are specified, but the operative sum of AED 19,940 is described as 80% of AED 24,800, which is actually AED 19,840, leaving an unresolved AED 100 conflict on the face of the order.\",\n    \"pr6\": \"The order imposes a payment deadline and default interest but identifies no execution mechanism, treaty, reciprocal-enforcement regime or other explicit bridge for compelling payment outside the DIFC Courts.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the order shows a judge applying separately identified instruments (the RDC and Practice Direction No. 4 of 2017).\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, although this order itself mentions no appeal route, permission requirement or liberty to apply.\"\n  },\n  \"notes\": \"Arithmetic discrepancy: 80% of AED 24,800 is AED 19,840, not the AED 19,940 ordered in paragraph 1. The Schedule of Reasons repeats the 80% figure without stating a sum, so the document does not show which figure was intended; this should be checked against any amended or corrected order. PR5 would be 2 without this conflict. PR4 is a borderline call: it would be 0 if the Defendant's participation in the underlying application is not counted as any opportunity to be heard on costs. SP1 and SP2 are tribunal-level scores taken from the rubric rather than established by this order.\"\n}"
+}

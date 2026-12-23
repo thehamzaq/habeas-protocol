@@ -28,6 +28,8 @@ import random
 import sys
 from pathlib import Path
 
+from _files import write_text_atomic
+
 
 HERE = Path(__file__).resolve().parent.parent
 IRR = HERE / "data" / "irr"
@@ -101,12 +103,13 @@ def main():
 
     A = json.loads(a_path.read_text())
     B = json.loads(b_path.read_text())
-    a_idx = {e["case_no"]: e["scores"] for e in A["entries"]}
-    b_idx = {e["case_no"]: e["scores"] for e in B["entries"]}
+    # Keyed on URL: one case number can cover several judgments.
+    a_idx = {e["url"]: e["scores"] for e in A["entries"]}
+    b_idx = {e["url"]: e["scores"] for e in B["entries"]}
 
     common = sorted(set(a_idx) & set(b_idx))
     if not common:
-        print("error: no overlapping case_no between coder A and coder B")
+        print("error: no judgment in common between coder A and coder B")
         sys.exit(1)
 
     rows = []
@@ -169,7 +172,7 @@ def main():
 
     text = "\n".join(out_lines) + "\n"
     out_path = IRR / "results.md"
-    out_path.write_text(text)
+    write_text_atomic(out_path, text)
     print(text)
     print(f"\nresults written to {out_path}")
 

@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 2/2025",
+  "neutral_citation": "[2026] SGHC(I) 1",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:25+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2026_SGHCI_1.txt",
+  "source_sha256": "020febec265b310e7b79b0859ab6b62f456d00c277e6dff0c0be45eff260f728",
+  "source_chars": 146810,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 54116,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2796
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Although anonymised as DNZ, DOA and DOB, the parties keep stable identifiers, capacity and jurisdiction (an EU Member State as claimant and 'two companies incorporated in the United Kingdom' with their parent-subsidiary relationship, para 2), and counsel of record are listed by firm and side, which fits the rubric's anonymisation example for a score of 2.\",\n    \"pr2\": \"Some items are dated (the ECT Award of 7 October 2024, the Hearing of 22–24 July 2025, Blasket introduced on 4 September 2025, BR-262 of 3 November 2024), but the originating application, witness statement, expert reports, Professor Hindelang's report and Post-Hearing Briefs are cited without filing dates, so a third party could not reconstruct the case file from the ruling alone.\",\n    \"pr3\": \"The court cites specific provisions of identified instruments, including Art 34(2)(a)(ii) and (b)(ii) of the Model Law, ss 3(1) and 24(b) of the IAA 1994 (2020 Rev Ed), and Art 26(1)–(3) of the ECT (17 December 1994), 2080 UNTS 95.\",\n    \"pr4\": \"Both sides were represented by named counsel, a hearing took place on 22–24 July 2025, further material on Blasket and Mercuria was addressed by the parties, and a reasoned joint judgment was issued on 9 January 2026.\",\n    \"pr5\": \"The operative outcome is unambiguous ('we dismissed the State's application to set aside the ECT Award', para 182), and the only open matter, costs, is ancillary and has a filing deadline of 30 January 2026 and a 12-page limit if not agreed.\",\n    \"pr6\": \"The judgment leaves the ECT Award standing but states no explicit mechanism for compelling performance of this ruling or the award, mentioning the New York Convention only when discussing the US Mercuria decision (paras 133–135), so the enforcement bridge is implicit.\",\n    \"sp1\": \"The SICC applies instruments it did not make (the IAA, the Model Law and the ECT), consistent with the rubric's tribunal score of 2 for the Singapore International Commercial Court.\",\n    \"sp2\": \"This score comes from the rubric's tribunal-level value of 2 for the Singapore International Commercial Court, as the judgment itself states no appeal route or procedure for this decision.\"\n  },\n  \"notes\": \"SP2 rests on the rubric's per-tribunal table, not on the text; a strictly document-only reading would give -1. PR2 is assessed on the converted text supplied, in which footnote markers appear without footnote contents, so the PDF may supply dates that are missing here. The appended Case Summary describes itself as not a substitute for the reasons and was not relied on for scoring. Apparent internal defects: (1) the header carries both [2026] SGHC(I) 1 and [2025] SGHC(I) 1; (2) paras 14 and 16 treat 9 September 2020 as the commencement date of the ECT Arbitration, while para 97(a) records the State's case as 8 November 2020; (3) para 116 refers to Art 26(2)(c) for the previously agreed dispute settlement procedure where Art 26(2)(b) appears intended; (4) para 125 refers to Art 32(2)(ii) of the Model Law where Art 34(2)(b)(ii) appears intended; (5) para 44 refers to what was said above on the 'bilateral nature of Art 26', although paras 40–41 treat Art 26 as multilateral.\"\n}"
+}

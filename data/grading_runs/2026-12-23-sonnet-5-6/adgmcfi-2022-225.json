@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2022-225",
+  "neutral_citation": "[2023] ADGMCFI 0007",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:06+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2022-225_-_Judgment_of_Justice_Sir_Michael_Burton_GBE_28032023_FINAL_SEALED.txt",
+  "source_sha256": "e6dbad0696e9e6f2215c447d3edb2a73b071499f2d76096ddee998b909a602f1",
+  "source_chars": 11450,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4970,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1976
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'Mr. Mohammed R A Khaled, the Claimant (self-represented)' and '3leem LTD', represented by 'Ms Alaa Abuyounis, authorised representative', but states no residence for the Claimant and no jurisdiction of incorporation for the Defendant.\",\n    \"pr2\": \"The email of 4 January 2022, the 23 February 2021 salary certificate, the June 2021 certificate and the named witnesses are identifiable, but no pleadings, witness statements, filing dates or prior orders are listed, so the case file cannot be reconstructed from the ruling.\",\n    \"pr3\": \"Only the fixed costs are tied to a specific clause ('paragraph 9.8 of Practice Direction 9', with no version or date), while the header states 'Legislation Cited: None' and no instrument is cited for the employment finding, the gratuity and notice entitlements or the 5% interest.\",\n    \"pr4\": \"A contested hearing was held on 13, 14 and 15 March 2023 with both sides appearing and calling witnesses, the Court gave an opportunity for Mr Al Hajeri to attend, and reasons are set out in paragraphs 1 to 9, although service of notice is not separately recorded.\",\n    \"pr5\": \"Four numbered orders specify payer and payee, AED 73,000, 5% annual interest from the date of judgment until payment, USD 900 fixed costs and USD 397.40 filing fees, although no payment deadline is set.\",\n    \"pr6\": \"The judgment is issued by the Registrar of ADGM Courts, but it names no enforcement mechanism, recognition regime or cross-jurisdictional bridge, leaving enforceability implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, and the ruling shows a judge applying a Practice Direction, though the document itself does not say who made that instrument.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, but this score comes from that table because the judgment mentions no appeal, permission to appeal or time limit.\"\n  },\n  \"notes\": \"The main weakness is the lack of legal grounding on the merits. The outcome turns on two salary certificates that were alleged to be forged, and the Court accepted them because there was no evidence of forgery, without citing any statute, regulation or case on employment status or burden of proof. The 5% interest rate is also unexplained. The quantum appears to have been treated as undisputed once employment was found, although paragraph 2 had identified AED 15,000 versus AED 13,000 per month as a possible issue. Paragraph 8 records no remaining issue on the calculation.\"\n}"
+}

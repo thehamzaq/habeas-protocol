@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 18/2024",
+  "neutral_citation": "[2025] SGHC(I) 16",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:10+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_16.txt",
+  "source_sha256": "3de65fc82b211667f097ada3d50487df44a42e1c303044638c20a2ff18cb86e3",
+  "source_chars": 63833,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 25037,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2758
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"CMC is identified as \\\"an Italian-registered company\\\", DOW as a department of Nepal's Ministry of Water Supply and MB as an implementing agency formed by the Government of Nepal (para 4), with claimant's counsel and firm named and both defendants recorded as \\\"absent and unrepresented\\\".\",\n    \"pr2\": \"The footnotes attribute material to dated filings, affidavits, minute sheets and orders (e.g. the Notice of Arbitration of 30 December 2022, CWS of 20 December 2024, KP-3 of 14 May 2025 and SIC/ORC 8/2025), although some items, such as MB's email at para 15, carry no date.\",\n    \"pr3\": \"The court applies identified provisions, including cl 20.6(a) of the GCC read with the Contract Data, ss 3(2), 11(1), 15(2)-(3) and 16 of the State Immunity Act 1979 (2020 Rev Ed) and O 22 r 3(1) of the SICC Rules 2021.\",\n    \"pr4\": \"Notice, opportunity and reasons are documented (paras 12-16 and 20-57), but MB disputed service and submission, filed no response and was absent from the inter partes hearing, which fits the rubric's score-1 example of a \\\"one-sided record but documented opportunity\\\".\",\n    \"pr5\": \"Para 41 enumerates two restraints naming MB, the Nepal case numbers, the Seat Decision and their duration (until final determination of OA 18), and para 44 fixes costs of US$76,265.50 and S$31,800.00 with 5.33% interest, although it names no payer, payee or payment deadline.\",\n    \"pr6\": \"The order rests on in personam jurisdiction from the Singapore seat, but no reciprocal-enforcement or recognition mechanism is identified, and para 40 contemplates MB's non-compliance and CMC's \\\"inability to enforce it in Nepal\\\", leaving at most implicit domestic enforceability.\",\n    \"sp1\": \"The rubric assigns the SICC a tribunal score of 2, consistent with the court applying a statute (State Immunity Act 1979) and procedural rules (SICC Rules 2021) as external instruments.\",\n    \"sp2\": \"The rubric assigns the SICC a tribunal score of 2, although this judgment itself describes no appeal route or permission requirement for the order.\"\n  },\n  \"notes\": \"Drafting defects: (1) Para 44 gives 5 June 2025 as the date of the costs order from which interest runs, but footnote 47 dates SIC/ORC 38/2025 to 6 June 2025. (2) Para 25 swaps the labels of the third and fourth Kirkham factors as listed in para 20. (3) Case summary para 13 refers to delay \\\"on MB's part\\\" in bringing the application, where para 38 of the judgment concerns CMC's delay. (4) The case summary's paragraph pinpoints for sovereign immunity ([43]-[44] in one place) do not match the judgment (paras 45-46).\\n\\nScoring sensitivities: PR4 could be argued as 2, since all three legs of the triplet are visible and MB's non-participation was deliberate. PR6 could be argued as 0 as regards compelling performance in Nepal. The sovereign immunity conclusion was reached on the court's own motion, on limited material and without submissions from MB (para 49), and the court does not say that any party was invited to address it.\"\n}"
+}

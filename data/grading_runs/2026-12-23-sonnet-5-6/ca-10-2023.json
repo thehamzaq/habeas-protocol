@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 10/2023",
+  "neutral_citation": "[2024] SGCA(I) 5",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:44+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGCAI_5.txt",
+  "source_sha256": "82a97feb090774fdf1f7f9de888efa425aacb92ad75a3560cd3397410c16371f",
+  "source_chars": 137882,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 48210,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2711
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties' names, roles and counsel with firms are listed (e.g. 'CS Trust, was appointed the trustee of the Mandalay Trust'), but the judgment does not expressly state CS Trust's jurisdiction of incorporation or any respondent's residence, describing Mr Ivanishvili only as 'a wealthy French-Georgian businessman'.\",\n    \"pr2\": \"Some items are dated and attributable (Mr Davies' report of 26 March 2022, Ms Sim's letter of 5 December 2006, further submissions filed 3 May and 10 May 2024), but the appeal cases, pleadings, most expert reports and trial testimony are cited without dates or filing references, so the case file could not be reconstructed from the ruling alone.\",\n    \"pr3\": \"The governing principles are bound to named authorities with pinpoint paragraphs, such as Sim Poh Ping [2020] 1 SLR 1199 at [126], [242] and [254] and Tan Yok Koon [2017] 1 SLR 654 at [187]–[212], although no statute or procedural rule is cited.\",\n    \"pr4\": \"The ruling records a hearing on 8 April 2024 with both sides represented by counsel, permission for further submissions with a reply on 10 May 2024, a ruling on CS Trust's pleading objection at [61], and a reserved judgment with full reasons.\",\n    \"pr5\": \"The appeal is allowed in part with enumerated adjustments (a)–(e), but the revised award is not quantified because at [160] the parties and their experts must 'work out the consequential adjustments' to US$742.73m, with liberty to apply, and disbursements are to be taxed if not agreed.\",\n    \"pr6\": \"The judgment makes compensation and costs orders of the Singapore Court of Appeal but identifies no enforcement mechanism, reciprocal-enforcement regime, treaty or other cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns 2 to the Singapore International Commercial Court, from which this appeal arises, and the court here applies trust and fiduciary principles by citation to authority, though no separately promulgated procedural instrument is cited.\",\n    \"sp2\": \"The appeal path is directly visible, as a three-member Court of Appeal reviews the SICC Judge's decision under a stated standard of appellate intervention ([74]–[77]) and partly reverses it.\"\n  },\n  \"notes\": \"SP1 relies mainly on the rubric's tribunal-level score for the SICC, applied to its appellate tier; the judgment itself says little about who makes the rules. PR3 rests on case-law binding, so a reading that requires a versioned statute or rule clause would score it 1. The appeal costs are stated as '$80,000' without a currency prefix, although the sums sought are given as S$120,000. The appended Case Summary says it is not a substitute for the court's reasons and was not relied on for scoring.\"\n}"
+}

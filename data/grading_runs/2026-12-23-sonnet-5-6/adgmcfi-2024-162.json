@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2024-162",
+  "neutral_citation": "[2025] ADGMCFI 0008",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:24+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2024-162_-_Judgment_Sale_of_Property_01052025_SEALED.txt",
+  "source_sha256": "c937f10d56d33c49a9a6344ef350578d4304793ee7f21752a805fffe64882b20",
+  "source_chars": 55874,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 26647,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 3241
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The judgment names 'Commercial Bank of Dubai (PSC)' and 'Mohammed Z A Alyazji', with their roles and counsel of record (Ms Asha Bejoy and Ms Fatima Akram), but never expressly states the Bank's jurisdiction of incorporation or the defendant's jurisdiction of residence, saying only that he appears to be outside the UAE (para 3).\",\n    \"pr2\": \"Some items are dated (Foreclosure Application of 4 September 2024, Ms Khader's statements of 15 November 2024 and 6 February 2025, notice of 13 February 2024), but most of Mr Hamid's 'seven prior witness statements', both post-hearing statements and the post-hearing order are undated, and the Claim is dated 11 July 2024 in para 2 but 17 October 2024 in para 24.\",\n    \"pr3\": \"The ruling cites and quotes specific provisions of identified, year-versioned instruments, including ss 67, 68, 72(1), 72(3) and 78 of the Real Property Regulations 2024, Rule 30 of the ADGM Court Procedure Rules 2016 and ss 1(1) and 3(1) of the English Law Regulations 2015.\",\n    \"pr4\": \"Hearings on 5 November 2024 and 8 April 2025, the defendant's participation through Ms Khader and counsel, oral evidence, directions for further statements from both sides (para 15) and a reasoned judgment show notice in practice and an opportunity to be heard, although service of the Claim itself is not recorded.\",\n    \"pr5\": \"Para 65 enumerates a conditional power of sale with a 30-day remedy period and surplus accounting, but it states no judgment sum or continuing interest rate (AED 911,188.79 appears only as a finding as of 8 April 2025 in para 23), defers costs (paras 66-67), reserves leave to seek possession and leaves formal orders to a separate Order.\",\n    \"pr6\": \"The sale is authorised under s 72(3)(b) over property registered on the ADGM Register, which implies enforceability through ordinary ADGM procedure, but no explicit enforcement or cross-jurisdictional recognition mechanism is identified for this ruling.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying Regulations and Court Procedure Rules that are cited as separate instruments.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2; this score rests on that table, as the judgment itself does not mention any appeal or permission-to-appeal procedure.\"\n  },\n  \"notes\": \"Internal defects: (1) the Claim filing date conflicts between para 2 (11 July 2024) and para 24 (17 October 2024); (2) the debt components in para 18 sum to AED 911,190.79, not the AED 911,188.79 accepted in para 23, a AED 2 discrepancy noted in footnote 5 but not resolved; (3) the defendant's surname is also spelled 'Alyajzi' in paras 20-22. The Bank did not prove effective service of the 13 February 2024 default notice (para 41), so a fresh s 72(3)(a) notice is required before any sale. The contemporaneous Order referred to in para 68 was not provided and was not assessed; it could affect the PR5 score.\"\n}"
+}

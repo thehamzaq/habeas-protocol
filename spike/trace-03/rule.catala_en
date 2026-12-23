@@ -111,22 +111,34 @@ scope IndemnityBasisReview:
                                       -- Requires_Human_Judgment: false))
                       to o.named_amount_aed)
     in
+    ## Residual: the finding asks for human judgment, or the objection
+    ## names a line item yet was recorded as rejected for being
+    ## unspecific, which is a contradiction a person has to resolve.
     let residual_count equals
       number of (list of o among schedule.objections
-                 such that ((not o.names_specific_line_item)
-                            or (match o.factual_finding with pattern
-                                -- Requires_Human_Judgment: true
-                                -- Rejected_Unspecific: false
-                                -- Rejected_On_Evidence: false
-                                -- Accepted_With_Named_Amount: false)))
+                 such that (match o.factual_finding with pattern
+                            -- Requires_Human_Judgment: true
+                            -- Rejected_Unspecific: o.names_specific_line_item
+                            -- Rejected_On_Evidence: false
+                            -- Accepted_With_Named_Amount: false))
+    in
+    let disposed equals
+      sum decimal of (map each o among schedule.objections
+                      such that (not o.names_specific_line_item
+                                 and (match o.factual_finding with pattern
+                                      -- Requires_Human_Judgment: false
+                                      -- Rejected_Unspecific: true
+                                      -- Rejected_On_Evidence: true
+                                      -- Accepted_With_Named_Amount: true))
+                      to o.named_amount_aed)
     in
     let any_residual equals residual_count > 0 in
-    let lower equals schedule.claimed_aed - det_reductions in
+    let upper equals schedule.claimed_aed - det_reductions in
     ReviewOutcome {
-      -- mechanically_disposed_aed: 0.0
+      -- mechanically_disposed_aed: disposed
       -- deterministic_reductions_aed: det_reductions
       -- residual_discretion_lower_aed: 0.0
-      -- residual_discretion_upper_aed: lower
+      -- residual_discretion_upper_aed: upper
       -- requires_human_judgment: any_residual
     }
 ```

@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 2/2023",
+  "neutral_citation": "[2025] SGHC(I) 7",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:38+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_7.txt",
+  "source_sha256": "4f1540068a5d36c28ac0f511576dcc1260bd2a462f8b7b796851f89a28695cab",
+  "source_chars": 28248,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10356,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2713
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named as 'W. Power Group EOOD …Claimant' and 'Mingyang Wind Power (International) Co Ltd …Defendant' with counsel of record listed, but neither party's jurisdiction of incorporation is stated, and Mingyang is described only as 'not a Singapore-based company' (at [38]).\",\n    \"pr2\": \"Prior events are dated (the 15 October 2024 judgment at [1], the 7 March 2023 transfer order at [4] and the 24 April 2023 Case Management Plan at [11]), but the parties' costs submissions, costs schedule and witness statements are referred to without filing dates, so the case file cannot be reconstructed from the ruling.\",\n    \"pr3\": \"Specific provisions and dated instruments are cited, including O 21 r 2(2)(b) of the Rules of Court 2021 (at [9]), O 22 rr 3(1)–(2) of the SICC Rules 2021 (quoted at [21]) and Appendix G of the Supreme Court Practice Directions 2021 (at [8] and [17]).\",\n    \"pr4\": \"The court directed both parties to file submissions and costs schedules (at [2]), both filed submissions (at [3]), each side's case is set out, and a reasoned decision was issued 'without an oral hearing', although W Power filed no costs schedule (at [31]).\",\n    \"pr5\": \"Payer, payee and amounts are ordered at [42]–[43], but the stated post-transfer total of $177,401.97 does not match its listed components ($121,910 + $45,212.17 + $10,189.80 = $177,311.97, a $90 difference), and no payment deadline or interest on the awarded total is specified.\",\n    \"pr6\": \"This is a Singapore International Commercial Court costs order, but the document names no treaty, reciprocal-enforcement regime or other cross-jurisdictional mechanism for compelling payment, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, consistent with the judge applying instruments identified by name (the SICC Rules 2021, Rules of Court 2021 and Practice Directions) and following Court of Appeal authority.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a score of 2, and the judgment shows a higher court in this system by relying on Senda International Capital Ltd v Kiri Industries Ltd [2023] 1 SLR 96 (CA), although it states no appeal procedure for this order.\"\n  },\n  \"notes\": \"1) The $90 discrepancy carries into the case summary's S$203,671.97 total; the components in [42]–[43] add to S$203,581.97. 2) A matching $90 gap appears in the claimed figures: [5] gives $171,955 post-transfer excluding disbursements, while the items at [19], substituting the $6,000 security costs for the interest-inclusive $6,317.17, add to $171,865. The case summary's claimed figure of $178,272.17 is likewise $90 above the sum of its listed items ($178,182.17). The source of the error should be checked against the PDF and costs schedule. 3) The case summary is expressly not a substitute for the court's reasons and was not relied on to raise any score.\"\n}"
+}

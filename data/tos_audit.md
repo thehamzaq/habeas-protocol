@@ -5,6 +5,22 @@
 **Scope:** the three sources from which `data/raw/` content was pulled
 (DIFC Courts, ADGM Courts, eLitigation.sg / Singapore Courts).
 
+> **Status, 2026-12-23.** This is the record of the May 2026 audit; the
+> text below is unchanged. What happened since:
+>
+> - **Done.** No raw court content is tracked, and none is in the git
+>   history. The dataset licence is the Habeas Structured-Metadata
+>   Licence v1, not `CC-BY-4.0`. `TAKEDOWN.md` and `data/PROVENANCE.md`
+>   exist. The Firecrawl and early SICC fetchers named below are removed.
+> - **Changed.** The `tos-guard` CI job described in §4.1 does not exist.
+>   `scripts/check_no_raw_tracked.py` now does that check as part of
+>   `make test`.
+> - **Not done.** `docs/permission_request_template.md` and
+>   `LICENSES/THIRD-PARTY-RIGHTS.md` were never written. There is no
+>   record that permission letters were sent to the three registries.
+>   No lawyer has reviewed this audit.
+> - **Correction.** The ADGM pull is 174 PDFs, not 175.
+
 > **Headline.** All three sources prohibit, in some form, the bulk storage
 > and/or redistribution of website content that the current `data/raw/`
 > directory and the `CC-BY-4.0` dataset licence assume. **Action is required

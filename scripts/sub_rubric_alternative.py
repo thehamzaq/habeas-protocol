@@ -26,8 +26,10 @@ import re
 import statistics
 from pathlib import Path
 
-from _claude_grader import _client
-from perturbation_test_retest import find_raw_text, stratified_sample
+from _claude_grader import ask_json
+from _corpus_files import find_raw_text
+from _files import write_json_atomic
+from perturbation_test_retest import print_plan, stratified_sample
 
 ROOT = Path(__file__).resolve().parent.parent
 JUDGMENTS = ROOT / "data" / "judgments.json"
@@ -60,23 +62,11 @@ Return strict JSON:
 
 
 def propose_rubric():
-    client = _client()
-    msg = client.messages.create(
-        model="claude-sonnet-4-5-20250929",
-        temperature=0.0,
-        max_tokens=2048,
-        messages=[{"role": "user", "content": PROPOSE_PROMPT}],
-    )
-    text = "".join(b.text for b in msg.content if hasattr(b, "text"))
-    m = re.search(r"\{.*\}", text, flags=re.DOTALL)
-    if not m:
-        raise ValueError(f"No JSON. Raw: {text[:500]}")
-    return json.loads(m.group(0))
+    return ask_json(PROPOSE_PROMPT)
 
 
 def grade_under_alt(text, rubric):
     """Score a judgment against the Claude-proposed alternative rubric."""
-    client = _client()
     rubric_text = json.dumps(rubric["primitives"], indent=2)
     sys = (
         "You will score a single court judgment against the rubric provided. "
@@ -89,17 +79,7 @@ def grade_under_alt(text, rubric):
         "}\n\n"
         f"Rubric:\n{rubric_text}\n"
     )
-    msg = client.messages.create(
-        model="claude-sonnet-4-5-20250929",
-        temperature=0.0,
-        max_tokens=1024,
-        system=sys,
-        messages=[{"role": "user",
-                   "content": "Judgment text:\n\n" + text}],
-    )
-    raw = "".join(b.text for b in msg.content if hasattr(b, "text"))
-    m = re.search(r"\{.*\}", raw, flags=re.DOTALL)
-    return json.loads(m.group(0))
+    return ask_json("Judgment text:\n\n" + text, system=sys)
 
 
 def main():
@@ -110,12 +90,14 @@ def main():
     args = ap.parse_args()
 
     if args.dry_run:
-        print("Dry run: would propose alternative rubric and grade sample.")
+        judgments = json.loads(JUDGMENTS.read_text())
+        print_plan(stratified_sample(judgments, args.n_per_tribunal, args.seed), 1)
+        print("Plus one call to propose the alternative rubric.")
         return
 
     print("Proposing alternative rubric...")
     rubric = propose_rubric()
-    (OUT / "sub_rubric_proposed.json").write_text(json.dumps(rubric, indent=2))
+    write_json_atomic(OUT / "sub_rubric_proposed.json", rubric)
     print(f"  Proposed primitives: {[p['id'] + ' ' + p['name'] for p in rubric['primitives']]}")
 
     judgments = json.loads(JUDGMENTS.read_text())
@@ -140,7 +122,7 @@ def main():
         except Exception as e:
             rows.append({"case": case, "status": f"error: {e}"})
 
-    (OUT / "sub_rubric_scores.json").write_text(json.dumps(rows, indent=2))
+    write_json_atomic(OUT / "sub_rubric_scores.json", rows)
 
     # Per-tribunal mean
     summary = {"per_tribunal_mean_under_alternative": {}}
@@ -158,7 +140,7 @@ def main():
                 "n": len(per_means),
                 "mean": round(statistics.mean(per_means), 4),
             }
-    (OUT / "sub_rubric_summary.json").write_text(json.dumps(summary, indent=2))
+    write_json_atomic(OUT / "sub_rubric_summary.json", summary)
     print(json.dumps(summary, indent=2))
 
 

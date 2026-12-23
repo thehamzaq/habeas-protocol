@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 6/2024",
+  "neutral_citation": "[2025] SGCA(I) 2",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:38+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGCAI_2.txt",
+  "source_sha256": "a236294c36fbe432a4990f40192a2e3f29506454bf8e2e002fbcb6f3738cda05",
+  "source_chars": 82471,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 27566,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2265
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are anonymised but keep distinct identifiers and roles (DJP, DJQ and DJR as appellants/defendants and consortium members, DJO as respondent/claimant and a special purpose vehicle) with counsel and firms listed for each side, which fits the rubric's score-2 anonymisation example, although no jurisdiction of incorporation is expressly stated.\",\n    \"pr2\": \"Some items are dated (the claim of 6 March 2020, the Award of 24 November 2023, the hearing of 23 January 2025), but the appeal submissions carry no filing dates and the decision below is cited as [2024] SGHC(I) 24 without its date or judge's name, so the case file cannot be reconstructed from the ruling alone.\",\n    \"pr3\": \"The judgment names specific provisions and versions, including s 24(b) of the International Arbitration Act 1994 (2020 Rev Ed), Arts 18 and 34(2) of the Model Law, and the ICC Rules in force from 1 January 2021.\",\n    \"pr4\": \"Both sides appeared by counsel and their cases are set out at [29]-[34], the court reserved judgment 'after hearing parties' submissions', and it gave full reasons.\",\n    \"pr5\": \"The operative outcome at [89] is unambiguous ('The appellants' appeal is accordingly dismissed'), and [90] sets a three-week deadline and eight-page limit for costs submissions absent agreement, although costs themselves remain undetermined.\",\n    \"pr6\": \"The dismissal leaves the setting aside of a Singapore-seated award in place through ordinary court procedure, but the judgment identifies no treaty, convention or other explicit mechanism giving that result or any costs order effect outside Singapore.\",\n    \"sp1\": \"The Court of Appeal applies instruments it is not shown to have authored, namely the International Arbitration Act 1994 and the UNCITRAL Model Law, so rule-maker and rule-applier are observably distinct.\",\n    \"sp2\": \"The ruling is itself an exercise of a defined appeal path, with the Court of Appeal (Civil Appeal No 6 of 2024) reviewing the decision of a Judge of the Singapore International Commercial Court, though no further review of the appellate ruling is mentioned.\"\n  },\n  \"notes\": \"PR5 is the closest call: it is scored 2 because the appeal is finally decided and only the ancillary costs question is outstanding, but a reading that requires every amount to be fixed would give 1. The rubric's tribunal table lists the Singapore International Commercial Court but not the Singapore Court of Appeal, so SP1 and SP2 are scored from the document and the rubric definitions. The appended case summary was not treated as a substitute for the judgment's own text.\"\n}"
+}

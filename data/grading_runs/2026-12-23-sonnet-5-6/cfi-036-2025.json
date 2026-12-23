@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 036/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:37+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0362025-stephan-karl-morgenstern-v-saif-sultan-al-mehrzi-lawyers-legal-consultancy-1.txt",
+  "source_sha256": "5b81c2672da8200a8291955a90e76715cd6a0571aedca21d484fcb7da4975e72",
+  "source_chars": 18930,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7038,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2465
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named as 'STEPHAN KARL MORGENSTERN' (Claimant) and 'SAIF SULTAN AL MEHRZI LAWYERS & LEGAL CONSULTANCY' (Defendant), but neither has a stated residence or jurisdiction of incorporation and the header lists no counsel of record, with 'Horizons & Co / Ali Al Zarooni' surfacing only inside a document request in Appendix 2.\",\n    \"pr2\": \"The recitals date and attribute the Claim Form (2 April 2025), Amended Claim Form (23 April 2025), Case Management Order of Justice Stewart (19 December 2025), both applications and the answer and reply evidence with witness statements (6 February to 9 March 2026).\",\n    \"pr3\": \"The only procedural instrument bound is 'Part 28' of the RDC, cited at Part level with no specific rule or version, and no rule is cited for the costs order or for the tests applied in refusing or granting requests.\",\n    \"pr4\": \"Each application is shown with evidence in answer, the Claimant's Application also has evidence in reply, Appendix 2 records the Claimant's objections and the Defendant's responses, and reasons are given in the Schedule of Reasons and the 'Court's Decision' entries, although no oral hearing is recorded.\",\n    \"pr5\": \"The 7-day deadline, dismissal and costs allocation are clear, but the principal obligation is to disclose documents 'identified in Appendix 1', which does not appear in the supplied text, and 'costs in the case' remain contingent and unquantified.\",\n    \"pr6\": \"The order is issued by an Assistant Registrar of the DIFC Courts but states no enforcement mechanism, sanction for non-compliance or external recognition route, so enforceability is implicit only (the 'Enforcement' menu link is website navigation, not part of the order).\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the order shows a judge applying the separately identified instrument 'Rules of the DIFC Courts', though the text does not itself say who made those rules.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, although this order says nothing about permission to appeal or any review route.\"\n  },\n  \"notes\": \"Appendix 1 is referred to in paragraph 1 and paragraph 5 of the reasons but is missing from the supplied text, so the documents the Defendant must produce cannot be reconstructed. This may be an extraction or publication omission; PR5 should be re-scored against the complete order, and could rise to 2 if Appendix 1 enumerates the documents. The witness's name is also spelled inconsistently ('Muhammaed Mohsin Naseer' and 'Muhammad Mohsin Naseer'). SP1 and SP2 rest on the rubric's tribunal-level table rather than on anything this order demonstrates about rule-making or appeals.\"\n}"
+}

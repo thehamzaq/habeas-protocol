@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 16/2023",
+  "neutral_citation": "[2025] SGHC(I) 1",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:49+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_1.txt",
+  "source_sha256": "effd51f3b14d3dd55282245126e5d5d16bb468f35c44c32f4901860ae4269e30",
+  "source_chars": 159946,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 55159,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2592
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names Marketlend Pty Ltd, Australian Executor Trustees Limited and QBE Insurance (Singapore) Pte Ltd with their roles in claim and counterclaim and lists counsel of record, while the text identifies Marketlend as an Australian company ([3]) and AETL as trustee and joint insured ([5]), although AETL's jurisdiction is not expressly stated.\",\n    \"pr2\": \"Many items are dated and attributed (e.g. pleadings of 22 November and 13 December 2022 at [4], expert reports at [20]-[21], the 11 April 2024 joinder order at [5]), but the lay witness statements at [17] and the opening and final submissions are largely undated, the joinder order names no judge, and some dates are plainly garbled ('19 August 1922', '4 September 20924' at [133]), so the case file cannot be fully reconstructed from the ruling.\",\n    \"pr3\": \"The judgment applies identified provisions, including clauses 2, 8 and 10(a)-(c) of the Policy Wording, ss 32(1) and 32(3) of the Evidence Act 1893 (2020 Rev Ed), and O 12 r 10 and O 13 r 15 of the Singapore International Commercial Court Rules 2021 (cited as the 'SICC Rules').\",\n    \"pr4\": \"A trial was held on 4-8, 11 and 14 November 2024 with both sides represented, leading evidence and making submissions (including on admissibility and late evidence at [127]-[129]), followed by a reasoned judgment on 8 January 2025; Novita was served with a third-party notice but did not appear ([4]).\",\n    \"pr5\": \"The claims are clearly 'rejected and dismissed' ([177]), but costs are left to be agreed or later assessed ([178]) and the judgment states no express disposition of QBE's counterclaim shown in the header.\",\n    \"pr6\": \"The ruling issues from the Singapore International Commercial Court and contains costs directions, but it names no enforcement mechanism, treaty or reciprocal-recognition regime, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, consistent with the judge applying instruments such as the Evidence Act and the SICC Rules as distinct, pre-existing rules.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2; this comes from the rubric's tribunal table, as the judgment itself does not mention any appeal route.\"\n  },\n  \"notes\": \"(1) The counterclaim appears in the header, but neither the Conclusion ([177]-[178]) nor the appended Case Summary expressly disposes of it or identifies the relief sought. This is the most significant operative gap. (2) The table at [55] appears internally inconsistent: execution proceedings against Green Trees and Max Arabian are dated 14 January 2021, before the judgments dated in April 2022 and November 2021. The Yeskey entry also refers to 'UIG' in the liquidation bullet. (3) Paragraph [133] contains evident date errors. (4) The appended Case Summary states that it is not a substitute for the Court's reasons; it was not needed to support any score.\"\n}"
+}

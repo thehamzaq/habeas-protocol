@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2024-322 + 323",
+  "neutral_citation": "[2026] ADGMCFI 0008",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:51:11+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2024-322_and_323_-_Joint_Judgment_Applications_23022026_-_Anonymised_Final_-_Re-issue_23032026_SEAL.txt",
+  "source_sha256": "c84a2bf5163b4df2fa282a9a24613949625aef8b25139a91afbcb0146bad219b",
+  "source_chars": 70980,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 27473,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3117
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Both case headers give stable anonymised identifiers and capacities (e.g. 'A17 Claimant/Applicant', 'D18 Third Party') with named counsel and firms under 'Parties and representation', although jurisdiction is stated only for some entities (D17 'incorporated in the ADGM', C17 'incorporated in Cyprus').\",\n    \"pr2\": \"The key items are dated and attributed (e.g. the 11 December 2024 ex parte WFO, the 3 November 2025 Permission Order, the applications of 19 January and 4 February 2026, Dr B's affidavit of 19 January 2026 and Ms B's email of 4 April 2025), although some evidence, such as Mr Odejayi's and Mr Koozekhanani's and several of Mr Perry's statements, is cited without a date.\",\n    \"pr3\": \"Specific provisions of identified instruments are applied, including ADGM Court Procedure Rules 2016 r.8(1), r.265(1) and r.266(4), ADGM Arbitration Regulations 2015 ss.60-62, and Arbitration Act 1996 ss.68, 70 and 80(5).\",\n    \"pr4\": \"Applications were dated and listed, a hearing was held on 10 February 2026 with Mr Perkins and Mr Koozekhanani for A17 and Mr Perry for the Respondent Companies, and reasons are given on all four matters.\",\n    \"pr5\": \"The orders are numbered and operative, dismissing the Permission, R & E and English Proceedings Applications and requiring the Third Party to pay US$7,859,178 to the Claimant by 4.00 pm on 9 March 2026, with costs and consequential relief reserved to the same court.\",\n    \"pr6\": \"Compulsion rests implicitly on the standard ADGM third party debt order procedure (CPR Part 31) against an ADGM-incorporated debtor and on the earlier s.61 recognition order, with no New York Convention, treaty or other explicit external enforcement bridge named for this ruling.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, and the judgment shows a judge applying named legislative instruments (the ADGM Court Procedure Rules 2016 and Arbitration Regulations 2015).\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment does not itself mention an appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"Drafting defects for audit: (1) Para 43 refers to 'the Claimants' not having given instructions for an English challenge where the context shows the Respondent Companies are meant. (2) The third defendant/third party is labelled D17 in one proceeding and D18 in the other, and the body uses the labels largely interchangeably. (3) Mr G's Delaware declaration is dated 24 September 2024 in para 37 and 13 September 2024 in para 71; the text does not say whether these are the same document. (4) The decision and order are dated 23 February 2026 but this text is a re-issue of 23 March 2026, after both the 2 March and 9 March deadlines, and the reason for re-issue is not stated. (5) The payment order specifies no payment account or interest, and the Third Party's deductible 'costs and expenses' in order 3(b) are not quantified.\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 3/2024",
+  "neutral_citation": "[2025] SGHC(I) 17",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:19+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_17.txt",
+  "source_sha256": "6b57b91b6917b24ea22f8246eb45a8f685032ca8bdc4c5226d2face94a36c850",
+  "source_chars": 200229,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 69668,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3553
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and [4]–[7] name all ten representative claimants and three defendants with their capacities, give Singapore incorporation for Terraform and LFG and Korean citizenship for Mr Kwon, and list counsel of record, although each claimant's nationality or residence is not individually stated ([4]) and the represented claimants are not named.\",\n    \"pr2\": \"Many filings and orders are dated and identified (e.g. SIC/ORC 12/2024, the 1 April 2025 Platias SD, the 7 April 2025 letter), but the witness statements of the claimants and Mr Lim, the exhibits and the closing submissions are largely cited without filing dates, so the case file could not be reconstructed from the judgment alone.\",\n    \"pr3\": \"Specific provisions of identified and dated instruments are cited and applied, including SICCR 2021 O 10 r 19, O 16 r 11 (quoted at [49]), O 6 r 11(13) and O 20 r 3(2), and Evidence Act 1893 (2020 Rev Ed) s 32(1)(j)(iv), together with pinpointed case law.\",\n    \"pr4\": \"The judgment records pleadings and amendments, objections and rulings on them, trial on listed dates from 13 May to 17 June 2025 with all parties represented by counsel, each side's positions, and reasoned findings.\",\n    \"pr5\": \"Paragraphs [240]–[244] enumerate dismissals, exact US$ awards to named payees, the jointly and severally liable payers, the limited declarations and S$5,000 costs, although no interest or payment deadline is stated, the main costs order is only nisi and represented claimants' remaining issues are left to a second tranche of the same court.\",\n    \"pr6\": \"The judgment identifies no treaty, reciprocal-enforcement regime or other mechanism for enforcing the awards, including against Mr Kwon, who is described as imprisoned in the US ([56]–[57]), so enforceability is only implicit in its status as a judgment of the SICC.\",\n    \"sp1\": \"The rubric's tribunal table scores the SICC 2, consistent with a judge applying separately identified instruments such as the SICCR 2021 and the Evidence Act.\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal table for the SICC, since this judgment does not itself state any appeal route or procedure for challenging its orders.\"\n  },\n  \"notes\": \"These points do not affect the scores but should be checked against the official PDF. (1) At [141]–[142], Mr Davis is said to have sold some UST on 30 April 2022, before the cut-off, yet the calculation treats all 29,968 UST as notionally sold at 0.8011. This appears inconsistent with [114], which credits actual proceeds of pre-cut-off sales. (2) At [190], 1,261,300.26 is used both as the US$ purchase cost and as the number of UST bought by Mr Epstein, which implies a price of exactly US$1 per token and is not explained. (3) At [53], the disabling of the swap mechanism is dated 13 March 2022, whereas [36] dates it 13 May 2022. (4) The appended Case Summary states that it is not a substitute for the Court's reasons.\"\n}"
+}

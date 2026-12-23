@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2020-019",
+  "neutral_citation": "[2021] ADGMCFI 0002",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:14+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "28032021_ADGMCFI2020019_ADCB_v_KBBOBRS_Investments_Holdings_Limited_Anor_Judgment.txt",
+  "source_sha256": "816fd43abac14292da4c0f10efd336c045d51bdc1cada6037346c48e304d8e71",
+  "source_chars": 26900,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10252,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2387
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named by full legal name and role (Abu Dhabi Commercial Bank PJSC as claimant and mortgagee; KIHL and BIHL as defendants 'incorporated in Abu Dhabi Global Market'), with counsel listed for the Claimant and First Defendant and the Second Defendant recorded as taking no part, although the Bank's jurisdiction of incorporation is not stated.\",\n    \"pr2\": \"Several items are dated and attributed (claim of 13 September 2020, Amended Claim of 18 October 2020, Hadef & Partners letter of 15 December 2020), but the witness statements of Mr Almuhairi and Mr Khaleq, the 'two subsequent Orders dealing with directions for trial', the counsel written submissions and the JLL Proposals are undated, so the case file cannot be reconstructed from the ruling alone.\",\n    \"pr3\": \"The judgment quotes Rule 184 of the ADGM Court Procedure Rules 2016 as the operative provision and also cites Rule 30, Real Property Regulations 2015 ss. 19-23, and s.47 of the Trustee Act 1925 as applied by the Application of English Law Regulations 2015.\",\n    \"pr4\": \"The record shows service of the Amended Particulars on the Defendants on 20 October 2020, an extension and leave to file evidence granted to the First Defendant on 30 November 2020, a hearing on 16 March 2021 with submissions from both represented sides, and a reasoned decision.\",\n    \"pr5\": \"The bid condition is clear and the minimum price is assigned to a Confidential Annex, but the operative Order is still to be drawn, since counsel must 'agree a draft Order for engrossment' (paras 56-57), and any sale to the Bank needs further Court approval.\",\n    \"pr6\": \"Compulsion is available only implicitly through the ADGM Court's own order for sale over ADGM property (including the Rule 184(2) power to order delivery of possession), and no external recognition or cross-jurisdictional enforcement mechanism is cited.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with a judge here applying separately titled instruments (ADGM Court Procedure Rules 2016 and Real Property Regulations 2015).\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2; the judgment itself says nothing about appeal or permission to appeal, so this score rests on the rubric's tribunal table.\"\n  },\n  \"notes\": \"PR1 is the closest call: a stricter reading requiring an express jurisdiction for every party would give 1, because none is stated for the Bank. The header also misspells the claimant as 'COMMERICAL'. The supplied text does not include the Confidential Annex and redacts the valuation and minimum price figures as 'X' or 'X1', so the minimum price cannot be checked from this document.\"\n}"
+}

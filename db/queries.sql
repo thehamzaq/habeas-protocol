@@ -33,8 +33,7 @@ ORDER BY tribunal_code;
 
 -- 4. Mean v0.2 primitive score per tribunal.
 SELECT tribunal_code, n_judgments,
-       round(mean_pr_score::numeric, 2) AS mean_pr,
-       round(mean_sp_score::numeric, 2) AS mean_sp
+       round(mean_pr_score::numeric, 2) AS mean_pr
 FROM tribunal_means_v02
 ORDER BY mean_pr DESC NULLS LAST;
 
@@ -50,18 +49,15 @@ ORDER BY 1, 2;
 
 -- 6. Saturation check: does mean PR score change as we expand the ADGM sample?
 WITH ranked AS (
-  SELECT j.id,
-         row_number() OVER (PARTITION BY j.tribunal_code ORDER BY j.date_issued NULLS LAST, j.id) AS rn
+  SELECT j.id, row_number() OVER (ORDER BY j.date_issued NULLS LAST, j.id) AS rn
   FROM judgments j
   WHERE j.tribunal_code = 'ADGM'
 )
 SELECT
-  CASE WHEN rn <= 7  THEN 'first_7'
-       WHEN rn <= 16 THEN 'first_16'
-       ELSE                'all_76'
-  END AS slice,
+  n AS earliest_n,
   round(avg(s.score)::numeric, 3) AS mean_pr_score
-FROM ranked r
+FROM (VALUES (7), (16), (38), (76)) AS slices(n)
+JOIN ranked r ON r.rn <= n
 JOIN primitive_scores s ON s.judgment_id = r.id
 WHERE s.version = 'v02' AND s.primitive IN ('PR1','PR2','PR3','PR4','PR5','PR6')
 GROUP BY 1
@@ -71,7 +67,7 @@ ORDER BY 1;
 -- C. RULE FREQUENCY
 -- =====================================================================
 
--- 7. Top-cited instruments across the LLM first-pass set + heuristic-graded corpus.
+-- 7. Most-cited instruments across the corpus.
 SELECT instrument, n_judgments, n_difc, n_adgm, n_sicc
 FROM rule_frequency
 LIMIT 20;
@@ -85,10 +81,10 @@ WHERE (CASE WHEN n_difc > 0 THEN 1 ELSE 0 END
 ORDER BY n_judgments DESC;
 
 -- =====================================================================
--- D. CORPUS QUERIES (raw bytes + structured layer joined)
+-- D. CORPUS QUERIES (documents joined to scored entries)
 -- =====================================================================
 
--- 9. Find the trace cases by case_no (these are the five working traces).
+-- 9. Find the seven trace cases by case number.
 SELECT j.case_no, j.tribunal_code, j.date_issued,
        j.parties_claimant, j.parties_defendant, j.judge,
        (SELECT count(*) FROM documents d WHERE d.judgment_id = j.id) AS docs
@@ -98,26 +94,32 @@ WHERE j.case_no IN (
   'ARB 008/2026',         -- trace 2
   'ENF 271/2025',         -- trace 3
   'ADGMCFI-2024-320',     -- trace 4
-  'ADGMCFI-2024-158'      -- trace 5
+  'ADGMCFI-2024-158',     -- trace 5
+  'OA 9/2025',            -- trace 6
+  'DEC 001/2025'          -- trace 7
 )
 ORDER BY j.case_no;
 
--- 10. Full-text search over the raw bytes. Find every doc mentioning
--- "indemnity basis" anywhere in its extracted text.
+-- 10. Full-text search: documents whose text contains all the words
+-- "indemnity", "basis" and "costs", best matches first.
 SELECT tribunal_code, filename, judgment_id,
-       ts_rank(to_tsvector('english', text_extracted),
-               plainto_tsquery('english', 'indemnity basis costs')) AS rank
+       ts_rank(text_tsv, plainto_tsquery('english', 'indemnity basis costs')) AS rank
 FROM documents
-WHERE to_tsvector('english', coalesce(text_extracted, ''))
-      @@ plainto_tsquery('english', 'indemnity basis costs')
+WHERE text_tsv @@ plainto_tsquery('english', 'indemnity basis costs')
 ORDER BY rank DESC
 LIMIT 10;
 
--- 11. Show the gold-set entries (39 judgments graded first-pass by LLM, not by hand).
-SELECT case_no, tribunal_code, date_issued, claim_type, operative_amount_aed
-FROM judgments
-WHERE gold_set
-ORDER BY tribunal_code, date_issued;
+-- 11. Model score against the regex score it replaced, per court.
+SELECT tribunal_code, count(*) AS n,
+       round(avg(new.mean), 2) AS model_mean, round(avg(old.mean), 2) AS regex_mean
+FROM judgments j,
+     LATERAL (SELECT avg(value::int) AS mean
+              FROM jsonb_each_text(j.raw_json->'primitive_scores_v02')) new,
+     LATERAL (SELECT avg(value::int) AS mean
+              FROM jsonb_each_text(j.raw_json#>'{coding,superseded_scores,scores}')) old
+WHERE j.raw_json#>>'{coding,superseded_scores,grader_type}' = 'regex_heuristic'
+GROUP BY tribunal_code
+ORDER BY tribunal_code;
 
 -- 12. ADGM contract disputes (the cross-border SaaS lane).
 SELECT j.case_no, j.date_issued, j.judge,
@@ -134,18 +136,17 @@ ORDER BY j.date_issued DESC NULLS LAST;
 -- =====================================================================
 
 -- 13. Cross-border SaaS / AI / stablecoin dispute markers
--- (free-text search over the raw bytes for the verticals the paper targets).
+-- (full-text search for the verticals the paper targets).
 SELECT j.tribunal_code, j.case_no, j.date_issued,
        length(d.text_extracted) AS doc_chars
 FROM documents d
 JOIN judgments j ON j.id = d.judgment_id
-WHERE to_tsvector('english', d.text_extracted)
-      @@ plainto_tsquery('english', 'source code software development platform')
+WHERE d.text_tsv @@ plainto_tsquery('english', 'source code software development platform')
 ORDER BY j.date_issued DESC NULLS LAST
 LIMIT 10;
 
 -- 14. Each judge's "ruling style" — mean per-primitive score per judge,
--- limited to judges with ≥ 3 coded judgments.
+-- limited to judges with ≥ 3 scored judgments.
 SELECT
   j.judge,
   count(DISTINCT j.id) AS n,
@@ -157,7 +158,7 @@ GROUP BY j.judge
 HAVING count(DISTINCT j.id) >= 3
 ORDER BY mean_pr_score DESC;
 
--- 15. Operative amount distribution by tribunal (where coded).
+-- 15. Operative amount distribution by tribunal (where recorded).
 SELECT j.tribunal_code,
        count(*)                                                    AS n,
        count(operative_amount_aed)                                 AS n_with_amount,

@@ -71,7 +71,7 @@
         "enum": [
           "ApplicationDismissedEntirely",
           "ApplicationAllowedInPart",
-          "AwardSetAside"
+          "EnforcementRefused"
         ],
         "type": "string"
       },

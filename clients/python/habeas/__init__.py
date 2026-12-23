@@ -102,7 +102,7 @@ class HabeasClient:
             except json.JSONDecodeError:
                 payload = {"error": raw.decode("utf-8", errors="replace")}
             err_msg = payload.get("error") if isinstance(payload, dict) else str(payload)
-            if e.code == 500 and isinstance(err_msg, str) and "save-back is disabled" in err_msg:
+            if e.code == 403 and isinstance(err_msg, str) and "save-back is disabled" in err_msg:
                 raise AdminModeRequired(err_msg, status=e.code, payload=payload) from e
             raise HabeasError(f"HTTP {e.code}: {err_msg}", status=e.code, payload=payload) from e
         except urllib.error.URLError as e:
@@ -173,6 +173,10 @@ class HabeasClient:
     def runs_stats(self) -> list[dict]:
         """GET /api/runs/stats — per-(module, scope) audit-log aggregates."""
         return self._get("/api/runs/stats")
+
+    def corpus_coverage(self) -> list[dict]:
+        """GET /api/corpus/coverage: per-tribunal scored/linked/unscored counts."""
+        return self._get("/api/corpus/coverage")
 
     # ----- rule execution -----
 

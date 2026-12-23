@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-143",
+  "neutral_citation": "[2025] ADGMCFI 0012",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:57+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-143_-_Judgment_Extension_of_Time_Application_10062025_SEALED.txt",
+  "source_sha256": "e74560321cd1d00880924dc0ecff7dacadf0898c36f0c8e872ad119a560b95bf",
+  "source_chars": 32242,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 13459,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2880
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Full legal names, roles and counsel with firms are listed ('Mr Illahi Bux Bughio, Hilal & Associates'; 'Mr Daniel Brawn, QAF Legal'), but Ocean Pearl's jurisdiction of incorporation is never expressly stated, and Al Khaleej's Ras Al Khaimah registration appears only within the recital of Ocean Pearl's proposed defence (para 24.d).\",\n    \"pr2\": \"Paragraph 4 gives a dated chronology of the claim, Registry notice, applications, appearance and prior orders (16 April and 5 May 2025), and identifies three witness statements by maker and date (1, 12 and 14 May 2025), although the Ministry of Economy record relied on for service is undated.\",\n    \"pr3\": \"Specific provisions are cited and in part quoted, including ADGM Court Procedure Rules 2016 rules 15, 16A, 16B and 71(1)(a), PD 6 para 6.17(e), Real Property Regulations section 26(3) and Application of English Law Regulations 2015 sections 1(1) and 3(1).\",\n    \"pr4\": \"The application was 'opposed', directions were given on 5 May 2025, evidence, opposition and reply were filed, the matter was decided on the papers with no contrary direction, and reasons are set out; the earlier without-notice injunction is disclosed as such.\",\n    \"pr5\": \"Numbered orders 1 to 11 grant the extension, set dated deadlines (30 June, 21 July, 7 and 21 August 2025), specify the consequences of filing or not filing a Defence, continue the injunction and reserve costs.\",\n    \"pr6\": \"The orders provide internal consequences (liberty to restore the Default Judgment Application and a continuing injunction) but name no enforcement or recognition mechanism beyond the ADGM Courts, and Cabinet Resolution No (41) of 2023 is cited for Al Reem Island's inclusion in the ADGM rather than for enforcement.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with the judge applying instruments identified as enactments, regulations, rules and Practice Directions rather than presenting them as his own rule-making for this case.\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal-level value for ADGM Courts, since the judgment itself mentions no appeal, permission to appeal or appellate court.\"\n  },\n  \"notes\": \"PR1 is a borderline call: the parties are unambiguously named and represented, but the rubric's jurisdiction element is incomplete. Apparent drafting defects for audit: (1) footnote 2 points to 'paragraph 3.a above' for the 24 March 2025 date, which appears at paragraph 4.a; (2) footnote 7 cites PD 6 'paragraph 16.17' where the text quoted is 6.17; (3) paragraph 30 refers to a 'Defendant Judgment Application' where the Default Judgment Application is evidently meant; (4) 'Abu Dhabi Law No (4) of 2023 (as amended by Law No (12) of 2020)' shows an amendment dated before the law it amends and should be verified; (5) paragraph 9 attributes the quoted passage to the 14 May statement, while footnote 8 cites paragraph 5 of both the 1 May and 14 May statements. Order 1 reserves costs of the extension application 'pending determination or disposal of the Claim', and no amounts or interest are awarded.\"\n}"
+}

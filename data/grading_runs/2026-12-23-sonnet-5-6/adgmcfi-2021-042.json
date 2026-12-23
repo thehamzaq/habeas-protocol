@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2021-042",
+  "neutral_citation": "[2023] ADGMCFI 0013",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:53+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI2021042_Judgment_of_Justice_Sir_Andrew_Smith_Claimants_Collateral_Use_Application_Issued_08.txt",
+  "source_sha256": "a1d6abe20d8e68885605cdbdae5b85b5eeaa0f98e86a5a44dde7e5190ef9010e",
+  "source_chars": 27115,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 12073,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2904
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and Schedules 1 and 2 give party names, the claimants' registration numbers and administration status, the joint administrators' capacity, and counsel for the claimants and DIB, but no express jurisdiction of incorporation or residence, and no representation is recorded for Defendants (2)–(13).\",\n    \"pr2\": \"Prior orders are dated (e.g. 20 February, 28 March and 19 April 2023, and the Tribunal's order of 18 April 2023), but the Application, the draft order and both of Ms Ovenden's witness statements are undated, so the file cannot be fully reconstructed.\",\n    \"pr3\": \"The judgment cites specific provisions, namely rule 89(1) of the ADGM Court Procedure Rules, article 31 of the ADGM Arbitration Regulations and Article 120 of Federal Decree Law 14 of 2018, and relies on Science Research Council v Nasse [1980] AC 1028.\",\n    \"pr4\": \"A hearing with counsel for the claimants and DIB and a reasoned refusal are recorded, but para 16 states that no notice of the Application was given to the other defendants and that the claimants did not attempt to notify the customers until the day before the hearing, and then only those for whom they had email addresses.\",\n    \"pr5\": \"The operative outcome is unambiguous ('Decision: Application refused', repeated in para 30), with no further determination needed to give it effect.\",\n    \"pr6\": \"The ruling is a court decision issued by the Registrar of the ADGM Courts, but it names no enforcement, recognition or cross-jurisdictional mechanism, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a score of 2, consistent with a judge applying separately identified instruments (the ADGM Court Procedure Rules, the Arbitration Regulations and a Federal Decree Law).\",\n    \"sp2\": \"The rubric assigns ADGM Courts a score of 2 as a tribunal-level property, although this judgment does not itself mention any appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"Internal inconsistencies and drafting points: (a) para 1 dates the first CMC to 30 September 2021, and para 4 says the order following it is dated 7 October 2022, a gap of over a year that is unexplained and may be a typographical error; (b) para 1 is tentative about the number of claimants ('if I recall correctly'); (c) Schedule 1 entries 15 and 16 share the name 'New Medical Centre LTD' and are distinguished by registration number and branches, and entry 10 duplicates words in the company name; (d) Schedule 3 lists document numbers but is not expressly referred to in the body of the judgment. The part of the Application concerning onshore proceedings is described as 'not pursued today', and the judgment does not expressly say whether it is dismissed, withdrawn or left open. The PR1 and PR4 scores reflect a strict reading: the claimants and DIB, the active participants in the Application, are clearly identified and were both represented.\"\n}"
+}

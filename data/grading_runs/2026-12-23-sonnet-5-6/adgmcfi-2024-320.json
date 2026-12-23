@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2024-320",
+  "neutral_citation": "[2025] ADGMCFI 0026",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:38+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2024-320_-_Judgment_30102025_SEALED_.txt",
+  "source_sha256": "ca036c0f9e1173a87cbb1dd6d41afdd2ddc66f5a064a6bff5944d1c3d85c158f",
+  "source_chars": 89630,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 35526,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2632
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names PROJECO CONTRACTING (L.L.C.) as Claimant and IDEACRATE EDUTAINMENT COMPANY – L.L.C – O.P.C as Defendant, para 27 identifies them as a Dubai legal entity and an entity established under ADGM law, and counsel and firms are listed for both.\",\n    \"pr2\": \"The key pleadings, orders and evidence are dated and attributed (Defence 24 December 2024, Counterclaim 2 January 2025, Joint Expert Report 30 May 2025, Muthalif statement 23 June 2025, closings 18 July 2025), although Mr Siotto's opposing statement, Mr Rooney's individual report and the Defendant's Skeleton Argument are undated.\",\n    \"pr3\": \"Specific provisions are cited and applied, including r. 42(4) of the ADGM Court Procedure Rules 2016, Art. 13(7)(a) of Abu Dhabi Law No. (4) of 2013 as amended in 2020, Art. 390 of Federal Law No. (5) of 1985, and ss. 181 and 182 of the 2015 Courts Regulations.\",\n    \"pr4\": \"Both parties were represented at the 16 and 17 June 2025 hearing and filed written closings, the admission-withdrawal application was answered by the Claimant under dated directions, and reasons are given for the decisions.\",\n    \"pr5\": \"The numbered orders specify the Security Cheque return deadline (4.00 pm, 6 November 2025), the principal (AED 10,500.96), pre-judgment interest (AED 877.48), 5% post-judgment interest, continuation of the injunction, and a costs order nisi that becomes absolute by default on 13 November 2025.\",\n    \"pr6\": \"The judgment establishes ADGM jurisdiction, notes that ADGM Courts are courts of the Emirate (footnote 23) and continues an injunction, but states no explicit mechanism for enforcing the orders outside ADGM; the 2015 Enforcement Regulations are cited only for set-off and interest.\",\n    \"sp1\": \"The rubric fixes ADGM Courts at 2, consistent with the judge applying instruments such as the ADGM Court Procedure Rules 2016 and Abu Dhabi and Federal legislation that the judgment does not present as his own making.\",\n    \"sp2\": \"The rubric fixes ADGM Courts at 2; this judgment itself describes no appeal or permission-to-appeal route, only liberty to apply and reconsideration of the costs order nisi by the same judge.\"\n  },\n  \"notes\": \"Drafting defects that do not change the scores but should be flagged: (1) the remediation claim is stated as AED 55,336 in paras 4, 24 and 62 but AED 55,366 in para 102, where the itemised components sum to 55,366; (2) para 40 dates the post-hearing directions '18 June 2015', evidently an error for 2025; (3) the originally extended completion date appears as both 13 August 2023 and 15 August 2023; (4) para 42.c refers to an extension to '23 November 2023' instead of 15 November 2023; (5) para 92 garbles the liquidated damages cap, calling AED 608,521.19 the 'Adjusted Contract Price' when it is 10% of that price; (6) the counterclaim dismissal stated in para 104 is not separately reflected in the numbered orders. PR5=2 treats the costs order nisi as determinate by default. PR6 is scored on the document's text alone, without importing the ADGM enforcement framework given in the rubric's example. SP1 and SP2 are tribunal-level values taken from the rubric.\"\n}"
+}

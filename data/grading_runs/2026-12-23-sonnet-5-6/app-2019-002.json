@@ -1,0 +1,25 @@
+{
+  "case_no": "APP-2019-002",
+  "neutral_citation": "[2020] ADGMCA 0002",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:40+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCA_APP_2019_002_Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment_20200212.txt",
+  "source_sha256": "f9b6acc52af260d832cac0ed853bf4b6bfcc34eb1cca5f9bea3842c5f40dacf9",
+  "source_chars": 21383,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8538,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2424
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named ('Skelmore Hospitality Group Ltd.', Applicant; 'Rosewood Hotel Abu Dhabi LLC', Respondent) with law firms of record, but neither party's jurisdiction of incorporation is stated.\",\n    \"pr2\": \"Many items are dated and attributed (applications of 30 December 2019 and 9 January 2020, written argument of 20 January, Mostert statement of 23 January, Rosewood's response of 30 January, timestamped emails of 18 November), but Skelmore's Reply, its stay arguments and its written defence are cited without filing dates.\",\n    \"pr3\": \"The judgment cites and applies specific provisions of the ADGM Court Procedure Rules 2016, including Rules 174(1) and (3), 191(3), 208(4) and 212(1)-(2), and quotes Rules 174(3) and 212 verbatim.\",\n    \"pr4\": \"Skelmore's applications and written argument, Rosewood's response of 30 January 2020 and Skelmore's Reply show notice and opportunity to be heard on both sides, and reasons are given at paragraphs 13-20, although the matter was decided with 'No hearing'.\",\n    \"pr5\": \"Numbered orders refuse permission to appeal, set-aside and a stay, award costs against the Applicant in favour of the Respondent, and fix costs-submission deadlines of 4 March and 25 March 2020, with only the costs quantum left to this court.\",\n    \"pr6\": \"The judgment refuses a stay of execution of the CFI judgment, implying enforceability through ordinary court procedure, but names no enforcement instrument, reciprocal regime or external recognition mechanism.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judges here applying the separately identified ADGM Court Procedure Rules 2016.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, and this judgment is itself a Court of Appeal review of a Court of First Instance decision under a defined permission-to-appeal procedure.\"\n  },\n  \"notes\": \"PR2 is borderline between 1 and 2: the chronology and the decision under appeal are well documented, but not every cited submission is dated. PR5 is scored 2 because costs assessment remains with the same court rather than another body or person, although no costs amount is fixed. Drafting defects: 'Legislation Cited' lists CPR r.19.5, while the discussion relies on CPR r.39.3; it also lists ADGM r.56, which the body does not discuss; paragraph 18 refers to 'Rule 191 of the CPR' where the ADGM Court Procedure Rules appear to be meant; and paragraph 14 reads 'Civil Procedure Rules 200'. SP2 reflects the system-level score; the judgment identifies no further appeal from this Court of Appeal decision.\"\n}"
+}

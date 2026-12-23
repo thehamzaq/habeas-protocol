@@ -1,12 +1,12 @@
 {
-  "comment": "Maps claim_type → applicable rule modules per tribunal. The simulator routes a fact pattern through these mappings: pick claim type + tribunal, fill in inputs for each applicable rule, aggregate the per-rule outputs into a verdict. Each rule entry is a {module, scope} pair into rules/_index.json. The 'role' field tells the simulator how the rule contributes to the verdict (gate / arithmetic / disposition / interpretation). Frequencies after each row are how many corpus judgments code that claim_type.",
+  "comment": "Maps claim_type → applicable rule modules per tribunal. The simulator routes a fact pattern through these mappings: pick claim type + tribunal, fill in inputs for each applicable rule, aggregate the per-rule outputs into a verdict. Each rule entry is a {module, scope} pair into rules/_index.json. The 'role' field tells the simulator how the rule contributes to the verdict (gate / arithmetic / disposition / interpretation). n_in_corpus is the number of corpus entries with that claim_type across all three courts; tests/evaluator_guard_tests.py checks it against data/judgments.json.",
   "version": "0.1",
   "claim_types": [
     {
       "claim_type": "costs_assessment",
       "label": "Costs assessment",
-      "n_in_corpus": 15,
-      "tribunals": ["DIFC", "ADGM"],
+      "n_in_corpus": 30,
+      "tribunals": ["DIFC"],
       "applicable_rules": [
         {
           "module": "difc_rdc_part_38",
@@ -27,14 +27,14 @@
           "scope": "OutstandingArbitrationCosts",
           "role": "arithmetic",
           "tribunal": "DIFC",
-          "when": "DIFC-seated arbitration costs order. Composes three sources: PD 4/2017 (Interest on Judgments — 9% pa), RDC 38.40 (14-day payment deadline), and the 80% practice convention applied across DIFC arbitration costs orders."
+          "when": "DIFC-seated arbitration costs order. Composes three sources: PD 4/2017 (Interest on Judgments — 9% pa), RDC 38.40 (14-day payment deadline), and a discount rate the court sets (80% in the Oberlin order, trace 2)."
         }
       ]
     },
     {
       "claim_type": "arbitration_recognition",
       "label": "Recognition / enforcement of a foreign arbitral award (NY Convention)",
-      "n_in_corpus": 11,
+      "n_in_corpus": 31,
       "tribunals": ["SICC", "ADGM"],
       "applicable_rules": [
         {
@@ -63,7 +63,7 @@
     {
       "claim_type": "arbitration_enforcement",
       "label": "Enforcement of a foreign arbitral award (post-recognition)",
-      "n_in_corpus": 10,
+      "n_in_corpus": 14,
       "tribunals": ["SICC", "ADGM"],
       "applicable_rules": [
         {
@@ -85,8 +85,8 @@
     {
       "claim_type": "substantive_breach",
       "label": "Contract — substantive breach (English-law-via-statute)",
-      "n_in_corpus": 2,
-      "tribunals": ["ADGM", "DIFC"],
+      "n_in_corpus": 15,
+      "tribunals": ["ADGM"],
       "applicable_rules": [
         {
           "module": "english_contract_interpretation",
@@ -122,7 +122,7 @@
       "claim_type": "summary_judgment",
       "label": "Summary judgment application",
       "n_in_corpus": 2,
-      "tribunals": ["ADGM", "DIFC"],
+      "tribunals": ["ADGM"],
       "applicable_rules": [
         {
           "module": "adgm_cpr_summary_judgment",
@@ -136,7 +136,7 @@
     {
       "claim_type": "fraud",
       "label": "Negligent misstatement / fraud (English-law-via-statute)",
-      "n_in_corpus": 1,
+      "n_in_corpus": 4,
       "tribunals": ["ADGM"],
       "applicable_rules": [
         {
@@ -152,14 +152,14 @@
       "claim_type": "interim_relief",
       "label": "Interim relief — third-party disclosure / freezing / proprietary injunction",
       "n_in_corpus": 9,
-      "tribunals": ["DIFC", "ADGM"],
+      "tribunals": ["DIFC"],
       "applicable_rules": [
         {
           "module": "difc_third_party_disclosure",
           "scope": "ThirdPartyDisclosureGates",
           "role": "gate",
           "tribunal": "DIFC",
-          "when": "Applicant seeks disclosure against a non-party (typically a financial institution holding traceable proceeds). Three conjunctive jurisdictional gates — Norwich Pharmacal, Bankers Trust, RDC 28.52 — all required."
+          "when": "Applicant seeks disclosure against a non-party (typically a financial institution holding traceable proceeds). Three independent routes (Norwich Pharmacal, Bankers Trust, RDC 28.52). Any one is enough, but every element of that route must be made out."
         }
       ]
     }

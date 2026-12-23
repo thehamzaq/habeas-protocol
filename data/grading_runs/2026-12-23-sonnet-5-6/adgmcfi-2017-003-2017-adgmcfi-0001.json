@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2017-003",
+  "neutral_citation": "[2017] ADGMCFI 0001",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:11+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "adgmcfi-2017-003-judgment-afkar-capital-limited-v-fikry-26112017.txt",
+  "source_sha256": "3242813292ba87efb2adf895aabee2a0a67bdbdb7218494c059f6c0c4b59b828",
+  "source_chars": 54964,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 20169,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2204
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names Afkar Capital Limited as Claimant and Saifallah Mohamed Amin Mahmoud Fikry as Defendant and lists instructed counsel and firms for both, and para 2 gives the Company's place and date of incorporation (ADGM, 16 December 2015) and Mr Fikry's corporate capacities, although his residence or nationality is not stated.\",\n    \"pr2\": \"Much of the correspondence is dated and attributed (e.g. paras 13-27), but the witness statements of Mr Fikry and Mr Vieujot, the other witness evidence, the amended application and the parties' submissions are cited without filing dates, so the court file cannot be fully reconstructed from the ruling.\",\n    \"pr3\": \"The ruling applies specifically identified provisions, including ADGM Court Procedure Rules 2016 rule 71(1), ADGM Companies Regulations 2015 ss 165, 272 and 273, and Articles 12 and 14 of the Company's Articles of Association.\",\n    \"pr4\": \"The application was heard on 18 October 2017 with both sides represented by counsel and presenting evidence and argument, and the court gave brief oral reasons that day followed by these fuller written reasons (paras 1, 35 and 62-63).\",\n    \"pr5\": \"The operative outcome is unambiguous, 'The Claimant's application for interim declarations is refused', with the order dated 18 October 2017, although the directions for future conduct mentioned in para 1 are not set out and costs are not addressed.\",\n    \"pr6\": \"The ruling is issued by the ADGM Court of First Instance over the Registrar's name but states no explicit enforcement or cross-jurisdictional recognition mechanism, leaving enforceability implicit in ordinary court procedure.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying instruments such as the ADGM Companies Regulations 2015 and Court Procedure Rules 2016 as external legal texts.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2; this score comes from that tribunal-level table, as the judgment itself mentions no appeal or permission-to-appeal route for this ruling.\"\n  },\n  \"notes\": \"The text has internal naming and drafting inconsistencies that matter for machine readability: the Defendant appears as 'Saifallah ... Fikry' in the header and 'Seif Fikry' in para 9(e); counsel is spelled both 'Bheroo' and 'Bheeroo'; 'Bentaleb' appears as 'Benzaleb' (para 48) and 'Al Halabi' as 'Al Habibi' (para 23); and para 49 says 'Mr Bheeroo' would owe duties to the Company where Mr Bentaleb is evidently meant. These do not make the parties ambiguous on the face of the header. PR2 is the closest call: the factual chronology is detailed and well dated, but the litigation filings are not. PR5 scores the disposition of the interim application only; the underlying claim was left for trial, listed for January 2018.\"\n}"
+}

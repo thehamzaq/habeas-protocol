@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2022-299",
+  "neutral_citation": "[2025] ADGMCFI 0029",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:14+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2022-299_-_Judgment_STR_Application_Internal_Reports_Application_26112025_SEALED.txt",
+  "source_sha256": "56c3a807dffce28220d785f0c8070368ed521f99c7e0f09eb01552454b93d767",
+  "source_chars": 77360,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 32023,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2267
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives party names, the Joint Administrators' capacity and counsel for the Claimants and Baroda, but states no jurisdiction of incorporation or residence for any party (Baroda is only described as 'a Financial Institution operating in the UAE') and no capacity for the individual Defendants.\",\n    \"pr2\": \"The four Applications (4 February, 17 October, 11 November and 18 November 2025), the June Order and the April Judgment are dated, but the Marsh and Lyons witness statements, the Skeleton Arguments, Dr Al Mulla's evidence and the Article 120 Application are referenced without dates, so the file cannot be fully reconstructed from the ruling.\",\n    \"pr3\": \"The judgment applies specific provisions of identified instruments, including 'ADGM CPR r.8(5)' of the ADGM Court Procedure Rules 2016 and article 24 of Federal Decree-Law No. 10 of 2025, and contrasts the latter with article 17 of the 2018 AML Law.\",\n    \"pr4\": \"The contested Applications were answered ('Baroda, responding to the Disclosure Application'), heard on 21 November 2025 with the Claimants and Baroda represented, and decided with detailed reasons, although for the First and Second Defendants only 'No appearance' is recorded, with nothing showing they were given notice.\",\n    \"pr5\": \"Baroda's Application is clearly refused, but the Set Aside and Disclosure Applications are granted only 'on terms to be the subject of further determination', the order is still to be drafted by Counsel, and costs are left to agreement with provisional views only.\",\n    \"pr6\": \"The judgment issues from the ADGM Court of First Instance through its Registrar but names no recognition, reciprocal-enforcement or cross-jurisdictional mechanism for compelling performance, and its holding that a Court Order permits disclosure under the 2025 AML Law concerns lawfulness rather than enforcement.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying instruments such as the ADGM Court Procedure Rules 2016 and federal legislation that the judgment does not present as his own making.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment does not itself mention any appeal, permission-to-appeal procedure or time limit.\"\n  },\n  \"notes\": \"SP1 and SP2 follow the rubric's fixed tribunal-level scores rather than independent proof from this document. The order giving effect to the judgment is not included, so PR5 reflects the judgment alone. Before making terms, the court also contemplates giving the FIU, and possibly other authorities, an opportunity to make representations (para. 59). The case numbers line reads 'ADFMCFI-2020-020', while the running header reads 'ADGMCFI-2020-020', which appears to be a typographical error.\"\n}"
+}

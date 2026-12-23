@@ -1,0 +1,25 @@
+{
+  "case_no": "ARB 032/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:02+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "arb-0322025-oswin-v-1-otila-2-ondray-1.txt",
+  "source_sha256": "ad70fcfa5f898b17a8bbd225fd81e942ac4a58b8947557a5231d87dcef7d5d54",
+  "source_chars": 3743,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2175,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2146
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 0,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives the claim number, the names 'Oswin', '(1) Otila' and '(2) Ondray' and their procedural roles ('Claimant/Respondent', 'Defendants/Applicants'), but no legal capacity, residence or incorporation jurisdiction, or counsel of record, and it does not say whether the names are anonymised.\",\n    \"pr2\": \"The Appeal Notice (7 October 2025), the orders of 16 September and 10 November 2025, the statement of costs (17 November 2025) and the missed 24 November 2025 deadline are dated, but the '21-page skeleton argument' and 'large number of exhibits' are undated and the exhibits unidentified, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"No rule, Practice Direction, statute or even generic 'the rules' is cited, and the indemnity-basis test, burden of proof and reduction to AED 80,000 are stated without any instrument.\",\n    \"pr4\": \"The Claimant served a statement of costs on 17 November 2025, the Second Defendant was ordered to file submissions on quantum by 24 November 2025 and failed to do so, and the decision is issued with a numbered 'Schedule of Reasons'.\",\n    \"pr5\": \"The order specifies the amount (AED 80,000), payer (Second Defendant), payee (Claimant) and deadline ('within 14 days of this Order'), with no further determination required.\",\n    \"pr6\": \"The order was issued by an Assistant Registrar of the DIFC Courts and directs payment, but it states no enforcement mechanism, recognition regime or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, although this order cites no instrument through which the separation could be observed.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, and the order refers to a PTA Application against an earlier order, though it states no appeal route for this costs assessment.\"\n  },\n  \"notes\": \"PR1 and PR2 are judgment calls. PR1 could reach 2 if the names are treated as anonymised identifiers under the rubric's A22 v C22 example, but the text does not say they are. PR2 could reach 2 if only the procedural filings and orders are counted, as the undated skeleton and exhibits are mentioned in the reasons on quantum. No interest on late payment is specified. The website navigation text, including the 'Rules' menu entries, was disregarded as page furniture and not treated as a rule citation.\"\n}"
+}

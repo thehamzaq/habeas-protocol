@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-011",
+  "neutral_citation": "[2025] ADGMCFI 0005",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:19+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-011_and_012_-_Andre_Junior_Ayotte_v._Modus_Operations_LLC_-_Joint_Judgment.txt",
+  "source_sha256": "7f332ac65861579a3847e81a3cf54a25b4c2cbacc2c5efe7493c5f509580542f",
+  "source_chars": 11239,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5254,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2413
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives full names ('Vianney Stephane Marie Nicolas Mathonnet', 'Andre Junior Ayotte', 'Modus Operations LLC') and the Defendant's representative ('Dimitriy Mednikov, Habib Al Mulla & Partners'), but states no jurisdiction of incorporation or residence for any party and does not say whether the Claimants were represented or self-represented.\",\n    \"pr2\": \"Key items are dated and attributed (Applications 'filed on 10 February 2025', Claimants' witness statements 'filed on 25 February 2025', Mednikov's statement of '4 March 2025', letter 'dated 13 January 2025'), but the claims, the Claimants' opposition and public policy submissions, and the MOU are undated, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"The judgment applies specific dated provisions, including s.16(1) and (2) of the Arbitration Regulations 2015, Article 13(7) and (9) of Abu Dhabi Law No. (4) of 2013 as amended, and Rules 2, 3, 9(3) and 9(5) of the Compensation Rules 2019.\",\n    \"pr4\": \"The Applications were 'opposed by the Claimants', both sides filed witness statements, the matter was decided 'On the papers' after being 'thoroughly and well argued by both sides', and reasons are given.\",\n    \"pr5\": \"The stay and the 'USD 500' filing fees are stated in enumerated orders, but the Defendant's costs remain 'to be summarily assessed in default of agreement', so part of the outcome needs further determination, and no payment deadline is set.\",\n    \"pr6\": \"The order is issued by the Registrar of the ADGM Courts, but the document names no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge, leaving enforceability implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a score of 2, consistent with the judgment's statement that the Compensation Rules were made by the ADGM Board of Directors and applied here by a Justice of the Court.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a score of 2 as a tribunal-level property, although this judgment itself mentions no appeal route or permission-to-appeal procedure.\"\n  },\n  \"notes\": \"Audit observations: (1) The USD 500 filing fee order appears in the header 'Decision' block, but the numbered reasons discuss only the stay and costs and give no separate basis for the fees. (2) 'In each case ... USD 500' leaves some room to read the amount as per case or as a total, although per case is the more natural reading. (3) No instrument or rule is cited for the costs orders. (4) Mednikov's witness statement also carries the Defendant's legal arguments, combining the roles of witness and advocate on the face of the record. (5) Paragraph 4(a) refers to 'Defendants'' although each case has a single Defendant. (6) 'Liberty to apply' is not an appeal route and was not counted towards SP2. (7) SP1 and SP2 rest on the rubric's tribunal-level table, not on independent findings from this judgment.\"\n}"
+}

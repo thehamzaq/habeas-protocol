@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 3/2025",
+  "neutral_citation": "[2025] SGHC(I) 3",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:27+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_3.txt",
+  "source_sha256": "518bb0f1433f84e072dbe2a9902db6e28b2f60fe41391fdcdf9643785ecad302",
+  "source_chars": 14808,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5943,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2757
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named, KBP is identified as 'a Singapore-incorporated company', Dr Huang as 'a Singapore citizen' and KBP's founder and Executive Chairman, and claimant's counsel is listed, but the judgment never states Novo Nordisk A/S's jurisdiction of incorporation or residence, which cannot be inferred from its suffix.\",\n    \"pr2\": \"The APA is dated 11 October 2023, but the Schelde affidavit (still to be 'sworn and filed'), the 'expert analysis' and the Claimant's Written Submissions are cited without filing dates, the expert is unnamed, and the case file could not be reconstructed from the ruling.\",\n    \"pr3\": \"The ruling cites specific provisions, including O 18 r 1 of the Singapore International Commercial Court Rules 2021, ss 12(1)(h) and 12A(2), (3), (4) and (6) of the International Arbitration Act 1994, and s 18I of the Supreme Court of Judicature Act 1969.\",\n    \"pr4\": \"Reasons are given, but the application was ex parte with no notice to or hearing of the defendants, protected structurally by liberty 'to apply to this court at any time to vary or discharge this order' and Novo's undertaking as to damages.\",\n    \"pr5\": \"The grant of the freezing and disclosure orders and the refusal to make confidentiality orders are clear at [12], but the judgment does not reproduce the order's terms, frozen amount, disclosure deadlines or the revised Schedule 1 undertaking, and costs are reserved.\",\n    \"pr6\": \"Paragraph [7] says orders will be 'immediately effective and enforceable' given assets in Singapore and [12] permits Cayman Islands enforcement proceedings, but no treaty or recognition regime is identified to give the worldwide order effect abroad.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, consistent with the judge applying a statute (the IAA) and named court rules.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, although this judgment itself mentions no appeal route and its liberty to vary or discharge is not review by a different body.\"\n  },\n  \"notes\": \"PR1 is a borderline 1/2: the defendants are well identified, and the deduction rests on the missing jurisdiction for the claimant. PR5 might score higher if the sealed order and Schedule 1 were supplied. The appended Case Summary says it is not a substitute for the court's reasons, so scoring relies on the judgment text.\"\n}"
+}

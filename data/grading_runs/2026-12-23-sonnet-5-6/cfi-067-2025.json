@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 067/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:00+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0672025-coinmena-bsc-v-foloosi-technologies-ltd.txt",
+  "source_sha256": "5fc31bc44f5b74571e5ab7cd0a0121c5a2b0f57d69d98c8279467d1ee4c76b3d",
+  "source_chars": 4348,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2510,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1707
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with their litigation roles ('COINMENA B.S.C.' as Claimant, 'FOLOOSI TECHNOLOGIES LTD.' as Defendant), but no jurisdiction of incorporation, residence or counsel of record is stated ('Counsel's fees' names no one).\",\n    \"pr2\": \"Each procedural item relied on is dated and attributable: the Application of 4 August 2025, the January Order of 26 January 2026, the Appeal Notice of 16 February 2026, the Order of 10 April 2026 and the Claimant's Statement of Costs of 15 April 2026.\",\n    \"pr3\": \"Specific provisions are cited (RDC 38.7, 38.8, 38.23 and 38.40, and Practice Direction No. 4 of 2017), although no revision date is given for the RDC.\",\n    \"pr4\": \"Reasons are given and the Claimant's Statement of Costs is recorded as filed following a direction, but the order shows no service of it on the Defendant and no opportunity for the Defendant to respond on quantum.\",\n    \"pr5\": \"The outcome specifies payer, payee, amount (USD 23,670.17, being 80% of USD 29,587.71), a 14-day deadline and default interest at 9% per annum from the date of the Order until payment in full.\",\n    \"pr6\": \"The order is issued by the DIFC Court of First Instance with a default-interest consequence, but it names no enforcement mechanism, treaty, reciprocal regime or other cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, consistent with the judge applying the named RDC and Practice Direction instruments.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the order refers to the Defendant's Appeal Notice seeking permission to appeal, which was dismissed on 10 April 2026.\"\n  },\n  \"notes\": \"The arithmetic is consistent: 80% of USD 29,587.71 is USD 23,670.168, which rounds to USD 23,670.17. The 80% reduction is explained only briefly ('the nature of the PTA Application and the need to ensure proportionality'), with no item-by-item assessment. The order was issued by an Assistant Registrar under the heading of H.E. Justice Shamlan Al Sawalehi. The supplied text includes website navigation material, which was disregarded for scoring.\"\n}"
+}

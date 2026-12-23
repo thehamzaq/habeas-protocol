@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 8/2026",
+  "neutral_citation": "[2026] SGHC(I) 4",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:24+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2026_SGHCI_4.txt",
+  "source_sha256": "f6cfc650df5d6cfeae127deafcc0d9278f769437d6b9134ef909452d652386cf",
+  "source_chars": 42797,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 18377,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2621
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties have stable anonymised identifiers and roles ('(1) DVA', '(2) DVB' as claimants, '[DVC]' as defendant and longstanding Platform customer) with counsel and firms of record, which matches the rubric's anonymisation example for a 2, although no jurisdiction of incorporation or residence is stated.\",\n    \"pr2\": \"The record includes some dated items ('[D]'s 1st affidavit affirmed on 20 November 2025', the summons 'filed in November 2025', the order of 26 March 2026), but the affidavits of [E], the defendant, [F] and [G] and the statement of claim are undated, so the case file cannot be reconstructed from the ruling.\",\n    \"pr3\": \"The legal tests are pinpointed to case law (Bouvier at [143]–[164], Ching Mun Fong, Beckkett at [14]–[20]), but no rule of court, statutory section or versioned instrument is cited as the source of the power to grant the injunction or disclosure orders.\",\n    \"pr4\": \"The defendant opposed with affidavit evidence and was represented by counsel, the application was heard on 25 March 2026, orders were made on 26 March 2026, and reasons were delivered on 24 April 2026.\",\n    \"pr5\": \"The Annex sets out numbered orders restraining dealing with 780.0000542 BTC and 816,773.840272 USDC and their derivatives, requires a disclosure affidavit within 14 days, grants liberty to apply and makes costs in the cause.\",\n    \"pr6\": \"The order binds the defendant and his agents but names no treaty, statute or reciprocal-enforcement mechanism, and para 4 only reserves liberty to apply to use disclosed information in proceedings outside Singapore, so enforceability is implicit.\",\n    \"sp1\": \"The rubric fixes the Singapore International Commercial Court at 2, although this ruling's lack of any instrument citation means the separation between rule-maker and rule-applier is not observable from its text.\",\n    \"sp2\": \"The rubric fixes the Singapore International Commercial Court at 2; the judgment itself does not mention any appeal route.\"\n  },\n  \"notes\": \"(1) Date inconsistency: paras [17]–[18] place the claimants' discovery of the error in January 2025, with a freeze on 29 January 2025, while para 5 of the appended case summary says the discovery was in February 2025. Paras [36] and [38] refer to the defendant being contacted or becoming aware in February 2025. (2) PR1 is the most contestable score: a strict reading that requires jurisdiction or residence even for anonymised parties would give 1. (3) PR3 would be 2 only if pinpoint case-law citation alone is treated as equivalent to citing a clause of an instrument. (4) The Annex redacts the User ID that helps identify the restrained assets; this was not penalised because the published text is anonymised pending a confidentiality application.\"\n}"
+}

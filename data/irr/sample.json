@@ -1,27 +1,87 @@
 {
   "n": 20,
   "selection_seed": 42,
-  "stratification": "one per (tribunal, claim_type) cell in first-pass set, remainder proportional to bucket size",
-  "case_nos": [
-    "ADGMCFI-2024-322 + 323",
-    "ADGMCFI-2025-198",
-    "ADGMCFI-2022-265",
-    "ADGMCFI-2020-020",
-    "ADGMCFI-2023-249 + ADGMCFI-2024-047",
-    "ADGMCFI-2024-158",
-    "ADGMCFI-2025-283",
-    "ENF 053/2025",
-    "ARB 029/2025",
-    "CFI 036/2025",
-    "CFI 098/2025",
-    "CFI 110/2025",
-    "CA 002/2025",
-    "CFI 022/2025",
-    "CFI 058/2024",
-    "CFI 092/2024",
-    "CFI 072/2025",
-    "CFI 035/2025",
-    "CFI 067/2024",
-    "TCD 001/2024"
+  "stratification": "7 DIFC, 7 ADGM, 6 SICC; claim types in turn, largest first",
+  "judgments": [
+    {
+      "case_no": "ADGMCFI-2019-003",
+      "url": "https://assets.adgm.com/download/assets/20200316+ADGMCFI+2019003++Judgment+of+Justice+Stone+SBS+QC+costs+final.pdf/48be8c8a87cd11ef86aa064e6f3513dc"
+    },
+    {
+      "case_no": "ADGMCFI-2024-073",
+      "url": "https://assets.adgm.com/download/assets/ADGMCFI-2024-073-+Judgment+ANONYMISED+SEALED.pdf/feb1dc8886f411ef94e51ac427ea239a"
+    },
+    {
+      "case_no": "ADGMCFI-2023-028",
+      "url": "https://assets.adgm.com/download/assets/ADGMCFI-2023-028+-+Judgment+of+Justice+Wiliam+Stone+SBS+KC+19102023+SEALED.pdf/2938a974879411ef9539b25acffb668e"
+    },
+    {
+      "case_no": "ADGMCA-2025-002",
+      "url": "https://assets.adgm.com/download/assets/ADGMCA-2025-002+-+A30++Others+v.+E30++Others+07102025+FINAL+-+Anonymised+SEALED.pdf/751bfbeeb87511f0921dd2e40e5be569"
+    },
+    {
+      "case_no": "ADGMCFI-2019-003",
+      "url": "https://assets.adgm.com/download/assets/2019+ADGMCFI+0003++ADGMCFI2019003++Judgment+of+Justice+Stone+SBS+QC+27052019+30072019.pdf/8b4e5d6287ca11efb9151ac427ea239a"
+    },
+    {
+      "case_no": "ADGMCFI-2020-015",
+      "url": "https://assets.adgm.com/download/assets/ADGMCFI-2020-015+-+Judgment+-+Permission+to+Appeal+07062023+SEALED.pdf/be638a7e87e311ef9e99b25acffb668e"
+    },
+    {
+      "case_no": "ADGMCFI-2020-051",
+      "url": "https://assets.adgm.com/download/assets/ADGMCFI-2020-051+-+Judgment+on+Security+for+Costs+Application+02052021.pdf/ef13fc0287df11efac7046911e484347"
+    },
+    {
+      "case_no": "ENF 053/2025",
+      "url": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/04/30/enf-0532025-standard-chartered-plc-v-standard-chartered-bank"
+    },
+    {
+      "case_no": "ARB 029/2025",
+      "url": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/09/arb-0292025-ozan-v-owain"
+    },
+    {
+      "case_no": "CFI 010/2024",
+      "url": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/01/23/cfi-0102024-fursa-consulting-v-bay-gate-investment-llc"
+    },
+    {
+      "case_no": "ARB 032/2025",
+      "url": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/12/16/arb-0322025-oswin-v-1-otila-2-ondray"
+    },
+    {
+      "case_no": "DEC 001/2025",
+      "url": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/03/dec-0012025-techteryx-ltd-v-1-ig-limited-2-ig-markets-limited-3-ig-index-limited-4-ig-trading-and-investments-limited"
+    },
+    {
+      "case_no": "DIFC Courts Order No. 3 of 2025",
+      "url": "https://web.archive.org/web/20251106122012/https://www.difccourts.ae/rules-decisions/judgments-orders/court-administrative-orders/difc-courts-order-no-3-2025-respect-difc-courts-small-claims-tribunal"
+    },
+    {
+      "case_no": "TCD 001/2024",
+      "url": "https://web.archive.org/web/20260305075228/https://www.difccourts.ae/rules-decisions/judgments-orders/technology-and-construction-division/tcd-0012024-architeriors-interior-design-llc-v-emirates-national-investment-co-llc-7"
+    },
+    {
+      "case_no": "OA 14/2024",
+      "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_33"
+    },
+    {
+      "case_no": "OA 3/2025",
+      "url": "https://www.elitigation.sg/gd/sic/2025_SGHCI_22"
+    },
+    {
+      "case_no": "OA 15/2023",
+      "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_16"
+    },
+    {
+      "case_no": "OA 8/2023",
+      "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_12"
+    },
+    {
+      "case_no": "CA 1/2025",
+      "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_3"
+    },
+    {
+      "case_no": "[2024] SGHC(I) 14",
+      "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_14"
+    }
   ]
 }

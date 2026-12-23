@@ -1,147 +1,118 @@
-# Habeas Protocol — corpus grading specification (v0.2)
+# Habeas Protocol: corpus grading specification (v0.2)
 
-This document records the grading methodology for the 188-judgment
-corpus. The grading-process spec is public so the empirical claims
-(`paper.md` §4) are reproducible.
+This document records how the 186 judgments in the corpus were scored.
+One logged run of Claude Sonnet 5.6 scored all of them. No entry has been
+scored by a person.
 
-## Three grader types
+## Two grader types
 
-The repository uses three grader types, recorded per-entry in
-`coding.grader_type`. The 188-judgment corpus
-(`data/judgments.json`) uses two of them; the falsification set
-(`data/falsification_set.json`, n=30) and the peer-court comparison
-set (`data/comparison_set.json`, n=90) use the third.
+Each entry records its grader in `coding.grader_type`.
 
-| Grader type             | n (corpus) | n (falsif) | n (compare) | Method |
+| Grader type             | Corpus | Falsification set | Peer-court set | Method |
 |-------------------------|----------:|----------:|----------:|--------|
-| `llm`                   |   39 |  0 |  0 | Claude Sonnet 4.5 reads each judgment and applies the v0.2 rubric. |
-| `regex_heuristic`       |  149 |  0 |  0 | Pattern-based scorer in Python; no LLM in the loop. |
-| `author_class_default`  |    0 | 30 | 90 | Author-assigned class-level default reflecting the published structural form of the instrument class. NOT a per-instance grading; binds to a named class (e.g. "ICC sealed arbitral awards" or "English Commercial Court costs orders"), not to a specific case. |
+| `llm`                   |  186 |  0 |  0 | Claude Sonnet 5.6 applying the v0.2 rubric, one pass, 2026-12-23. Prompt and responses kept. |
+| `author_class_default`  |    0 | 30 | 90 | One score per class of instrument, assigned by the author from the published form of that class. No specific case was graded. |
 
-The three grader types are separate measurement instruments and must
-be reported separately. In particular, the falsification set (§4.3 of
-`paper.md`) and the peer-court comparison set (§4.4) score *classes*
-of instrument, not specific named cases. Per the paper, binding each
-class default to ≥ 3 specific named instruments per class plus
-practitioner review is open work before any of these scores are
-reported in publication-grade citations.
+These are different instruments. The falsification set (`paper.md` §4.3)
+and the peer-court set (§4.4) score classes such as "ICC sealed arbitral
+awards", so a gap between them and the corpus mixes the kind of
+instrument with the way it was scored. Binding each class to at least
+three named instruments, with practitioner review, is open work.
 
-## Procedure tiers (per `coding.coder`)
+A third type, `regex_heuristic`, scored 147 entries until December 2026.
+Its scores are kept in `coding.superseded_scores` and described below.
 
-| Procedure tier                    | `coding.coder` value                | n   | Grader type     |
-|-----------------------------------|-------------------------------------|----:|-----------------|
-| First-pass                        | `MaximLabs (first-pass-claude)`     |  39 | `llm`           |
-| Heuristic-triage (ADGM, document-type defaults) | `MaximLabs (heuristic-triage)` |  16 | `regex_heuristic` |
-| Heuristic-graded (full per-primitive regex)     | `MaximLabs (heuristic-graded)` | 133 | `regex_heuristic` |
+## The logged run (n=186)
 
-## Per-tribunal split (n = 188)
+| Setting | Value |
+|---|---|
+| Run id | `2026-12-23-sonnet-5-6` |
+| Model | `claude-sonnet-5-6` |
+| Client | local `claude -p`, no tools, empty working directory |
+| Temperature | not settable through this client |
+| Prompt | `scripts/ai_grade_prompt_v0_2.txt` plus the rubric in `data/primitives.json`; SHA-256 on each entry |
+| Input | full text of the judgment, SHA-256 on each entry |
+| Passes | one; no entry needed a retry |
+| `coding.coder` | `MaximLabs (logged model run)` |
 
-| Tribunal | n  | First-pass (LLM) | Heuristic-triage (regex) | Heuristic-graded (regex) |
-|----------|---:|-----------------:|-------------------------:|-------------------------:|
-| DIFC     | 32 |               32 |                        0 |                        0 |
-| ADGM     | 76 |                7 |                       16 |                       53 |
-| SICC     | 80 |                0 |                        0 |                       80 |
+The run had two parts. The first scored 39 entries (32 DIFC, 7 ADGM). The
+second scored the other 147 (67 ADGM, 80 SICC) under a plan written before
+it began (`PREREGISTRATION.md` §6). It paused for about four hours on a
+usage limit and resumed; no judgment was scored twice.
 
-## Grader 1 — LLM-graded first-pass set (n=39)
+Every request setting and raw response is in
+`data/grading_runs/2026-12-23-sonnet-5-6/`. To check that the stored
+scores match them:
 
-32 DIFC + 7 ADGM judgments. Procedure:
+```bash
+python3 scripts/grade_first_pass.py check --run-id 2026-12-23-sonnet-5-6
+```
 
-1. Each judgment text is loaded into a single Claude API call.
-2. The system prompt is captured at `scripts/ai_grade_prompt_v0_2.txt`;
-   its SHA256 is recorded in each entry's
-   `coding.system_prompt_sha256`.
-3. The grader receives the literal v0.2 rubric (full text of
-   `data/primitives.json`) plus an adversarial-auditor instruction
-   ("Score each primitive 0/1/2 on the scale defined; do NOT
-   speculate; if the document is silent, return -1; return strict
-   JSON").
-4. The grader's JSON response populates `coding.primitive_scores_v02`
-   plus `coding.rationale` per primitive.
+**Silent primitives.** The prompt lets the model answer -1 when the text
+says nothing about a primitive. The rule fixed before the run stores 0
+and lists the primitive in `coding.silent_primitives`. It never applied.
 
-API parameters:
+**The run is logged but not exactly repeatable.** A second run of the same
+prompt may give different scores. The test-retest study that would measure
+this (`paper.md` §4.10) has not been run.
 
-| Parameter         | Value                              |
-|-------------------|------------------------------------|
-| Provider          | Anthropic API                      |
-| Model             | `claude-sonnet-4-5-20250929`       |
-| Temperature       | 0.0 (deterministic)                |
-| Max output tokens | 1024                               |
+## How much the scores depend on the grader
 
-Run date: 2026-04-27. Per-entry provenance fields pinned:
-`grader_type: llm`, `model`, `temperature`, `prompt_template_id`,
-`system_prompt_sha256`, `run_date`.
+Every entry now has an earlier score to compare with. The same judgments,
+scored twice:
 
-## Grader 2 — Regex heuristic, structural defaults (n=16, ADGM)
+| Entries | n | Earlier grader | Earlier mean | Logged run | Shift | Exact match | Quadratic κ |
+|---|---:|---|---:|---:|---:|---:|---:|
+| DIFC 32 + ADGM 7 | 39 | unlogged LLM pass | 1.76 | 1.38 | −0.38 | 52% | 0.25 |
+| ADGM, per-primitive regex | 53 | regex | 1.91 | 1.50 | −0.41 | 57% | 0.15 |
+| ADGM, document-type defaults | 14 | regex | 1.92 | 1.48 | −0.44 | 56% | 0.15 |
+| SICC, per-primitive regex | 80 | regex | 1.85 | 1.58 | −0.27 | 56% | −0.06 |
 
-`scripts/triage_adgm.py` matches a fixed regex set against the raw
-judgment text and assigns one of two structural defaults *derived from
-document type*. This is **not** a graded application of the rubric;
-it is a document-type classifier with rubric-aligned defaults.
+- The model scores lower everywhere. A kappa near zero means the regex
+  and the model agree no more than chance would give.
+- The one large rise is SICC PR4, from 1.55 to 1.96. The regex looked for
+  structural markers that narrative grounds of decision often lack.
+- 15 ADGM entries were first scored by regex from the court's short summary
+  and are now scored from the full judgment. So were the 7 ADGM entries of
+  the first part.
+- The ADGM shift exceeds the 0.20 limit in `PREREGISTRATION.md` (S1). An
+  absolute score therefore has no meaning apart from the grader that
+  produced it.
 
-- **Saturating "Judgment Summary" template** → `(2, 2, 2, 2, 2, 2)`.
-  ADGM publishes a canonical Judgment Summary template (Neutral
-  Citation / Cases Cited / Legislation Cited / Overall Summary
-  headers) that saturates the per-ruling primitives by construction.
-  9 of the 16 fall here.
-- **Case-management default** → `(2, 2, 2, 2, 2, 1)`. PR6=1 follows
-  the rubric for case-management orders that lack an explicit
-  cross-border enforcement bridge. 7 of the 16 fall here.
+Source: `data/robustness/grader_comparison.json`.
 
-Tagged `coding.coder = "MaximLabs (heuristic-triage)"`,
-`coding.grader_type = "regex_heuristic"`,
-`coding.grader_script = "scripts/triage_adgm.py"`. Downstream analyses
-can filter these entries out where structural defaults would inflate
-the per-primitive means.
+## The scores this run replaced
 
-## Grader 3 — Regex heuristic, per-primitive scoring (n=133)
+### Unlogged LLM pass (n=39)
 
-Two scripts produce this tier:
+The earlier scores have no run log. They were committed on 2026-04-28 with
+`coder: "MaximLabs"`, and that version's README called them hand-coded. On
+2026-05-07 a script relabelled them as LLM scores and filled in a model
+(Claude Sonnet 4.5), a temperature and a prompt hash; the prompt file first
+appears in the repository that same day. They are kept in
+`coding.superseded_scores` for comparison only. Do not cite them.
 
-- **ADGM (n=53) — `scripts/grade_borderline.py`.** Reads each judgment
-  text and applies regex-based scoring per primitive:
-  - PR1 = 2 if both party names and judge name match patterns; 1 if
-    one of the two; 0 if neither.
-  - PR2 = 2 if a publication date is present *and* ≥2 dated body
-    references match the regex; 1 if a date is present but record is
-    sparse; 0 if no date at all.
-  - PR3 = 2 if ≥2 numbered clause citations match the body regex; 1
-    if only 1 specific cite or only general references; 0 if no cite
-    at all.
-  - PR4 = 2 if outcome phrase + (claim type or catchwords showing
-    procedural sequence); 1 if outcome present but procedure thin; 0
-    if neither.
-  - PR5 = 2 if ≥1 outcome-phrase regex match OR catchwords describe
-    outcome OR last 30 lines contain operative-verb regex; 1 if
-    directional only; 0 if no outcome.
-  - PR6 = 2 if ≥1 enforcement-bridge regex match; 1 otherwise; 0 only
-    if the document is so degraded that it has no enforcement
-    framing at all.
+`scripts/check_grading_provenance.py` fails if an LLM-graded entry has
+neither a `run_log` nor a `provenance_note`.
 
-- **SICC (n=80) — `scripts/triage_sicc.py`.** Pattern-based heuristic
-  over an extended marker set (whitespace-tolerant enforcement-bridge
-  terms, plural-tolerant clause citations, broader operative-verb
-  regex) plus a `rationale` field per entry. The PR4 marker set is
-  regex-based and underscores PR4 on SICC's narrative-style
-  grounds-of-decision documents (the regex looks for four structural
-  markers and requires ≥3 to score PR4=2; SICC's narrative grounds
-  defeat one or more markers in many otherwise procedurally-regular
-  cases).
+### Regex heuristics (n=147)
 
-Tagged `coding.coder = "MaximLabs (heuristic-graded)"`,
-`coding.grader_type = "regex_heuristic"`. Run dates: ADGM 2026-04-12,
-SICC 2026-04-29.
+Deterministic scripts, no LLM. Run 2026-04-28 (ADGM, and 13 SICC entries)
+and 2026-05-03 (67 SICC entries). They still run, and a newly merged
+judgment gets a regex score as a holding value until
+`scripts/grade_first_pass.py` scores it. `make test` fails while any entry
+is unscored by the model.
 
-## SICC PR4 — corrected with Claude
-
-`scripts/recode_sicc_pr4_claude.py` re-grades PR4 for the 80 SICC
-entries using Claude Sonnet 4.5 with a prompt explicitly instructed
-to recognise narrative procedural form (hearing event / decision
-date / named coram / reasons-or-grounds-of-decision section,
-*including in narrative form*, not only via structural markers). The
-corrected PR4 enters the headline SICC mean reported in `paper.md`
-§4.6. The regex result is retained in
-`data/robustness/sicc_pr4_regex.json` as the known-flawed
-measurement.
+- **Document-type defaults (ADGM, n=14), `scripts/triage_adgm.py`.**
+  Judgment Summary template: `(2, 2, 2, 2, 2, 2)`, 7 entries.
+  Case-management template: `(2, 2, 2, 2, 2, 1)`, 7 entries. This is a
+  document classifier and does not apply the rubric.
+- **Per-primitive regex (ADGM, n=53), `scripts/grade_borderline.py`.**
+  Scores each primitive by counting matches: party and judge names,
+  dated references, numbered clauses, outcome phrases, enforcement terms.
+- **Per-primitive regex (SICC, n=80), `scripts/triage_sicc.py`.** The same
+  approach with a wider marker set. It needs three of four procedural
+  markers for PR4 = 2.
 
 ## Per-entry provenance schema
 
@@ -151,54 +122,46 @@ carries a `coding` object. Schema:
 
 ```json
 "coding": {
-  "coder": "MaximLabs (first-pass-claude)" |
-           "MaximLabs (heuristic-triage)"  |
-           "MaximLabs (heuristic-graded)"  |
+  "coder": "MaximLabs (logged model run)" |
            "MaximLabs (provisional-class-default)",
-  "grader_type": "llm" | "regex_heuristic",
-  "first_pass": true | false,
+  "grader_type": "llm" | "author_class_default",
   "run_date": "YYYY-MM-DD",
 
   // For grader_type == "llm":
-  "model": "claude-sonnet-4-5-20250929",
-  "temperature": 0.0,
+  "model": "claude-sonnet-5-6",
+  "temperature": "<value, or why there is none>",
   "prompt_template_id": "v0_2_grade",
   "system_prompt_sha256": "<sha>",
+  "source_file": "<file scored, under data/raw/>",
+  "source_sha256": "<sha of the text sent, line endings normalised to LF>",
+  "silent_primitives": [],                            // scored -1, stored as 0
+  "superseded_scores": { },                           // earlier scores and their grader
+  "run_log": "<path to the kept response>",           // one of these two
+  "provenance_note": "<why there is no run_log>",     // is required
 
-  // For grader_type == "regex_heuristic":
-  "grader_script": "<script path>",
+  // For grader_type == "author_class_default":
+  "scoring_basis": "<what the class score rests on>",
 
-  "notes": "<free-form coder note>",
+  "notes": "<free-form note>",
   "rationale": "<per-primitive rationale, where present>"
 }
 ```
 
-For entries coded before the schema was pinned (April 2026), missing
-fields are populated as `"unknown"` rather than backfilled.
+A field with no evidence behind it should be left as `"unknown"`.
 
-## Training-data contamination — applies to LLM-graded entries only
+## Training-data contamination
 
-For the 39 LLM-graded entries: Claude's training corpus likely
-includes published DIFC and ADGM judgments dated before its training
-cutoff. To the extent that the AI grader's outputs reflect recall of
-the underlying judgments rather than independent application of the
-rubric, those scores are not statistically independent of the
-judgments themselves. The tribunal-blind perturbation
-(`scripts/perturbation_tribunal_blind.py`, `paper.md` §4.10) is the
-empirical probe of this concern on the 39-entry subset.
-
-For the 149 regex-heuristic-graded entries: training-data
-contamination does not apply (the grader is deterministic regex
-code, not an LLM). The relevant concern for those entries is
-**heuristic validity** — whether the regex patterns capture the
-construct the rubric defines. The SICC PR4 limitation documented in
-§4.1 / §4.6 of `paper.md` is exactly this kind of failure: the regex
-pattern set fails on narrative-style grounds-of-decision documents.
+Claude's training data probably includes some of these judgments. Where it
+does, a score may reflect recall as well as the text in front of the
+model. The model also sees which court it is grading. Before December 2026
+this applied to 39 entries; it now applies to all 186. The tribunal-blind
+study (`scripts/perturbation_tribunal_blind.py`, `paper.md` §4.10) is
+designed to test it and has not been run.
 
 ## Validation gates (open work)
 
 1. **Inter-rater reliability (Coder B).** `data/irr/` ships a
-   20-judgment stratified sample (`sample.json`), the AI-coded
+   20-judgment stratified sample (`sample.json`), the LLM
    reference scores (`coder_a.json`), and a template for Coder B
    (`coder_b.template.json`). The Coder-B slot **requires a qualified
    independent human reviewer**; LLM-as-Coder-B is excluded by design.
@@ -210,21 +173,50 @@ pattern set fails on narrative-style grounds-of-decision documents.
    for all 12. Movement to `submitted` → `reviewed` → `certified`
    requires named admitted-lawyer review in the relevant
    jurisdiction.
-3. **External replication.** No external party has re-run the AI
-   grading or the regex heuristics on the corpus. The Docker image at
-   the project root runs the full corpus through `make test` in one
+3. **External replication.** No external party has re-run the
+   grading run. The Docker image at
+   the project root runs `make test` in one
    command; replication attempts coordinate via GitHub issue tag
    `replication-attempt`.
 
 ## Reproducibility
 
-- LLM-graded entries: `scripts/grade_borderline.py` was the original
-  ADGM grader; `scripts/recode_sicc_pr4_claude.py` is the corrected
-  SICC PR4 grader. The system prompt, model id, and temperature are
-  pinned in `scripts/ai_grade_prompt_v0_2.txt`; do not change them
-  without bumping `data/primitives.json` to v0.3 and re-grading the
-  whole corpus.
-- Regex-graded entries: scripts are deterministic Python; running
-  them again on the same input text produces the same scores.
-- The analysis plan at `PREREGISTRATION.md` (see its status note on what it does and does not pre-register) captures the
-  analysis pipeline and stop rules for the §4.6–§4.12 robustness checks.
+- **Scores.** The stored scores can be checked against the kept responses.
+  A new run may differ. The raw text is not in the repository;
+  `data/PROVENANCE.md` lists the fetchers.
+- **Later corrections.** 303 metadata fixes (case numbers, names, dates,
+  URLs) are listed row by row in `data/metadata_corrections.json` and
+  applied by `scripts/apply_metadata_corrections.py`. None changes a
+  score.
+- **Analysis plan.** `PREREGISTRATION.md` holds the hypotheses and stop
+  rules for `paper.md` §4.6 to §4.12. Read its status note on what it
+  does and does not pre-register.
+
+## Running the staged LLM analyses
+
+Five analyses need the Anthropic API. None has been run. Install the
+optional package (`requirements.txt`) and export `ANTHROPIC_API_KEY`
+first. For the cost, the logged run averaged about 22,000 input and 2,500
+output tokens per judgment. Multiply by the current price of the model.
+
+| Order | Script | Tests | Calls |
+|---:|---|---|---:|
+| 1 | `perturbation_tribunal_blind.py` | H3: does hiding the court's name change the score? | 60 |
+| 2 | `perturbation_test_retest.py` | H2: does a fresh pass reproduce the stored scores? | 30 |
+| 3 | `perturbation_model_size.py` | H4: do three model sizes agree? | 45 |
+| 4 | `perturbation_prompt_rephrase.py` | H5: does rewording the prompt matter? | 60 |
+| 5 | `sub_rubric_alternative.py` | H7: does an alternative rubric keep the ordering? | 31 |
+| | **Total** | | **226** |
+
+The order puts the analyses that could undo the headline first. Each
+script takes `--dry-run`, which samples and matches without calling the
+API, and `--n-per-tribunal` bounds the cost.
+
+Each writes a full result and a `*_summary.json` to `data/robustness/`.
+The summary carries `stop_rule_violation`, checked against
+`PREREGISTRATION.md` §1. After a run:
+
+1. `make test`.
+2. Replace "not run" in `paper.md` §4.10 and §4.11 with the results,
+   whichever way they went.
+3. If a rate limit stops a script, run it again. None of them resumes.

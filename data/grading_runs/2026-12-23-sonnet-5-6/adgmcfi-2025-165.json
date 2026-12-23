@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-165",
+  "neutral_citation": "[2025] ADGMCFI 0032",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:36+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-165_-_Costs_Judgment_-_Justice_Paul_Heath_KC_-_18122025_SEALED.txt",
+  "source_sha256": "64bc6c15ed634c92c5b5c2590619989fc7c9e2678adcdcd8aaf306292e013a18",
+  "source_chars": 92211,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 36376,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2299
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The judgment names Arabyads Holding Limited (\\\"a private company incorporated under the laws of the Abu Dhabi Global Market\\\"), Mr Gulrez Marghoob Alam (Defendant and employee of Arabyads FZ LLC, residence not stated) and MIO Legal Consultants LLP, and lists counsel and representatives for each.\",\n    \"pr2\": \"Key filings and orders are dated and attributed (e.g. applications of 21 May, 4 June and 17 June 2025, the 10 July witness statement, MIO's submissions of 18 August and 8 September, and the judge's orders of 3 July, 17 September and 10 November 2025), although some items, such as the skeleton arguments, are not dated.\",\n    \"pr3\": \"Specific provisions are cited and often quoted, including Court Procedure Rules 2016 rules 195, 198, 199 and 203, Courts Regulations 2015 sections 49 and 220, Rules of Conduct 2016 rules 1, 4 and 10, and PD 9 paragraphs 9.21 and 9.22.\",\n    \"pr4\": \"All three legs are visible: directions of 3 July 2025 gave MIO a specific opportunity to explain (para 11), MIO filed evidence and submissions and was heard on 11 September 2025 alongside both parties, and reasons are given for each application.\",\n    \"pr5\": \"Para 94 sets out lettered orders identifying payer, payee, amounts (AED 282,508 indemnity basis and AED 245,000 standard basis) and the dismissed applications, although no payment deadline or interest rate is stated.\",\n    \"pr6\": \"The order is issued by the Registrar of the ADGM Courts and the Courts Regulations (whose title includes \\\"Enforcement\\\") are cited, but no provision, treaty or reciprocal regime for compelling payment within or beyond ADGM is invoked, so enforceability is implicit only.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying separately identified Regulations, Court Procedure Rules and Rules of Conduct.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, and the judgment refers to the Court of Appeal (section 49 and a cited [2019] ADGMCA decision), although it states no appeal or permission procedure for this order.\"\n  },\n  \"notes\": \"Drafting defects that do not change the scores: (1) footnote 23 cites \\\"Rules of Conduct 2018\\\" while the rest of the judgment cites the 2016 Rules, which creates a version ambiguity for PR3; (2) the deadline for the 4 August 2025 financial information reply is 5.00 pm in para 89(b) and 4.00 pm in para 90; (3) para 86 says the Transfer and Joinder claims (AED 335,206.50) exceed \\\"the Defence Application claim\\\" by AED 52,698.50, but that difference is measured against AED 282,508, which includes the wasted costs application costs (against AED 241,558 alone it is AED 93,648.50). The operative sums in para 94 reconcile: 241,558 + 40,950 = 282,508 and 195,000 + 50,000 = 245,000.\"\n}"
+}

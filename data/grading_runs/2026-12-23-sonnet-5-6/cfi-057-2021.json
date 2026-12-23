@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 057/2021",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:33+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0572021-khaled-salem-musabeh-humaid-al-mheiri-v-mr-john-cameron-2.txt",
+  "source_sha256": "72fb48a28525308f4570fc86352a2c7c6727be8b1ce65e385e10f5eb6f21a9d4",
+  "source_chars": 3314,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2055,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1944
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'Khaled Salem Musabeh Humaid Al Mheiri' (Claimant/Applicant) and 'Mr John Cameron' (Defendant/Respondent), but gives no residence or jurisdiction for either and no counsel of record, with only an unnamed 'Defendant's legal team' mentioned.\",\n    \"pr2\": \"Each cited item is dated and attributable: the Order of Justice Lord Angus Glennie of 28 August 2025, the Defendant's Statement of Costs of 9 September 2025, the Claimant's submissions of 22 September 2025 and the Defendant's reply of 29 September 2025.\",\n    \"pr3\": \"The reasons cite specific clauses, 'Rule 38.23 of the Rules of the DIFC Courts' and 'RDC 38.21', and apply them to the standard-basis and proportionality assessment, although no version or revision date of the RDC is given.\",\n    \"pr4\": \"The record shows a costs statement, the Claimant's responsive submissions and the Defendant's reply, filed under paragraph 3 of the earlier Order, followed by a decision with a 'Schedule of Reasons'.\",\n    \"pr5\": \"The operative order fixes the Defendant's recoverable costs of the Application at a definite 'USD 26,000' with nothing left for further determination, and reason 3 identifies the Claimant as payer, although no payment deadline or interest rate is stated.\",\n    \"pr6\": \"The order is issued by the DIFC Court of First Instance through an Assistant Registrar, but it names no enforcement mechanism, treaty, statute or cross-jurisdictional bridge, so enforceability is implicit only.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the ruling shows a judge applying the separately identified instrument, the Rules of the DIFC Courts.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the reasons refer to the Claimant's 'permission to appeal application', although this costs order states no appeal route of its own.\"\n  },\n  \"notes\": \"PR5 is the closest call: the amount is fixed, but the operative paragraph does not expressly direct the Claimant to pay or set a date for payment, so a stricter reading of the rubric's score-2 example (amount, deadline, interest, payee, payer) would give 1. The 28 August 2025 Order is referenced but not reproduced, so its terms and the underlying Application cannot be fully reconstructed from this document. The website navigation text was disregarded.\"\n}"
+}

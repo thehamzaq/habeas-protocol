@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2023-249 + ADGMCFI-2024-047",
+  "neutral_citation": "[2026] ADGMCFI 0009",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:51:04+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2023-249_ADGMCFI-2024-047_-_Joint_Judgment_-_Correction_to_Register_SEALED.txt",
+  "source_sha256": "cae493849d88e4adbafb6694d98c16ff60d656a135b54f4bc17cdff44090e646",
+  "source_chars": 27649,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 12696,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2104
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Parties are named with litigation roles and counsel (e.g. 'Ms Asha Bejoy of ATB Legal Consultancy FZ LLC'), but no party's jurisdiction of incorporation or residence is expressly stated, and the DMT appears as 'Second Counterdefendant' with no representation or further explanation.\",\n    \"pr2\": \"Prior judgments and orders (4 July 2025, 24 December 2025), the 10 February 2026 invitation and the ADGM RA submission of 16 February 2026 are identifiable, but the 'Directions Applications' and 'Unified SPAs' are undated and the content of the 24 December 2025 order is not explained, so the file cannot be fully reconstructed.\",\n    \"pr3\": \"The judgment quotes section 144 of the ADGM Real Property Regulations 2024 in full, applies section 34, and cites items 32 and 28 of Schedule 1 to the ADGM Real Property Regulations (Fees) Rules 2024.\",\n    \"pr4\": \"The Directions Applications 'were heard on 18 February 2026' with counsel listed for the claimant and counterclaimants, ADGM RA was given a dated opportunity to make written observations that had to be copied to the parties, and reasons are given.\",\n    \"pr5\": \"Schedules A and B set out numbered orders naming the payer, payee, units, sequential 7-day deadlines, the Register corrections and new title deeds, with fees fixed by reference to identified schedule items, although no sum is stated and costs remain nisi until 17 March 2026.\",\n    \"pr6\": \"The order directs the ADGM RA to correct the Register after it sought such an order, but this is a routine intra-ADGM mechanism and no explicit cross-jurisdictional or external enforcement bridge is identified.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a score of 2, consistent with the judge applying the named Regulations and Fees Rules rather than presenting them as the court's own rules.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a score of 2, and the judgment records that permission to appeal the earlier judgment was refused by both the Court of First Instance and the Court of Appeal ([2025] ADGMCFI 0020; [2025] ADGMCA 0002).\"\n  },\n  \"notes\": \"Drafting defects: (1) paragraph 1 dates the Joint Judgment '4 July 2026', which is after this 3 March 2026 decision, while paragraphs 4 and 5 give 4 July 2025; (2) the representation block gives the second case number as 'ADGM CFI-2004-047' instead of 2024-047; (3) the DMT is in the header but its role, notice and participation in these applications are not addressed; (4) paragraph 4 of Schedule A has a punctuation error ('Nothing in this Order affects\\u201d'). The ADGM RA is expressly not joined as a party yet is ordered to act, which the court justifies by the RA's own request after an opportunity to be heard (paragraph 18). The PR1 score turns mainly on the missing jurisdiction or residence details; 'LLC', the ADGM property context and the DMT's name give contextual hints that were not treated as express identification.\"\n}"
+}

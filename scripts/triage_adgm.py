@@ -57,6 +57,8 @@ import re
 import sys
 from collections import Counter
 
+from _files import write_json_atomic
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TXT_DIR = os.path.join(HERE, "..", "data", "raw", "adgm", "text")
 OUT = os.path.join(HERE, "..", "data", "adgm_triage.json")
@@ -431,8 +433,7 @@ def main():
         "procedural_default": {"PR1": 2, "PR2": 2, "PR3": 2, "PR4": 2, "PR5": 2, "PR6": 1},
         "results": deduped,
     }
-    with open(OUT, "w") as f:
-        json.dump(out, f, indent=2)
+    write_json_atomic(OUT, out)
     print(f"=== Wrote {OUT} ===")
     print(f"  saturating         {len(saturating):>3}  (recommend: code (2,2,2,2,2,2))")
     print(f"  procedural_default {len(procedural):>3}  (recommend: code (2,2,2,2,2,1) — confirm by catchwords)")

@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2018-011",
+  "neutral_citation": "[2019] ADGMCFI 0001",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:20+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "adgmcfi-2018-011-judgment-of-justice-sir-michael-burton-25022019.txt",
+  "source_sha256": "fdd21ded838430b973a0bd846770208655140ca85659d6740bc9a3592e15b752",
+  "source_chars": 5291,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2827,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2542
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'Tetyana Glukhova' (Claimant), 'Espoir Flower Boutique Ltd' (Defendant) and their representatives ('STA Law Firm', 'SOL International Ltd'), but states no residence or jurisdiction of incorporation for either party.\",\n    \"pr2\": \"Paragraph 1 dates the application notification (6 January 2019) and submissions (14, 20 and 22 January and 10 and 12 February 2019) but does not attribute each date to a filer, and 'Exhibit 2' and the 'documents signed by the Claimant' are undated.\",\n    \"pr3\": \"The judgment cites specific provisions, including Article 115 of Federal Law No 8 of 1980, s 61 of the ADGM Employment Regulations and Article 9(4)(b) of the 2015 Regulations' Compensation Awards and Limits Rules 2016, although it cites no procedural rule as the source of the strike-out power.\",\n    \"pr4\": \"The Defendant's application was notified, both sides filed submissions (including the Claimant's Reply), the matter was decided without a hearing ('No hearing'), and reasons are given for each disposition in paragraphs 2 to 11.\",\n    \"pr5\": \"Numbered orders strike out AED3,667, limit the AED60,000 claim to AED20,000 and permit an added claim for 2 weeks' basic wage, although no revised Box 7 total or amendment deadline is stated and costs are reserved for determination on paper.\",\n    \"pr6\": \"The order is issued by the Registrar of the ADGM Courts but identifies no enforcement mechanism, treaty or cross-jurisdictional instrument, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, and the judgment shows a judge applying separately named legislative instruments.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2; this judgment itself does not mention permission to appeal or any appeal route.\"\n  },\n  \"notes\": \"This is an interlocutory strike-out ruling on the papers, not a final determination of liability. Drafting weaknesses: (a) order 4 says the Box 7 total is 'reduced by the above amounts' although order 3 permits an addition, a point paragraph 11 handles more precisely with 'subject to the addition'; (b) the added wage claim is not quantified in AED, and no method is given for converting a monthly rate to 2 weeks; (c) the judgment applies the UAE Labour Law alongside ADGM Regulations without explaining the basis for applying both; (d) paragraph 8 attributes the words in Exhibit 2 to 'Mr Milos' only by assumption ('I assume').\"\n}"
+}

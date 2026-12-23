@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2023-130",
+  "neutral_citation": "[2024] ADGMCFI 0001",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:25+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2023-130_-_Judgment_2024_ADGMCFI_0001_of_Justice_Sir_Michael_Burton_GBE_23012024_SEALED.txt",
+  "source_sha256": "6567477866ee5334fe3052d040494b566111d3557c944e3e5365381b41679a46",
+  "source_chars": 24484,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10016,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2252
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The order names 'SI YUAN WU' as Claimant and 'MEPAY TECHNOLOGY LIMITED' as Defendant, describes the latter as 'an ADGM company', places the Claimant as based in Dubai (para 22), and lists counsel and firms for both sides under 'Parties and representation'.\",\n    \"pr2\": \"Several items are dated (the 25 June 2021 offer, the 22 August 2021 contract, the 10 October 2023 CMC, some Dingtalk messages), but the Particulars of Claim, Reply, witness statements and oral submissions are cited without filing dates, and some messages are dated only approximately or not at all, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"The ruling cites 'paragraph 9.6 of Practice Direction 9' for the costs award and 'Section 65 of the ADGM Employment Regulations 2019', which meets the rubric's specific-citation anchor, although s.65 is expressly not decided (para 22).\",\n    \"pr4\": \"A CMC on 10 October 2023 and a hearing on 9 and 10 January 2024 are recorded, both parties appeared by counsel and led evidence (paras 16–17), and reasons are given.\",\n    \"pr5\": \"The order dismisses the proceedings and makes a costs order nisi with payer, payee, amounts (USD 36,759.70 and USD 250.00) and a defined route to becoming absolute (no application to vary by 4.00 pm on 6 February 2024), with liberty to apply limited to those costs terms.\",\n    \"pr6\": \"The judgment is from the ADGM Court of First Instance and issued by its Registrar, but it names no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge, even though the Claimant is based in Dubai and would be the costs payer.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with a judge applying separately identified instruments (the ADGM Employment Regulations 2019 and Practice Direction 9).\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment itself does not mention any appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"(1) PR3 is the most contestable score. The merits findings that no express or implied contract existed (paras 14–21) cite no case law ('Cases cited: None') and no specific legal provision for the tests of formation, certainty or implication. The 2 rests on the specific citations for costs and the unreached s.65 point, so an auditor requiring a rule bind for the dispositive merits holding would score it 1. (2) Paragraph 9.6 appears only in the header; para 24 cites 'Practice Direction 9' without a paragraph number, and no revision date is given for the Practice Direction. (3) The costs order sets a deadline for applying to vary but no date for payment and no interest. (4) The body refers to the Claimant's counsel as both 'Mr Qureshi' and 'Mr Ali', apparently the same person (Mr. Muhammad Ali Qureshi). (5) The PR6 score reflects only what the document says; no external ADGM enforcement instruments have been imported.\"\n}"
+}

@@ -79,12 +79,17 @@
     "documents_production_days": 21,
     "rationale": "Documents window extended from the original 14 days to 21 to accommodate the volume of transactions across the Aria entities; agreed by Techteryx in 9th Witness Statement"
   },
-  "court_order_para_24": {
-    "(1)": "Respondents to confirm in writing within 21 calendar days whether other accounts exist and the current balance of each",
-    "(2)": "Respondents to produce within 14 calendar days [actually amended to 21 in the operative paragraph] copies of account statements and any documentation recording deposits and withdrawals",
+  "court_order_operative": {
+    "(1)": "Respondents to confirm in writing within 14 calendar days whether other accounts exist and the current balance of each",
+    "(2)": "Respondents to produce within 21 calendar days copies of account statements and any documentation recording deposits and withdrawals",
     "(3)": "Use of disclosed information limited to the Relevant Proceedings (paragraph 6 of the WFO)",
     "(4)": "Applicant to pay the Respondents' reasonable costs of compliance",
     "(5)": "Liberty to apply for any operational determination"
+  },
+  "reasons_para_24": {
+    "information_confirmation_days": 21,
+    "documents_production_days": 14,
+    "note": "Para 24 of the reasons restates the order with the two periods the other way round. Para 19 records that the extension from 14 to 21 days was agreed for the Respondents' disclosure, which fits the operative order. The trace follows the operative order."
   },
   "fact_summary": "Techteryx Ltd, parent of a stablecoin issuer, alleges that USD 456 million in reserves backing its stablecoin were fraudulently misappropriated and diverted through Aria DMCC accounts in Dubai. Hong Kong proceedings (Action 161/2023) are the primary forum; Justice Black KC of the DIFC Digital Economy Court issued a worldwide freezing order in October 2025. Aria DMCC's compliance under that order revealed at least USD 46 million had flowed onward to accounts at the IG Group of trading platforms. After voluntary disclosure was refused on confidentiality grounds, Techteryx applied to the DEC for a Norwich Pharmacal + Bankers Trust order against the four IG respondents. IG did not oppose the substance and requested only a 21-day compliance window (vs the original 14-day proposal). Black KC granted the order in full as modified — the first DEC trace and the first to express a third-party-jurisdiction gate over a digital-asset dispute."
 }

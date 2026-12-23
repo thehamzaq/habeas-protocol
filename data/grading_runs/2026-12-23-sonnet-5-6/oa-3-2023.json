@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 3/2023",
+  "neutral_citation": "[2024] SGHC(I) 6",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:21+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_6.txt",
+  "source_sha256": "b7c305d6ef931d0e45790256a86afc4feb02d68afadfbe9ba4454fde8e193e27",
+  "source_chars": 102803,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 35440,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2118
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and body name Renault SAS as claimant (\\\"a French incorporated company\\\") and Liberty Engineering Group Pte Ltd as defendant (\\\"a Singapore-incorporated company\\\"), and counsel of record and their firms, including the registered foreign lawyers, are listed for each side.\",\n    \"pr2\": \"Many items are dated (the FSA, the Guarantee, the demand of 20 May 2021, the emails, the 12 July 2023 amendment and the Suit 1 Judgment of 19 May 2023), but the Defences, Replies, written submissions, agreed statement of facts and agreed bundle are cited without filing dates, so the case file cannot be fully reconstructed from the ruling.\",\n    \"pr3\": \"The court applies identified provisions of identified instruments, including cll 2.1(a)-(c) and 2.2 of the Guarantee dated 5 July 2018, Articles 5 and 10 of the FSA dated 28 May 2018, Articles 1113-1118 and 1216 of the French Civil Code (noting the 2016 amendments) and Articles L.642-9 and L.643-1 of the French Commercial Code.\",\n    \"pr4\": \"Both sides pleaded (Statements of Case, Defences and Replies), were represented by counsel and French-law advocates at the hearing on 18 December 2023, and received a reasoned judgment on 14 February 2024.\",\n    \"pr5\": \"Paragraph 131 gives Renault judgment for €5,250,025.61 with interest at 5.33 per cent from 9 June 2023 and dismisses OA 3, while only costs are left to agreement or a timetabled determination on the papers under paragraph 132.\",\n    \"pr6\": \"The judgment is a Singapore court judgment against a Singapore-incorporated company, but it names no enforcement mechanism, treaty or reciprocal-enforcement regime, so the path to compulsion is implicit only.\",\n    \"sp1\": \"The rubric's tribunal score for the Singapore International Commercial Court is 2, consistent with a judge applying contracts and French statutory codes that he did not make.\",\n    \"sp2\": \"The rubric's tribunal score for the Singapore International Commercial Court is 2, although this judgment does not itself mention any appeal route or procedure.\"\n  },\n  \"notes\": \"Defects and limits: (1) Paragraph 58 says that on 12 July 2023 'LEG commenced OA 9', which contradicts the header, where Renault is the claimant, and appears to be a drafting error. PR1 is not reduced because the parties remain identifiable. (2) The 5.33 per cent interest rate in paragraph 131 is stated without a cited rule, practice direction or explanation, and no end date for interest or deadline for payment is given. (3) PR5 is scored 2 on the principal relief. Costs remain undetermined, but that is ancillary and reserved to the same court absent agreement. (4) The sale plan was not in evidence (paragraph 7), and the formality effecting the substitution was not revealed (paragraph 25). (5) The appended case summary is expressly not a substitute for the court's reasons and was not relied on for scoring. It refers to 'LHA' where the judgment uses 'LHG'.\"\n}"
+}

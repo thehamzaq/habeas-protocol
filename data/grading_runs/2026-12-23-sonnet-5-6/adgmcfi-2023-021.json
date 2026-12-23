@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2023-021",
+  "neutral_citation": "[2024] ADGMCFI 0005",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:18+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2023-021_-_Judgment_of_Justice_Stone_SBS_KC_-_22052024_-_Re-issued_23052024_SEALED.txt",
+  "source_sha256": "00acab5d9944ecf23f722f858413a52b743c5456bd9238c373c117d63c858100",
+  "source_chars": 47187,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 18225,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2297
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The judgment names Bai Mingguo as Claimant and seller ('resident in Beijing') and Anthony Darius Sadeghnia as Defendant and buyer ('living in Dubai'), and lists counsel and instructing firms for both (Mr. Manuel Casas, Obeid Medawar; Mr. Angus Gloag, Moarbes LLP).\",\n    \"pr2\": \"Some items are dated (claim 8 February 2023, Defence 14 March 2023, Order of 15 January 2024, Board Resolution of 23 November 2022), but the Closing Submissions, Skeleton Argument, costs breakdown, costs narrative, the WhatsApp message and the notice email are cited without dates, so the case file cannot be reconstructed from the ruling alone.\",\n    \"pr3\": \"The ruling applies identified provisions, including 'ADGM Court Procedure Rules 199 and 203' for indemnity costs and Sections 2.2.4 and 4.3.2 to 4.3.5 of the SPA dated 31 July 2022 and amended 26 August 2022, although it gives no year or revision for the Court Procedure Rules.\",\n    \"pr4\": \"A hearing took place on 23, 24 and 25 April 2024 with both parties represented, giving evidence and making closing submissions, and the Court issued a reasoned judgment.\",\n    \"pr5\": \"The numbered orders dismiss the Counterclaim and specify the USD 300,000 Judgment Sum, payment out of court after 7 calendar days, USD 20,671.23 interest at 5% per annum from 5 January 2023, and AED 585,000 costs.\",\n    \"pr6\": \"The USD 300,000 already paid into Court gives a direct route to satisfying the Judgment Sum, but the ruling states no explicit external recognition or enforcement mechanism, including for the interest and costs awards.\",\n    \"sp1\": \"The rubric's tribunal score for ADGM Courts is 2, consistent with the judge applying a named instrument, the ADGM Court Procedure Rules.\",\n    \"sp2\": \"The rubric's tribunal score for ADGM Courts is 2; this is a system-level score, as the judgment itself describes no appeal route or permission procedure and says only 'Liberty to apply'.\"\n  },\n  \"notes\": \"Audit flags: (1) At para 28 the Court fixes 5 January 2023 as the due date, which drives the interest award, while stating that 'Neither party has adverted to this aspect'; the judgment does not show that the parties were invited to address it. PR4 remains 2 because the procedural triplet is visible overall. (2) Para 79 records that Mr Casas did not respond to a capital-depletion argument, apparently because he was unaware it would be made; the Court rejected that argument anyway. (3) The costs and interest orders state no payment deadline. The Claimant sought pre- and post-judgment interest, but the order awards interest only up to its date and does not expressly address the post-judgment claim. (4) The header gives a Decision Date of 22 May 2024, while the document is stamped and re-issued by the Registrar on 23 May 2024; the reason for re-issue is not stated. (5) The interest figure is arithmetically consistent with 5% on USD 300,000 over 503 days (5 January 2023 to 22 May 2024) on a 365-day basis.\"\n}"
+}

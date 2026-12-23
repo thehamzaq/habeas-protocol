@@ -3,10 +3,10 @@
 ##
 ## Source:
 ##   - DIFC Courts Law (Law No. 2 of 2025), Articles 15(1) and 24(D).
-##     Article 15(1)(3) confers jurisdiction over "a claim for the
-##     disclosure of funds or assets owned by the defendant or applicant
-##     in applications and claims that fall within the jurisdiction of
-##     the DIFC Courts." Article 24(D) confers a residual procedural
+##     The order cites Article 15(1) and quotes its limb (3), which
+##     covers "a claim for the disclosure of funds or assets owned by
+##     the defendant or applicant in applications and claims that fall
+##     within the jurisdiction of the DIFC Courts." Article 24(D) confers a residual procedural
 ##     power to make orders the Court considers appropriate.
 ##   - DIFC Law of Damages and Remedies (Law No. 7 of 2005), Article 36.
 ##     The Court may grant interim remedies including "an order for
@@ -38,9 +38,8 @@
 ##
 ## Trace #7 is the first trace in DIFC's *Digital Economy Court* and
 ## the first to express a *third-party-jurisdiction gate*: the
-## predicate is not the substantive merits but the conjunctive
-## conditions for the Court to reach over to a non-party financial
-## institution and compel disclosure of traceable proceeds.
+## predicate does not test the merits. It tests whether the Court has a
+## basis to order a non-party financial institution to disclose.
 ##
 ## Methodologically:
 ##   #1 (formula)              — pure arithmetic
@@ -49,12 +48,13 @@
 ##   #4 (composition over findings) — arithmetic + Booleans
 ##   #5 (conjunctive logical composition) — clauses + witnesses + Ladd
 ##   #6 (partial statutory refusal) — multi-ground statutory check
-##   #7 (third-party-jurisdiction gate) — three independent
-##                                       conjunctive jurisdictional
-##                                       tests (Norwich Pharmacal,
-##                                       Bankers Trust, RDC 28.52),
-##                                       all required to issue the
-##                                       order against a non-party.
+##   #7 (third-party-jurisdiction gate) — three independent routes
+##                                       (Norwich Pharmacal, Bankers
+##                                       Trust, RDC 28.52), each
+##                                       conjunctive over its own
+##                                       elements. Any one is a basis
+##                                       for the order; here the court
+##                                       found all three.
 ##
 ## On-thesis: this is a *digital-asset* dispute (USD 456 million in
 ## stablecoin reserves, allegedly misappropriated) routed through the
@@ -124,16 +124,28 @@ declaration scope ThirdPartyDisclosureOrder:
 scope ThirdPartyDisclosureOrder:
   definition order equals
     let nph equals
-      (number of (list of f among nph_findings
-                  such that not f.made_out)) = 0
+      (exists f among nph_findings
+        such that f.element = NPE_WrongEstablished and f.made_out)
+      and (exists f among nph_findings
+        such that f.element = NPE_RespondentMixedUp and f.made_out)
+      and (exists f among nph_findings
+        such that f.element = NPE_PossessesInformation and f.made_out)
+      and (exists f among nph_findings
+        such that f.element = NPE_DisclosureNecessaryInInterestsOfJustice and f.made_out)
     in
     let bt equals
-      (number of (list of f among bt_findings
-                  such that not f.made_out)) = 0
+      (exists f among bt_findings
+        such that f.element = BTE_TracingClaimAsserted and f.made_out)
+      and (exists f among bt_findings
+        such that f.element = BTE_HoldsTraceableProceeds and f.made_out)
+      and (exists f among bt_findings
+        such that f.element = BTE_DisclosureNecessaryForTracing and f.made_out)
     in
     let rdc equals
-      (number of (list of f among rdc_findings
-                  such that not f.made_out)) = 0
+      (exists f among rdc_findings
+        such that f.rdc_condition = RDC_LikelyToSupportOrAffect and f.made_out)
+      and (exists f among rdc_findings
+        such that f.rdc_condition = RDC_NecessaryToDisposeOrSaveCosts and f.made_out)
     in
     let all_gates equals nph and bt and rdc in
     let n_resp equals number of respondents in
@@ -146,7 +158,7 @@ scope ThirdPartyDisclosureOrder:
       -- bankers_trust_made_out: bt
       -- rdc_2852_made_out: rdc
       -- all_gates_satisfied: all_gates
-      -- order_granted: all_gates
+      -- order_granted: nph or bt or rdc
       -- n_respondents: n_resp
       -- n_respondents_opposing_substance: opposing
       -- information_window_days: agreed_information_window_days
@@ -215,7 +227,9 @@ scope TestTechteryxVIG:
   definition composite.agreed_information_window_days equals 14.0
   definition composite.agreed_documents_window_days equals 21.0
 
-  ## Court holdings, transcribed from para 24:
+  ## Compliance windows follow the operative order (1) and (2). Para 24
+  ## of the reasons gives the two periods the other way round.
+  ## Court holding, para 24:
   ## "I am satisfied that the Court has jurisdiction, and I am content,
   ##  to make the order as sought."
   assertion order.nph_made_out = true

@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-160",
+  "neutral_citation": "[2025] ADGMCFI 0022",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:36+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-160_-_Judgment_2025ADGMCFI0022_of_Justice_Paul_Heath_KC_12092025_SEALED.txt",
+  "source_sha256": "4dd6e5f7bea803864b1031e6928ab6a68e00737a29b067493158d34726afae30",
+  "source_chars": 49034,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 19647,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2407
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names all four claimants and three defendants and records representation, including 'No appearance' for the First and Second Defendants, while the body gives capacities (shareholders, directors) and some jurisdictions (Drecford in ADGM, Tiger Trading in the Seychelles, SCI Silverstar in Monaco, Mr Sulzer as a Swiss citizen), though no residence is stated for Mr Ferrero, Mr Lababedi or Mr Coughlan.\",\n    \"pr2\": \"Several items are dated and attributed (Gearon 1 of 26 March 2025, the 9 June 2025 Summary Judgment Application, the 20 June 2025 order, the 16 July 2025 Skeleton and Mr Sulzer's 22 July 2025 statement), but the Disclosure Application, Mr Sulzer's first witness statement and Mr Gearon's later statements are undated, so the case file cannot be fully reconstructed from the ruling.\",\n    \"pr3\": \"The ruling cites and quotes specific provisions, including section 36(2) of the Courts Regulations 2015 and rules 2(2)-(3), 8(1) and 86(1) of the ADGM Court Procedure Rules 2016, and also cites rules 30, 68(1) and 89(1).\",\n    \"pr4\": \"Drecford and Mr Coughlan were 'served and provided with an opportunity to appear and be heard' but took no steps, Mr Sulzer actively opposed with evidence, both applications were heard on 23 July 2025, and reasons are given.\",\n    \"pr5\": \"Disclosure is ordered against all three defendants, but paragraph 62 says orders 'will be made' reflecting the claimants' draft with adjustments, and the text contains no annex, enumerated document classes or compliance deadline, with costs quantum also reserved.\",\n    \"pr6\": \"The ruling is a judgment of the ADGM Court of First Instance issued by the Registrar, but it states no explicit enforcement or cross-jurisdictional recognition mechanism against any defendant, leaving enforceability implicit in standard procedure.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying named Regulations and Court Procedure Rules as instruments distinct from the ruling, although the text does not itself say who promulgated them.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2; this judgment itself says nothing about appeal or permission to appeal, so the score rests on the tribunal-level table and not on the ruling's text.\"\n  },\n  \"notes\": \"Drafting defect: paragraphs 35, 38 and 39 and footnote 13 refer in places to 'rule 13.16' of the English Civil Procedure Rules where rule 31.16 is evidently meant, as paragraph 36 quotes rule 31.16. The header records 'Date of Orders: 12 September 2025', so a separate order may exist, but it is not part of the supplied text and was not credited under PR5 or PR6. The general 'liberty to apply' for extended use of documents (paragraph 61) does not supply an enforcement bridge.\"\n}"
+}

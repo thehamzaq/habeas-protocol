@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2019-003",
+  "neutral_citation": "[2020] ADGMCFI 0003",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:09+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "20200316_ADGMCFI_2019003_Judgment_of_Justice_Stone_SBS_QC_costs_final.txt",
+  "source_sha256": "89596e2f55767e909d72fa4292aabc759e844eecaf2b4dd684a218e0b4e6532c",
+  "source_chars": 23262,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8894,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2603
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'Rosewood Hotel Abu Dhabi LLC' (Claimant) and 'Skelmore Hospitality Group Ltd.' (Defendant) with counsel of record (Freshfields; Bird & Bird (MEA) LLP), but never states either party's jurisdiction of incorporation or residence, which cannot be inferred from their names.\",\n    \"pr2\": \"Cost submissions are dated and attributed (Claimant 7 January, 25 February and 2 March 2020; Defendant 20 and 27 February 2020) and prior orders are identified by date (e.g. 16 December 2019, 27 May, 14 July and 4 November 2019, 13 February 2020), although the 11 appendices are not itemised.\",\n    \"pr3\": \"Paragraph 10 cites section 49(1) of the ADGM Courts, Civil Evidence, Judgments, Enforcement and Judicial Appointments Regulations 2015 and Rules 195 and 198-200 of the ADGM Court Procedure Rules 2016, with paragraph 25 quoting the Rule 198 test and paragraph 15 addressing Practice Direction 9.\",\n    \"pr4\": \"Paragraphs 2-8 record filing directions, an extension for the Defendant, submissions from both sides and the Claimant's reply, and the judgment then gives reasons on each head of costs.\",\n    \"pr5\": \"The Defendant is ordered to pay the Claimant a fixed total of AED1,634,788.46 (USD445,203.83 at 3.672), broken down by head, although no payment deadline or post-judgment interest is stated.\",\n    \"pr6\": \"The judgment is a sealed-court costs award issued by the Registrar and refers to post-judgment Rule 253 proceedings, but it identifies no explicit cross-jurisdictional recognition or enforcement mechanism for this order, and the word 'Enforcement' in the cited Regulations' title is not itself such a bridge.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying separately titled Regulations and Court Procedure Rules.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, and paragraphs 3-5 show a Court of Appeal that considered and dismissed the Defendant's applications for permission to appeal and a stay.\"\n  },\n  \"notes\": \"Paragraph 24 gives the joinder-related costs as USD58,590.80, but its components (USD37,120.10 + USD21,739.70) sum to USD58,859.80, the figure used in paragraph 31 and in the 80% award; this appears to be a transposition error with no effect on the result. The head-by-head awards reconcile to USD445,203.83 and AED1,634,788.46. PR1 is the closest call: names, litigation capacity and counsel are clear, and the deduction rests solely on the missing jurisdiction of incorporation or residence.\"\n}"
+}

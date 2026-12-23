@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 1/2023",
+  "neutral_citation": "[2024] SGHC(I) 8",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:32+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_8.txt",
+  "source_sha256": "65c6e0fcd02070048062f72a8897e8b9ec5ce609a9788524f16acf330a5c4012",
+  "source_chars": 31446,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 12797,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2244
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The judgment gives full names ('Reliance Infrastructure Limited', 'Shanghai Electric Group Co Ltd'), capacities (claimant and defendant) and counsel of record, but states no jurisdiction of incorporation or residence for either party, and none is inferred from their names.\",\n    \"pr2\": \"Key items are dated and attributed, including both costs submissions of 6 March 2024, Mr Tan Yi Fan's witness statement of 15 June 2023, the 31 July 2023 SFC submissions, the order of 11 August 2023 and the merits judgment of 31 January 2024, although the five interlocutory applications in [26(f)] are not individually identified.\",\n    \"pr3\": \"Specific provisions of a named and dated instrument are applied, namely O 22 r 3(1), O 22 r 3(2)(a), (b), (c), (e)(ii), (f), (g) and (j), and O 1 r 5(10) of the SICC Rules 2021, together with pinpoint case authority.\",\n    \"pr4\": \"The merits judgment at [143] set a process for written costs submissions, an unopposed extension was allowed on 22 February 2024, both parties filed on 6 March 2024, and the court answered their arguments with reasons.\",\n    \"pr5\": \"The operative outcome is an exact, itemised award to Shanghai Electric of US$734,660.02 (US$550,000 plus US$184,660.02) with no further assessment required, although no payment deadline or interest rate is stated.\",\n    \"pr6\": \"The award comes from the Singapore International Commercial Court, but the judgment names no execution, reciprocal-enforcement or other cross-border mechanism for compelling payment, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns SICC Courts a tribunal score of 2, consistent with the judges applying a named instrument, the SICC Rules 2021.\",\n    \"sp2\": \"The rubric assigns SICC Courts a tribunal score of 2, although this judgment does not itself mention any appeal route from the costs award.\"\n  },\n  \"notes\": \"The arithmetic reconciles: US$114,348.40 + US$15,631.90 + US$54,679.72 = US$184,660.02; adding US$550,000 gives US$734,660.02. The judgment does not say how the S$225,000 paid into court as security is to be applied against the award. It also does not expressly dispose of Shanghai Electric's reservation of a claim for additional costs of reviewing and replying to the other side's costs submissions ([11]). PR5 is scored 2 on the certainty of the amount; a stricter reading requiring a deadline and interest rate would support 1. PR1 is scored 1 solely because jurisdiction of incorporation or residence is missing; the parties' identities are otherwise clear.\"\n}"
+}

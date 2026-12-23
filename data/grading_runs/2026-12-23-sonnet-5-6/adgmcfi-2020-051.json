@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2020-051",
+  "neutral_citation": "[2021] ADGMCFI 0005",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:44+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2020-051_-_Judgment_on_Security_for_Costs_Application_02052021.txt",
+  "source_sha256": "21ef7bc1da5365aa2cf1a9fa129951a7f11dacaa536f1f7de6b63c0490745ef3",
+  "source_chars": 31277,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11964,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2142
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"All parties are named with their litigation roles, counsel and instructing firms are listed, and the Claimant is described as incorporated in ADGM, but no jurisdiction of incorporation or residence is expressly stated for the Defendants, and the company numbers given for the Second and Third Defendants do not cure this for the others.\",\n    \"pr2\": \"Several items are dated and attributed (the 21 March 2021 application, Mr Ogdon's letter of 30 March and 25 April, Mr Peter Smith's statement of 30 March, and the letters of 14 February, 18 February and 10 March), but Mr Seadon's evidence, Mr Saranchuk's evidence, the bank statements and the Aircraft Management Agreement are cited without dates, so the file cannot be fully reconstructed.\",\n    \"pr3\": \"The judgment cites specific provisions, including ADGM Court Procedure Rules 2016 rr.75 and 287, Practice Direction 7 paras 7.29 and 7.30(b) and (f), and ADGM Companies Regulations 2020 Art. 961(1)(a).\",\n    \"pr4\": \"The Insurers applied on 21 March 2021, a hearing took place on 27 April 2021 with counsel for both sides, the Claimant filed evidence and submissions in response, and written reasons were given.\",\n    \"pr5\": \"The operative order is definite: the application is granted and the Claimant must provide security of US$650,000 within 28 days by payment into Court or as otherwise agreed in writing between the parties.\",\n    \"pr6\": \"The order rests on the ADGM Court's ordinary procedure and states no explicit mechanism for enforcing it outside ADGM; the discussion of enforcement in Russia, Austria and Luxembourg concerns the Insurers' prospects of recovering a future costs order.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with a judge applying separately identified instruments (the Court Procedure Rules 2016, Practice Direction 7 and the Companies Regulations 2020), although the judgment does not itself say who made them.\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal-level assignment for ADGM Courts, as the judgment itself mentions no appeal route, permission to appeal or time limit for this order.\"\n  },\n  \"notes\": \"Drafting inconsistency: para 10 says the Insurers relied on PD7 paras 7.30(b) and 7.30(g), while paras 2, 13, 15 and 17 treat the second condition as 7.30(f). The judgment does not state the version or date of Practice Direction 7 or the consequence of failing to provide the security. The decision is dated 27 April 2021 and the reasons were issued on 2 May 2021.\"\n}"
+}

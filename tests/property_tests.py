@@ -223,7 +223,7 @@ def prop_summary_judgment():
 
 # ---------------------------------------------------------------------
 # sg_iaa_s_31 / IAA_S31_Refusal
-#   if any ground AllowedInFull → AwardSetAside, award_enforced=false
+#   if any ground AllowedInFull → EnforcementRefused, award_enforced=false
 #   if none full but at least one AllowedInPart → ApplicationAllowedInPart, award_enforced=true
 #   if all Dismissed → ApplicationDismissedEntirely, award_enforced=true
 # ---------------------------------------------------------------------
@@ -245,7 +245,7 @@ def prop_iaa_s31():
         n_part = sum(1 for g in grounds if g["court_outcome"] == "AllowedInPart")
         n_dis = sum(1 for g in grounds if g["court_outcome"] == "Dismissed")
         # s 31(3) severability: a fully-allowed OutsideScope ground that
-        # is severable yields AllowedInPart, not AwardSetAside.
+        # is severable yields AllowedInPart, not EnforcementRefused.
         n_full_relief = sum(
             1 for g in grounds
             if g["court_outcome"] == "AllowedInFull"
@@ -254,7 +254,7 @@ def prop_iaa_s31():
         )
         n_full_dispositive = n_full - n_full_relief
         if n_full_dispositive > 0:
-            expected = "AwardSetAside"
+            expected = "EnforcementRefused"
         elif n_part > 0 or n_full_relief > 0:
             expected = "ApplicationAllowedInPart"
         else:

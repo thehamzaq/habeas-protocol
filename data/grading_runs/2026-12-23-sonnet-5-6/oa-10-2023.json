@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 10/2023",
+  "neutral_citation": "[2024] SGHC(I) 5",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:21+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_5.txt",
+  "source_sha256": "5785acc0100fdb769764d26c13f664cb28125e05af338ea54f46baafac5f5561",
+  "source_chars": 21083,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7933,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2437
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The anonymised parties DBX, DBY and DBZ keep distinct identifiers and roles, counsel and firms are listed for both sides, and the appended Case Summary gives the first applicant as a BVI investment holding company, the second as its sole director and beneficial shareholder, and the respondent as a Singapore-incorporated broker, although the second applicant's residence is not stated.\",\n    \"pr2\": \"The prior judgment ([2023] SGHC(I) 18, 15 November 2023) and the awards and corrections are dated, but the costs submissions, reply submissions, affidavits, expert material and Deputy Registrar's direction are undated, so the file cannot be fully reconstructed from the ruling.\",\n    \"pr3\": \"Specific provisions of identified instruments are cited, including O 21 r 2(2) and r 22(2) of the Rules of Court 2021, O 22 r 3(1) of the SICC Rules 2021, and Appendix G to the Supreme Court Practice Directions 2021.\",\n    \"pr4\": \"Paragraph 1 records receipt of the Respondent's written costs submissions and the Applicants' submissions in reply, followed by a reserved judgment with reasons addressing both sides, although neither filing is dated.\",\n    \"pr5\": \"Paragraph 18 fixes costs at $144,000 and disbursements at $7,709.38 and HKD151,978.26, with the Applicants identified as payers under the earlier costs order and the Respondent as payee, although no payment deadline or interest is stated.\",\n    \"pr6\": \"The ruling is a court costs determination enforceable only implicitly through ordinary procedure, as it names no reciprocal-enforcement regime, treaty or other cross-border mechanism, even though the first applicant is a BVI company.\",\n    \"sp1\": \"The rubric assigns the SICC a score of 2, consistent with the judge applying the cited Rules of Court, SICC Rules and Practice Directions as standing instruments.\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal-level assignment for the SICC, as the judgment itself does not mention any appeal or permission route.\"\n  },\n  \"notes\": \"Anomalies in the supplied text: (1) The header date '19 January 2023' predates the awards (18 February 2023) and the earlier judgment (15 November 2023), so it may be an error for 2024. (2) Paragraphs 9 and 10 describe 40.72% as the ratio of actual pre-transfer to post-transfer costs, but $86,492.50 / $125,940 is about 68.7%. The 40.72% figure matches pre-transfer costs as a share of total actual costs ($86,492.50 / $212,432.50), so the description appears mislabelled, while the resulting range of $5,293.60 to $16,288 is consistent with 40.72%. (3) The components of the award reconcile: $22,000 + $115,000 + $7,000 = $144,000. (4) PR1 depends partly on the Case Summary, which states it is not a substitute for the court's reasons. The judgment body alone gives no capacity or jurisdiction of incorporation and would support only a 1.\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2021-057",
+  "neutral_citation": "[2021] ADGMCFI 0007",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:51+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2021-057_-_A5_v_B5_-_Judgment_19092021.txt",
+  "source_sha256": "a46662960c7acd3230e82be13d2d329f95c7b98fc57f30b874a146ca84a455bd",
+  "source_chars": 39629,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 15179,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2597
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are anonymised but keep stable identifiers, capacity and jurisdiction (A5, 'a law firm with offices in Abu Dhabi'; B5 and C5, 'both of which are incorporated in Abu Dhabi'), and counsel or legal representatives of record are named for both sides.\",\n    \"pr2\": \"The key items are dated and attributed (Request of 22 June 2020, claim of 20 May 2021, orders of 15 June and 26 July 2021, Defendants' statement of 1 July 2021, late evidence filed 29 August 2021), although A5's supporting witness statement is given no date of its own.\",\n    \"pr3\": \"The judgment applies specific provisions, including ss. 58 and 62 of the Arbitration Regulations 2015 (s. 62 set out in full) and s. 13(2) in its pre-23 December 2020 version, and relies on the Application of English Law Regulations 2015.\",\n    \"pr4\": \"All three legs are visible: service on the Defendants was ordered with 14 days to respond (para 13), both sides filed material and were represented at the hearing of 7 September 2021 (para 18), and reasons are given.\",\n    \"pr5\": \"The numbered Decision grants recognition of the 5 April 2021 Award and reserves costs, with costs submissions due by 5.00pm on 3 October 2021; the recognition outcome needs no further determination, though the Award's interest rate is not stated.\",\n    \"pr6\": \"Recognition is granted under the Arbitration Regulations 2015, which make awards binding 'within the ADGM' (para 25), but the judgment names no explicit mechanism for compelling performance outside the ADGM against the Abu Dhabi-incorporated Defendants.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal-level score of 2, consistent with the judge applying separately enacted instruments such as the Arbitration Regulations 2015 and their 23 December 2020 amendment.\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal-level value for ADGM Courts; the judgment itself says nothing about a route to appeal this ruling, and its s. 58 discussion concerns setting aside the arbitral award.\"\n  },\n  \"notes\": \"Apparent drafting defects in the text: (1) the catchwords and para 48 cite 's. 62(1)(c)' for the preclusion bar, which the quoted text and para 28 place in s. 62(3); (2) para 2 dates the Main Agreement 5 August 2021, which is impossible given the 2 November 2019 Undertaking that recites it; (3) para 27 cites 's. 62(1)(ii)' and '(iv)', omitting limb (a). These do not change the scores but weaken machine-readability. The preclusion holding (para 33) is dispositive, and the jurisdictional analysis (paras 34-48) is an alternative ground. The Abu Dhabi Appeal Court's deference to ADGM jurisdiction over annulment (para 23) is not an explicit enforcement bridge for PR6.\"\n}"
+}

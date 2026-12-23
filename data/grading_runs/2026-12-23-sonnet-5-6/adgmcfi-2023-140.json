@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2023-140",
+  "neutral_citation": "[2024] ADGMCFI 0009",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:11+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI2023140_Judgment_2024_ADGMCFI_0009_of_Justice_Sir_Michael_Burton_GBE_04092024_REISSUED_SEALE.txt",
+  "source_sha256": "84946eb75be50c423f8672f5844e975162e3a4bdf3df28ef0b33dd5160418665",
+  "source_chars": 44575,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 17313,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2536
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and 'Parties and representation' block name Racha Alkhawaja, TPL Investment Management Ltd and TPL REIT Management Company Limited with counsel and instructing firms, and the body gives their capacities (CEO and director; 'an ADGM registered entity'; a company with returns filed under the Pakistan Companies Act 2017), although the Claimant's residence appears only through narrative references to 'her home in France'.\",\n    \"pr2\": \"Key documents are dated and attributable (April Email of 3 April 2021, email of 29 June 2022, letters of 17 and 21 August 2023), but the pleadings, draft settlement agreement's filing status, expert reports and witness evidence are not given filing dates or exhibit references, no prior procedural orders are identified, and the case file could not be reconstructed from the judgment alone.\",\n    \"pr3\": \"The order applies 'Article 3(2) of the ADGM Employment Regulations 2019 (Compensation Awards and Limits) Rules 2019' and the reasons apply specific articles of association (Article 56; Articles 7, 8 and 19(2)) and named authorities, although no instrument is cited for the post-order interest in paragraph 4 of the Decision.\",\n    \"pr4\": \"Hearings on 20, 21, 22 May, 11 June and 27 June 2024, representation of both sides by counsel, cross-examination, expert evidence from each side, a reply by Mr. Quirk and a reasoned judgment make all three legs of the triplet visible.\",\n    \"pr5\": \"The numbered Decision specifies the payer (First Defendant), USD 150,027.39, dismissal of the Incentive Letter Agreement claim, USD 5,775.03 compensation, 5% interest until payment and dated costs-submission deadlines, leaving only ancillary costs for later determination and setting no date for payment of the Judgment Sum.\",\n    \"pr6\": \"The judgment issues from the ADGM Court of First Instance in the name of the UAE President and Ruler of Abu Dhabi but states no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with a judge applying separately titled instruments such as the ADGM Employment Regulations 2019 rules.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment itself mentions no appeal route, permission requirement or time limit.\"\n  },\n  \"notes\": \"SP2 rests on the rubric's tribunal table, not on the text of the judgment. PR6 is scored on this document alone, so the rubric's example of ADGM enforceability across the UAE is not imported. Drafting defects: the Second Defendant appears as 'TPL REIT Management Company Limited' in the header but 'TPI Ret Management Company Ltd' in paragraph 1; paragraph 1 says TPL Pakistan is that of which 'TPL ADGM is a 100% subsidiary'; paragraph 6 refers to 'the Dubai offices' in connection with a demand first described as requiring attendance at the Abu Dhabi offices (the Dubai reference recurs in paragraph 13); and paragraph 8(a) refers to the Budget in 'paragraph 5 above'. The expert is spelled both 'Farouk' and 'Farouq'. The document is dated 22 July 2024 and marked re-issued by the Registrar on 4 September 2024, with no stated reason for re-issue. The quantum assessment of US$2.5m in paragraph 21 is expressly hypothetical and not operative.\"\n}"
+}

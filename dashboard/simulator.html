@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habeas Protocol — Dispute Simulator</title>
+<title>Habeas Protocol: Dispute Simulator</title>
+<meta name="description" content="Run every encoded rule registered for a claim type and court on one set of facts, using the local Habeas Protocol API.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231a1a1a'/%3E%3Cpath d='M9 8v16M23 8v16M9 16h14' stroke='%23fafaf7' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <style>
   .sim-wrap { max-width: 1100px; margin: 0 auto; padding: 28px 24px; }
@@ -19,31 +21,30 @@
   .sim-claims { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
   .sim-claim {
     cursor: pointer; padding: 10px 14px; border: 1px solid var(--border); border-radius: 4px;
-    background: #fff; min-width: 220px;
+    background: #fff; min-width: min(220px, 100%); max-width: 100%; text-align: left; font: inherit; color: inherit;
   }
   .sim-claim[data-selected="1"] { border-color: var(--ink); background: var(--paper-2, #f3f1ea); }
   .sim-claim-h { font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
   .sim-claim-l { font-size: 13px; margin-top: 2px; }
   .sim-claim-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-  .sim-tribs { display: flex; gap: 8px; margin-top: 8px; }
+  .sim-tribs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .sim-trib { padding: 4px 10px; border: 1px solid var(--border); border-radius: 12px; background: #fff; cursor: pointer; font-family: "JetBrains Mono", monospace; font-size: 11.5px; }
   .sim-trib[data-selected="1"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 
   .sim-rules { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
   .sim-rule { border: 1px solid var(--border); border-radius: 5px; padding: 14px 16px; background: #fafaf6; }
-  .sim-rule-h { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
-  .sim-rule-mod { font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
+  .sim-rule-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .sim-rule-mod { overflow-wrap: anywhere; font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
   .sim-rule-role { font-size: 10.5px; padding: 1px 7px; border-radius: 8px; background: var(--ink); color: #fff; letter-spacing: 0.04em; text-transform: uppercase; }
   .sim-rule-trib { font-size: 11px; color: var(--muted); }
   .sim-rule-when { font-size: 12.5px; margin-bottom: 8px; }
   .sim-rule-form { background: #fff; padding: 8px 10px; border: 1px solid var(--border); border-radius: 3px; margin-top: 6px; }
-  .sim-rule-form .pg-fieldgroup { background: transparent; padding: 4px 0; }
   .sim-rule-out { background: #1a1d24; color: #e8e8e0; border-radius: 3px; padding: 8px 10px; margin-top: 8px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; min-height: 24px; }
   .sim-rule-out-empty { color: #999; font-style: italic; }
   .sim-rule-out-err { color: #fda4af; }
 
-  .sim-actions { display: flex; gap: 10px; margin-top: 12px; }
+  .sim-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
   .sim-actions button { font-family: "JetBrains Mono", monospace; font-size: 12.5px; padding: 6px 12px; background: var(--ink); color: #fff; border: none; border-radius: 3px; cursor: pointer; }
   .sim-actions button[disabled] { background: var(--muted); cursor: not-allowed; }
   .sim-actions button.secondary { background: #fff; color: var(--ink); border: 1px solid var(--border); }
@@ -74,10 +75,6 @@
     font-size: 11.5px;
     margin-bottom: 12px;
   }
-  .sim-verdict-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin: 4px 0 12px; }
-  .sim-verdict-bar-fill { height: 100%; background: var(--good, #2f6b3c); transition: width 200ms ease; }
-  .sim-verdict-bar-fill[data-tier="medium"] { background: #b08821; }
-  .sim-verdict-bar-fill[data-tier="low"] { background: #c0492c; }
   .sim-verdict-rules { font-size: 12.5px; }
   .sim-verdict-rules h4 { margin: 8px 0 4px; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
   .sim-verdict-line { padding: 6px 10px; background: #fafaf6; border-radius: 3px; margin: 3px 0; font-family: "JetBrains Mono", monospace; font-size: 11.5px; }
@@ -88,38 +85,38 @@
 </style>
 </head>
 <body>
-<div class="hp-disclaimer hp-disclaimer-strong" role="note">
-  <strong>Research artifact — not legal advice, not court-endorsed.</strong>
-  Outputs of this playground are reproductions of rule structure for academic study only.
-  Do not rely on them as a legal determination. Source judgments remain the property of the
-  issuing court (DIFC / ADGM / Singapore Courts) — see
-  <a href="../data/tos_audit.md">data/tos_audit.md</a>.
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="hp-disclaimer" role="note">
+  <strong>Research artifact.</strong> Not legal advice and not endorsed by any court.
+  Source judgments remain the property of the issuing court.
+  See <a href="../data/tos_audit.md">data/tos_audit.md</a> and
+  <a href="../LICENSE">LICENSE</a>.
 </div>
 
-<div class="sim-wrap">
+<main id="main" class="sim-wrap">
   <p style="font-size:12.5px;"><a href="index.html">← back to dashboard</a> · <a href="playground.html">single-rule playground →</a></p>
   <h1>Dispute simulator</h1>
   <p class="muted" style="font-size:13.5px;line-height:1.55;max-width:780px;">
-    A fact pattern walks through three stages: pick a claim type, fill in the facts each applicable rule needs, and the simulator runs every rule against the same fact pattern and aggregates the result. Each rule is encoded in <code>rules/</code> as a Catala module; the inputs are auto-generated from <code>catala json-schema</code>; the predicates run server-side via <code>catala interpret -F json</code>. The dispositive question — <em>"if filed today at this tribunal, what does the rule say?"</em> — is computed mechanically.
+    Pick a claim type, fill in the facts each rule needs, and the simulator runs every rule registered for it and lists the results together. Each rule is a Catala module in <code>rules/</code>; the local API runs it with <code>catala interpret -F json</code>. It does not predict how a court would decide a case.
   </p>
 
   <aside class="howto">
     <span class="howto-tag">How to use this page</span>
-    <h2>Predict the outcome of a whole dispute, not just one rule</h2>
+    <h2>Run every rule registered for one kind of claim</h2>
     <p>
-      The <a href="playground.html">Playground</a> runs one rule. This page runs every rule that applies to a given <strong>claim type</strong> at a given <strong>tribunal</strong>, against the same fact pattern. Useful when the answer depends on multiple rules talking to each other — for example, a fresh-evidence application that has to clear the <em>Ladd v Marshall</em> test <em>and</em> the indemnity-costs rule.
+      The <a href="playground.html">Playground</a> runs one rule. This page runs each rule registered for a <strong>claim type</strong> at a <strong>court</strong>. An ADGM contract claim, for example, draws on four: contract interpretation, the liquidated-damages cap, admissions and set-off, and the <em>Ladd v Marshall</em> fresh-evidence test.
     </p>
     <h3>Three steps</h3>
     <ol>
-      <li><strong>Pick a claim type</strong> (e.g. "fresh-evidence application", "summary judgment") and a <strong>tribunal</strong> (DIFC / ADGM / SICC). The rules registered for that combination light up below.</li>
-      <li><strong>Fill in the facts</strong>, once. Each rule's required inputs appear in its own panel. Defaults are pre-seeded.</li>
-      <li><strong>Click "Run all rules".</strong> Each rule's verdict is shown alongside an aggregated <strong>predicted disposition</strong> with a confidence score.</li>
+      <li><strong>Pick a claim type</strong> (e.g. "Costs assessment", "Summary judgment application") and, where there is a choice, a <strong>court</strong>. The rules registered for that combination appear below.</li>
+      <li><strong>Fill in the facts.</strong> Each rule has its own panel with placeholder values. Facts are not shared between panels.</li>
+      <li><strong>Click "Run all rules".</strong> Each rule's result appears in its panel, with a combined list at the bottom.</li>
     </ol>
     <h3>What the output means</h3>
     <ul>
-      <li><strong>Per-rule verdict</strong> — what each rule said in isolation (admissible, costs awarded, claim succeeds, etc.).</li>
-      <li><strong>Predicted disposition</strong> — the simulator's aggregated reading of how those verdicts compose. Some rules act as gates (must pass before others apply); some are independent.</li>
-      <li><strong>Confidence</strong> — a heuristic score reflecting how decisive the rule chain is. High confidence = unanimous outcome. Low confidence = contradictory rules or missing inputs.</li>
+      <li><strong>Per-rule result</strong>: what each rule returned on its own.</li>
+      <li><strong>Combined result</strong>: the first categorical outcome, then the figures and the gate results. No rule overrides another here, so if a gate fails you have to decide what that means for the rest.</li>
+      <li><strong>Rules run</strong>: how many of the registered rules ran without an error. It says nothing about whether the result is right.</li>
     </ul>
     <p style="font-size:13px;margin-top:10px;">No claim types loading? The API server is offline. From the repo root: <code>python3 api/server.py</code>.</p>
   </aside>
@@ -128,16 +125,16 @@
   <div class="sim-step" id="stepClaim" data-active="1">
     <div class="sim-step-h"><span class="sim-num">1</span>Pick a claim type</div>
     <h2 id="claimChosen">Choose below</h2>
-    <p class="muted">Seven claim types coded across the corpus. Selection drives which rule modules light up.</p>
-    <div class="sim-claims" id="claimList"></div>
-    <div class="sim-tribs" id="tribList" style="margin-top:14px;"></div>
+    <p class="muted">Seven of the fourteen claim types in the corpus have encoded rules. The choice decides which rules appear below.</p>
+    <div class="sim-claims" id="claimList" role="group" aria-label="Claim type"></div>
+    <div class="sim-tribs" id="tribList" role="group" aria-label="Court" style="margin-top:14px;"></div>
   </div>
 
   <!-- Step 2: facts -->
   <div class="sim-step" id="stepFacts" data-active="0">
     <div class="sim-step-h"><span class="sim-num">2</span>Fill in the facts</div>
     <h2 id="factsHeading">Each rule needs the inputs below</h2>
-    <p class="muted">Required facts come from the rule modules' input schemas. Defaults are seeded; edit anything.</p>
+    <p class="muted">The fields come from each rule's input schema. The starting values are placeholders.</p>
     <div class="sim-rules" id="rulesList"></div>
     <div class="sim-actions">
       <button id="runAllBtn" disabled>Run all rules</button>
@@ -147,18 +144,22 @@
 
   <!-- Step 3: verdict -->
   <div class="sim-step" id="stepVerdict" data-active="0">
-    <div class="sim-step-h"><span class="sim-num">3</span>Aggregated verdict</div>
-    <h2>Predicted disposition</h2>
-    <div id="verdictBody">
-      <p class="muted">Run the rules to see the aggregated verdict.</p>
+    <div class="sim-step-h"><span class="sim-num">3</span>Result</div>
+    <h2>Combined result</h2>
+    <div id="verdictBody" aria-live="polite">
+      <p class="muted">Run the rules to see the combined result.</p>
     </div>
   </div>
+</main>
+
+<div class="hp-footer-note">
+  Habeas Protocol v0.2 research artifact. Code: MIT. Data: structured-metadata licence (see
+  <a href="../LICENSE">LICENSE</a>). Outputs are not a legal determination. Takedown:
+  see <code>SECURITY.md</code>.
 </div>
 
+<script src="common.js"></script>
 <script>
-// Probe the loopback API only when this page is itself served from loopback.
-const API_BASE_CANDIDATES = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)
-  ? ['http://127.0.0.1:5544', '/api'] : [];
 let API_BASE = null;
 let CLAIMS = null;
 let RULE_INDEX = null;
@@ -170,36 +171,12 @@ let STATE = {
   outputs: {},  // keyed by `module/scope` -> last result | error
 };
 
-const escape = s => String(s)
-  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-
 const ruleKey = (m, s) => `${m}/${s}`;
-
-async function findApi() {
-  for (const base of API_BASE_CANDIDATES) {
-    const root = base.endsWith('/api') ? base.slice(0, -4) : base;
-    try {
-      const r = await fetch(`${root}/api/health`);
-      if (r.ok) return root;
-    } catch (e) {}
-  }
-  return null;
-}
 
 async function loadAll() {
   API_BASE = await findApi();
   if (!API_BASE) {
-    document.body.insertAdjacentHTML('afterbegin',
-      '<div style="padding:14px 18px;background:#fff7e0;border:1px solid #d4b952;color:#4a3a00;font-family:sans-serif;font-size:13px;line-height:1.55">'+
-      '<strong>The simulator needs the local API.</strong> ' +
-      'Static GitHub Pages can\'t run Catala server-side. To use it locally:'+
-      '<pre style="margin-top:8px;background:#faf6e6;padding:8px;font-size:12px;overflow:auto"><code>git clone https://github.com/thehamzaq/habeas-protocol\n' +
-      'cd habeas-protocol && make api-docker\n' +
-      '# second terminal, from the repo root:\n' +
-      'python3 -m http.server 8001</code></pre>' +
-      'Then open <code>http://127.0.0.1:8001/dashboard/simulator.html</code>.'+
-      '</div>');
+    document.getElementById('claimList').innerHTML = apiNotice('The simulator', 'simulator.html');
     return;
   }
   const [c, r] = await Promise.all([
@@ -215,8 +192,10 @@ function renderClaimList() {
   const list = document.getElementById('claimList');
   list.innerHTML = '';
   CLAIMS.claim_types.forEach(ct => {
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    el.type = 'button';
     el.className = 'sim-claim';
+    el.setAttribute('aria-pressed', 'false');
     el.dataset.claim = ct.claim_type;
     el.innerHTML = `
       <div class="sim-claim-h">${escape(ct.claim_type)}</div>
@@ -234,7 +213,9 @@ function selectClaim(ct) {
   STATE.inputs = {};
   STATE.outputs = {};
   document.querySelectorAll('.sim-claim').forEach(el => {
-    el.dataset.selected = (el.dataset.claim === ct.claim_type) ? '1' : '0';
+    const on = el.dataset.claim === ct.claim_type;
+    el.dataset.selected = on ? '1' : '0';
+    el.setAttribute('aria-pressed', on);
   });
   document.getElementById('claimChosen').textContent = ct.label;
   renderTribunals();
@@ -247,15 +228,18 @@ function renderTribunals() {
   const list = document.getElementById('tribList');
   list.innerHTML = '';
   STATE.claim.tribunals.forEach(t => {
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    el.type = 'button';
     el.className = 'sim-trib';
     el.dataset.trib = t;
-    if (t === STATE.tribunal) el.dataset.selected = '1';
-    el.textContent = `tribunal: ${t}`;
+    el.dataset.selected = t === STATE.tribunal ? '1' : '0';
+    el.setAttribute('aria-pressed', t === STATE.tribunal);
+    el.textContent = `court: ${t}`;
     el.onclick = () => {
       STATE.tribunal = t;
       document.querySelectorAll('.sim-trib').forEach(e => {
         e.dataset.selected = (e.dataset.trib === t) ? '1' : '0';
+        e.setAttribute('aria-pressed', e.dataset.trib === t);
       });
       buildRuleForms();
     };
@@ -267,166 +251,17 @@ async function loadSchema(key) {
   if (SCHEMA_CACHE[key]) return SCHEMA_CACHE[key];
   const idx = RULE_INDEX.find(r => r.module === key.split('/')[0] && r.scope === key.split('/')[1]);
   if (!idx) return null;
-  let schema = await fetch(`../rules/${idx.schema}`).then(x => x.json());
-  // catala json-schema emits [input, output]. Render forms from input.
-  if (Array.isArray(schema)) schema = schema[0];
+  const schema = inputSchema(await fetch(`../rules/${idx.schema}`).then(x => x.json()));
   SCHEMA_CACHE[key] = schema;
   return schema;
 }
 
-// --- form helpers (mirrors playground.html, kept inline for portability) ---
-
-function resolveRef(schema, ref) {
-  if (!ref || !ref.startsWith('#/definitions/')) return null;
-  return schema.definitions[ref.slice('#/definitions/'.length)];
-}
-function isEnum(def) { return def && Array.isArray(def.enum); }
-function isStruct(def) { return def && def.type === 'object' && def.properties; }
-function isArray(def) { return def && def.type === 'array' && def.items; }
-function isNumberish(prop) {
-  if (!prop) return false;
-  if (prop.type === 'number' || prop.type === 'integer') return true;
-  if (Array.isArray(prop.oneOf)) return prop.oneOf.some(o => o.type === 'number' || o.type === 'integer');
-  return false;
-}
-
-function defaultsFromSchema(schema) {
-  const def = resolveRef(schema, schema.$ref);
-  if (!def || !isStruct(def)) return {};
-  const out = {};
-  Object.entries(def.properties).forEach(([k, p]) => out[k] = defaultValueForProp(schema, p));
-  return out;
-}
-function defaultValueForRef(schema, ref) {
-  const def = resolveRef(schema, ref);
-  if (!def) return null;
-  if (isEnum(def)) return def.enum[0];
-  if (isStruct(def)) {
-    const out = {};
-    Object.entries(def.properties).forEach(([k, p]) => out[k] = defaultValueForProp(schema, p));
-    return out;
-  }
-  return null;
-}
-function defaultValueForProp(schema, prop) {
-  if (prop.$ref) return defaultValueForRef(schema, prop.$ref);
-  if (prop.type === 'boolean') return false;
-  if (isNumberish(prop)) return '0';
-  if (isArray(prop)) {
-    if (prop.items && prop.items.$ref) {
-      const def = resolveRef(schema, prop.items.$ref);
-      if (def && isStruct(def)) {
-        return [defaultValueForRef(schema, prop.items.$ref)];
-      }
-    }
-    return [];
-  }
-  return '';
-}
-
-function renderField(schema, prop, value, path, scopePrefix) {
-  const id = scopePrefix + ':' + path.join('.');
-  if (prop.$ref) {
-    const def = resolveRef(schema, prop.$ref);
-    if (isEnum(def)) {
-      const opts = def.enum.map(e => `<option value="${escape(e)}"${e === value ? ' selected' : ''}>${escape(e)}</option>`).join('');
-      return `<select data-formpath="${escape(id)}" data-kind="enum">${opts}</select>`;
-    }
-    if (isStruct(def)) return renderStruct(schema, def, value || {}, path, scopePrefix);
-  }
-  if (prop.type === 'boolean') {
-    const v = !!value;
-    return `<select data-formpath="${escape(id)}" data-kind="bool">
-      <option value="false"${!v ? ' selected' : ''}>false</option>
-      <option value="true"${v ? ' selected' : ''}>true</option>
-    </select>`;
-  }
-  if (isNumberish(prop)) {
-    const v = value === undefined ? '' : String(value);
-    return `<input type="text" inputmode="decimal" data-formpath="${escape(id)}" data-kind="number" value="${escape(v)}">`;
-  }
-  if (isArray(prop)) {
-    const def = prop.items && prop.items.$ref ? resolveRef(schema, prop.items.$ref) : prop.items;
-    const arr = Array.isArray(value) ? value : [];
-    let html = `<div class="pg-array" data-formpath="${escape(id)}" data-item-ref="${escape(prop.items.$ref || '')}">`;
-    arr.forEach((item, i) => {
-      html += `<div class="pg-list-item" data-idx="${i}">
-        <div class="pg-list-item-h"><span>[${i}]</span><button class="pg-list-item-rm" data-action="remove" data-idx="${i}">remove</button></div>`;
-      if (def && isStruct(def)) html += renderStruct(schema, def, item || {}, path.concat([i]), scopePrefix);
-      else if (def && isEnum(def)) {
-        const opts = def.enum.map(e => `<option value="${escape(e)}"${e === item ? ' selected' : ''}>${escape(e)}</option>`).join('');
-        html += `<select data-formpath="${escape(scopePrefix + ':' + path.concat([i]).join('.'))}" data-kind="enum">${opts}</select>`;
-      } else if (def && isNumberish(def)) {
-        html += `<input type="text" inputmode="decimal" data-formpath="${escape(scopePrefix + ':' + path.concat([i]).join('.'))}" data-kind="number" value="${escape(item ?? '')}">`;
-      } else {
-        html += `<input type="text" data-formpath="${escape(scopePrefix + ':' + path.concat([i]).join('.'))}" data-kind="string" value="${escape(item ?? '')}">`;
-      }
-      html += `</div>`;
-    });
-    html += `<div class="pg-list-controls"><button data-action="add">+ add item</button></div>`;
-    html += `</div>`;
-    return html;
-  }
-  const v = value === undefined ? '' : String(value);
-  return `<input type="text" data-formpath="${escape(id)}" data-kind="string" value="${escape(v)}">`;
-}
-
-function renderStruct(schema, def, value, path, scopePrefix) {
-  let html = `<div class="pg-fieldgroup">`;
-  if (path.length > 0) html += `<div class="pg-fieldgroup-h">${escape(path.join('.'))}</div>`;
-  Object.entries(def.properties).forEach(([k, prop]) => {
-    html += `<div class="pg-field">
-      <div class="pg-field-k">${escape(k)}</div>
-      <div class="pg-field-input">${renderField(schema, prop, value && value[k], path.concat([k]), scopePrefix)}</div>
-    </div>`;
-  });
-  html += `</div>`;
-  return html;
-}
-
-function renderForm(schema, values, scopePrefix) {
-  const def = resolveRef(schema, schema.$ref);
-  if (!def) return '<p class="sim-error">Could not parse schema.</p>';
-  return renderStruct(schema, def, values, [], scopePrefix);
-}
-
-// --- collection from per-scope subtrees ---
-
-function setByPath(obj, path, value) {
-  let cur = obj;
-  for (let i = 0; i < path.length - 1; i++) {
-    const p = path[i];
-    if (cur[p] === undefined || cur[p] === null) cur[p] = (typeof path[i + 1] === 'number') ? [] : {};
-    cur = cur[p];
-  }
-  cur[path[path.length - 1]] = value;
-}
-function collectInputsForScope(scopePrefix) {
-  const out = {};
-  // Seed empty arrays so required-array fields validate even when no items
-  // were added (otherwise the API rejects with "Missing object field …").
-  document.querySelectorAll(`.pg-array[data-formpath^="${CSS.escape(scopePrefix + ':')}"]`).forEach(el => {
-    const tail = el.dataset.formpath.split(':')[1];
-    const path = tail.split('.').map(p => /^\d+$/.test(p) ? parseInt(p, 10) : p);
-    setByPath(out, path, []);
-  });
-  document.querySelectorAll(`[data-formpath^="${CSS.escape(scopePrefix + ':')}"][data-kind]`).forEach(el => {
-    const tail = el.dataset.formpath.split(':')[1];
-    const path = tail.split('.').map(p => /^\d+$/.test(p) ? parseInt(p, 10) : p);
-    const kind = el.dataset.kind;
-    let value;
-    if (kind === 'bool') value = el.value === 'true';
-    else if (kind === 'enum') value = el.value;
-    else if (kind === 'number') value = el.value;
-    else value = el.value;
-    setByPath(out, path, value);
-  });
-  return out;
-}
-
 // --- build per-rule forms ---
 
+let formBuild = 0;
+
 async function buildRuleForms() {
+  const build = ++formBuild;
   const list = document.getElementById('rulesList');
   list.innerHTML = '<p class="muted">loading rule schemas…</p>';
   const rules = STATE.claim.applicable_rules.filter(r => r.tribunal === STATE.tribunal);
@@ -435,10 +270,13 @@ async function buildRuleForms() {
     document.getElementById('runAllBtn').disabled = true;
     return;
   }
+  const schemas = await Promise.all(rules.map(r => loadSchema(ruleKey(r.module, r.scope))));
+  // A newer selection started while the schemas were loading.
+  if (build !== formBuild) return;
   list.innerHTML = '';
-  for (const r of rules) {
+  for (const [i, r] of rules.entries()) {
     const key = ruleKey(r.module, r.scope);
-    const schema = await loadSchema(key);
+    const schema = schemas[i];
     const values = STATE.inputs[key] || (schema ? defaultsFromSchema(schema) : {});
     STATE.inputs[key] = values;
     const block = document.createElement('div');
@@ -454,76 +292,36 @@ async function buildRuleForms() {
         <span class="sim-rule-trib">${escape(r.tribunal)}</span>
       </div>
       <div class="sim-rule-when">${escape(r.when || '')}</div>
-      <div class="sim-rule-form">${schema ? renderForm(schema, values, key) : '<p class="sim-error">schema unavailable</p>'}</div>
-      <div class="sim-rule-out"><span class="sim-rule-out-empty">Click "Run all rules" — output appears here.</span></div>
+      <div class="sim-rule-form"><p class="sim-error">schema unavailable</p></div>
+      <div class="sim-rule-out"><span class="sim-rule-out-empty">Click "Run all rules" to see the output here.</span></div>
     `;
+    if (schema) mountForm(block.querySelector('.sim-rule-form'), schema, values);
     list.appendChild(block);
   }
-  bindListActions();
   document.getElementById('runAllBtn').disabled = false;
-}
-
-function bindListActions() {
-  document.querySelectorAll('.pg-array').forEach(arr => {
-    arr.querySelectorAll('button[data-action="add"]').forEach(btn => {
-      btn.onclick = () => {
-        const refKey = arr.dataset.itemRef;
-        const scopePrefix = arr.dataset.formpath.split(':')[0];
-        const schema = SCHEMA_CACHE[scopePrefix];
-        const def = resolveRef(schema, refKey);
-        const fresh = def && isStruct(def) ? defaultValueForRef(schema, refKey) : '';
-        const values = collectInputsForScope(scopePrefix);
-        const tail = arr.dataset.formpath.split(':')[1];
-        const path = tail.split('.').map(p => /^\d+$/.test(p) ? parseInt(p, 10) : p);
-        let cur = values;
-        for (const p of path) {
-          if (cur[p] === undefined) cur[p] = [];
-          cur = cur[p];
-        }
-        cur.push(fresh);
-        const form = arr.closest('.sim-rule-form');
-        form.innerHTML = renderForm(schema, values, scopePrefix);
-        bindListActions();
-      };
-    });
-    arr.querySelectorAll('button[data-action="remove"]').forEach(btn => {
-      btn.onclick = () => {
-        const idx = parseInt(btn.dataset.idx, 10);
-        const scopePrefix = arr.dataset.formpath.split(':')[0];
-        const schema = SCHEMA_CACHE[scopePrefix];
-        const values = collectInputsForScope(scopePrefix);
-        const tail = arr.dataset.formpath.split(':')[1];
-        const path = tail.split('.').map(p => /^\d+$/.test(p) ? parseInt(p, 10) : p);
-        let cur = values;
-        for (const p of path) cur = cur[p];
-        cur.splice(idx, 1);
-        const form = arr.closest('.sim-rule-form');
-        form.innerHTML = renderForm(schema, values, scopePrefix);
-        bindListActions();
-      };
-    });
-  });
 }
 
 // --- run everything ---
 
 async function runAllRules() {
+  const build = formBuild;
+  const runBtn = document.getElementById('runAllBtn');
+  runBtn.disabled = true;
   const rules = STATE.claim.applicable_rules.filter(r => r.tribunal === STATE.tribunal);
   STATE.outputs = {};
   for (const r of rules) {
     const key = ruleKey(r.module, r.scope);
+    // The claim or court changed while rules were running.
+    if (build !== formBuild) return;
     const block = document.querySelector(`.sim-rule[data-key="${CSS.escape(key)}"]`);
-    if (!block) continue;  // race: claim changed mid-fetch
     const out = block.querySelector('.sim-rule-out');
-    // Skip rules whose schema didn't load (manual-review doctrines etc.).
-    // Without this guard we'd POST {} and the server returns a generic
-    // error that pollutes the verdict for rules that aren't really run.
+    // Without a schema there is no form, so there are no inputs to send.
     if (block.dataset.schemaAvailable !== '1') {
-      STATE.outputs[key] = { error: 'schema unavailable — rule skipped' };
-      out.innerHTML = '<span class="sim-rule-out-err">schema unavailable — rule skipped (manual review)</span>';
+      STATE.outputs[key] = { error: 'schema unavailable, rule skipped' };
+      out.innerHTML = '<span class="sim-rule-out-err">schema unavailable, rule skipped</span>';
       continue;
     }
-    const inputs = collectInputsForScope(key);
+    const inputs = collectInputs(block.querySelector('.sim-rule-form'));
     STATE.inputs[key] = inputs;
     out.innerHTML = '<span class="sim-rule-out-empty">running…</span>';
     try {
@@ -545,21 +343,16 @@ async function runAllRules() {
       out.innerHTML = `<span class="sim-rule-out-err">${escape(String(e))}</span>`;
     }
   }
+  if (build !== formBuild) return;
+  runBtn.disabled = false;
   renderVerdict();
 }
 
 // --- verdict aggregation ---
 //
-// Aggregation strategy: walk the per-rule outputs in role order:
-//   gate         — must succeed for downstream arithmetic to bind.
-//                  Failure short-circuits the verdict to "blocked at gate".
-//   interpretation — pick a branch (e.g. PlainMeaning vs Ambiguous);
-//                    surface as a labelled finding.
-//   disposition  — produces a categorical outcome (granted / refused /
-//                  in_part / dismissed); the headline of the verdict.
-//   arithmetic   — produces numbers; rolled up as the operative figure.
-// Confidence is the fraction of rules that returned a clean result
-// (no error) — a crude but legible coverage metric for v0.1.
+// Lists what the rules returned: the first categorical result as a headline,
+// then figures, gates and interpretations. It applies no order between rules:
+// a failed gate does not stop the others from running.
 
 function classifyDisposition(result) {
   if (!result || typeof result !== 'object') return null;
@@ -577,7 +370,7 @@ function classifyDisposition(result) {
 }
 
 function extractOperativeNumber(result) {
-  // Grab a single representative number — the most informative scalar.
+  // Grab a single representative number, the most informative scalar.
   // Catala emits decimals as strings, schemas accept oneOf{number,
   // integer, string}, so we coerce string-numerics through Number().
   if (!result || typeof result !== 'object') return null;
@@ -607,12 +400,10 @@ function renderVerdict() {
   const rules = STATE.claim.applicable_rules.filter(r => r.tribunal === STATE.tribunal);
   const ok = rules.filter(r => STATE.outputs[ruleKey(r.module, r.scope)] && !STATE.outputs[ruleKey(r.module, r.scope)].error);
   const fail = rules.filter(r => STATE.outputs[ruleKey(r.module, r.scope)] && STATE.outputs[ruleKey(r.module, r.scope)].error);
-  const conf = rules.length === 0 ? 0 : ok.length / rules.length;
-  const tier = conf >= 0.85 ? 'high' : conf >= 0.5 ? 'medium' : 'low';
   document.getElementById('stepFacts').dataset.done = '1';
   document.getElementById('stepVerdict').dataset.active = '1';
 
-  // disposition headline — pick the highest-priority "disposition"-role rule
+  // headline: the first rule registered as a disposition, else any categorical result
   let headline = null;
   for (const r of rules) {
     if (r.role !== 'disposition') continue;
@@ -622,7 +413,6 @@ function renderVerdict() {
     if (kind) { headline = { rule: r, kind }; break; }
   }
   if (!headline) {
-    // fall back to any non-disposition rule with a categorical reading
     for (const r of rules) {
       const out = STATE.outputs[ruleKey(r.module, r.scope)];
       if (!out || out.error) continue;
@@ -633,15 +423,14 @@ function renderVerdict() {
 
   let html = '';
   html += `<div class="sim-verdict">`;
-  html += `<div class="sim-verdict-h">Predicted disposition · ${escape(STATE.tribunal)}</div>`;
+  html += `<div class="sim-verdict-h">Combined result · ${escape(STATE.tribunal)}</div>`;
   if (headline) {
     html += `<div class="sim-verdict-summary">${escape(humaniseDisposition(headline.kind))}</div>`;
     html += `<div class="muted" style="font-size:12px;margin-bottom:10px;">From <code>${escape(headline.rule.module)}/${escape(headline.rule.scope)}</code> (role: ${escape(headline.rule.role)}).</div>`;
   } else {
-    html += `<div class="sim-verdict-summary">No categorical disposition produced — the rules in this branch are arithmetic / interpretive only.</div>`;
+    html += `<div class="sim-verdict-summary">No yes-or-no result: these rules return figures or interpretations only.</div>`;
   }
-  html += `<div class="sim-verdict-conf">confidence ${(conf * 100).toFixed(0)}% — ${ok.length}/${rules.length} rules ran cleanly</div>`;
-  html += `<div class="sim-verdict-bar"><div class="sim-verdict-bar-fill" data-tier="${tier}" style="width:${(conf * 100).toFixed(0)}%"></div></div>`;
+  html += `<div class="sim-verdict-conf">${ok.length} of ${rules.length} rules ran</div>`;
 
   // operative numbers, when any
   const ops = ok.map(r => {
@@ -703,17 +492,11 @@ document.getElementById('resetFactsBtn').onclick = () => {
   STATE.inputs = {};
   STATE.outputs = {};
   buildRuleForms();
-  document.getElementById('verdictBody').innerHTML = '<p class="muted">Run the rules to see the aggregated verdict.</p>';
+  document.getElementById('verdictBody').innerHTML = '<p class="muted">Run the rules to see the combined result.</p>';
 };
 
 loadAll();
 </script>
 
-<div class="hp-footer-note">
-  Habeas Protocol v0.2 — research artifact. Code: MIT. Data: structured-metadata licence (see
-  <a href="../LICENSE">LICENSE</a>). Outputs computed against rule modules pinned in
-  <code>rules/&lt;module&gt;_source.yaml</code>; not a legal determination. Takedown:
-  see <code>SECURITY.md</code>.
-</div>
 </body>
 </html>

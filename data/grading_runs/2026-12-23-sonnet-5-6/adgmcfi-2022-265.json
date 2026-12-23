@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2022-265",
+  "neutral_citation": "[2026] ADGMCFI 0010",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:51:07+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2022-265_-_Judgment_Determination_of_Claim_06032026_SEALED.txt",
+  "source_sha256": "31a7af845cd8b7c2d2a534c15b720e1de9ffe90b75a613f7876ba7ef24325b9f",
+  "source_chars": 298211,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 113848,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2531
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names both Claimants and all thirteen Defendants and lists counsel of record under 'Parties and Representation', and paras 2-8 give capacities and roles, with jurisdictions for the corporate parties (Union Properties and UPP Capital registered in Dubai, FFM in ADGM, TAP incorporated in Zurich), although residence is generally not given for the individual Defendants.\",\n    \"pr2\": \"The judgment identifies dated, attributable items, including prior judgments by neutral citation and date (e.g. [2023] ADGMCFI 0011 of 16 May 2023), witness statements (Mr Chaaban, 28 November 2025; Dr Ammann, 20 February 2024), r.110 notices (12 September 2025) and third-party productions (Julius Baer, 16 September 2025), although written and closing submissions are mostly undated.\",\n    \"pr3\": \"Specific provisions of named and dated instruments are cited and applied, including CPR 2016 rr.97(1) and 110, Practice Direction 8.3(g), FSMR 2015 ss.103, 218 and 242, and UAE Federal Law No. 2 of 2015 arts 22 and 162.\",\n    \"pr4\": \"Notice and hearing are visible through proceedings issued on 14 November 2022, a CMC, a PTR, trial on stated dates in November and December 2025 with the five live Defendants represented and the amendment applications argued on 3 December 2025, followed by a fully reasoned judgment.\",\n    \"pr5\": \"The Decision enumerates that the claims against the Second, Fourth, Fifth, Sixth and Twelfth Defendants are dismissed and requires costs or consequential applications by 5.00 pm GST on 23 March 2026, leaving only ancillary matters open.\",\n    \"pr6\": \"The judgment states no explicit mechanism for compelling performance or recognising its outcome elsewhere: the Enforcement Regulations 2015 are invoked only for the s.67 evidence certificate, and the DIFC letter of request and Dubai Courts ratification concern disclosure, so enforceability of this ruling is implicit only.\",\n    \"sp1\": \"Under the rubric's tribunal score for ADGM Courts (2), the judge applies instruments such as the ADGM Court Procedure Rules 2016 and FSMR 2015, which are cited as external to the judgment.\",\n    \"sp2\": \"The rubric scores ADGM Courts 2, and the Decision expressly preserves applications for permission to appeal under the ADGM Court Procedure Rules 2016.\"\n  },\n  \"notes\": \"These points do not change the scores but are audit defects.\\n(1) Para 403 says costs and consequential matters will be dealt with 'at a hearing after issuing this judgment', whereas the Decision sets a deadline of 23 March 2026 for making such applications and mentions no hearing.\\n(2) The Decision and para 402 do not formally dispose of Mr Khouri's counterclaim, which para 401 records only as abandoned.\\n(3) Mr Klar's directorship of Union Properties starts in December 2019 at para 6 but June 2020 at para 92.\\n(4) Mr Khouri's UPP Capital directorship ends in December 2019 at para 8 but November 2021 at para 285.\\n(5) Mr Khiara's tenure as interim SEO of FFM ends in April 2019 at para 7 but May 2019 at para 343.\\n(6) Para 80 refers to 'USD 320,717,867.84' where the sum is elsewhere stated in AED.\"\n}"
+}

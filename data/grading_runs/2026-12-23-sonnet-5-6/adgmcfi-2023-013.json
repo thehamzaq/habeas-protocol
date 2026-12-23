@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2023-013",
+  "neutral_citation": "[2023] ADGMCFI 0015",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:14+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2023-013_-_Judgment_26062023_SEALED.txt",
+  "source_sha256": "a8b8c814a79db03af5676b714e393704c79f5e58ead2e32bc98cd38eb4871698",
+  "source_chars": 23164,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9430,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2396
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties appear only as the anonymised 'A8' (Claimant) and 'B8' (Defendant) with counsel of record listed, but neither's jurisdiction of incorporation or residence, nor legal form, is stated.\",\n    \"pr2\": \"Key events are dated (e.g. the ADCA applications of 11 and 13 October 2022 and the ADCC dismissals), but the two applications before this Court, A8's Skeleton Argument, B8's witness evidence and the demand letter are undated, and the Award is dated both '24 January 2023' (para 1(a)) and '4 September 2022' (para 6).\",\n    \"pr3\": \"The judgment applies specific provisions, including ss.60(1)(c), 61(1) and 62 of the ADGM Arbitration Regulations 2015 (noted as amended on 23 December 2020), Article 13(13)-(14) of the amended Founding Law (Law No. 12 of 2020) and Practice Direction 10.15.\",\n    \"pr4\": \"B8 brought a jurisdictional application, both sides were represented by counsel at the joint hearing re-listed for 13 June 2023 (para 14), their arguments are recorded (paras 15-24) and the decision is reasoned.\",\n    \"pr5\": \"Recognition and enforcement within ADGM, dismissal of B8's application and refusal of the executory formula are clear, but the Order itself is not set out, the AED 7,001,818.15 figure is given 'as submitted by A8', the 5% interest applies to unidentified 'certain amounts', no deadline is stated and costs await further submissions (para 51).\",\n    \"pr6\": \"The ruling gives enforcement within ADGM (para 49, with s.61(1) quoted at para 17) but expressly refuses the executory formula that would bridge to wider Abu Dhabi, leaving only a possible 'renewed enforcement (or similar) application elsewhere'.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with the judge applying regulations described as 'enacted by the Board' (para 15) and a Founding Law that the Court says it has no latitude to qualify (para 48).\",\n    \"sp2\": \"The rubric assigns ADGM Courts 2 as a tribunal-level property, although this judgment says nothing about permission to appeal or an appeal route from its own decision.\"\n  },\n  \"notes\": \"Apparent drafting errors: (1) the header gives the hearing date as '13 June 2013', while para 14 says 13 June 2023; (2) the Award date in para 1(a) (24 January 2023) conflicts with para 6 (4 September 2022), and the latter fits the 11 October 2022 set-aside application; (3) para 30 cites 'section 62(b)' for UAE public policy, an apparently incomplete pinpoint. Judgment calls: PR1 could be argued as 2 under the rubric's anonymisation example, but is scored 1 because jurisdiction and legal form are missing. PR5 is scored 1 mainly because the operative terms depend on an Order and Award not reproduced in the text, and costs remain open.\"\n}"
+}

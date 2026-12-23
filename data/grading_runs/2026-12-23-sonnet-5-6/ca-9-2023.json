@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 9/2023",
+  "neutral_citation": "[2024] SGCA(I) 4",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:42+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGCAI_4.txt",
+  "source_sha256": "af00b9d409e16bfcc523f4e71e2574a933171ad452e3ff7481104e9add2fbc34",
+  "source_chars": 36764,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 13296,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2582
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The anonymised identifiers (DBO to DBW) are kept in the header, roles are assigned in [4] ('Lenders', 'Borrowers', 'Security Agent', 'Guarantors') and counsel of record are listed, which fits the rubric's anonymisation example for a 2, although no party's jurisdiction of incorporation or residence is stated.\",\n    \"pr2\": \"Key steps are dated and attributed (Notice of Arbitration 6 December 2021, statement of claim 4 July 2022, AED 18 October 2022, Hearing 16 December 2022), but the reply pleadings in [14], the Appellants' opposition to the AED in [17] and the appellate 'written case' and 'written reply' in [33] and [37] are undated.\",\n    \"pr3\": \"The ruling quotes Rule 29.1 of the SIAC Rules verbatim and cites s 24 of the International Arbitration Act 1994 (2020 Rev Ed), Art 34(2) of the UNCITRAL Model Law and O 23 r 11 read with O 2 r 4 of the SICC Rules 2021, although it does not identify the edition of the SIAC Rules.\",\n    \"pr4\": \"Both sides were represented and heard, with 'oral argument' on 25 March 2024 ([1]), the Appellants' written case and written reply and the Respondents' case ([33], [37]), and costs argument ([50]), followed by written grounds.\",\n    \"pr5\": \"The appeal is dismissed ([1], [49]) and the Appellants are to pay the Respondents' costs 'assessed at S$100,000 to be paid within 14 days of today' ([50]).\",\n    \"pr6\": \"The judgment identifies no enforcement mechanism, reciprocal-enforcement regime or cross-border recognition route for the dismissal or the costs order, so compulsion rests implicitly on ordinary Singapore court procedure.\",\n    \"sp1\": \"The Court applies instruments it is shown as citing from other sources, namely the SIAC Rules and the International Arbitration Act, and the rubric's tribunal score for the Singapore International Commercial Court, from which this appeal lies, is 2.\",\n    \"sp2\": \"The document shows a defined review chain from the arbitral Award to a setting-aside application heard by a three-judge SICC coram and then to an appeal before a differently constituted Court of Appeal.\"\n  },\n  \"notes\": \"Weaknesses despite the scores: (1) 'within 14 days of today' in [50] is ambiguous, since costs argument was heard on 25 March 2024 and the grounds are dated 24 June 2024, and the document does not say which date starts the period. (2) The costs order does not apportion the S$100,000 between the separately represented first to fourth respondents and the fifth respondent, and states no interest. (3) DBW appears as a claimant and guarantor in the arbitration ([4], [10]) but as a respondent on appeal, without explanation. (4) The case summary appended to the document is expressly not a substitute for the reasons and was not relied on to raise any score. (5) SP1 and SP2 follow the rubric's SICC tribunal values, applied to the Singapore Court of Appeal, which is not separately listed.\"\n}"
+}

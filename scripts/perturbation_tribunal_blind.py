@@ -4,8 +4,10 @@ single probe).
 
 For each entry in a stratified 30-judgment sample, the tribunal name,
 neutral citation, judge name, and case caption are stripped from the
-input. The judgment is re-graded with the same prompt, fresh API
-session.
+input. The judgment is graded twice with the same prompt, once as published
+and once blinded. The stored score is not the baseline: it came through a
+different client, so comparing with it would mix the effect of blinding with
+the effect of a second run.
 
 If scores change materially when tribunal identity is masked, the
 LLM grader is using tribunal identity as a feature — the headline
@@ -27,7 +29,9 @@ import statistics
 from pathlib import Path
 
 from _claude_grader import grade_judgment, per_primitive, PRIM_KEYS
-from perturbation_test_retest import find_raw_text, stratified_sample
+from _corpus_files import find_raw_text
+from _files import write_json_atomic
+from perturbation_test_retest import print_plan, stratified_sample
 
 ROOT = Path(__file__).resolve().parent.parent
 JUDGMENTS = ROOT / "data" / "judgments.json"
@@ -78,6 +82,9 @@ def main():
 
     judgments = json.loads(JUDGMENTS.read_text())
     sample = stratified_sample(judgments, args.n_per_tribunal, args.seed)
+    if args.dry_run:
+        print_plan(sample, 2)
+        return
 
     results = []
     for entry in sample:
@@ -87,21 +94,14 @@ def main():
             results.append({"case": case, "status": "skipped_no_raw_text"})
             continue
         blinded = strip_identity(text)
-        original = entry.get("primitive_scores_v02") or {}
-        if args.dry_run:
-            results.append({
-                "case": case,
-                "redaction_chars_removed": len(text) - len(blinded.replace("[REDACTED-", "")),
-                "status": "would_grade",
-            })
-            continue
         try:
+            original = per_primitive(grade_judgment(text))
             result = grade_judgment(blinded)
             new = per_primitive(result)
             results.append({
                 "case": case,
                 "tribunal": entry.get("tribunal"),
-                "original": {k.lower(): original.get(k.upper()) for k in PRIM_KEYS},
+                "original": {k: original.get(k) for k in PRIM_KEYS},
                 "blinded": {k: new.get(k) for k in PRIM_KEYS},
                 "blinded_raw": result,
             })
@@ -110,11 +110,8 @@ def main():
             results.append({"case": case, "status": f"error: {e}"})
 
     raw_path = OUT_DIR / "tribunal_blind.json"
-    raw_path.write_text(json.dumps(results, indent=2))
+    write_json_atomic(raw_path, results)
     print(f"Wrote {raw_path}")
-
-    if args.dry_run:
-        return
 
     # Per-tribunal mean shift
     summary = {"per_tribunal_mean_shift": {}, "per_primitive_shift": {}}
@@ -156,11 +153,11 @@ def main():
         }
 
     sum_path = OUT_DIR / "tribunal_blind_summary.json"
-    sum_path.write_text(json.dumps(summary, indent=2))
+    write_json_atomic(sum_path, summary)
     print(f"Wrote {sum_path}")
     print()
     for trib, s in summary["per_tribunal_mean_shift"].items():
-        flag = " ⚠ STOP RULE" if s["stop_rule_violation"] else ""
+        flag = "  STOP RULE" if s["stop_rule_violation"] else ""
         print(f"  {trib}: shift={s['shift']:+.4f}{flag}")
 
 

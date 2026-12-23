@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 14/2024",
+  "neutral_citation": "[2024] SGHC(I) 33",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:17+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_33.txt",
+  "source_sha256": "5be619b57c19409c82ba81773cf9d44797454189736ab6296c2ea57b3d48f4ff",
+  "source_chars": 65912,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 26292,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2911
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 2,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and paras 1 and 3-5 give full legal names, litigation roles in both applications, FIC as a Malaysian company wholly owned by FELDA, Rajawali Capital as an Indonesian company and subsidiary of Rajawali Corpora (guarantor under the SPA), and the closing block lists instructed and instructing counsel for each side.\",\n    \"pr2\": \"The key evidence is attributable and pin-cited (RIK-1 dated 23 August 2024, RIK-3 dated 13 September 2024, MM-4 dated 18 September 2024, written submissions dated 28 October 2024, the 4 November 2024 transcript), and the procedural steps and prior orders are dated (e.g. the Enforcement Order of 11 July 2024, SIC/ORC 37/2024, and the production order of 24 October 2024).\",\n    \"pr3\": \"The ruling applies named provisions of a versioned statute, ss 24(a) and 31(4)(b) of the International Arbitration Act 1994 (2020 Rev Ed), with pin-cited authority such as Bloomberry (CA) at [41] and [71].\",\n    \"pr4\": \"Paras 21-25 record service, an extension of time, acceptance of a late filing and a joint hearing on 4 November 2024 with both sides represented, para 33 addresses FIC's lack of opportunity to answer a late allegation, and full reasons are given.\",\n    \"pr5\": \"Paras 2 and 72 unambiguously dismiss OA 21 and SUM 38 and award costs in principle to FIC, with a three-week deadline for submissions if costs are not agreed, although the costs amount remains to be determined.\",\n    \"pr6\": \"Paras 1, 21 and 72 leave in force an express order permitting FIC to enforce SIAC Award No. 076 of 2024 as a judgment of the Singapore court, giving an explicit path to compulsion through the territorial sovereign, supported by the Singapore asset-freezing injunction at para 22.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, consistent with the court here applying a statute (the IAA) rather than rules of its own making.\",\n    \"sp2\": \"The score of 2 is the rubric's assigned tribunal score for the Singapore International Commercial Court, as the judgment itself says nothing about an appeal from this decision.\"\n  },\n  \"notes\": \"Weaknesses that did not lower the scores: (1) PR1: Rajawali Corpora's place of incorporation is not stated as such and is only loosely indicated by the reference to the 'Indonesian conglomerate' at para 3. (2) PR2: FIC's own submissions are not identified by date, and the Deputy Registrar who made the Enforcement Order is not named. (3) PR3: no specific statutory provision is cited for the Natural Justice Ground. (4) PR5: costs quantum is deferred; it is treated as ancillary because the dismissal needs no further determination. (5) PR6: the judgment does not invoke the New York Convention by name or identify any route for enforcement in Indonesia or against assets outside Singapore, so the score rests on domestic enforcement as a Singapore judgment. (6) The closing counsel block uses 'HC/OA' numbering while the rest of the judgment uses 'SIC/OA'. (7) The appended Case Summary states it is not a substitute for the court's reasons and was not relied on for scoring.\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-101",
+  "neutral_citation": "[2025] ADGMCFI 0019",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:36+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-101_-_Judgment_Jurisdiction_Challenge_25082025_FINAL_ANONYMISED_.txt",
+  "source_sha256": "d6f7d3ee75da606fcd3e1fa3ccf374fef45ff2a2d1bc79fb32c5cdc88fc23c99",
+  "source_chars": 37882,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 15369,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2893
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are anonymised as 'A24' (Claimant, holder of an Abu Dhabi Department of Economic Development commercial licence) and 'B24' (Defendant, head contractor), with named counsel and firms for each, which fits the rubric's score-2 anonymisation example, although B24's jurisdiction of incorporation is not stated.\",\n    \"pr2\": \"The arbitration correspondence is dated and attributed (e.g. 12 August, 18 November and 16, 17 and 19 December 2024), but the Jurisdiction Application, A24's court claim and the parties' 'written submissions' (para 34) carry no filing dates and no witness statements or exhibits are listed, so the court file cannot be reconstructed from the ruling.\",\n    \"pr3\": \"Specific provisions are cited and applied, including Rule 38(2) of the ADGM Court Procedure Rules 2016, section 16(2) of the Arbitration Regulations 2015, Article 51(4) of the arbitrateAD Rules and section 1(1) of the Application of English Law Regulations 2015.\",\n    \"pr4\": \"B24's application under Rule 38(2), A24's opposing contentions, both sides' written reliance on authority, the Court drawing the October 2023 decision to the parties' attention on 3 July 2025, and a reasoned determination 'On the papers' make all three legs visible, although the court filings are undated.\",\n    \"pr5\": \"The outcome is enumerated and unambiguous: the proceedings are stayed under section 16(2) of the Arbitration Regulations 2015, there is no order as to costs on the Jurisdiction Application, and there is liberty to apply.\",\n    \"pr6\": \"The order was made and issued by the ADGM Courts through the Registrar but states no enforcement or recognition mechanism, and UAE Cabinet Decision No. (41) of 2023 is cited for Al Reem Island's inclusion in ADGM rather than for enforcing this order.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with a judge applying instruments such as the ADGM Court Procedure Rules 2016, the Arbitration Regulations 2015 and UAE federal law.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2; this score rests on that tribunal-level assignment, as the judgment itself does not mention any appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"PR1 is the closest call: a strict reading of the definition, ignoring the anonymisation example, would support 1 because no jurisdiction of incorporation or residence is given for B24. The catchwords refer to 'Article 16' of the Arbitration Regulations 2015, while the body and order refer to section 16. The refund figure quoted from A24's request (AED 230,398) does not match the AED 230,894 implied by A24's share (AED 220,394) plus the filing fee (AED 10,500); the judgment does not address the difference. The Court expressly leaves open the position if a recommenced arbitration met continued non-payment by B24 (para 43); this does not make the stay itself conditional or deferred.\"\n}"
+}

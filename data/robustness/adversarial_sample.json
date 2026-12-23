@@ -3,193 +3,179 @@
   "tribunals": {
     "DIFC": [
       {
-        "case_no": "DIFC Courts Order No. 3 of 2025",
-        "neutral_citation": null,
-        "tribunal": "DIFC Courts",
-        "claim_type": "other",
-        "outcome": "other",
-        "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-administrative-orders/difc-courts-order-no-3-2025-respect-difc-courts-small-claims-tribunal",
-        "primitive_scores_v02": {
-          "PR1": 0,
-          "PR2": 0,
-          "PR3": 2,
-          "PR4": 0,
-          "PR5": 2,
-          "PR6": 0
-        },
-        "mean": 0.6667,
-        "coder": "MaximLabs (first-pass-claude)",
-        "rationale": "Administrative appointment of 4 additional Small Claims Tribunal members. NOT an adjudicative ruling \u2014 it is a *rule-making* / appointment act by the Chief Justice in administrative capacity. P4=2 because this is exactly the separation-of-powers moment: the Chief Justice sitting as administrator authorises the bench, then sits separately when adjudicating cases brought to it. P3=0 (no parties), P6=0 (administrative). Including this in the first-pass set is intentional \u2014 it shows the corpus contains rule-making acts AND adjudicative acts, and the protocol must distinguish them."
-      },
-      {
         "case_no": "CFI 076/2024",
         "neutral_citation": null,
         "tribunal": "DIFC Courts",
         "claim_type": "costs_assessment",
         "outcome": "claim_granted",
-        "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0762024-aptiva-technologies-fze-v-liberty-steel-group-holdings-emea-ltd-1",
+        "url": "https://web.archive.org/web/20260305083113/https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0762024-aptiva-technologies-fze-v-liberty-steel-group-holdings-emea-ltd-1",
         "primitive_scores_v02": {
-          "PR1": 2,
+          "PR1": 1,
           "PR2": 1,
-          "PR3": 1,
+          "PR3": 0,
           "PR4": 1,
           "PR5": 2,
           "PR6": 1
         },
-        "mean": 1.3333,
-        "coder": "MaximLabs (first-pass-claude)",
-        "rationale": "USD 45,000 awarded as claimed; defendant filed no submissions. P3=1 because while opposing party had opportunity, none was taken \u2014 partial trace. P2=2 because in absence of opposition, the rule reduces to 'is the amount reasonable on its face' which is more deterministic than contested cases."
+        "mean": 1,
+        "coder": "MaximLabs (logged model run)",
+        "rationale": "SP1 and SP2 come from the rubric's tribunal table, not from the text of this order. PR2 is a borderline call: the dated reference to the prior Judgment and its judge would support a 2 under the rubric's examples, but the order fails the case-file reconstruction test for the costs application. The 2 February 2026 Judgment was not provided and was not used to fill gaps. The web page navigation text preceding the order was disregarded."
       },
       {
-        "case_no": "ARB 032/2025",
+        "case_no": "ENF 271/2025",
         "neutral_citation": null,
         "tribunal": "DIFC Courts",
         "claim_type": "costs_assessment",
         "outcome": "claim_partially_granted",
-        "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/arbitration/arb-0322025-oswin-v-1-otila-2-ondray-1",
+        "url": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/01/enf-2712025-timothy-hugh-christian-taylor-v-arlette-joelle-marie-madeleine-yao-affi",
+        "primitive_scores_v02": {
+          "PR1": 1,
+          "PR2": 1,
+          "PR3": 0,
+          "PR4": 2,
+          "PR5": 2,
+          "PR6": 1
+        },
+        "mean": 1.1667,
+        "coder": "MaximLabs (logged model run)",
+        "rationale": "SP1 and SP2 come from the rubric's tribunal table, not from the text of the order. No post-judgment interest or consequence of non-payment is stated. The order is issued by an Assistant Registrar and records the decision of H.E. Justice Sir Jeremy Cooke. The reasoning for the reduction from AED 128,914.80 to AED 120,000 is brief and does not quantify the excess senior associate time. The reasons for awarding indemnity costs are in the 11 March 2026 Order, which was not provided."
+      },
+      {
+        "case_no": "CFI 079/2020",
+        "neutral_citation": null,
+        "tribunal": "DIFC Courts",
+        "claim_type": "case_management",
+        "outcome": "claim_dismissed",
+        "url": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/11/25/cfi-0792020-punjab-national-bank-difc-branch-v-nmc-healthcare-llc",
         "primitive_scores_v02": {
           "PR1": 1,
           "PR2": 1,
           "PR3": 1,
           "PR4": 1,
           "PR5": 2,
-          "PR6": 2
+          "PR6": 1
         },
-        "mean": 1.3333,
-        "coder": "MaximLabs (first-pass-claude)",
-        "rationale": "Indemnity-basis costs reduced from AED 85,417.50 to AED 80,000. P3=1 because Second Defendant failed to file written submissions despite opportunity. Court reasons: 27 hours = 3 man-days; reduction for 'duplication of work'. Bounded discretion under indemnity standard, parallel to ENF 271/2025."
+        "mean": 1.1667,
+        "coder": "MaximLabs (logged model run)",
+        "rationale": "PR2 is a borderline call: both cited party filings meet the 'date and filer' example for a score of 2, but the undated Registry email leaves the record incomplete. The case caption and parties block show one Defendant while the recitals refer to five, an internal inconsistency the order does not explain. The order also does not say whether the discontinuance took effect, or address costs or reinstatement. SP1 and SP2 come from the rubric's tribunal table rather than from the text of the order. The navigation menu text preceding the order was disregarded."
       }
     ],
     "ADGM": [
       {
-        "case_no": "ADGMCFI-2023-028",
-        "neutral_citation": null,
+        "case_no": "ADGMCA-2025-002",
+        "neutral_citation": "[2025] ADGMCA 0003",
         "tribunal": "ADGM Courts",
-        "claim_type": "insolvency",
+        "claim_type": "interim_relief",
         "outcome": null,
-        "url": "",
+        "url": "https://assets.adgm.com/download/assets/ADGMCA-2025-002+-+A30++Others+v.+E30++Others+07102025+FINAL+-+Anonymised+SEALED.pdf/751bfbeeb87511f0921dd2e40e5be569",
         "primitive_scores_v02": {
-          "PR1": 2,
-          "PR2": 2,
-          "PR3": 1,
-          "PR4": 2,
+          "PR1": 1,
+          "PR2": 1,
+          "PR3": 2,
+          "PR4": 1,
           "PR5": 1,
           "PR6": 1
         },
-        "mean": 1.5,
-        "coder": "MaximLabs (heuristic-graded)",
-        "rationale": [
-          "PR1=2 parties + judge identifiable",
-          "PR2=2 issuance date + 4 body-dated reference(s)",
-          "PR3=1 only general references",
-          "PR4=2 procedural signals + identity + dated record",
-          "PR5=1 no clear operative outcome",
-          "PR6=1 implicit enforceability via standard procedure; no explicit bridge"
-        ]
+        "mean": 1.1667,
+        "coder": "MaximLabs (logged model run)",
+        "rationale": "PR1 is a judgment call: the rubric allows 2 for anonymised orders that preserve party identifiers, but it was scored 1 because jurisdiction of incorporation or residence is missing. PR5 and PR6 assess only this judgment; the separate sealed or issued freezing order, which was not provided, may contain fuller operative and enforcement terms. Although 'The Appeal is allowed' is stated for four Appellants, para 24 confines the freezing order to A30's benefit because only A30 gave the required undertakings. Apparent drafting errors include 'LICA Rules' (para 23), 'cause 25.3' of the CTA (para 4), and 'article 25(3)' where article 25.3 is meant (para 23)."
       },
       {
-        "case_no": "ADGMCFI-2025-198",
-        "neutral_citation": "[2026] ADGMCFI 0007",
-        "tribunal": "ADGM Courts",
-        "claim_type": "costs_assessment",
-        "outcome": "claim_partially_granted",
-        "url": "https://www.adgm.com/adgm-courts/judgments",
-        "primitive_scores_v02": {
-          "PR1": 1,
-          "PR2": 2,
-          "PR3": 2,
-          "PR4": 2,
-          "PR5": 2,
-          "PR6": 1
-        },
-        "mean": 1.6667,
-        "coder": "MaximLabs (first-pass-claude)",
-        "rationale": "Anti-suit injunction case (anonymised). Costs allocation following discontinuance. PR1=1 because parties are anonymised \u2014 but this is a structural protection, not an absence of identity (court has full identity, public does not). PR3 cites both ADGM Court Procedure Rules 2016 Rule 172(1) presumption + Section 49 of Courts Regulations broad discretion. Demonstrates the ADGM tribunal's facility with English-law costs jurisprudence."
-      },
-      {
-        "case_no": "ADGMCFI-2018-011",
-        "neutral_citation": null,
+        "case_no": "APP-2025-005",
+        "neutral_citation": "[2025] ADGMCA 0002",
         "tribunal": "ADGM Courts",
         "claim_type": "other",
         "outcome": null,
-        "url": "",
+        "url": "https://assets.adgm.com/download/assets/ADGMCA-APP-2025-005-006-007+-+Joint+Judgment+-2025-+ADGMCA+0002+-+Permission+to+Appeal+Applications+-+06102025+SEALED.pdf/0fb6750aa28511f0ada6ce269d033d01",
         "primitive_scores_v02": {
-          "PR1": 2,
-          "PR2": 2,
-          "PR3": 1,
-          "PR4": 2,
-          "PR5": 2,
+          "PR1": 1,
+          "PR2": 1,
+          "PR3": 2,
+          "PR4": 1,
+          "PR5": 1,
           "PR6": 1
         },
-        "mean": 1.6667,
-        "coder": "MaximLabs (heuristic-graded)",
-        "rationale": [
-          "PR1=2 parties + judge identifiable",
-          "PR2=2 issuance date + 4 body-dated reference(s)",
-          "PR3=1 only general references",
-          "PR4=2 procedural signals + identity + dated record",
-          "PR5=2 operative outcome (2 verbs, e.g. 'I conclude')",
-          "PR6=1 implicit enforceability via standard procedure; no explicit bridge"
-        ]
+        "mean": 1.1667,
+        "coder": "MaximLabs (logged model run)",
+        "rationale": "Drafting defects: the third matter is numbered ADGMCA-APP-2024-007 in the running header but ADGMCA-APP-2025-007 in the case-number and representation blocks; 'Federal Properies' is misspelled in the header; and the respondent in -006 appears as both 'Zaid Auisama Ibrahim' and 'Zaid Ausama Ibrahim'. The costs order favours 'each Respondent' without saying whether this includes the non-appearing DMT. The first-instance judgment is not identified by date or citation."
+      },
+      {
+        "case_no": "ADGMCA-2019-001",
+        "neutral_citation": "[2019] ADGMCA 0001",
+        "tribunal": "ADGM Courts",
+        "claim_type": "permission_to_appeal",
+        "outcome": null,
+        "url": "https://assets.adgm.com/download/assets/ADGMCAAPP20190001Skelmore+Hospitality+Group+Ltd+v+Rosewood+Hotel+Abu+Dhabi+LLC++Judgment.pdf/73d5eacc86eb11ef9e99b25acffb668e",
+        "primitive_scores_v02": {
+          "PR1": 1,
+          "PR2": 1,
+          "PR3": 2,
+          "PR4": 1,
+          "PR5": 1,
+          "PR6": 1
+        },
+        "mean": 1.1667,
+        "coder": "MaximLabs (logged model run)",
+        "rationale": "Para 8 cites Rule 208(4) of the 'Court Procedure Rules 2009', which conflicts with the 2016 Rules cited elsewhere and appears to be a drafting error; Rule 208 is also missing from the 'Legislation Cited' header. The appellate-restraint principle in para 10 is called 'well established' with no authority ('No cases cited'), and no rule is cited for the costs order. PR1 is a strict reading: the parties are identifiable, but the jurisdiction element of the definition is missing."
       }
     ],
     "SICC": [
       {
-        "case_no": "",
-        "neutral_citation": "",
+        "case_no": "OA 3/2025",
+        "neutral_citation": "[2025] SGHC(I) 3",
+        "tribunal": "Singapore International Commercial Court",
+        "claim_type": "substantive_breach",
+        "outcome": "claim_granted",
+        "url": "https://www.elitigation.sg/gd/sic/2025_SGHCI_3",
+        "primitive_scores_v02": {
+          "PR1": 1,
+          "PR2": 1,
+          "PR3": 2,
+          "PR4": 1,
+          "PR5": 1,
+          "PR6": 1
+        },
+        "mean": 1.1667,
+        "coder": "MaximLabs (logged model run)",
+        "rationale": "PR1 is a borderline 1/2: the defendants are well identified, and the deduction rests on the missing jurisdiction for the claimant. PR5 might score higher if the sealed order and Schedule 1 were supplied. The appended Case Summary says it is not a substitute for the court's reasons, so scoring relies on the judgment text."
+      },
+      {
+        "case_no": "CA 10/2023",
+        "neutral_citation": "[2024] SGCA(I) 5",
         "tribunal": "Singapore International Commercial Court",
         "claim_type": "permission_to_appeal",
         "outcome": "claim_partially_granted",
         "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_5",
         "primitive_scores_v02": {
           "PR1": 1,
-          "PR2": 2,
-          "PR3": 1,
-          "PR4": 0,
-          "PR5": 2,
-          "PR6": 1
-        },
-        "mean": 1.1667,
-        "coder": "MaximLabs (heuristic-graded)",
-        "rationale": "Heuristic-graded SICC entry. Catchwords: Equity \u2014 Fiduciary relationships \u2014 Duties \u2014 Duty to act in good faith | Equity \u2014 Remedies \u2014 Equitable compensation | Evidence \u2014 Principles \u2014 Expert evidence on appeal. Heuristic flags: PR1(coram not parsed), PR3(no specific Rule/Order/Section/Article numbers found), PR4(procedural triplet not visible), PR6(non-arbitration matter; no explicit cross-border enforcement bridge cited). Regex-heuristic graded against the v0.2 rubric using the same heuristics applied to the ADGM borderline set; not in first-pass set."
-      },
-      {
-        "case_no": "[2024] SGHC(I) 25",
-        "neutral_citation": "[2024] SGHC(I) 25",
-        "tribunal": "Singapore International Commercial Court",
-        "claim_type": "costs_assessment",
-        "outcome": "claim_partially_granted",
-        "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_25",
-        "primitive_scores_v02": {
-          "PR1": 1,
-          "PR2": 2,
-          "PR3": 1,
-          "PR4": 0,
-          "PR5": 2,
-          "PR6": 1
-        },
-        "mean": 1.1667,
-        "coder": "MaximLabs (heuristic-graded)",
-        "rationale": "Heuristic-graded SICC entry. Catchwords: Civil Procedure \u2014 Costs. Heuristic flags: PR1(coram not parsed), PR3(no specific Rule/Order/Section/Article numbers found), PR4(procedural triplet not visible), PR6(non-arbitration matter; no explicit cross-border enforcement bridge cited). Regex-heuristic graded against the v0.2 rubric using the same heuristics applied to the ADGM borderline set; not in first-pass set."
-      },
-      {
-        "case_no": "[2022] SGHC(I) 1",
-        "neutral_citation": "[2022] SGHC(I) 1",
-        "tribunal": "Singapore International Commercial Court",
-        "claim_type": "costs_assessment",
-        "outcome": "other",
-        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_3",
-        "primitive_scores_v02": {
-          "PR1": 1,
-          "PR2": 2,
+          "PR2": 1,
           "PR3": 2,
-          "PR4": 0,
-          "PR5": 2,
+          "PR4": 2,
+          "PR5": 1,
           "PR6": 1
         },
         "mean": 1.3333,
-        "coder": "MaximLabs (heuristic-graded)",
-        "rationale": "Heuristic-graded SICC entry. Catchwords: Civil Procedure \u2014 Costs | Civil Procedure \u2014 Damages \u2014 Interest. Heuristic flags: PR1(coram not parsed), PR4(procedural triplet not visible), PR6(non-arbitration matter; no explicit cross-border enforcement bridge cited). Regex-heuristic graded against the v0.2 rubric using the same heuristics applied to the ADGM borderline set; not in first-pass set."
+        "coder": "MaximLabs (logged model run)",
+        "rationale": "SP1 relies mainly on the rubric's tribunal-level score for the SICC, applied to its appellate tier; the judgment itself says little about who makes the rules. PR3 rests on case-law binding, so a reading that requires a versioned statute or rule clause would score it 1. The appeal costs are stated as '$80,000' without a currency prefix, although the sums sought are given as S$120,000. The appended Case Summary says it is not a substitute for the court's reasons and was not relied on for scoring."
+      },
+      {
+        "case_no": "CA 11/2023",
+        "neutral_citation": "[2024] SGCA(I) 6",
+        "tribunal": "Singapore International Commercial Court",
+        "claim_type": "arbitration_recognition",
+        "outcome": "other",
+        "url": "https://www.elitigation.sg/gd/sic/2024_SGCAI_6",
+        "primitive_scores_v02": {
+          "PR1": 2,
+          "PR2": 1,
+          "PR3": 1,
+          "PR4": 2,
+          "PR5": 1,
+          "PR6": 1
+        },
+        "mean": 1.3333,
+        "coder": "MaximLabs (logged model run)",
+        "rationale": "PR1: a stricter reading of the definition would give 1, because jurisdiction of incorporation or residence is withheld ('Country D' appears only in quoted SICC text). PR5: the dismissal itself is final; the score of 1 reflects only the unresolved costs quantum. SP1 and SP2: the rubric's table names the SICC, not the Singapore Court of Appeal that issued this judgment, so applying the SICC score assumes it covers appeals from that court. The appended Case Summary states that it is not a substitute for the reasons and was not relied on as an independent source."
       }
     ]
   }

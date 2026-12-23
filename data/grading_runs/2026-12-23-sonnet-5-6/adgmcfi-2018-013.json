@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2018-013",
+  "neutral_citation": "[2020] ADGMCFI 0001",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:41+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2018-013-Laktineh_Co_Ltd_v_Ahmed_Al_Hatti_Anor-Judgment_of_Lord_McGhie_FINAL_30012020.txt",
+  "source_sha256": "fe868e58b0c6ca2e43788510fdd4d1c8ab56109f0386c61eb2b658e215110f3e",
+  "source_chars": 32779,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11731,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2417
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The three parties are named and representation is listed for the claimant and first defendant ('Al Tamimi & Company'), but the header gives no jurisdiction of incorporation for either company and no residence for the first defendant, whose Saudi residence appears only as his own assertion at [25].\",\n    \"pr2\": \"The key material is attributable and largely dated, including witness statements of 10 December 2019 and 31 December 2019, the response of 15 January 2020, the solicitors' letter of 17 December 2019, numbered JL exhibits, the DIFC judgment of 4 November 2018 and the default judgment of 28 February 2019.\",\n    \"pr3\": \"Specific provisions of named instruments are applied, namely Rules 41(2), 41(3) and 200(1) of the ADGM Court Procedure Rules 2016 and Article 13(6) of Abu Dhabi Law No.4 of 2013.\",\n    \"pr4\": \"The record shows the first defendant's application and evidence of 10 December 2019, the claimant's response of 31 December 2019, the first defendant's reply of 15 January 2020, determination without a hearing at the first defendant's request, and a reasoned decision.\",\n    \"pr5\": \"The enumerated orders refuse the application, reserve costs and set costs-submission deadlines of 4.00 pm on 13 and 27 February 2020, so the application is fully decided and only the ancillary costs question remains with the same court.\",\n    \"pr6\": \"Paragraph 23 records enforcement of the default judgment through the Abu Dhabi Judicial Department and an Execution Judge, but the judgment names no instrument or recognition mechanism giving that route its authority.\",\n    \"sp1\": \"The rubric's tribunal score for ADGM Courts is 2, and the ruling shows a judge applying the separately identified ADGM Court Procedure Rules 2016 and Abu Dhabi Law No.4 of 2013.\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal score for ADGM Courts, as this judgment itself mentions no appeal route, permission requirement or appeal deadline.\"\n  },\n  \"notes\": \"Audit flags: (1) Paragraph 8 dates the claim form 13 January 2019, but paragraphs 37 and 39 say the claim was emailed on 13 November 2018; this may be a typographical error. (2) Paragraph 29 records a 1 May 2019 email that the court says is not in evidence and uses to explain Mr Siyam's later enquiries; the judgment does not show that the parties were invited to comment on it. (3) The second defendant took no part in the application, and the judgment does not say whether it was notified of it; PR4 is scored on the contest between the claimant and first defendant. (4) The default judgment is identified by date, but the judge who made it is not named. (5) PR6 would need an express statement of the legal basis for Abu Dhabi execution, or for enforcement in Saudi Arabia, to score 2.\"\n}"
+}

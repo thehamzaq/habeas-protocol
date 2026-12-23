@@ -33,9 +33,8 @@ in force in 2024. URL + SHA in `difc_rdc_part_38_source.yaml`.
   schedule; it does not assess reasonableness.
 - The 80% practice convention (the court awards roughly 80% of
   claimed reasonable costs absent specific objection) is *not*
-  encoded in this module; it lives in `difc_practice_direction_4_2017`
-  alongside the 14-day deadline + 9% interest structure that recurs
-  across DIFC arbitration costs orders.
+  encoded in this module. `difc_practice_direction_4_2017` takes the
+  discount as an input (`discount_rate`), so no rate is fixed anywhere.
 
 **Test scenarios:** baseline assessment summing a hours-rate-fee
 schedule.
@@ -61,6 +60,10 @@ basis assessment in practice.
 - "Reasonableness" is a black-box input: the predicate does not
   compute reasonableness; it composes the objections-bucket logic
   around it.
+- An objection the court rejected takes nothing off the bill. Until
+  2026-12-23 the Catala scope also subtracted the amounts named in
+  mechanically-disposed objections; the Python evaluator never did.
+  Corrected, with a `#[test]` scope and a differential test.
 
 **Test scenarios:** trace #3 (real case) + synthetic counter-branches.
 
@@ -84,17 +87,10 @@ in `difc_practice_direction_4_2017_source.yaml`.
 - The 80% practice convention (the court awards roughly 80% of
   claimed reasonable costs absent specific objection) is encoded as
   a parameterised `discount_rate` so the predicate can be tested
-  under alternative rates if a future practice direction modifies it.
-  The 80% recurs verbatim across the adjacent DIFC arbitration costs
-  orders coded in the corpus.
-- Pre-judgment interest convention (calendar daycount) is encoded as
-  the default; trace #4's daycount convention divergence (court used
-  inclusive endpoint = 610 days, predicate used 609) is recorded as a
-  predicate scope limitation, not as a court error
-  (`spike/trace-04/discrepancy.json`).
+  under alternative rates. The Oberlin order (trace #2) used 80%.
 
-**Test scenarios:** five payment-timing scenarios (on-time, at-deadline,
-1-day-late, 61-days-late, 92-days-late); all five reproduce the
+**Test scenarios:** five payment-timing scenarios, counted in days
+after the order (on time, day 14, day 15, day 61, day 92); all five reproduce the
 implicit schedule.
 
 **Practitioner review:** open. Specifically: is the 9% rate stable
@@ -143,8 +139,8 @@ SHA pinned in `adgm_cpr_admissions_source.yaml`.
 
 **Interpretive choices:**
 - The current `AdmissionsAndSetOff` scope encodes the **set-off
-  arithmetic only**: liquidated damages + counterclaim → net
-  principal, where each input is a tribunal finding.
+  arithmetic only**: admitted items minus proven counterclaim items,
+  where each input is a tribunal finding.
 - Set-off is computed against named counterclaim items only; the
   predicate does not infer additional set-off heads.
 - Rule 42(4) withdrawal-of-admission is *not* yet encoded as a
@@ -208,13 +204,13 @@ UKSC 24; *Rainy Sky SA v Kookmin Bank* [2011] UKSC 50; *Arnold v
 Britton* [2015] UKSC 36. Manual drift check.
 
 **Interpretive choices:**
-- The unitary contractual-interpretation test is encoded as a
-  black-box: the predicate takes the court's contractual construction
-  as an input, not a computed property. The predicate's role is to
-  audit the *structure* of the construction (clause-alignment count,
-  business-common-sense check) rather than to substitute for it.
-- Trace #5 (Xetech v Pulsar) stipulates the construction; the
-  predicate audits its conjunctive-test structure.
+- The predicate takes three findings (do the clauses align
+  unambiguously, does business common sense support one reading, what
+  does the factual matrix signal) and returns which limb decided and
+  how. It does not construe the contract: the findings are the
+  court's.
+- Trace #5 (Xetech v Pulsar) supplies those findings from the
+  judgment.
 
 **Test scenarios:** trace #5 + synthetic branches.
 
@@ -227,14 +223,15 @@ tracks the current unitary test.
 
 ## ladd_v_marshall (Ladd v Marshall — fresh evidence on appeal)
 
-**Source pinned:** *Ladd v Marshall* [1954] EWCA Civ 1. Manual drift
+**Source pinned:** *Ladd v Marshall* [1954] 1 WLR 1489 (CA). Manual drift
 check (the doctrine has been re-affirmed in modern English appellate
 practice).
 
 **Interpretive choices:**
 - Three-prong conjunctive test: (i) reasonable diligence,
   (ii) important influence, (iii) presumably credible. Failure of any
-  one prong defeats admission; the predicate short-circuits.
+  one prong defeats admission. All three findings must be supplied
+  exactly once; the predicate reports the first that failed.
 
 **Test scenarios:** trace #5 admissibility check + synthetic
 single-prong-fails branches.
@@ -255,11 +252,15 @@ single-prong-fails branches.
     petita" challenges from *DKT v DKU* [2025] SGCA 23, [2025] 1 SLR 806)
   - `IAA_S31_5_Adjournment` (the adjournment power under
     s 31(5))
-  - `IAA_S31_2_c_InfraPetita` (sub-paragraph excision under partial
-    refusal)
+  - `IAA_S31_2_c_InfraPetita` (checks that the court's outcome on
+    s 31(2)(c) is consistent with the four DKT conditions)
 - Trace #6 (GNC Holdings v ONI Global) is the canonical partial-
   refusal case; the predicate reproduces the disposition at
   para 185(a)–(c) exactly.
+- Full refusal is reported as `EnforcementRefused`. It was called
+  `AwardSetAside` until 2026-12-23, which was wrong: only a court at
+  the seat can set an award aside. An enforcing court refuses
+  enforcement and the award survives elsewhere.
 
 **Test scenarios:** trace #6 + synthetic single-ground-allowed,
 multi-ground-refused branches.
@@ -312,8 +313,13 @@ translation is a working translation). URL + SHA in
 **Interpretive choices:**
 - Article 390 lets the court vary an agreed-compensation clause
   (liquidated damages) on application of either party. The predicate
-  composes the cap structure (`min(daily_rate * days, X% of
-  contract_value)`) and the variation gate.
+  takes the uncapped amount as an input, applies the contract's own cap
+  (`min(uncapped, cap_rate × contract_value)`), then the variation gate.
+- Federal Law No. 5 of 1985 was replaced by Federal Decree-Law No. 25
+  of 2025 from 1 June 2026, generally without retroactive effect. The
+  module is right for contracts still governed by the 1985 law, which
+  includes trace #4. The matching article of the new law has not been
+  identified, so do not use the module for later contracts.
 - Where the agreed compensation is itself capped at a percentage of
   contract value, the predicate enforces the cap before computing
   the variation.

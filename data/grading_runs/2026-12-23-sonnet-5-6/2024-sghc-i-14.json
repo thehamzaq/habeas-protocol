@@ -1,0 +1,25 @@
+{
+  "case_no": "[2024] SGHC(I) 14",
+  "neutral_citation": "[2024] SGHC(I) 14",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:16+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_14.txt",
+  "source_sha256": "1e7ac9421ca260813c2d06d8486a40a77d40c23e8b211fc7263f80f0069930f9",
+  "source_chars": 71367,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 24764,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2558
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The judgment gives the full names of Kiri Industries Ltd, Senda International Capital Ltd and DyStar Global Holdings (Singapore) Pte Ltd, their roles as plaintiff and defendants, and counsel of record, but never states where Kiri or Senda is incorporated or resident.\",\n    \"pr2\": \"Hearing dates, key prior decisions and orders (3 July 2018, 3 March 2023, 23 February 2024, 18 April 2024) and a letter of 15 April 2024 are identified, but the parties' submissions, nominations, the UOB loan offer and the SAC Capital assessment are undated, so the case file cannot be reconstructed from the ruling alone.\",\n    \"pr3\": \"The court cites and applies specific provisions with their revision editions, including s 216(2) of the Companies Act 1967 (2020 Rev Ed), s 18 and para 6 of the First Schedule to the SCJA 1969 (2020 Rev Ed), and s 12(1) of the Civil Law Act 1909 (2020 Rev Ed).\",\n    \"pr4\": \"SUM 24 was heard on 24 and 25 January and 23 February 2024, all three parties appeared through counsel and their competing arguments are recorded, and full grounds were issued on 20 May 2024.\",\n    \"pr5\": \"The orders are specific: an en bloc sale by three named Receivers, no reserve price, US$603.8m to Kiri in priority after sale expenses and Receivers' remuneration, the balance to Senda, a long-stop date of 31 December 2025, and no interest.\",\n    \"pr6\": \"The judgment refers to existing enforcement steps for Kiri's costs, including the examination of judgment debtor application in SIC/SUM 21/2023, and appoints court officers to conduct the sale, but names no treaty, reciprocal-enforcement regime or other explicit cross-jurisdictional bridge.\",\n    \"sp1\": \"The SICC applies statutes such as the Companies Act, SCJA and Civil Law Act that are legislative instruments distinct from the adjudicating panel, consistent with the rubric's tribunal score of 2.\",\n    \"sp2\": \"The rubric assigns the SICC a score of 2, and [3] shows that the earlier oppression findings were reviewed and upheld on appeal in Senda International Capital Ltd v Kiri Industries Ltd [2019] 2 SLR 1, although no appeal procedure for this decision is stated.\"\n  },\n  \"notes\": \"PR1 is the closest call: the parties are unambiguous and counsel are listed, but the missing jurisdictions for Kiri and Senda keep it from 2 under a strict reading. PR5 is scored 2 because the Receivers carry out an already-determined outcome; costs remain to be decided after further submissions. Annex A, said to contain the full 23 February 2024 orders, is not reproduced in the supplied text, so those orders could be checked only against the body and case summary. Paragraph [56] refers to a debt 'in favour of DyStar' where the context indicates Kiri, which may be a drafting or conversion error.\"\n}"
+}

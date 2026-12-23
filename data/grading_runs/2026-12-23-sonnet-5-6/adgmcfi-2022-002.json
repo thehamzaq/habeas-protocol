@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2022-002",
+  "neutral_citation": "[2023] ADGMCFI 0002",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:55+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2022-002_-_Judgment_Preliminary_Issue_04012023_SEALED.txt",
+  "source_sha256": "5afc543b67b8865f3f174bc3d36777933863c9e376517623aa95d619129a14d3",
+  "source_chars": 27980,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11163,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2098
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Sayacorp's incorporation (Bahrain), the Joint Administrators' capacity and counsel for the Claimant and the First, Thirteenth and Fourteenth Defendants are stated, but the corporate defendants' jurisdictions of incorporation are not expressly given and several have identical or near-identical names (e.g. 'NMC Royal Hospital' as Fifth, Sixth and Twelfth Defendants) with nothing to distinguish them.\",\n    \"pr2\": \"Several items are dated (claim of 6 January 2022, amended claim of 27 May 2022, orders of 24 March and 31 May 2022, defence of 1 July 2022), but the Defence to Counterclaim, Reply, Directions Questionnaire with draft order, UAE-law propositions and inter-hearing exchanges are undated, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"The judgment cites CPR rules 8(1), 2(2) and 117(2), sections 11 and 12 of the Private International Law (Miscellaneous Provisions) Act 1995, and their incorporation with modifications by the Application of English Law Regulations 2015.\",\n    \"pr4\": \"The application was raised at the 17 November 2022 CMC (without a separate notice of application) with the issue defined in a draft order, adjourned part-heard to 16 December 2022, argued by counsel for both sides and decided with reasons.\",\n    \"pr5\": \"The operative outcome is enumerated and unambiguous ('I refuse the Application'), with costs reserved and any costs application due by 5.00 pm (GST) on 25 January 2023.\",\n    \"pr6\": \"The order is issued by the Registrar of the ADGM Courts, but it states no recognition regime, treaty or other explicit enforcement bridge, so enforceability is only implicit in ordinary ADGM procedure.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with the judge applying instruments cited as the CPR, a 1995 Act and the 2015 Regulations rather than rules announced in this judgment.\",\n    \"sp2\": \"The rubric assigns ADGM Courts 2, and paragraph 30 refers to the likelihood of an appeal or application for permission to appeal against an early governing-law decision, although it sets out no appeal procedure for this order.\"\n  },\n  \"notes\": \"Apparent drafting errors in the source: paragraph 3(b) dates the '2018 Murabaha Agreement' 27 December 2016; the chairman's initials appear as both 'KBBAM' and 'KKBAM'; and paragraph 3 says the agreements were with Healthcare in '2016 and 2018', which conflicts with the date in 3(b). The CPR are cited without a year or revision; PR3 is still scored 2 because specific clauses are identified. PR5 is scored 2 because the reserved costs question is ancillary and does not leave the application itself undetermined.\"\n}"
+}

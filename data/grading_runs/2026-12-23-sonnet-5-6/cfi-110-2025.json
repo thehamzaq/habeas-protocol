@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 110/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:19+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-1102025-karthi-keyan-venkataramana-v-ahmed-mohammad-abdul-rahman-ali.txt",
+  "source_sha256": "d60d3914a1912c92b688224762b84f766cc0c3b929a18721f5de496b4c6e6e3f",
+  "source_chars": 3234,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5779,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1907
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'Karthi Keyan Venkataramana' as Claimant and 'Ahmed Mohammad Abdul Rahman Ali' as Defendant under claim number CFI 110/2025, but gives no residence, jurisdiction, capacity beyond litigation role, or counsel of record.\",\n    \"pr2\": \"The Claim Form (20 November 2025), Amended CMO (10 February 2026) and Letter Application (31 March 2026, paid 2 April) are dated, but the recital of 'the Defendant's evidence in reply to the Defendant's Letter Application dated 1 April 2026' conflicts with the application being the Claimant's and leaves the reply's own date unclear, and the evidence's content is not described.\",\n    \"pr3\": \"RDC Rule 23.77 is cited only as the route by which the Letter Application was filed, with no version or revision date, and the Schedule of Reasons identifies no clause or test governing the refusal to vary the CMO.\",\n    \"pr4\": \"The order records the Claimant's Letter Application, the Defendant's evidence in reply and a three-paragraph Schedule of Reasons, so notice, opportunity to respond and a reasoned decision are visible despite the garbled reply recital and no recorded hearing.\",\n    \"pr5\": \"The operative orders are numbered and unambiguous: 'The Letter Application is refused' and 'There shall be no order as to costs'.\",\n    \"pr6\": \"The order is issued by an Assistant Registrar of the DIFC Courts in the ordinary course, but it states no enforcement mechanism, recognition regime or cross-jurisdictional bridge.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the order shows a judge dealing with an application filed under a separately named instrument, the RDC.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, although this order itself mentions no permission to appeal, appeal deadline or appellate route.\"\n  },\n  \"notes\": \"The recital contains an apparent drafting error: 'Defendant's Letter Application dated 1 April 2026' is inconsistent with the Claimant's Letter Application dated 31 March 2026. Paragraph 3 of the reasons contemplates a fresh application if safety or security reasons arise closer to the 6 to 8 July 2026 Trial; this does not make the present refusal conditional. The SP1 and SP2 scores come from the rubric's tribunal-level table rather than from findings in this order.\"\n}"
+}

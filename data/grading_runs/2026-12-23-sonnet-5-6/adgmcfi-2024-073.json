@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2024-073",
+  "neutral_citation": "[2024] ADGMCFI 0012",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:40+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2024-073-_Judgment_ANONYMISED_SEALED.txt",
+  "source_sha256": "3cf43c6db1a5b7aaf08d6b26db52b311b9e2e57b4f315c42685ec229f50a274c",
+  "source_chars": 52221,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 20094,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3302
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Although anonymised, the judgment preserves identifiers, describing A15 as 'a company registered under the laws of the Republic of Korea' and B15 as 'a state-owned company incorporated under the laws of the People's Republic of China', with their roles and counsel or representing firms stated.\",\n    \"pr2\": \"The core record is dated and attributed (claim form of 17 April 2024, witness statements of 28 May, 10 June and 19 June 2024, Order of 3 June 2024, Award of 14 February 2024 and Addendum of 29 May 2024), although the Umm Al Quwain judgment and Dubai annulment application carry redacted 'XX' dates and B15's skeleton argument is undated.\",\n    \"pr3\": \"Specific provisions of identified instruments are cited and applied, including sections 60(1)(a), 60(1)(c) and 62(2) of the ADGM Arbitration Regulations 2015, CPR r.38(2), Article 13.7(d) of Law No. (4) of 2013 as amended, and Article 18 of the ICC Rules 2021.\",\n    \"pr4\": \"Both sides filed evidence and submissions, directions were given on 3 June 2024, a hearing took place on 26 July 2024 with both parties represented, and a reasoned judgment followed.\",\n    \"pr5\": \"The judgment determines that the Award falls within s.60(1)(c) and not s.60(1)(a), but it adjourns both applications and reserves costs pending a Dubai Court of Cassation ruling, so the final outcome depends on further determination by another court.\",\n    \"pr6\": \"Paragraph 10 explains the Article 13.13 enforcement route and the Article 13.14 exclusion of the executory formula for non-ADGM-seated awards, but no recognition order is made and enforceability without a Dubai Court order is expressly left undecided (para 58), leaving only a contingent path to compulsion.\",\n    \"sp1\": \"The judge applies regulations that the judgment identifies as issued by the Board of Directors (para 4), together with ICC Rules and UAE federal legislation made by other bodies, consistent with the rubric's ADGM Courts score of 2.\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal-level entry for ADGM Courts, as the judgment itself states no appeal or permission-to-appeal route from this decision.\"\n  },\n  \"notes\": \"SP2 rests on the rubric's table rather than the document; a strictly document-only reading would give -1. PR5 is a borderline 1/0 call: the adjournment is deferred relief, but the seat and s.60 determinations are definite and the deferral trigger is identified. No long-stop date or express procedure for restoring the applications is set, and the only deadline is for costs applications (5.00 pm, 19 August 2024). Drafting and integrity defects to check against the official text: (1) para 49 uses a different name where A15 appears to be meant, a possible anonymisation failure; (2) B15's representative is named 'Speller' in the header and 'Spiller' in para 3; (3) para 14 dates B15's counterclaim 10 March 2024, although its Answer is dated 10 March 2022 in para 32; (4) in para 17, US$9,674,258.38 less US$1,471,693.69 is US$8,202,564.69, not the stated US$8,202,562.69 (the US$9,674,258.38 starting figure is from para 15).\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 098/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:13+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0982025-bhanu-choudhrie-v-1-dhariya-choudhrie-2-anita-choudhrie.txt",
+  "source_sha256": "53c0fab93f168870ce8052e20c5c5ac580c05acfa5632a5391b21835b2271a0d",
+  "source_chars": 4120,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2302,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1789
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 0,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'Bhanu Choudhrie' as Claimant and 'Dhariya Choudhrie' and 'Anita Choudhrie' as Defendants under Claim No. CFI 098/2025, but gives no residence, no capacity beyond litigation role and no counsel of record.\",\n    \"pr2\": \"The Order (30 January 2026), Extension Application (13 February), Registry's Directions (18 February) and Consent Order (25 February) are dated, but the 'Defendants witness statement' and the Claimant's 'apparently unsigned evidence in reply' have no date or identified deponent, and the content of paragraph 5 of the Order is not reproduced.\",\n    \"pr3\": \"No rule, clause, Practice Direction, statute or even generic 'the rules' is cited as the basis for refusing the extension or making the costs order, and the passing mention of a 'Part 8 Claim hearing' only describes the earlier proceeding.\",\n    \"pr4\": \"The order shows the Claimant's application dated 13 February 2026, evidence deadlines set by the Registry and extended by consent, a Defendants' witness statement, the Claimant's evidence in reply, and a decision with a 'Schedule of Reasons', although no oral hearing on this application is recorded.\",\n    \"pr5\": \"Four numbered orders refuse the Extension Application, set 5 March 2026 as the date for compliance with paragraph 5 of the earlier Order, state the consequence of non-compliance (listing on the Defendants' application), make no order as to costs and grant liberty to apply.\",\n    \"pr6\": \"The order is issued by the DIFC Court of First Instance through an Assistant Registrar, but it names no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric's tribunal-level score for DIFC Courts is 2, although this order cites no instrument through which the separation could be observed.\",\n    \"sp2\": \"The rubric's tribunal-level score for DIFC Courts is 2, although this order says nothing about appeal or permission to appeal, and 'liberty to apply' is not an appeal route.\"\n  },\n  \"notes\": \"SP1 and SP2 come from the rubric's fixed tribunal table, not from the text of this order. PR5 is scored 2 because the refusal and deadline are fully determined, but the substance of the obligation requires paragraph 5 of the 30 January 2026 Order, which is not supplied, and any outstanding issues are left to a possible later hearing. The reasons mention applications to the English Court for permission to disclose documents, but this is not an enforcement bridge for this order. The supplied text also includes DIFC Courts website navigation, which was disregarded.\"\n}"
+}

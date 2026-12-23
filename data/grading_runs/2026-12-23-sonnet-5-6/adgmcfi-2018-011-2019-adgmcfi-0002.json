@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2018-011",
+  "neutral_citation": "[2019] ADGMCFI 0002",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:49+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2019_ADGMCFI_0002_ADGMCFI-2018-011_-_Judgment_of_Justice_Sir_Michael_Burton_14032019.txt",
+  "source_sha256": "b1da5eff1aac59ed88b88105c90f69bd6ca0a58f0c119927a019060ada152ebb",
+  "source_chars": 1610,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1388,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1744
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named as 'Tetyana Glukhova' (Claimant) and 'Espoir Flower Boutique Ltd' (Defendant), with 'STA Law Firm' and 'SOL International Ltd' as representatives, but no residence or jurisdiction of incorporation is given for either party.\",\n    \"pr2\": \"The 'parties' submissions filed on 4, 11 and 14 March 2019' and the 'Judgment dated 25 February 2019' are dated, but the submissions are not attributed to a particular filer or described, so the case file cannot be reconstructed from this ruling.\",\n    \"pr3\": \"The only legal basis given is 'the principles and practice referred to by the parties', a generic reference that names no instrument, clause or version.\",\n    \"pr4\": \"Both sides' opportunity to be heard appears from the 'parties' submissions filed on 4, 11 and 14 March 2019', which also shows they were on notice of the costs issue, and reasons are recorded in paragraphs 2 and 3, with the header noting 'No hearing'.\",\n    \"pr5\": \"The order is specific: the Claimant must pay the Defendant AED10,000 in costs of the strike out application 'within 21 days'.\",\n    \"pr6\": \"The order is issued by the Registrar of the ADGM Courts, but it states no enforcement mechanism, recognition regime or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal-level score of 2, although this ruling cites no instrument through which the separation could be observed.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal-level score of 2, although this ruling says nothing about appeal or permission to appeal.\"\n  },\n  \"notes\": \"PR3 is borderline between 0 and 1: 'principles and practice' identifies no instrument, but it is scored 1 as a generic legal reference rather than pure discretion. PR4 relies on the collective reference to the parties' submissions, since the document does not say who filed on which date or record any formal notice. The 21-day period has no expressly stated start date and no interest provision is made. SP1 and SP2 come from the rubric's tribunal table, not from the text of the judgment.\"\n}"
+}

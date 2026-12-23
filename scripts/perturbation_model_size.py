@@ -16,16 +16,18 @@ import statistics
 from pathlib import Path
 
 from _claude_grader import grade_judgment, per_primitive, PRIM_KEYS
-from perturbation_test_retest import find_raw_text, stratified_sample
+from _corpus_files import find_raw_text
+from _files import write_json_atomic
+from perturbation_test_retest import print_plan, stratified_sample
 
 ROOT = Path(__file__).resolve().parent.parent
 JUDGMENTS = ROOT / "data" / "judgments.json"
 OUT_DIR = ROOT / "data" / "robustness"
 
 MODELS = {
-    "opus":   "claude-opus-4-7",
-    "sonnet": "claude-sonnet-4-5-20250929",
-    "haiku":  "claude-haiku-4-5-20251001",
+    "opus":   "claude-opus-5-6",
+    "sonnet": "claude-sonnet-5-6",
+    "haiku":  "claude-haiku-5-5",
 }
 
 
@@ -39,6 +41,9 @@ def main():
 
     judgments = json.loads(JUDGMENTS.read_text())
     sample = stratified_sample(judgments, args.n_per_tribunal, args.seed)
+    if args.dry_run:
+        print_plan(sample, len(args.models))
+        return
 
     results = []
     for entry in sample:
@@ -50,9 +55,6 @@ def main():
         rec = {"case": case, "tribunal": entry.get("tribunal"), "by_model": {}}
         for size in args.models:
             model = MODELS[size]
-            if args.dry_run:
-                rec["by_model"][size] = {"would_grade": True, "model": model}
-                continue
             try:
                 result = grade_judgment(text, model=model)
                 rec["by_model"][size] = {
@@ -66,11 +68,8 @@ def main():
         print(f"  graded {case}")
 
     raw_path = OUT_DIR / "model_size.json"
-    raw_path.write_text(json.dumps(results, indent=2))
+    write_json_atomic(raw_path, results)
     print(f"Wrote {raw_path}")
-
-    if args.dry_run:
-        return
 
     # Per-primitive shift between smallest (haiku) and largest (opus)
     summary = {"per_primitive_shift": {}}
@@ -97,7 +96,7 @@ def main():
         }
 
     sum_path = OUT_DIR / "model_size_summary.json"
-    sum_path.write_text(json.dumps(summary, indent=2))
+    write_json_atomic(sum_path, summary)
     print(f"Wrote {sum_path}")
 
 

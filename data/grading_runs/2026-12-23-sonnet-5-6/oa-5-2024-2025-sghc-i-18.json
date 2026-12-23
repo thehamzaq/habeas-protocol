@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 5/2024",
+  "neutral_citation": "[2025] SGHC(I) 18",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:09+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_18.txt",
+  "source_sha256": "506e6e7ae75c60fdd296659e6cf0f552f4c1dffee6daf0ab065fd8021fd1535c",
+  "source_chars": 43172,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 16306,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2095
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The applicant, all 25 non-parties and counsel of record are named, but the non-parties' residence or nationality is never identified, with [47] saying only that they are 'scattered in multiple jurisdictions outside of Singapore'.\",\n    \"pr2\": \"Key items are dated (ORC 13 entered 28 January 2025, SUM 19 dated 20 March 2025, both sets of costs submissions dated 6 June 2025), but TFL's warning to withdraw SUM 19, the filing of SUM 26 and the written submissions relied on at the hearing are undated, so the case file cannot be fully reconstructed from the ruling.\",\n    \"pr3\": \"The ruling cites and quotes O 22 rr 3(1)-(2) of the SICC Rules 2021, and identifies s 252 and the Third Schedule of the IRDA 2018 (2020 Rev Ed), Art 21(1) of the SG Model Law and paragraph 4 of ORC 13.\",\n    \"pr4\": \"The non-parties received prior notice that SUM 19 breached ORC 13 ([16], [37]), both sides were heard on 6 May 2025 and filed costs submissions on 6 June 2025 ([19]), and reasons were given.\",\n    \"pr5\": \"Paragraph [50] sets out five numbered orders, including that the non-parties jointly and severally pay TFL S$74,200 in costs and disbursements, although no payment deadline or interest rate is stated.\",\n    \"pr6\": \"The costs order is enforceable only implicitly through ordinary court process, as the judgment names no mechanism for enforcing it against non-parties located outside Singapore, and the recognition framework it discusses brings the US Plan into Singapore rather than carrying this order abroad.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, consistent with the judge applying instruments cited as the SICC Rules 2021 and the IRDA 2018.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a score of 2, although this judgment does not itself mention any appeal route.\"\n  },\n  \"notes\": \"Drafting defects in the supplied text: [33] cites 'O 23 r 3(2)' and refers to 'above at [27]', whereas the provision quoted is O 22 r 3(2) at [29]. The appended case summary refers once to 'SIC/OA 3/2025' although the matter is elsewhere OA 3/2024. The body states the award as '$74,200' and only the operative order specifies S$. The appended case summary is stated not to be a substitute for the Court's reasons, so scoring rests on the grounds of decision. SP2 comes from the rubric's tribunal-level table, not from the text of this judgment.\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2021-021",
+  "neutral_citation": "[2022] ADGMCFI 0001",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:59+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI2021021_Samer_Yasser_Hilal_v_Haircare_Ltd_Judgment_of_Justice_Sir_Michael_Burton_GBE_070120.txt",
+  "source_sha256": "2e868eff668673f7d987589df04eeed2ee39b1a293b0d71b924e0b1b09158d64",
+  "source_chars": 27382,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10831,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2144
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties, their roles and representation are named ('Mr Samer Yasser Hilal, the Claimant (self-represented)'; 'Mr Firaz El Essber, Managing Director of the Defendant'), but no jurisdiction of incorporation or registration number is given for 'Haircare Ltd' and no formal residence for the Claimant.\",\n    \"pr2\": \"Some items are dated (the 'judgment of 15 June 2021' and Ms. Hamdan's emails of 1 October 2020 and 20 October 2021), but the claim, the Defence ('paragraphs 2-3 of its Defence'), the witness evidence, the WhatsApp message, the tally sheet and the insurance policy are not given filing dates, so the case file cannot be reconstructed from the judgment alone.\",\n    \"pr3\": \"The judgment applies specific provisions, including clauses 3(c), 3(e), 4 and 8 of the Employment Agreement and ss.22, 23, 59(2), 59(4), 63 and 65 of the 'ADGM Employment Regulations 2019', and relies on Boston Deep Sea Fishing & Ice Co v Ansell.\",\n    \"pr4\": \"A hearing took place on 13 and 14 December 2021, both sides gave evidence and the Claimant cross-examined or was cross-examined, closing remarks are quoted, and reasoned findings are set out, with further written submissions directed on costs.\",\n    \"pr5\": \"The merits outcome specifies AED149,679.50 for the Claimant against the Defendant, itemised heads of award and 5% annual interest from judgment until payment, leaving only costs to be decided later by the same court.\",\n    \"pr6\": \"The judgment is issued by the Registrar of the ADGM Courts but states no enforcement mechanism, execution route, payment deadline or external recognition instrument, so enforceability is implicit only.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with a judge applying the 'ADGM Employment Regulations 2019' as an external instrument.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment itself does not mention any appeal, permission to appeal or time limit.\"\n  },\n  \"notes\": \"Drafting defects: (1) The costs deadlines conflict: the header Decision gives 13 and 20 January 2022, while paragraph 31 gives 14 and 21 January 2022. This should be corrected; the PR5 score of 2 rests on the merits award, which is unaffected. (2) Paragraph 9 places the week in Lebanon in December 2020, after the 25 September 2020 termination, which appears to be a date error. (3) No legal basis is cited for the 5% interest rate. (4) The header's 'AED237 9.50' appears to be a text-extraction spacing error for AED2,379.50; the itemised sums add correctly to AED149,679.50. SP1 and SP2 come from the rubric's tribunal-level table rather than from findings in this judgment.\"\n}"
+}

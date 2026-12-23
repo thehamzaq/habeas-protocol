@@ -1,22 +1,19 @@
 # Inter-rater reliability (IRR) exercise
 
 A Cohen's κ check on a stratified 20-judgment subsample of the corpus,
-with an independent human as the second coder. Coder A's grades are
-the original-procedure scores from `data/judgments.json` (LLM grader
-on the first-pass set, regex grader on the heuristic-graded set,
-recorded with grader-type provenance). Coder B is a qualified
-independent human reviewer; LLM-as-Coder-B is excluded by design
-(see "Why a single LLM coder is insufficient" below).
+with an independent human as the second coder. **Not yet run: there is
+no Coder B.** Coder A's grades are the LLM scores in
+`data/judgments.json`, from the logged run of 2026-12-23 (Claude Sonnet
+5.6; see `GRADING_SPEC.md`). Coder B is a qualified independent human reviewer;
+LLM-as-Coder-B is excluded by design (see "Why a second LLM is not
+enough" below).
 
-**Scope limit on the κ exercise.** The 20-judgment sample is drawn
-from the n=39 first-pass set (LLM grader), per
-`scripts/select_irr_sample.py`. The κ this exercise produces speaks
-to **LLM-grader stability against an independent human coder**, not
-to the validity of the regex-graded n=149 expansion. A separate IRR
-exercise on a stratified subset of the regex-graded entries is open
-work; until it runs, the regex-grader's heuristic validity is bound
-only by the within-corpus checks in `paper.md` §4.8 (adversarial
-self-sample) and §4.9 (SICC PR4 LLM recode).
+**Scope.** The sample is drawn from all 186 entries: 7 DIFC, 7 ADGM and
+6 SICC, spread across claim types. It was redrawn on 2026-12-24, after one
+model run had scored every entry; the earlier sample had no SICC. The κ
+speaks to agreement between the model and one human. Twenty judgments are
+enough to find a primitive the model misreads, and too few to compare
+courts.
 
 ## Files
 
@@ -30,16 +27,16 @@ self-sample) and §4.9 (SICC PR4 LLM recode).
 
 ## Protocol
 
-1. **Select.** `python3 scripts/select_irr_sample.py` — already run; 20
-   judgments stratified across (tribunal, claim_type) with seed=42.
+1. **Select.** `python3 scripts/select_irr_sample.py`, already run: 20
+   judgments, stratified by tribunal and then claim type, seed=42. It
+   refuses to overwrite the sample without `--force`.
 2. **Brief Coder B.** Independent reviewer reads `data/primitives.json`
    (the v0.2 rubric) and the 20 judgments at the URLs in
    `coder_b.template.json`. Reviewer records scores and rationale per
    primitive. Reviewer must be:
    - independent of Maxim Labs (no involvement in v0.1 / v0.2 design)
-   - qualified in the relevant law (UAE counsel for DIFC/ADGM judgments;
-     SG counsel or common-law academic for SICC)
-   - **NOT an LLM** — LLM-as-second-coder is not valid IRR (training-data
+   - qualified in the relevant law (UAE counsel or a common-law academic)
+   - **NOT an LLM**: LLM-as-second-coder is not valid IRR (training-data
      overlap with Coder A's reasoning, lack of accountability).
 3. **Score.** `python3 scripts/score_irr.py` reads `coder_b.json`,
    computes per-primitive Cohen's κ + bootstrap 95% CI, writes
@@ -50,7 +47,7 @@ self-sample) and §4.9 (SICC PR4 LLM recode).
    adjudication notes are themselves part of the protocol; they show
    where the rubric is ambiguous.
 
-## Audit-recommended target
+## Target
 
 κ ≥ 0.7 per primitive (substantial agreement). Cells below 0.7 indicate
 rubric ambiguity that must be addressed before publication. PR3
@@ -58,11 +55,10 @@ rubric ambiguity that must be addressed before publication. PR3
 the cells most likely to show disagreement, given the inherent
 judgement involved.
 
-## Why a single LLM coder is insufficient
+## Why a second LLM is not enough
 
-A single LLM (the system that drafted v0.2 of this audit) re-coding the
-sample would produce κ ≈ Coder A by construction — same statistical
-priors, same training data, same prompt-induced framing. The κ would
+An LLM re-scoring the sample would tend to agree with Coder A because it
+shares the same training data and the same framing from the prompt. The κ would
 look high but would not measure what the reviewer cares about: whether
 *humans*, applying the rubric in good faith, agree.
 

@@ -1,77 +1,74 @@
 #!/usr/bin/env python3
-"""Phase 0 spike scraper. Pull listing pages, extract judgment URLs, download HTML."""
-import os
+"""Download DIFC Courts judgments to data/raw/judgments/.
+
+The DIFC site was rebuilt in 2026. Its old listing and the
+/rules-decisions/judgments-orders/... addresses are gone, so this script reads
+the sitemap and takes the newest orders. Consequences:
+
+  - It does not rebuild the April 2026 pull behind the 32 scored entries.
+    `link` in data/judgments.json has a working address for 30 of them (24 on
+    the live site, 6 at the Internet Archive).
+  - New addresses end in an id that says nothing about the case, so files are
+    named <date>_<id>.html.
+
+Files already on disk are skipped. Exits 1 if the sitemap lists no orders or
+any download fails.
+
+Usage: python3 scripts/fetch_difc.py [how_many, default 40]
+"""
 import re
 import sys
 import time
 import urllib.request
-from html.parser import HTMLParser
+from pathlib import Path
 
 UA = "Mozilla/5.0 (compatible; habeas-spike/0.1)"
-BASE = "https://www.difccourts.ae"
-LISTING = BASE + "/rules-decisions/judgments-orders?ccm_paging_p={p}&ccm_order_by=ak_date&ccm_order_by_direction=desc"
-OUT = os.path.dirname(os.path.abspath(__file__)) + "/../data/raw/judgments"
-
-DIVISIONS = (
-    "court-first-instance", "court-appeal", "arbitration", "small-claims-tribunal",
-    "technology-and-construction-division", "digital-economy-court", "enforcement",
-    "joint-judicial-committee", "court-administrative-orders",
+SITEMAP = "https://www.difccourts.ae/sitemap.xml"
+OUT = Path(__file__).resolve().parent.parent / "data" / "raw" / "judgments"
+ORDER = re.compile(
+    r"<loc>(https://www\.difccourts\.ae/rules-and-decisions/judgements-orders"
+    r"/(\d{4})/(\d{2})/(\d{2})/([A-Za-z0-9-]+))/?</loc>"
 )
 
-def fetch(url, dest):
-    if os.path.exists(dest):
-        return
+
+def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
-        data = r.read()
-    with open(dest, "wb") as f:
-        f.write(data)
-    time.sleep(0.5)
+        return r.read()
 
-def extract_judgment_urls(listing_html):
-    """Pull only links that match a real judgment slug (not division index pages)."""
-    urls = set()
-    pattern = re.compile(
-        r'href="(https://www\.difccourts\.ae/rules-decisions/judgments-orders/(?:'
-        + "|".join(DIVISIONS)
-        + r')/[a-z0-9][^"]+)"'
-    )
-    for m in pattern.finditer(listing_html):
-        urls.add(m.group(1))
-    return sorted(urls)
 
-def slug(url):
-    return url.rsplit("/", 1)[-1]
+def newest_orders(sitemap, limit):
+    """[(url, filename)], newest first."""
+    found = {(y, m, d, slug): url for url, y, m, d, slug in ORDER.findall(sitemap)}
+    return [(found[k], f"{'-'.join(k[:3])}_{k[3]}.html")
+            for k in sorted(found, reverse=True)[:limit]]
+
 
 def main():
-    os.makedirs(OUT, exist_ok=True)
-    pages = int(sys.argv[1]) if len(sys.argv) > 1 else 2
-    all_urls = []
-    for p in range(1, pages + 1):
-        listing_path = f"{OUT}/_listing_p{p}.html"
-        fetch(LISTING.format(p=p), listing_path)
-        with open(listing_path) as f:
-            html = f.read()
-        urls = extract_judgment_urls(html)
-        print(f"page {p}: {len(urls)} judgments")
-        all_urls.extend(urls)
-
-    # Dedupe, preserve order
-    seen = set()
-    deduped = []
-    for u in all_urls:
-        if u not in seen:
-            seen.add(u)
-            deduped.append(u)
-    print(f"total unique: {len(deduped)}")
-
-    for u in deduped:
-        dest = f"{OUT}/{slug(u)}.html"
+    limit = int(sys.argv[1]) if len(sys.argv) > 1 else 40
+    orders = newest_orders(get(SITEMAP).decode("utf-8"), limit)
+    if not orders:
+        sys.exit(f"No orders found in {SITEMAP}: the site layout has changed again.")
+    OUT.mkdir(parents=True, exist_ok=True)
+    failed = 0
+    for url, name in orders:
+        dest = OUT / name
+        if dest.exists():
+            continue
         try:
-            fetch(u, dest)
-            print(f"  saved {slug(u)[:60]}")
-        except Exception as e:
-            print(f"  FAIL {slug(u)[:60]}: {e}")
+            data = get(url)
+        except OSError as e:
+            failed += 1
+            print(f"FAIL {url}: {e}", file=sys.stderr)
+            continue
+        tmp = dest.with_suffix(".tmp")
+        tmp.write_bytes(data)
+        tmp.replace(dest)
+        print(f"saved {name}")
+        time.sleep(0.5)
+    if failed:
+        sys.exit(f"{failed} of {len(orders)} downloads failed; run again to retry them.")
+
 
 if __name__ == "__main__":
     main()

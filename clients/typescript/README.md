@@ -10,7 +10,7 @@ No runtime dependencies; uses the platform's `fetch`. Node ≥18 has `fetch` glo
 import { HabeasClient } from './habeas';
 
 const c = new HabeasClient();          // default: http://127.0.0.1:5544
-const h = await c.health();            // { status: { ok: true, judgments: 119 } }
+const h = await c.health();            // { status: { ok: true, judgments: 186 } }
 
 const out = await c.ruleRun(
   'difc_rdc_part_38',

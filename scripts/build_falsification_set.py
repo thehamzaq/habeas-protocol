@@ -51,12 +51,18 @@ import json
 from datetime import date
 from pathlib import Path
 
+from _files import write_json_atomic
 
 HERE = Path(__file__).resolve().parent.parent
 OUT = HERE / "data" / "falsification_set.json"
 
 CODER = "MaximLabs (provisional-class-default)"
 CODED_ON = date(2026, 5, 3).isoformat()
+SCORING_BASIS = (
+    "Author-assigned class-level default reflecting the published structural "
+    "form of the instrument class. NOT a per-instance LLM grading. Bind to "
+    "named instruments + practitioner review before publication-grade citation."
+)
 
 
 def entry(
@@ -91,10 +97,12 @@ def entry(
         "coding": {
             "coder": CODER,
             "coded_on": CODED_ON,
-            "gold_set": False,
             "notes": notes
             or "Provisional class-default scoring; hand-validation required "
             "before publication.",
+            "run_date": CODED_ON,
+            "grader_type": "author_class_default",
+            "scoring_basis": SCORING_BASIS,
         },
     }
 
@@ -647,7 +655,7 @@ def main():
         "n_total": len(entries),
         "entries": entries,
     }
-    OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    write_json_atomic(OUT, payload)
     print(f"wrote {OUT} with {len(entries)} entries across "
           f"{len(payload['classes'])} classes")
 

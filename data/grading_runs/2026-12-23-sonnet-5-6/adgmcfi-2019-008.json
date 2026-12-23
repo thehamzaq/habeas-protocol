@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2019-008",
+  "neutral_citation": "[2019] ADGMCFI 0007",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:09+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2019_ADGMCFI_0007_ADGMCFI2019008_A4_v_B4_Judgment_of_Justice_Sir_Andrew_Smith_171019_Redacted_v.txt",
+  "source_sha256": "421c0c351177f74bee1e45d918e9a109012ff050cba323e64f890c7a3f69ed59",
+  "source_chars": 23126,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9164,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2754
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 2,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are anonymised as A4 (Claimant, 'a company registered in Abu Dhabi') and B4 (Defendant, 'also incorporated in Abu Dhabi'), with Clyde & Co and Ms Heather Nevin for A4 and B4 recorded as not represented, which fits the rubric's score-2 example of anonymisation that preserves party identifiers.\",\n    \"pr2\": \"The main record is dated and attributed (claim form of 25 June 2019, order of 4 July, certificate of 16 July, order of 21 August, B4's letter of 4 September, certificate of 9 September, Award of 14 November 2018), although the para 6 directions order, the statement of costs and the underlying contracts are undated.\",\n    \"pr3\": \"Specific provisions of named and year-identified instruments are applied, including Arbitration Regulations 2015 ss 56(1), 56(3), 56(5) and 57(1), Procedure Rules 2016 rules 37 and 198, and ss 16 and 227 of the 2015 Courts Regulations.\",\n    \"pr4\": \"Service, extensions, a 23 September 2019 hearing and reasons are recorded, but this is the rubric's 'one-sided record but documented opportunity' (B4 filed no acknowledgment and did not attend), and the judgment does not record service of the para 6 order that fixed the hearing.\",\n    \"pr5\": \"The application is granted with identified sums (US$522,782.48 at 8.75%, £11,500 and £10,588.17 at 8.5%, each with interest from 14 November 2018), costs of AED 100,000, and a 14-day set-aside right after service, although the formal order is not reproduced and no date for paying costs is stated.\",\n    \"pr6\": \"The bridge is explicit: a New York Convention award is enforced 'as if it were a judgment of the Court' under s 56(1)(b), and s 56(5) provides for enforcement outside ADGM under applicable legislation.\",\n    \"sp1\": \"The rubric assigns ADGM Courts 2, consistent with paras 8-9, which show the ADGM Board of Directors enacting the regulations that the judge applies.\",\n    \"sp2\": \"The rubric assigns ADGM Courts 2, although this judgment itself shows only B4's right to apply to the same Court to set the order aside and describes no appeal route.\"\n  },\n  \"notes\": \"(1) Internal date inconsistency: para 1 says the LCIA proceedings were brought on 8 March 2018, while para 13 dates the request for arbitration 8 May 2018. (2) Notice had defects: the claim form served omitted the page on the acknowledgment deadline and consequences, and service of the 21 August order was disputed and then dispensed with if it had not occurred. (3) PR4 is the closest call: a reading that treats B4's repeated opportunities and its correspondence with the Court as completing the procedural triplet would support 2. (4) PR6 scores the legal bridge, not practical recovery: para 23 finds no evidence either way that would show B4 lacks assets in ADGM, and the judgment does not decide how onshore UAE courts would treat the order.\"\n}"
+}

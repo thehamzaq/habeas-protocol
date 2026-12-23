@@ -6,21 +6,10 @@ field names (`element`, `made_out`, `rdc_condition`), same output field
 names (`order_grantable`, `nph_made_out`, etc.), same gate semantics
 (every required enum value must appear with `made_out=true`; duplicates
 and over-pleading are tolerated; empty inputs reject).
-
-This file ALSO provides the legacy `third_party_disclosure` function used
-by trace-07's evaluator (that function takes a different shape — `label`
-and `satisfied` plus respondents/windows — and is retained for the
-trace's narrative-friendly inputs). The two functions are separate
-APIs; the rule-library conformance test exercises the Catala-mirroring
-function (`third_party_disclosure_gates`).
 """
 
 from typing import List
 
-
-# ---------------------------------------------------------------------
-# Catala-mirroring evaluator (the rule-library API).
-# ---------------------------------------------------------------------
 
 NPH_REQUIRED_ELEMENTS = (
     "NPE_WrongEstablished",
@@ -84,53 +73,4 @@ def third_party_disclosure_gates(
     }
 
 
-# ---------------------------------------------------------------------
-# Legacy trace-07 evaluator (NOT a Catala mirror — narrative inputs
-# with respondents and compliance windows). Retained for trace-07's
-# evaluate.py.
-# ---------------------------------------------------------------------
-
-def third_party_disclosure(
-    norwich_pharmacal_elements: List[dict],
-    bankers_trust_elements: List[dict],
-    rdc_2852_conditions: List[dict],
-    respondents: List[dict],
-    compliance_windows: dict,
-) -> dict:
-    """Trace-07 narrative evaluator. Accepts {label, satisfied} list
-    items and emits trace-friendly output including respondents and
-    compliance windows. NOT a Catala mirror — see
-    third_party_disclosure_gates above for that.
-    """
-    def _gate(items):
-        for x in items:
-            if not isinstance(x["satisfied"], bool):
-                raise ValueError(
-                    f"satisfied must be true or false, got {x['satisfied']!r}")
-        return len(items) > 0 and all(x["satisfied"] for x in items)
-
-    nph = _gate(norwich_pharmacal_elements)
-    bt = _gate(bankers_trust_elements)
-    rdc = _gate(rdc_2852_conditions)
-    all_gates = nph and bt and rdc
-
-    n_resp = len(respondents)
-    n_opposing = sum(1 for r in respondents
-                     if r.get("opposes_substance", False))
-
-    return {
-        "nph_made_out": nph,
-        "bankers_trust_made_out": bt,
-        "rdc_2852_made_out": rdc,
-        "all_gates_satisfied": all_gates,
-        "order_granted": all_gates,
-        "n_respondents": n_resp,
-        "n_respondents_opposing_substance": n_opposing,
-        "information_window_days":
-            compliance_windows.get("information_confirmation_days"),
-        "documents_window_days":
-            compliance_windows.get("documents_production_days"),
-    }
-
-
-__all__ = ["third_party_disclosure_gates", "third_party_disclosure"]
+__all__ = ["third_party_disclosure_gates"]

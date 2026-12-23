@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 15/2025",
+  "neutral_citation": "[2026] SGHC(I) 3",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:23+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2026_SGHCI_3.txt",
+  "source_sha256": "335e9d788e62d8a7817d6abeed3de4e46d8051548b4e80d0c26153512c049c1a",
+  "source_chars": 47705,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 20981,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2634
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Both parties are named in full as claimant and defendant with counsel of record, and HTIC 'was incorporated in the Philippines in 1994', but the defendant FTMRC's jurisdiction of incorporation or residence is never stated and is not inferred here.\",\n    \"pr2\": \"Key instruments and events are dated (Lease Contract 29 December 2000, Deed of Assignment 5 July 2021, Award 6 May 2025, leave granted 30 September 2025), but the witness statement, 'first supporting affidavit' and parties' submissions in OA 15 are largely undated, and the footnote markers carry no source text in this copy.\",\n    \"pr3\": \"The court cites specific provisions of identified instruments, including Art 34(2)(a)(i) of the Model Law, s 3(1) of the International Arbitration Act 1994 (2020 Rev Ed), para 3.2.3 of the SICC Procedural Guide and Art 1649 of the Philippine Civil Code.\",\n    \"pr4\": \"The record shows a 9 December 2025 date with judgment reserved, counsel for both sides, that 'Both parties duly addressed us' through Philippine counsel, and a reasoned judgment delivered on 26 March 2026.\",\n    \"pr5\": \"The principal outcome is unambiguous ('We allow HTIC's setting aside application') and limited to the first ground, with costs reserved to the same court on submissions due within 21 days and limited to 15 pages.\",\n    \"pr6\": \"The judgment states that the Model Law has the force of law in Singapore under s 3(1) of the IAA, but it identifies no explicit mechanism, such as the New York Convention, for giving the set-aside effect outside Singapore, including in the Philippines.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, consistent with the court applying legislation such as the IAA and the Model Law that it did not itself enact.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal-level score of 2, although this judgment does not itself mention any appeal route.\"\n  },\n  \"notes\": \"PR1 is a strict call: the parties are not ambiguous, and the deduction rests only on FTMRC's unstated jurisdiction. Para 22 says Art 20.1 prohibited assignment of rights and obligations without consent, but the quoted lease text places that restriction in Art 20.2 (Art 20.1 concerns binding effect on successors and permitted assigns), which appears to be a drafting error. The appended media summary is expressly not a substitute for the court's reasons and was not relied on for scoring.\"\n}"
+}

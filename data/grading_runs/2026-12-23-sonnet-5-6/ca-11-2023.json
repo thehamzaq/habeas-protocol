@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 11/2023",
+  "neutral_citation": "[2024] SGCA(I) 6",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:42+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGCAI_6.txt",
+  "source_sha256": "45b010b88ef17fe8a4ea69add92028e6dd053431f0d2ccc1f69fe4c4ea637be1",
+  "source_chars": 78794,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 26641,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2351
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are anonymised but keep stable identifiers and capacities (CZT, Appellant, 'Foreign Constructor'; CZU, Respondent, 'State Party'), with counsel and firms listed for both, which fits the rubric's score-2 anonymisation example even though neither party's jurisdiction is disclosed.\",\n    \"pr2\": \"Pleadings and briefs are pinpointed by party and paragraph (e.g. Statement of Defence paras 32 and 33, Statement of Reply para 43) but are undated, as is the award, and only items such as the 25 November 2020 hearing transcript carry a date, so the case file cannot be reconstructed from the judgment.\",\n    \"pr3\": \"The judgment pinpoints case law (e.g. Soh Beng Tee at [29] and [65]) but applies the 'rules of natural justice' without citing any statutory clause or version as the set-aside ground, and Art 34(2)(a)(iii) of the Model Law is mentioned only as not relevant on appeal.\",\n    \"pr4\": \"The record shows an appeal heard on 2 July 2024 before three judges, with judgment reserved, senior counsel for both sides, both sides' arguments addressed, and reasons delivered on 13 September 2024.\",\n    \"pr5\": \"'The appeal should be dismissed' is unambiguous and the Appellant is to pay costs, but the costs amount is left open pending submissions 'within 14 days', despite the Respondent having sought $180,000.\",\n    \"pr6\": \"The judgment identifies no enforcement mechanism, treaty or reciprocal regime for the dismissal or the costs order, so enforceability is only implicit in the Singapore court's ordinary authority.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and the judges here apply authority and refer to instruments such as the Model Law that they did not promulgate as a tribunal.\",\n    \"sp2\": \"The judgment is itself a Court of Appeal review (Civil Appeal No 11 of 2023) of a three-judge SICC decision, showing a defined appeal path to a different decision-making body.\"\n  },\n  \"notes\": \"PR1: a stricter reading of the definition would give 1, because jurisdiction of incorporation or residence is withheld ('Country D' appears only in quoted SICC text). PR5: the dismissal itself is final; the score of 1 reflects only the unresolved costs quantum. SP1 and SP2: the rubric's table names the SICC, not the Singapore Court of Appeal that issued this judgment, so applying the SICC score assumes it covers appeals from that court. The appended Case Summary states that it is not a substitute for the reasons and was not relied on as an independent source.\"\n}"
+}

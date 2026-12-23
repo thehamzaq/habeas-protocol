@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 011/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:48+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0112025-five-holding-limited-difc-v-brij-dhirubhai-patel.txt",
+  "source_sha256": "e24e5f900a84b04b14e086328966ee22044f8f0a2181a7ffce20b9cb81d23716",
+  "source_chars": 23037,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8587,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2906
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named as 'Five Holding Limited (DIFC)', Claimant, and 'Brij Dhirubhai Patel', Defendant, and para 14 confirms the Claimant's DIFC incorporation, but the Defendant's residence or jurisdiction is not stated and no counsel of record is listed for either side.\",\n    \"pr2\": \"The Claim Form (7 February 2025), February Order (3 February 2026, with judge named), Appeal Notice (23 February 2026) and opposition submissions (12 March 2026) are dated and attributed, but the Particulars of Claim, Employment Contract and hearing are undated and para 4 expressly omits the facts and procedural history, so the case file cannot be reconstructed from this ruling alone.\",\n    \"pr3\": \"The ruling cites specific provisions, including RDC 44.19, 44.29(2) and 44.34(a)-(b) and Article 14(1) of Law No. 2 of 2025 (quoted verbatim, with the Article 2 definitions), identifying the law by number and year.\",\n    \"pr4\": \"The order records the Defendant's Appeal Notice of 23 February 2026 and the Claimant's opposition of 12 March 2026, addresses both sides' arguments and gives a Schedule of Reasons, although para 3 notes the Applicant failed to serve a sealed Appellant's Notice and no PTA hearing is mentioned.\",\n    \"pr5\": \"Dismissal of the PTA Application is unambiguous and costs on the standard basis are awarded with a 5-working-day deadline for Statements of Costs, but the amount is left 'to be assessed by the Court' and no payment deadline or interest is stated.\",\n    \"pr6\": \"The order is issued by an Assistant Registrar of the DIFC Courts but identifies no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge for the costs award or dismissal, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a score of 2, consistent with the judge applying separately identified instruments (the RDC and Law No. 2 of 2025).\",\n    \"sp2\": \"The rubric assigns DIFC Courts a score of 2, and the ruling shows a defined permission-to-appeal gate under RDC 44.19, although this application was decided by the same judge who made the February Order.\"\n  },\n  \"notes\": \"PR5 is the closest call: the main outcome is final, but it is scored 1 because costs quantum needs a later assessment. The order does not say whether the refusal of permission can be renewed before another judge or court. Apparent drafting defects: para 3 is garbled around the RDC 44.34(a) and 44.29(2) references; para 32 refers to 'repeating paragraph 20 of this Order', which is a summary of the Respondent's submissions and may be a wrong cross-reference; para 36 refers to 'alleged damages suffered by the Applicant', which appears to invert the parties. Gulf Petrochem and Kahlon are relied on by short name without full citations in this text. Website navigation text in the input was disregarded.\"\n}"
+}

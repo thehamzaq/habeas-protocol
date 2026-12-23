@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-019",
+  "neutral_citation": "[2025] ADGMCFI 0006",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:16+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-019_-_Judgment_of_Justice_Paul_Heath_KC_Jurisdiction_Decision_28032025_SEALED.txt",
+  "source_sha256": "a66d5fdc546737551bf6fc16b25c5bc5ffdd9328578b8e3fa3652f57927a6bf2",
+  "source_chars": 9546,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8437,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2051
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with their capacity as Claimant and Defendant and representation is recorded ('Horizons & Co Law Firm'; 'Self-represented'), but neither the claimant's residence nor the defendant's jurisdiction of incorporation is expressly stated, as 'L.L.C.' and the footnote 5 address in Masdar City do not establish it.\",\n    \"pr2\": \"The Agreement (11 April 2022) and the judge's directions (11 February 2025) are dated, but the claim form, the jurisdiction objection and the 'witness statements ... filed in support of, and in opposition to' it have no filing dates, and the witnesses are not named, so the case file cannot be reconstructed.\",\n    \"pr3\": \"The judgment cites and applies Article 13(7)(a) and (b) of Abu Dhabi Law No. (4) of 2013 as amended by Law No. (12) of 2020, Article 2 of Cabinet Resolution No. (41) of 2023, and Rule 38(2) of the ADGM Court Procedure Rules 2016.\",\n    \"pr4\": \"Siadah International 'has been served with the Claim' and objected to jurisdiction, witness statements were filed on both sides under directions, and the matter was decided on the papers with reasons.\",\n    \"pr5\": \"The jurisdiction outcome is clear ('this Court has no jurisdiction to hear the Claim'), but the costs amount is left to agreement or later summary assessment, with no sum or payment deadline.\",\n    \"pr6\": \"The order is issued by the ADGM Courts Registrar, but it names no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge for the costs award, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying instruments identified as Abu Dhabi legislation, a Cabinet Resolution and the ADGM Court Procedure Rules 2016.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment itself mentions no appeal route, permission requirement or time limit.\"\n  },\n  \"notes\": \"SP1 and SP2 come from the rubric's tribunal-level table rather than from findings in the judgment. The judge raised the Clause 28 arbitration agreement although neither party had, and the text does not show that either was invited to comment. The point is expressed conditionally ('might have excluded') and is not the stated basis of the decision, so PR4 was not reduced. The header refers to a 'Jurisdiction Application' without giving its filing date, and the costs order cites no specific costs rule.\"\n}"
+}

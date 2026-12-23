@@ -15,6 +15,8 @@ import random
 import statistics
 from pathlib import Path
 
+from _files import write_json_atomic
+
 ROOT = Path(__file__).resolve().parent.parent
 JUDGMENTS = ROOT / "data" / "judgments.json"
 OUTPUT_JSON = ROOT / "data" / "bootstrap_ci.json"
@@ -59,7 +61,14 @@ def bootstrap_diff_ci(a, b, n_resamples=N_RESAMPLES, alpha=ALPHA, rng=None):
 
 
 INTERPRETATION = (
-    "These are case-resampling (ordinary nonparametric bootstrap) intervals: judgments are resampled with replacement within each tribunal. They describe how much each mean moves with which cases are in the sample. They do not capture grader error, and they are not population intervals: the 188 entries are a convenience sample assembled by the procedures documented in data/sources.md, not a random draw from a defined population of judgments."
+    "One model scored every entry, so the court means share a grader. They are still not a "
+    "ranking of the courts: the mix of case types differs between courts, the grader saw which "
+    "court each ruling came from, and no person has checked the scores. These are case-resampling "
+    "(ordinary nonparametric bootstrap) intervals: judgments are resampled with replacement within "
+    "each tribunal. They describe how much each mean moves with which cases are in the sample. "
+    "They do not capture grader error, and they are not population intervals: the entries are a "
+    "convenience sample assembled by the procedures documented in data/sources.md, not a random "
+    "draw from a defined population of judgments."
 )
 
 
@@ -124,14 +133,31 @@ def main():
         print(f"| {short[a]} − {short[b]} | {d:+.3f} | "
               f"[{lo:+.3f}, {hi:+.3f}] | {sig} |")
 
-    OUTPUT_JSON.write_text(json.dumps({
+    # Costs rulings only: the one case type with enough entries in two courts.
+    costs = {t: [composite_mean(j["primitive_scores_v02"]) for j in judgments
+                 if j["tribunal"] == t and j["claim_type"] == "costs_assessment"]
+             for t in short}
+    costs_out = {}
+    for t in ("DIFC Courts", "Singapore International Commercial Court"):
+        m, lo, hi = bootstrap_mean_ci(costs[t])
+        costs_out[short[t]] = {"n": len(costs[t]), "mean": round(m, 4),
+                               "ci_lo": round(lo, 4), "ci_hi": round(hi, 4)}
+    d, lo, hi = bootstrap_diff_ci(costs["Singapore International Commercial Court"],
+                                  costs["DIFC Courts"])
+    costs_out["SICC_minus_DIFC"] = {"delta": round(d, 4), "ci_lo": round(lo, 4),
+                                    "ci_hi": round(hi, 4)}
+    costs_out["note"] = f"ADGM has {len(costs['ADGM Courts'])} costs rulings, too few to use."
+    print(f"\n## Costs rulings only\n\n{json.dumps(costs_out, indent=2)}")
+
+    write_json_atomic(OUTPUT_JSON, {
         "interpretation": INTERPRETATION,
         "n_resamples": N_RESAMPLES,
         "alpha": ALPHA,
         "seed": SEED,
         "tribunals": results,
         "pairwise_differences": diffs_out,
-    }, indent=2) + "\n")
+        "costs_rulings_only": costs_out,
+    }, newline=True)
     print(f"\nWrote {OUTPUT_JSON.relative_to(ROOT)}")
 
 

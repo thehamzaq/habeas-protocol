@@ -1,0 +1,25 @@
+{
+  "case_no": "APP-2019-001",
+  "neutral_citation": "[2020] ADGMCA 0001",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:27+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCA-APP-2019-001-Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC-Judgment-26012020.txt",
+  "source_sha256": "6b7051d568fb37d567e51b88dd8d4ee861cd1c0b39497dc39df46657400ada94",
+  "source_chars": 5141,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2701,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2582
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The order names 'Skelmore Hospitality Group Ltd.' (Applicant) and 'Rosewood Hotel Abu Dhabi LLC' (Respondent) and lists Bird & Bird (MEA) LLP and Freshfields Bruckhaus Deringer, but states no jurisdiction of incorporation or residence for either party, and none is inferred from the names.\",\n    \"pr2\": \"Paragraph 2 dates and attributes the Costs Submissions (8 January 2020), Response (21 January 2020) and Reply (23 January 2020), and the order also identifies the 1 September 2019 refusal and the 27 May 2019 decision of Justice Stone, although the underlying Application and its Response are undated.\",\n    \"pr3\": \"'Practice Direction 9' is named for the Indicative Average Hourly Rate, but without paragraph or version, and no specific provision is cited for the standard-basis test of proportionality and reasonableness applied in paragraph 3.\",\n    \"pr4\": \"The record shows submissions, a response and a reply from the parties (paragraph 2), a disposition on the papers ('No hearing'), and reasons addressing the contested hourly rate and discount (paragraphs 4 to 9).\",\n    \"pr5\": \"The outcome is unambiguous: the Applicant pays the Respondent's costs assessed at USD11,220.85 (header and paragraph 10), although no payment deadline or post-judgment interest is stated.\",\n    \"pr6\": \"The order is issued by the Registrar of ADGM Courts but identifies no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, and the judges are shown applying an instrument (Practice Direction 9) rather than making it in this ruling.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, and the order shows a tiered structure with a Court of First Instance decision taken to the Court of Appeal on an application for permission, which was refused.\"\n  },\n  \"notes\": \"PR3 is the closest call. The rubric's score-2 examples include citing a specific Practice Direction, but the score here is 1 because Practice Direction 9 serves as a rate benchmark and does not bind the whole assessment. The 85% figure also rests on 'prevailing practice in the DIFC Courts and the Dubai World Tribunal' and on the Respondent's reasons, which are accepted in paragraph 8 but not restated. The arithmetic USD13,201.00 x 85% = USD11,220.85 is correct. 'A discount of 85%' is loosely worded, since 85% is the proportion recovered, not the amount deducted. There is an apparent currency inconsistency in paragraph 5: USD874 is equated to AED3,287.99, but at the rate implied by USD850 = AED3,121.63 it would be about AED3,210. This does not change the award, which uses USD850.\"\n}"
+}

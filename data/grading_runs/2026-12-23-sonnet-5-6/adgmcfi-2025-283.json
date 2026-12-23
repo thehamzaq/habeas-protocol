@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-283",
+  "neutral_citation": "[2026] ADGMCFI 0005",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:48+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-283_-_Judgment_Summary_Judgment_04022026_SEALED.txt",
+  "source_sha256": "adcdfaf00f7bc19d944266705060f34f3d33e49ad2907dbf45b121cf3aa5ac51",
+  "source_chars": 26888,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11303,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2420
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives corporate names, party roles and a representation block, but states no jurisdiction of incorporation or residence for any defendant and spells the Second Defendant 'THREE SIXITY' in the header against 'Three Sixty' in the body.\",\n    \"pr2\": \"Key documents and events are dated (Lease of 12 December 2021, Attested Tenancy Contract of 12 April 2022, termination notice of 12 March 2024, filing on 27 August 2025), but the applications, pleadings, 'written materials', costs information and evidence of dishonoured cheques are not identified by filing date, so the case file cannot be reconstructed.\",\n    \"pr3\": \"The judgment applies specific provisions, including ADGM Court Procedure Rules 2016, Rules 68(1)(a), 9(2)(a) and 75, PD 7 paragraphs 7.33 and 7.34(b), and section 1(1) of the Application of English Law Regulations 2015.\",\n    \"pr4\": \"A hearing on 20 January 2026 is recorded at which counsel for Castello and for the applicant defendants made submissions, Castello resisted the applications, reasons are given, and timed costs submissions are directed because Castello had not yet had an opportunity to respond on costs.\",\n    \"pr5\": \"Paragraph 45 enumerates that summary judgment is entered for Three Sixty, Modon and MENA, that the Strike Out and Security for Costs Applications are dismissed, and sets dated costs deadlines, with only the ancillary question of costs reserved to the same judge.\",\n    \"pr6\": \"The judgment records the ADGM Court's exclusive jurisdiction under Abu Dhabi Law No. (4) of 2013, article 13(7), but identifies no explicit mechanism for enforcing the ruling or compelling performance beyond the tribunal.\",\n    \"sp1\": \"The rubric's tribunal score for ADGM Courts is 2, consistent with the judge applying externally identified instruments such as the ADGM Court Procedure Rules 2016, Cabinet Resolution No. (41) of 2023 and Abu Dhabi legislation.\",\n    \"sp2\": \"The rubric's tribunal score for ADGM Courts is 2, although this judgment itself mentions no appeal route, permission requirement or time limit for appeal.\"\n  },\n  \"notes\": \"PR1 is a strict call: the parties are identifiable and counsel are listed, but the rubric's jurisdiction element is not met for the defendants. The representation block lists Mr Richard Bell for the 'First and Third Defendants', while paragraph 11 says TSL (First Defendant) did not enter an appearance at the hearing and paragraph 28 refers to Mr Bell only for Modon. Footnote 24 cites 'ADGM Civil Procedure Rules 2016', while the rest of the judgment cites the 'ADGM Court Procedure Rules 2016'. Paragraphs 40-42 say the security for costs case was made out, but the application is formally dismissed as unnecessary to determine (paragraphs 45(c) and 46). Claims against TSL remain for trial. SP1 and SP2 are taken from the rubric's tribunal table rather than established by the judgment's text.\"\n}"
+}

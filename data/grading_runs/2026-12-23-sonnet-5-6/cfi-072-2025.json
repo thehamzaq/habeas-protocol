@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 072/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:34+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0722025-difc-investments-ltd-v-difc-registrar-companie.txt",
+  "source_sha256": "bd37478c2f98a19280616f4c1b71bdfed89463bc0b583dfa9e40e3c6610dd530",
+  "source_chars": 2611,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1836,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2392
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 1,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The order names \\\"DIFC Investments Ltd\\\" as Claimant and \\\"DIFC Registrar of Companies\\\" as Defendant, but gives no jurisdiction of incorporation or residence and no counsel of record, and identifies the affected company, \\\"NeemTree Restaurant and Lounge Ltd\\\", by name only.\",\n    \"pr2\": \"Both cited filings are dated and attributable from their nature or express wording (the \\\"Part 8 Claim Form filed on 11 July 2025\\\" in the claim and the Defendant's \\\"Acknowledgment of Service dated 11 July 2025\\\"), although no witness statements, exhibits or prior orders are mentioned.\",\n    \"pr3\": \"\\\"Articles 33(1)(b) and 33(1)(f) of the DIFC Operating Law (Law No. 7 of 2018)\\\" are cited in connection with the Registrar's maintenance of the register, but they are not clearly stated as the power applied to order restoration, and the order's own stated authority is only the generic \\\"Rules of the DIFC Courts\\\".\",\n    \"pr4\": \"Notice and an opportunity to respond are visible through the Acknowledgment of Service \\\"admitting the Claim in its entirety\\\", but no hearing is recorded and no reasons are given beyond the recitals of the claim and admission.\",\n    \"pr5\": \"Three numbered orders unambiguously direct restoration of the named company, publication of a notice on the Defendant's website and no order as to costs, although no deadline is set for publication.\",\n    \"pr6\": \"The order is issued by the DIFC Court of First Instance against the DIFC Registrar of Companies, so enforceability is implicit in ordinary court procedure, with no enforcement mechanism or bridge stated.\",\n    \"sp1\": \"The rubric's tribunal table assigns DIFC Courts a score of 2, consistent with the order citing a separately designated instrument, DIFC Law No. 7 of 2018.\",\n    \"sp2\": \"The rubric's tribunal table assigns DIFC Courts a score of 2, although this order itself mentions no appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"The order appears to be an uncontested disposal based on the Defendant's full admission. It is headed as the order of H.E. Justice Nassir Al Nasser and issued by Assistant Registrar Hayley Norton on 16 July 2025. It does not say when or why the company left the register, or what the Claimant's interest in restoring it is. PR3 is the closest call: a more lenient reading would treat the Article 33 citation as the basis of the claim and score it 2. SP1 and SP2 come from the rubric's tribunal table rather than from findings in this order. The website navigation text in the supplied page was disregarded.\"\n}"
+}

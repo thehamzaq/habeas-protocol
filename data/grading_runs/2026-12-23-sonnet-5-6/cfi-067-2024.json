@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 067/2024",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:49+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0672024-edouard-mandelkern-v-sami-bennani.txt",
+  "source_sha256": "446961bceeb2439610a20e86a96fbd3ddbabecdd5ef0591c7209be10b057ed2f",
+  "source_chars": 4157,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2372,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2845
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 0,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties appear only as 'EDOUARD MANDELKERN, Claimant' and 'SAMI BENNANI, Defendant', with no residence, jurisdiction, capacity beyond litigation role, or counsel of record.\",\n    \"pr2\": \"The Application (27 January 2025), Order (11 September 2025) and Statement of Costs (15 September 2025) are dated, but the Default Judgment is undated, 'all other relevant documents' are unidentified, and the Schedule of Reasons contradicts the recitals by giving the Order's date as 15 September 2025 and the application number as CFI-067-2025/1 instead of CFI-067-2024/1.\",\n    \"pr3\": \"The order cites specific provisions, namely RDC 38.40 for the payment period, RDC 38.8 and 38.23 for the assessment discretion, and Practice Direction No. 4 of 2017 for interest, although it gives no revision date for the RDC.\",\n    \"pr4\": \"Reasons are given and the Claimant's Statement of Costs is recorded, but nothing shows that the Defendant was served with it, was invited to respond or had any opportunity to be heard on costs, and no liberty to apply or return date is provided.\",\n    \"pr5\": \"The order requires the Defendant to pay the Claimant AED 20,000 within 14 days, failing which interest accrues at 9% per annum from the date of the order until full payment.\",\n    \"pr6\": \"This is a DIFC Court of First Instance costs order with a payment deadline and default interest, but it names no execution mechanism, reciprocal-enforcement instrument or other explicit bridge for compelling performance.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a score of 2, and the order is consistent with this in applying identified instruments (the RDC and Practice Direction No. 4 of 2017), though the text does not itself show who promulgated them.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, although this order mentions no appeal, permission-to-appeal gate or time limit for review.\"\n  },\n  \"notes\": \"PR4 is the most contestable score. It follows the rubric's 0 anchor ('no record of notice or opportunity to respond') as applied to the costs determination. The Defendant's earlier set-aside application shows participation on that application, not an opportunity to answer the costs claimed. The prior Order, including its paragraph 3, was not supplied and might show a costs timetable. Drafting defects: (1) the prior Order is dated both 11 and 15 September 2025; (2) the application number is given as both CFI-067-2024/1 and CFI-067-2025/1; (3) the award is described as 'around 50%' although AED 20,000 is exactly 50% of AED 40,000; (4) paragraph 3 runs interest from the date of the order upon default, while paragraph 7 of the reasons says interest accrues 'thereafter' under 'standard practice'. The operative paragraphs are clear enough to keep PR5 at 2. The order is headed as that of H.E. Justice Nassir Al Nasser and was issued by an Assistant Registrar. Website navigation text in the input was disregarded.\"\n}"
+}

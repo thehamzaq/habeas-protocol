@@ -1,9 +1,9 @@
 # Clerk project for the habeas-protocol rule library.
 #
-# These five modules are the deterministic computational cores of the
-# rules of decision applied in the working traces under spike/. They
+# These twelve modules are the deterministic computational cores of the
+# rules of decision applied in the traces under spike/. They
 # are kept here, separate from the traces, so they can be reused by the
-# Stage-2 dispute simulator and so that each rule's tests run in CI
+# dispute simulator (dashboard/simulator.html) and so that each rule's tests run in CI
 # independently of any specific trace.
 #
 # Build / run:
@@ -11,13 +11,9 @@
 #     clerk test --no-stdlib rules/
 #
 # Per-rule interpretation:
-#     catala interpret --no-stdlib rules/difc_rdc_part_38.catala_en
-#     catala interpret --no-stdlib rules/sg_iaa_s_31.catala_en
-#     catala interpret --no-stdlib rules/ladd_v_marshall.catala_en
-#     catala interpret --no-stdlib rules/uae_civil_code_art_390.catala_en
-#     catala interpret --no-stdlib rules/adgm_cpr_admissions.catala_en
+#     catala interpret --no-stdlib rules/<module>.catala_en
 #
-# JSON-mode output for any module (drop into Stage-2 services):
+# JSON-mode output for any module:
 #     catala interpret -F json --no-stdlib rules/<file>.catala_en
 #
 # All modules use --no-stdlib because they do not import Stdlib_en —
@@ -45,7 +41,7 @@ file = "ladd_v_marshall.catala_en"
 
 [[modules]]
 name = "uae_civil_code_art_390"
-description = "UAE Civil Code Article 390(2) — liquidated damages reduction for grossly exaggerated agreed compensation"
+description = "UAE Civil Code Article 390(2) — liquidated damages contract cap on liquidated damages and the court's power to vary the agreed sum"
 file = "uae_civil_code_art_390.catala_en"
 
 [[modules]]
@@ -65,7 +61,7 @@ file = "adgm_cpr_summary_judgment.catala_en"
 
 [[modules]]
 name = "difc_practice_direction_4_2017"
-description = "DIFC Practice Direction No. 4 of 2017 — arbitration costs framework (80% discretion / 14-day deadline / 9% interest)"
+description = "DIFC Practice Direction No. 4 of 2017 — interest on unpaid arbitration costs orders (discount set by the court / 14-day deadline / 9% interest from the order date)"
 file = "difc_practice_direction_4_2017.catala_en"
 
 [[modules]]
@@ -85,5 +81,5 @@ file = "adgm_arbitration_regulations_2015.catala_en"
 
 [[modules]]
 name = "difc_third_party_disclosure"
-description = "DIFC Norwich Pharmacal + Bankers Trust + RDC 28.52 — three conjunctive jurisdictional gates for compelled disclosure against a non-party financial institution"
+description = "DIFC Norwich Pharmacal + Bankers Trust + RDC 28.52 — three independent routes to compelled disclosure against a non-party financial institution"
 file = "difc_third_party_disclosure.catala_en"

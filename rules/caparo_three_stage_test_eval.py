@@ -62,11 +62,6 @@ def caparo_test(facts: dict) -> dict:
         "n_stages_satisfied": n_stages_satisfied,
         "first_failing_stage": first_fail,
         "duty_of_care_owed": owed,
-        "stage_findings": {
-            "stage_1_foreseeability": foreseeable,
-            "stage_2_proximity": proximity,
-            "stage_3_fair_just_reasonable": fjr,
-        },
     }
 
 

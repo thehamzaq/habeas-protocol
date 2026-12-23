@@ -1,0 +1,25 @@
+{
+  "case_no": "[2024] SGHC(I) 7",
+  "neutral_citation": "[2024] SGHC(I) 7",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:29+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_7.txt",
+  "source_sha256": "5c3fc2948f1d4aabde9ea4377e16754e8cdc724601bc06ca08575c214bc98248",
+  "source_chars": 97049,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 32302,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2438
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and body identify Kiri (plaintiff, 'incorporated and listed in India'), Senda ('incorporated in Hong Kong'), DyStar Global Holdings (Singapore) Pte Ltd and non-party Fan Jing (Chinese national, Senda's sole director), and counsel of record are listed, although none are shown for DyStar.\",\n    \"pr2\": \"The summonses and orders carry numbers and dates (e.g. SIC/SUM 21/2023 on 10 July 2023, the EJD order on 14 July 2023), but most affidavits, expert reports and written submissions are undated (e.g. 'Second affidavits of Ms Fan and Mr Wang were filed in reply'), so the case file cannot be fully reconstructed from the ruling.\",\n    \"pr3\": \"The ruling cites and applies specific provisions, including O 11 rr 2, 3(2) and 8, O 32 r 6, O 48 r 1 and O 62 r 5(1) of the Rules of Court (2014 Rev Ed), Articles 2 and 12 of the 1999 Treaty, and Article 284 of the Chinese Civil Procedure Law.\",\n    \"pr4\": \"Senda and Ms Fan brought the application to set aside the ex parte orders, both sides filed evidence and written submissions, leading counsel were heard on 19 February 2024, and reasoned judgment was delivered on 27 March 2024.\",\n    \"pr5\": \"Paragraph 110 states the fate of each challenged order by addressee, with a 10-day liberty to apply concerning Mr Ruan, and paragraph 111 separately reserves costs with a 28-day timeline, which is ancillary to the operative outcome.\",\n    \"pr6\": \"The orders take effect through the Singapore court's ordinary procedure, and the Treaty is addressed as a route for service and evidence-taking rather than as an explicit bridge for enforcing this ruling.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, consistent with the judge applying the Rules of Court as a cited instrument and following Court of Appeal authority.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a score of 2, and the judgment refers to appeals in the underlying litigation and to the Court of Appeal's binding instruction, although it states no appeal route for this ruling.\"\n  },\n  \"notes\": \"Scores rest on the judgment itself, not the appended Case Summary, which the text says is not a substitute for the Court's reasons. The summary cites [71] for the finding that the service out order was not contrary to Chinese law, but that finding is at [70]; [71] deals with an undeveloped Hong Kong law argument. Paragraph 70 rejects the Chinese law ground for the service out order, while [102] holds the substituted service contrary to Chinese law; these address different questions (the leave to serve out and the mode of service). Mr Ruan was not an applicant, and the relief affecting him rests partly on Kiri's counsel's concession at [16] and is subject to liberty to apply. PR6 concerns this ruling, not the EJD order, whose practical enforceability against Ms Fan the court doubts at [79].\"\n}"
+}

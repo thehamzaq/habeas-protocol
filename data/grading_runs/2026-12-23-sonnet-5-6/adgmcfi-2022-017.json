@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2022-017",
+  "neutral_citation": "[2022] ADGMCFI 0010",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:58+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2022-017_-_Judgment_of_Justice_Sir_Michael_Burton_GBE_22112022_SEALED.txt",
+  "source_sha256": "30f48cb388f2c153437a0eefbe95dc6d0e2dd3dba499ffee9517c8ef4c8282d9",
+  "source_chars": 16410,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6840,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2515
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'Moustafa Ashraf Abdelghani Mohammed Shaaban' and 'AUMET LTD' with their representatives, but states no residence for the Claimant and no jurisdiction of incorporation for the Defendant.\",\n    \"pr2\": \"Prior orders and key filings are dated (e.g. 9 February, 5 April, 29 June and 14 July 2022 orders and the 3 August 2022 application), but the parties' evidence 'in recent weeks' and the Claimant's 'various documents and literature' on share value are undated, and Mr Aqel's Abu Dhabi evidence is dated only to 'August of this year'.\",\n    \"pr3\": \"The stay is expressly grounded in 'Article 28 of Federal Law number 35 of 1992, as amended by Federal Law number 29 of 2005', which is quoted in material part, although no specific instrument is cited for refusing to set aside the judgments or for valuing the shares.\",\n    \"pr4\": \"A hearing on 8 November 2022 is recorded with submissions from both sides' representatives and principals (paragraph 1), and reasons are given for the dismissal, the stay and the assessment.\",\n    \"pr5\": \"The outcomes are explicit (renewed set-aside application 'dismissed', counterclaim stayed under Article 28, and payment to the Claimant of $36,900 with no interest), although no payment deadline is stated.\",\n    \"pr6\": \"The judgment is issued by the Registrar of the ADGM Courts and orders payment, but it identifies no enforcement mechanism, reciprocal regime or cross-jurisdictional bridge.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge here applying a Federal Law enacted by a separate body.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, and the judgment notes that 'There was no appeal' against the 5 April 2022 judgment, without itself setting out the appeal procedure.\"\n  },\n  \"notes\": \"PR2 is a borderline 1/2: the procedural chronology is detailed, but the evidence bearing on valuation is less traceable. PR5 is scored 2 because the operative outcome needs no further determination, but the missing payment deadline is a real gap. The counterclaim stay could be lifted on a further application if the onshore criminal proceedings were withdrawn (paragraphs 9-10). The decision is dated 8 November 2022 and was issued by the Registrar on 22 November 2022.\"\n}"
+}

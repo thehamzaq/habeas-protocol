@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 3/2024",
+  "neutral_citation": "[2024] SGCA(I) 9",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:42:58+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGCAI_9.txt",
+  "source_sha256": "5c63d55fc953347e178ef1c1ba8cede18348cf35db881461ea84499d7ff3127e",
+  "source_chars": 21180,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8100,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2292
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names 'Udenna Corporation' (Applicant) and 'Pertamina International Marketing & Distribution Pte Ltd' (Respondent) with counsel of record, but never expressly states either party's jurisdiction of incorporation or residence, and a Philippine service address or a 'Pte Ltd' suffix is not treated as a substitute.\",\n    \"pr2\": \"Key items are dated (Final Award 28 November 2023, SIC/ORC 69/2023 on 18 December 2023, SUM 27 on 3 June 2024, HSC Request 27 December 2023, service on 22 April 2024), but the OAS 3 filing and submissions, the expert opinions, the J.S. Held evidence, Mr Abarquez's witness statement and the decision below carry no dates, so the file cannot be fully reconstructed.\",\n    \"pr3\": \"The court binds specific provisions, namely 'O 5 r 12 of the SICC Rules' (identified as the 2021 Rules), Art 5 of the Hague Service Convention of 15 November 1965 and 'Rule 14, Section 9 of the Philippine Rules of Court', and applies cited case law at pinpoint paragraphs.\",\n    \"pr4\": \"Both sides' cases are set out at [13] and [14], both were represented by named counsel, the court states it gave 'due consideration of the parties' submissions', and it delivered a reserved judgment with reasons.\",\n    \"pr5\": \"The outcome is unambiguous and operative: 'we dismiss OAS 3' at [30] and 'costs of USD 5,000 all-in against Udenna' at [31], although no payment deadline or interest is stated and the payee is only implicit.\",\n    \"pr6\": \"The dispute arises from an application to recognise and enforce a SIAC award under s 19 of the International Arbitration Act 1994, but the judgment names no explicit cross-border mechanism for enforcing its own dismissal or costs order, and the Hague Service Convention concerns service rather than enforcement.\",\n    \"sp1\": \"The Court of Appeal applies instruments such as the SICC Rules 2021, the International Arbitration Act and the Hague Service Convention as external texts, consistent with the rubric's score of 2 for the Singapore International Commercial Court.\",\n    \"sp2\": \"The ruling is itself a Court of Appeal determination of an application for permission to appeal against the SICC Judge's decision in SUM 27, showing a gated review by a different decision-maker and matching the rubric's score of 2.\"\n  },\n  \"notes\": \"(1) PR1 is the closest call: names, litigation capacity and counsel are clear, and only the express jurisdiction of incorporation or residence is missing. (2) PR3 scores 2, but the text does not cite the statutory or rule provision governing permission to appeal; that test is drawn from case law (Lin Jianwei, Rodeo Power). (3) At [18], ITC is described as referring to 'O 11 r 3(5) of the Rules of Court 2014'; the edition should be checked against the PDF. (4) At [20], the court prefers a balance of probabilities standard over the Judge's 'strong and convincing' formulation, yet holds that the analysis contains no error of law.\"\n}"
+}

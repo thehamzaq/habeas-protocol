@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2023-180",
+  "neutral_citation": "[2024] ADGMCFI 0002",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:31+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2023-180_-_Judgment_2024_ADGMCFI_0002_of_Justice_Stone_SBS_KC_06022024_SEALED.txt",
+  "source_sha256": "a5f3a5d4a852a51f8e1972267f1b29d01b89de8bfb5789ed88cb1ab383d16215",
+  "source_chars": 35651,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 14422,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2403
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Both parties are named in full with capacity and nationality (Claimant 'a Kuwaiti national', para 5; Defendant 'a Dutch national' residing outside the UAE, para 4), and the header lists each side's legal representative and firm under case number ADGMCFI-2023-180.\",\n    \"pr2\": \"The core record is dated and attributed (application notice of 29 November 2023, six witness statements with dates and filers at para 3, claim of 25 October 2023, service emails and certificate), although the skeleton arguments and the Defendant's Statement of Costs are undated.\",\n    \"pr3\": \"The ruling applies identified provisions of identified, dated instruments, including s.16(2)(a)-(e) of the ADGM Courts Regulations 2015, Arts 13(7) and (8) of Abu Dhabi Law No. 4 of 2013 (as amended in 2020) and Rule 38 of the ADGM Courts Procedure Rules 2016.\",\n    \"pr4\": \"Notice and engagement are shown by the acknowledgment of service of 15 November 2023, both sides filed evidence and argued through representatives at the 29 January 2024 hearing, and reasons are given for the decision.\",\n    \"pr5\": \"Five numbered orders declare no jurisdiction, dismiss the proceedings, award costs to the Defendant, set a 4:00 pm 20 February 2024 response deadline and give liberty to apply, with only the ancillary costs quantum left to agreement or summary assessment.\",\n    \"pr6\": \"The orders issue from a statutory 'superior court of record' through its Registrar, but no explicit mechanism for enforcing the costs award is identified, including against a Claimant who is a Kuwaiti national, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying Regulations, a Founding Law and Procedure Rules cited as external instruments.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment itself does not mention any appeal route or permission to appeal.\"\n  },\n  \"notes\": \"Drafting defects: (1) para 12 dates the Court's clarification Order '8 January 2023', which precedes the claim filed on 25 October 2023 and is apparently an error for 2024; (2) the Procedure Rules applied throughout are missing from the 'Legislation Cited' header; (3) para 52 garbles the personal service allegation ('the Defendant was served personally on the Defendant'). Borderline calls: PR2 could be argued down to 1 because of the undated skeletons and costs statement, and PR5 could be argued down to 1 if the unassessed costs quantum were treated as part of the principal operative outcome. The service finding (para 53) is expressed as the Court's view but does not appear in the numbered orders. The forum non conveniens alternative was expressly left undecided (para 42).\"\n}"
+}

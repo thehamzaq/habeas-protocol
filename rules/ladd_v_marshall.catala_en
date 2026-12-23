@@ -62,6 +62,14 @@ declaration scope LaddMarshallTest:
   output disposition content LaddDisposition
 
 scope LaddMarshallTest:
+  ## Each limb is found exactly once. A missing or repeated limb would
+  ## otherwise be counted as if the test had been applied in full.
+  assertion
+    (number of prongs) = 3
+    and (number of (list of p among prongs
+                    such that p.prong = ReasonableDiligence)) = 1
+    and (number of (list of p among prongs
+                    such that p.prong = ImportantInfluence)) = 1
   definition disposition equals
     let satisfied_count equals
       number of (list of p among prongs such that p.satisfied)
@@ -75,9 +83,10 @@ scope LaddMarshallTest:
                   such that p.prong = ImportantInfluence and not p.satisfied)) > 0
     in
     let first_failing equals
-      ## Prongs evaluate in order (a) → (b) → (c); if all satisfied
-      ## we return ReasonableDiligence as a sentinel and the caller
-      ## checks `evidence_admissible` to interpret the field.
+      ## Prongs evaluate in order (a) → (b) → (c). The field means
+      ## something only when `evidence_admissible` is false: when all
+      ## three are satisfied it falls through to PresumablyCredible,
+      ## so read `evidence_admissible` first.
       if rd_failed then ReasonableDiligence
       else (if ii_failed then ImportantInfluence
             else PresumablyCredible)

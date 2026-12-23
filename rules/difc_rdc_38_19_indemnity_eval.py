@@ -46,7 +46,8 @@ def indemnity_basis_review(schedule: dict) -> dict:
           "names_specific_line_item": bool,
           "factual_finding": "rejected_on_evidence" |
                              "accepted_with_named_amount" |
-                             "requires_human_judgment",
+                             "requires_human_judgment" |
+                             "rejected_unspecific",
           "named_amount_aed": <number>  (only if accepted_with_named_amount)
         },
         ...
@@ -74,6 +75,8 @@ def indemnity_basis_review(schedule: dict) -> dict:
 
     det_reductions = sum((amt for _, amt in deterministic), _D(0))
     requires_human = len(residual) > 0
+    if det_reductions > claimed:
+        raise ValueError("accepted reductions exceed the amount claimed")
     deterministic_award: Optional[Decimal] = (
         None if requires_human else _Q(claimed - det_reductions)
     )

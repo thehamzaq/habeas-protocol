@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2022-238",
+  "neutral_citation": "[2023] ADGMCFI 0005",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:09+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2022-238_-_Judgment_of_Justice_Stone_SBS_KC_13032023_SEALED.txt",
+  "source_sha256": "c7f7e28670ddc9cab7cd6b92fc0ad53432f419a9e9349cc6094588d0e3bf872e",
+  "source_chars": 22909,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9251,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2094
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are anonymised but keep stable identifiers and roles ('A6' Claimant and sub-contractor, 'B6' Defendant and main contractor) with counsel and firms of record, which matches the rubric's score-2 anonymisation example, although neither party's jurisdiction of incorporation is stated.\",\n    \"pr2\": \"The Application (13 October 2022), the Award and Addendum, the ADJD and Cassation decisions and the 20 December 2022 case management Order are dated, but B6's arguments, A6's 'skeleton argument', the parties' written jurisdictional agreement 'in the papers filed' and the underlying evidence are not dated or itemised.\",\n    \"pr3\": \"The judgment applies specifically identified provisions, including Art. 13(8) of Abu Dhabi Law No. 4 of 2013 (as amended by Law No. 12 of 2020), Arts. 53(1)(a)-(h) and 54(2) of Federal Law No. 6 of 2018, and s.58 of the ADGM Arbitration Regulations 2015.\",\n    \"pr4\": \"The record shows a case management hearing on 20 December 2022 with a 'List of Issues', a hearing on 3 March 2023 with both sides represented and making submissions, and a reasoned judgment dated 13 March 2023.\",\n    \"pr5\": \"Dismissal of the Application is unambiguous, but the costs order states no amount or deadline and leaves quantum to agreement or later summary assessment, with 'liberty to apply' for directions (para 46).\",\n    \"pr6\": \"The judgment is issued by the Registrar of the ADGM Courts but names no treaty, statute or reciprocal-enforcement mechanism for compelling performance of the dismissal or costs order outside ADGM, and Art. 13(8) is invoked only to found jurisdiction.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying federal and Abu Dhabi legislation and referring to ADGM Regulations as instruments distinct from the court's own ruling.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment itself mentions no appeal route or permission-to-appeal procedure for its own orders.\"\n  },\n  \"notes\": \"The time-bar issue (Issue b) is not cleanly resolved. Para 28 rejects reliance on the three-month period in s.58(2)(c), and para 29 notes that the ADJD filing was within the 30-day federal period, but there is no express finding on whether the ADGM filing was time-barred under Art. 54(2). The dismissal also rests on the merits (paras 35-36) and the unavailability of the remedy (para 42). PR5 is scored 1 solely because costs quantum is left open; the principal disposition is final.\"\n}"
+}

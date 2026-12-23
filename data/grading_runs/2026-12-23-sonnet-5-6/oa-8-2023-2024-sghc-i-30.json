@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 8/2023",
+  "neutral_citation": "[2024] SGHC(I) 30",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:03+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_30.txt",
+  "source_sha256": "fa9d9cc4d753aaf9592cd91bdbf6bb2a69fce2f404b84f1f1aa9710e6c090722",
+  "source_chars": 44077,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 16112,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2835
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The judgment names 'Transpac Investments Limited' (claimant) and 'TIH Limited' (defendant) and lists counsel and their firms, but never states either party's jurisdiction of incorporation or residence.\",\n    \"pr2\": \"Some items are dated (the Judgment of 20 August 2024, the Case Management Plan of 21 July 2023, the Agreed Trial Checklist of 1 April 2024), but the parties' costs and interest submissions and the witness statements of Mr Chan and Mr Wang are cited without dates, so the file cannot be fully reconstructed.\",\n    \"pr3\": \"Specific provisions and instruments are cited, including 'O 22 r 3(1)' of the SICC Rules 2021 and Appendix G, Part III(A)(ii) of the Supreme Court Practice Directions 2021, together with case authority at pinpoint paragraphs.\",\n    \"pr4\": \"Both sides' submissions are set out and answered (e.g. paras 6-8, 13-17 and 26-35, including TIH's 'written submissions'), and reasons are given for each head, although the judgment does not date the submissions or expressly record notice.\",\n    \"pr5\": \"Para 25 orders TIH to pay TIL a net $790,500 within 14 days with simple interest at 5.33% per annum until payment, and para 37 declines pre-judgment interest.\",\n    \"pr6\": \"The order is a judgment of the Singapore International Commercial Court, but it states no treaty, statute, reciprocal-enforcement regime or other mechanism for compelling performance, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, and the judge applies identified instruments (SICC Rules 2021, Practice Directions 2021) that the judgment does not present as his own making.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a score of 2, although this judgment sets out no appeal procedure for this ruling and only mentions that TIH filed no appeal from the earlier Judgment when seeking a stay in SUM 37.\"\n  },\n  \"notes\": \"The headline award reconciles: $20,000 pre-transfer + $650,500 post-transfer + $155,000 disbursements - $35,000 set-off = $790,500, although para 24 loosely labels the $805,500 subtotal as 'post-transfer costs' including disbursements. The currency of '$' is not expressly defined, while the Bond Amount is stated in US$. GST is excluded 'where applicable' and is not quantified. Post-transfer hours are given as 1,243.75 in para 5(b) but 1242.25 in para 15(d). In para 5(a), the pre-transfer figures for CHY and LL do not equal the stated hours multiplied by the rates in para 4. The '27 September 2024' date in the header is unlabelled in this text, so it was not treated as proof of a hearing.\"\n}"
+}

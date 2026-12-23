@@ -7,8 +7,7 @@ labels: replication-attempt
 
 ## What you're replicating
 
-- [ ] AI-grading pipeline against the n=188 corpus (LLM grader subset)
-- [ ] Regex-heuristic grading pipeline against the n=188 corpus
+- [ ] AI-grading pipeline against the corpus (186 entries, or a sample)
 - [ ] Falsification cross-check (n=30)
 - [ ] Peer-court comparison (n=90)
 - [ ] One or more rule modules

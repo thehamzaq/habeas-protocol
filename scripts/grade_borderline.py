@@ -36,6 +36,8 @@ import json
 import os
 import re
 
+from _files import write_json_atomic
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIGESTS = os.path.join(HERE, "..", "data", "adgm_borderline_digests.json")
 TXT_DIR = os.path.join(HERE, "..", "data", "raw", "adgm", "text")
@@ -269,13 +271,13 @@ def main():
     overall = sum(means.values()) / 6
     print(f"  overall: {overall:.3f}")
 
-    json.dump({
+    write_json_atomic(OUT, {
         "n": len(graded),
         "score_distribution": {k: v for k, v in score_dist.most_common()},
         "per_primitive_means": means,
         "overall_mean": overall,
         "graded": graded,
-    }, open(OUT, "w"), indent=2)
+    })
     print(f"\nWrote {OUT}")
 
 

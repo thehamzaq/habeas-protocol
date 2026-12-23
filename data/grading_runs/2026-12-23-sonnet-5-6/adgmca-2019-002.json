@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCA-2019-002",
+  "neutral_citation": "[2020] ADGMCA 0003",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:34+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCAAPP2019002_Skelmore_Hospitality_Group_Ltd_v_Rosewood_Hotel_Abu_Dhabi_LLC_Judgment_FINAL_3103.txt",
+  "source_sha256": "eca8a8dc6d977ef7f9d7a2786694fa69188af6db28a37bb8b8cc8c46cb8643c7",
+  "source_chars": 7159,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3392,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2320
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The judgment names 'Skelmore Hospitality Group Ltd.' (Applicant) and 'Rosewood Hotel Abu Dhabi LLC' (Respondent) with their law firms, but never states either party's jurisdiction of incorporation or residence, which the PR1 definition requires.\",\n    \"pr2\": \"The applications (30 December 2019, 9 January 2020), the CFI judgment (16 December 2019) and the 12 February 2020 judgment are dated, but Rosewood's submissions have only a filing deadline ('It duly did so'), the two costs statements and schedules are undated, and [2020] ADGMCA 0001 is cited without a date.\",\n    \"pr3\": \"'ADGM's Practice Direction 9' is named for indicative hourly rates, but no paragraph or version is given, and the 'standard basis' and proportionality/reasonableness tests that decide the application are not tied to any rule or instrument.\",\n    \"pr4\": \"Rosewood was ordered to file submissions by 4 March 2020 and did so, Skelmore was ordered to respond by 25 March 2020 and let the time expire, and the Court issued a reasoned decision without a hearing.\",\n    \"pr5\": \"The order unambiguously requires the Applicant to pay the Respondent's costs, assessed on the standard basis, in the fixed sum of USD68,527.17, with nothing left for later determination, although no payment deadline or interest is stated.\",\n    \"pr6\": \"The judgment is issued by the Registrar of the ADGM Courts but names no enforcement mechanism, treaty, statute or cross-jurisdictional recognition route, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal-level score of 2, and the ruling shows the Court applying a Practice Direction as an existing instrument, though the document does not say who promulgated it.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal-level score of 2, and the ruling shows a Court of First Instance to Court of Appeal route with a permission-to-appeal application, although it states no further review of this Court of Appeal costs ruling.\"\n  },\n  \"notes\": \"The arithmetic reconciles: USD34,230.40 + USD46,389.80 = USD80,620.20, and 85% of that is USD68,527.17. However, paragraph 7 says 'A discount of 85% must be applied', which read literally would leave about USD12,093. The figures show that 85% was the proportion recovered (a 15% discount), and no rule is cited for that percentage. Paragraph 3 refers to 'Freshfield Bruckhaus Deringer', while the header reads 'Freshfields'. PR3 is a borderline call: the rubric's example would allow 2 for a named Practice Direction, but it is scored 1 because there is no clause or version and the operative costs standard is uncited.\"\n}"
+}

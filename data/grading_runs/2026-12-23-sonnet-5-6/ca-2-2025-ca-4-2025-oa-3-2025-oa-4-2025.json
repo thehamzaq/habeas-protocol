@@ -1,0 +1,25 @@
+{
+  "case_no": "CA 2/2025 + CA 4/2025 + OA 3/2025 + OA 4/2025",
+  "neutral_citation": "[2026] SGCA(I) 1",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:45:51+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2026_SGCAI_1.txt",
+  "source_sha256": "1562e5d976c0ebc880756640d39f3cc54dd175e4594d6c2f2d791d1cf37d7791",
+  "source_chars": 149871,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 51116,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2993
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Parties and counsel are named, capacities are given and Terraform and LFG are described as 'Singapore-incorporated', but no residence or jurisdiction is stated for the ten individual appellants or for Mr Kwon.\",\n    \"pr2\": \"Several items are dated and attributed (the 28 May 2025 amendments, the 29 and 30 May slides, the 5 June submissions, Mr Epstein's witness statement of 1 April 2025), but the SUM 29 witness statements, the appeal submissions and the SUM 58 decision are cited without dates, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"Specific provisions of named and dated instruments are applied, including O 21 r 23(7), O 10 r 19 and O 22 r 3 of the SICC Rules 2021, ss 105 and 108 of the Evidence Act 1893 (2020 Rev Ed), and O 27 r 6 of the ROC 2021.\",\n    \"pr4\": \"The judgment records a hearing with counsel for all sides, sets out each side's submissions on SUM 29, the appeals and costs, and gives reasons on each issue (e.g. [27], [40]-[86], [176]-[193]).\",\n    \"pr5\": \"Damages, the cut-off price and most costs are precisely quantified, but the sums to be retained and released from the Deposit are left for the parties to agree, with 'liberty to apply for further directions' ([185], [192]), which requires further determination.\",\n    \"pr6\": \"Money and costs orders are made, including joint and several liability and partial satisfaction of damages from the Deposit paid into court ([185]), but no explicit cross-border recognition or reciprocal-enforcement mechanism is identified.\",\n    \"sp1\": \"The court applies instruments such as the SICC Rules 2021, the ROC 2021 and the Evidence Act as external rules, consistent with the rubric's score of 2 for the Singapore International Commercial Court.\",\n    \"sp2\": \"The judgment is itself a Court of Appeal review of an SICC decision under a defined procedure (CAS 2 and CAS 4, and permission to appeal in OAS 3), consistent with the rubric's score of 2.\"\n  },\n  \"notes\": \"Borderline call: PR1 would be 2 if residence is not required for individual litigants; it is scored 1 on a strict reading of the definition. SP2 reflects the court system, as no further appeal from this Court of Appeal decision is described. The represented claimants' claims remain for a later tranche, and they are not individually identified in the text. Drafting defects: [182(c)] and [186] refer to 'O 26 rr 6 and 7' of the ROC 2021, while [187]-[191] quote and apply O 27 rr 6 and 7; [193] refers to the 'appeal in OAS 2', apparently meaning CAS 2. The revised damages figures in [176] sum, with the unchanged awards, to the US$681,605.71 stated in [172] and [185]. No payment deadline or interest on the damages awards is stated in this judgment.\"\n}"
+}

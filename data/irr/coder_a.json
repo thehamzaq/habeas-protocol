@@ -1,27 +1,13 @@
 {
-  "coder": "Coder A \u2014 Claude Sonnet 4.5 first-pass scores (grader_type llm), lifted from data/judgments.json without re-reading. Not a human coder.",
+  "coder": "Coder A: LLM scores of the logged run of 2026-12-23, Claude Sonnet 5.6 (grader_type llm), lifted from data/judgments.json without re-reading. Not a human coder.",
   "coding_method": "lifted-from-master",
   "rubric_version": "v0.2",
   "entries": [
     {
-      "case_no": "ADGMCFI-2024-322 + 323",
+      "case_no": "ADGMCFI-2019-003",
       "tribunal": "ADGM Courts",
       "claim_type": "arbitration_enforcement",
-      "url": "https://www.adgm.com/adgm-courts/judgments",
-      "scores": {
-        "PR1": 1,
-        "PR2": 2,
-        "PR3": 2,
-        "PR4": 2,
-        "PR5": 2,
-        "PR6": 2
-      }
-    },
-    {
-      "case_no": "ADGMCFI-2025-198",
-      "tribunal": "ADGM Courts",
-      "claim_type": "costs_assessment",
-      "url": "https://www.adgm.com/adgm-courts/judgments",
+      "url": "https://assets.adgm.com/download/assets/20200316+ADGMCFI+2019003++Judgment+of+Justice+Stone+SBS+QC+costs+final.pdf/48be8c8a87cd11ef86aa064e6f3513dc",
       "scores": {
         "PR1": 1,
         "PR2": 2,
@@ -32,85 +18,99 @@
       }
     },
     {
-      "case_no": "ADGMCFI-2022-265",
+      "case_no": "ADGMCFI-2024-073",
       "tribunal": "ADGM Courts",
-      "claim_type": "fraud",
-      "url": "https://www.adgm.com/adgm-courts/judgments",
+      "claim_type": "arbitration_recognition",
+      "url": "https://assets.adgm.com/download/assets/ADGMCFI-2024-073-+Judgment+ANONYMISED+SEALED.pdf/feb1dc8886f411ef94e51ac427ea239a",
       "scores": {
         "PR1": 2,
         "PR2": 2,
         "PR3": 2,
         "PR4": 2,
-        "PR5": 2,
-        "PR6": 2
+        "PR5": 1,
+        "PR6": 1
       }
     },
     {
-      "case_no": "ADGMCFI-2020-020",
+      "case_no": "ADGMCFI-2023-028",
       "tribunal": "ADGM Courts",
       "claim_type": "insolvency",
-      "url": "https://www.adgm.com/adgm-courts/judgments",
+      "url": "https://assets.adgm.com/download/assets/ADGMCFI-2023-028+-+Judgment+of+Justice+Wiliam+Stone+SBS+KC+19102023+SEALED.pdf/2938a974879411ef9539b25acffb668e",
       "scores": {
         "PR1": 2,
+        "PR2": 1,
+        "PR3": 1,
+        "PR4": 2,
+        "PR5": 2,
+        "PR6": 1
+      }
+    },
+    {
+      "case_no": "ADGMCA-2025-002",
+      "tribunal": "ADGM Courts",
+      "claim_type": "interim_relief",
+      "url": "https://assets.adgm.com/download/assets/ADGMCA-2025-002+-+A30++Others+v.+E30++Others+07102025+FINAL+-+Anonymised+SEALED.pdf/751bfbeeb87511f0921dd2e40e5be569",
+      "scores": {
+        "PR1": 1,
+        "PR2": 1,
+        "PR3": 2,
+        "PR4": 1,
+        "PR5": 1,
+        "PR6": 1
+      }
+    },
+    {
+      "case_no": "ADGMCFI-2019-003",
+      "tribunal": "ADGM Courts",
+      "claim_type": "other",
+      "url": "https://assets.adgm.com/download/assets/2019+ADGMCFI+0003++ADGMCFI2019003++Judgment+of+Justice+Stone+SBS+QC+27052019+30072019.pdf/8b4e5d6287ca11efb9151ac427ea239a",
+      "scores": {
+        "PR1": 1,
         "PR2": 2,
         "PR3": 2,
         "PR4": 2,
         "PR5": 2,
-        "PR6": 2
+        "PR6": 1
       }
     },
     {
-      "case_no": "ADGMCFI-2023-249 + ADGMCFI-2024-047",
+      "case_no": "ADGMCFI-2020-015",
+      "tribunal": "ADGM Courts",
+      "claim_type": "permission_to_appeal",
+      "url": "https://assets.adgm.com/download/assets/ADGMCFI-2020-015+-+Judgment+-+Permission+to+Appeal+07062023+SEALED.pdf/be638a7e87e311ef9e99b25acffb668e",
+      "scores": {
+        "PR1": 1,
+        "PR2": 2,
+        "PR3": 2,
+        "PR4": 2,
+        "PR5": 2,
+        "PR6": 1
+      }
+    },
+    {
+      "case_no": "ADGMCFI-2020-051",
       "tribunal": "ADGM Courts",
       "claim_type": "real_property",
-      "url": "https://www.adgm.com/adgm-courts/judgments",
+      "url": "https://assets.adgm.com/download/assets/ADGMCFI-2020-051+-+Judgment+on+Security+for+Costs+Application+02052021.pdf/ef13fc0287df11efac7046911e484347",
       "scores": {
-        "PR1": 2,
-        "PR2": 2,
+        "PR1": 1,
+        "PR2": 1,
         "PR3": 2,
         "PR4": 2,
         "PR5": 2,
-        "PR6": 2
-      }
-    },
-    {
-      "case_no": "ADGMCFI-2024-158",
-      "tribunal": "ADGM Courts",
-      "claim_type": "substantive_breach",
-      "url": "https://www.adgm.com/adgm-courts/judgments",
-      "scores": {
-        "PR1": 2,
-        "PR2": 2,
-        "PR3": 2,
-        "PR4": 2,
-        "PR5": 2,
-        "PR6": 2
-      }
-    },
-    {
-      "case_no": "ADGMCFI-2025-283",
-      "tribunal": "ADGM Courts",
-      "claim_type": "summary_judgment",
-      "url": "https://www.adgm.com/adgm-courts/judgments",
-      "scores": {
-        "PR1": 2,
-        "PR2": 2,
-        "PR3": 2,
-        "PR4": 2,
-        "PR5": 2,
-        "PR6": 2
+        "PR6": 1
       }
     },
     {
       "case_no": "ENF 053/2025",
       "tribunal": "DIFC Courts",
       "claim_type": "arbitration_enforcement",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/enforcement/enf-0532025-standard-chartered-plc-v-standard-chartered-bank",
+      "url": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/04/30/enf-0532025-standard-chartered-plc-v-standard-chartered-bank",
       "scores": {
-        "PR1": 2,
-        "PR2": 2,
+        "PR1": 1,
+        "PR2": 1,
         "PR3": 2,
-        "PR4": 1,
+        "PR4": 0,
         "PR5": 2,
         "PR6": 2
       }
@@ -119,153 +119,69 @@
       "case_no": "ARB 029/2025",
       "tribunal": "DIFC Courts",
       "claim_type": "arbitration_recognition",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/arbitration/arb-0292025-ozan-v-owain",
+      "url": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/09/arb-0292025-ozan-v-owain",
+      "scores": {
+        "PR1": 1,
+        "PR2": 1,
+        "PR3": 2,
+        "PR4": 2,
+        "PR5": 1,
+        "PR6": 2
+      }
+    },
+    {
+      "case_no": "CFI 010/2024",
+      "tribunal": "DIFC Courts",
+      "claim_type": "case_management",
+      "url": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/01/23/cfi-0102024-fursa-consulting-v-bay-gate-investment-llc",
+      "scores": {
+        "PR1": 1,
+        "PR2": 2,
+        "PR3": 2,
+        "PR4": 1,
+        "PR5": 2,
+        "PR6": 1
+      }
+    },
+    {
+      "case_no": "ARB 032/2025",
+      "tribunal": "DIFC Courts",
+      "claim_type": "costs_assessment",
+      "url": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2025/12/16/arb-0322025-oswin-v-1-otila-2-ondray",
+      "scores": {
+        "PR1": 1,
+        "PR2": 1,
+        "PR3": 0,
+        "PR4": 2,
+        "PR5": 2,
+        "PR6": 1
+      }
+    },
+    {
+      "case_no": "DEC 001/2025",
+      "tribunal": "DIFC Courts",
+      "claim_type": "interim_relief",
+      "url": "https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/04/03/dec-0012025-techteryx-ltd-v-1-ig-limited-2-ig-markets-limited-3-ig-index-limited-4-ig-trading-and-investments-limited",
       "scores": {
         "PR1": 1,
         "PR2": 2,
         "PR3": 2,
         "PR4": 2,
-        "PR5": 2,
-        "PR6": 2
-      }
-    },
-    {
-      "case_no": "CFI 036/2025",
-      "tribunal": "DIFC Courts",
-      "claim_type": "case_management",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0362025-stephan-karl-morgenstern-v-saif-sultan-al-mehrzi-lawyers-legal-consultancy-1",
-      "scores": {
-        "PR1": 2,
-        "PR2": 2,
-        "PR3": 2,
-        "PR4": 2,
-        "PR5": 2,
-        "PR6": 1
-      }
-    },
-    {
-      "case_no": "CFI 098/2025",
-      "tribunal": "DIFC Courts",
-      "claim_type": "case_management",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0982025-bhanu-choudhrie-v-1-dhariya-choudhrie-2-anita-choudhrie",
-      "scores": {
-        "PR1": 2,
-        "PR2": 2,
-        "PR3": 1,
-        "PR4": 2,
         "PR5": 1,
         "PR6": 1
       }
     },
     {
-      "case_no": "CFI 110/2025",
-      "tribunal": "DIFC Courts",
-      "claim_type": "case_management",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-1102025-karthi-keyan-venkataramana-v-ahmed-mohammad-abdul-rahman-ali",
-      "scores": {
-        "PR1": 2,
-        "PR2": 2,
-        "PR3": 2,
-        "PR4": 2,
-        "PR5": 2,
-        "PR6": 1
-      }
-    },
-    {
-      "case_no": "CA 002/2025",
-      "tribunal": "DIFC Courts",
-      "claim_type": "costs_assessment",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/ca-0022025-01-olsen-02-obed-v-othmar",
-      "scores": {
-        "PR1": 2,
-        "PR2": 2,
-        "PR3": 1,
-        "PR4": 2,
-        "PR5": 2,
-        "PR6": 2
-      }
-    },
-    {
-      "case_no": "CFI 022/2025",
-      "tribunal": "DIFC Courts",
-      "claim_type": "costs_assessment",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0222025-tayseer-ali-v-sadapay-technologies-ltd-4",
-      "scores": {
-        "PR1": 2,
-        "PR2": 1,
-        "PR3": 2,
-        "PR4": 1,
-        "PR5": 2,
-        "PR6": 2
-      }
-    },
-    {
-      "case_no": "CFI 058/2024",
-      "tribunal": "DIFC Courts",
-      "claim_type": "costs_assessment",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0582024-atul-dhawan-ashok-amir-chand-dhawan-v-ramzi-wahib-el-jaouhari-3",
-      "scores": {
-        "PR1": 2,
-        "PR2": 2,
-        "PR3": 2,
-        "PR4": 2,
-        "PR5": 2,
-        "PR6": 1
-      }
-    },
-    {
-      "case_no": "CFI 092/2024",
-      "tribunal": "DIFC Courts",
-      "claim_type": "default_judgment",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0922024-mag-development-services-limited-v-1-collection-club-restaurant-limited-2-laurent-buisine-3-hugo-valat",
-      "scores": {
-        "PR1": 2,
-        "PR2": 2,
-        "PR3": 2,
-        "PR4": 2,
-        "PR5": 2,
-        "PR6": 1
-      }
-    },
-    {
-      "case_no": "CFI 072/2025",
-      "tribunal": "DIFC Courts",
-      "claim_type": "interim_relief",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0722025-difc-investments-ltd-v-difc-registrar-companie",
-      "scores": {
-        "PR1": 2,
-        "PR2": 2,
-        "PR3": 2,
-        "PR4": 2,
-        "PR5": 2,
-        "PR6": 1
-      }
-    },
-    {
-      "case_no": "CFI 035/2025",
-      "tribunal": "DIFC Courts",
-      "claim_type": "jurisdictional_challenge",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0352025-eli-mydlarz-v-sadapay-technologies-ltd",
-      "scores": {
-        "PR1": 2,
-        "PR2": 2,
-        "PR3": 2,
-        "PR4": 2,
-        "PR5": 2,
-        "PR6": 2
-      }
-    },
-    {
-      "case_no": "CFI 067/2024",
+      "case_no": "DIFC Courts Order No. 3 of 2025",
       "tribunal": "DIFC Courts",
       "claim_type": "other",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/cfi-0672024-edouard-mandelkern-v-sami-bennani",
+      "url": "https://web.archive.org/web/20251106122012/https://www.difccourts.ae/rules-decisions/judgments-orders/court-administrative-orders/difc-courts-order-no-3-2025-respect-difc-courts-small-claims-tribunal",
       "scores": {
-        "PR1": 2,
+        "PR1": 1,
         "PR2": 1,
-        "PR3": 1,
-        "PR4": 2,
-        "PR5": 1,
+        "PR3": 2,
+        "PR4": 0,
+        "PR5": 2,
         "PR6": 1
       }
     },
@@ -273,14 +189,98 @@
       "case_no": "TCD 001/2024",
       "tribunal": "DIFC Courts",
       "claim_type": "permission_to_appeal",
-      "url": "https://www.difccourts.ae/rules-decisions/judgments-orders/technology-and-construction-division/tcd-0012024-architeriors-interior-design-llc-v-emirates-national-investment-co-llc-7",
+      "url": "https://web.archive.org/web/20260305075228/https://www.difccourts.ae/rules-decisions/judgments-orders/technology-and-construction-division/tcd-0012024-architeriors-interior-design-llc-v-emirates-national-investment-co-llc-7",
+      "scores": {
+        "PR1": 1,
+        "PR2": 2,
+        "PR3": 0,
+        "PR4": 1,
+        "PR5": 2,
+        "PR6": 1
+      }
+    },
+    {
+      "case_no": "OA 14/2024",
+      "tribunal": "Singapore International Commercial Court",
+      "claim_type": "arbitration_enforcement",
+      "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_33",
       "scores": {
         "PR1": 2,
         "PR2": 2,
-        "PR3": 1,
+        "PR3": 2,
         "PR4": 2,
         "PR5": 2,
         "PR6": 2
+      }
+    },
+    {
+      "case_no": "OA 3/2025",
+      "tribunal": "Singapore International Commercial Court",
+      "claim_type": "arbitration_recognition",
+      "url": "https://www.elitigation.sg/gd/sic/2025_SGHCI_22",
+      "scores": {
+        "PR1": 1,
+        "PR2": 1,
+        "PR3": 2,
+        "PR4": 2,
+        "PR5": 2,
+        "PR6": 1
+      }
+    },
+    {
+      "case_no": "OA 15/2023",
+      "tribunal": "Singapore International Commercial Court",
+      "claim_type": "case_management",
+      "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_16",
+      "scores": {
+        "PR1": 2,
+        "PR2": 1,
+        "PR3": 1,
+        "PR4": 2,
+        "PR5": 1,
+        "PR6": 1
+      }
+    },
+    {
+      "case_no": "OA 8/2023",
+      "tribunal": "Singapore International Commercial Court",
+      "claim_type": "costs_assessment",
+      "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_12",
+      "scores": {
+        "PR1": 2,
+        "PR2": 1,
+        "PR3": 2,
+        "PR4": 2,
+        "PR5": 2,
+        "PR6": 1
+      }
+    },
+    {
+      "case_no": "CA 1/2025",
+      "tribunal": "Singapore International Commercial Court",
+      "claim_type": "fraud",
+      "url": "https://www.elitigation.sg/gd/sic/2025_SGCAI_3",
+      "scores": {
+        "PR1": 2,
+        "PR2": 1,
+        "PR3": 2,
+        "PR4": 2,
+        "PR5": 1,
+        "PR6": 1
+      }
+    },
+    {
+      "case_no": "[2024] SGHC(I) 14",
+      "tribunal": "Singapore International Commercial Court",
+      "claim_type": "substantive_breach",
+      "url": "https://www.elitigation.sg/gd/sic/2024_SGHCI_14",
+      "scores": {
+        "PR1": 1,
+        "PR2": 1,
+        "PR3": 2,
+        "PR4": 2,
+        "PR5": 2,
+        "PR6": 1
       }
     }
   ]

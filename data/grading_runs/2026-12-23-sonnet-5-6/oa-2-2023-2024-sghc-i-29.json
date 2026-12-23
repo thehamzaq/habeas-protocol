@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 2/2023",
+  "neutral_citation": "[2024] SGHC(I) 29",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:58+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_29.txt",
+  "source_sha256": "d6d321d291bbe90f72e8ada9dd8f83d94d77d558d46e20d5815e53418f6125d2",
+  "source_chars": 98025,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 34012,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2542
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"[1] identifies W Power Group EOOD as Claimant, a company registered in Bulgaria, and Ming Yang Wind Power (International) Co Ltd as Defendant, a company incorporated in Hong Kong, and counsel and their firms are listed for both sides at the end of the judgment.\",\n    \"pr2\": \"Some items are dated and attributed (Statement of Claim filed 16 June 2022, Defence 18 November 2022, List of Issues 15 January 2024, Ye Fan and Mann statements), but the written and reply submissions, Further and Better Particulars and draft Amended Statement of Claim are cited without filing dates, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"The court applies specific, identified provisions, including O 16 r 4(1)(b) and (c) of the Singapore International Commercial Court Rules 2021 at [77] and O 10 r 7(5) and O 1 r 11 at [155]-[158], and cites s 6(1) of the Limitation Act 1959 (2020 Rev Ed) in recording the Defendant's limitation argument at [60].\",\n    \"pr4\": \"The record shows a hearing on 28 May 2024 with counsel, an oral amendment application followed by directions for a draft pleading and exchanged submissions, agreement to decide without a further oral hearing ([3]), reply submissions ([137]-[150]) and a reasoned decision.\",\n    \"pr5\": \"Orders (a) to (e) at [185] clearly strike out the claim, refuse amendment and enter judgment for the Defendant, but the costs amount is left to later agreement or assessment, so the operative outcome is not fully determined.\",\n    \"pr6\": \"The judgment enters judgment for the Defendant with a costs order but names no treaty, reciprocal-enforcement regime, statute or other mechanism for compelling performance, including against the Bulgarian Claimant, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, and the judge is seen applying a named instrument, the SICC Rules 2021, rather than rules of his own making.\",\n    \"sp2\": \"The rubric assigns the Singapore International Commercial Court a tribunal score of 2, although this judgment does not itself state any appeal route or procedure for challenging its orders.\"\n  },\n  \"notes\": \"PR5 is the closest call: the dispositive orders are complete, and the score of 1 rests solely on the unquantified costs under a strict reading of the further-determination rule. Possible drafting or record defects: [173] refers to Mr Mann's 'affidavit of 4 May 2024', whereas elsewhere his statement is dated 17 April 2024; [174] ends with an incomplete sentence ('it is.'); and the header lists 8 July 2024 alongside the 28 May hearing without the body explaining that date. The appended case summary states that it is not a substitute for the court's reasons.\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-PCA-2025-005",
+  "neutral_citation": "[2025] ADGMCFI 0021",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:53:48+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-PCA-2025-005_-_Judgment_Interim_Freezing_Injunction_01092025_SEALED.txt",
+  "source_sha256": "abaca7425552b2a88693aecab1b63aa013f1ac30017daacb6e10bc80717cf76c",
+  "source_chars": 34015,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 13783,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2293
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Both parties are named with their capacity (Claimant/Applicant and Defendant/Respondent), para 12 states that both \\\"are registered in ADGM\\\", and representation is recorded as \\\"Silsy Samuel, MIO Legal Consultants LLP\\\" for the claimant and \\\"No appearance\\\" for the defendant.\",\n    \"pr2\": \"The application notice (22 August 2025), claim form (27 August 2025) and correspondence are dated and attributed, but the Lacroix and Ahmad affidavits, the draft order and the English translation of the ADJD judgment are relied on without dates.\",\n    \"pr3\": \"The judgment applies identified provisions, including article 13(7) of Abu Dhabi Law No. 4 of 2013 as amended by Law No. 12 of 2020, section 41 of the 2015 Civil Evidence, Judgments, Enforcement and Judicial Appointments Regulations, and r. 71 of the ADGM Court Procedure Rules 2016.\",\n    \"pr4\": \"The claimant was heard and reasons are given, but the application was \\\"made without notice\\\" on the claimant's evidence alone, no return date or liberty to apply appears, and the only visible route for the defendant to respond is the passing reference to \\\"an inter partes hearing\\\" in para 32.\",\n    \"pr5\": \"The worldwide freezing order, its AED 3,748,500 limit and worldwide asset disclosure are clear, but the operative terms are not set out or annexed (\\\"I shall grant\\\", \\\"I shall make an order\\\"), and no disclosure deadline, exceptions or duration are stated.\",\n    \"pr6\": \"The court relies on its statutory injunction power, including over non-resident parties under section 41(3), but identifies no recognition or reciprocal-enforcement mechanism for giving the worldwide order effect outside ADGM, including against the Dubai-branch ADCB account mentioned in the evidence.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal-level score of 2, consistent with a judge applying laws, regulations and rules cited as separate instruments.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal-level score of 2, and the judgment cites an ADGM Court of Appeal decision ([2023] ADGM CA 0002), although it states no appeal route for this order.\"\n  },\n  \"notes\": \"The hearing date is internally inconsistent: the header says 28 August 2025, while para 3 says the application was heard on 27 August 2025. SP1 and SP2 come from the rubric's tribunal table rather than from findings in this judgment. PR4 is a weak 1: a stricter reading that requires an express return date or liberty to apply in the text would support 0. The PR5 and PR4 scores assess this judgment only; a separately issued order, not supplied here, might contain the missing terms and protections.\"\n}"
+}

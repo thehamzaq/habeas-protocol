@@ -1,0 +1,25 @@
+{
+  "case_no": "DEC 001/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:45+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "dec-0012025-techteryx-ltd-v-1-ig-limited-2-ig-markets-limited-3-ig-index-limited-4-ig-trading-and-investments-limited.txt",
+  "source_sha256": "b6e9501ad649be07469734eb409db865dc666eac8ccf571c8f6c29ef11b352a8",
+  "source_chars": 20335,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8059,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2176
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named in full and para 11 identifies IG Limited as a DIFC company (with address and DFSA number) and the other three as English companies, but Techteryx Ltd's jurisdiction is never stated, the header lists no counsel, and no representative of record is identified for the Respondents.\",\n    \"pr2\": \"The key items are dated and attributed, including the Application (16 February 2026), Jaballah's Eighth and Ninth Witness Statements (13 February and 25 March 2026), Fisher's statement (18 March 2026), the certificates of service (9 March 2026), the dated correspondence and Justice Black's 17 October 2025 Order, although Aria DMCC's 'response' in para 7 is undated.\",\n    \"pr3\": \"Specific provisions are cited and largely quoted, namely RDC 25.1(10), 28.51 and 28.52, Article 36 of DIFC Law No. 7 of 2005 and Articles 15(1) and 24(D) of DIFC Law No. 2 of 2025, although no revision or version of the RDC is given.\",\n    \"pr4\": \"Service of the Application on 16 February 2026 is certified, the Respondents answered on 18 March (not opposing the substance), the Applicant replied on 25 March, and a Schedule of Reasons records the decision; no oral hearing is mentioned.\",\n    \"pr5\": \"The orders are numbered with defined categories and periods, but the operative part gives 14 days for confirmation and 21 for production while para 24 of the Reasons gives 21 and 14 respectively, and the costs amount is left 'to be assessed if not agreed'.\",\n    \"pr6\": \"The Order is issued by the DIFC Court of First Instance with a timetable running from service, but it states no penal notice, recognition regime or other explicit enforcement bridge, including as to the three English-company Respondents.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the Order shows a judge applying separately identified instruments (the RDC and DIFC Laws).\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, although this Order itself mentions no appeal or permission-to-appeal route, and its 'liberty to apply' provisions are not an appeal.\"\n  },\n  \"notes\": \"Drafting defects in the supplied text: (1) The deadlines in operative paras (1) and (2) conflict with para 24(1) and (2) of the Reasons, which also says it makes the order 'as sought' although the periods differ from those quoted in para 2. The 21-day extension agreed in paras 18-19 matches the operative production deadline, which suggests para 24 is wrong, but this should be corrected or clarified. (2) Para 7 says Aria DMCC 'has made a response' without describing or dating it; a missing 'not' is possible but cannot be confirmed from the text. (3) Para 4 calls Aria DMCC the 'First Defendant', although the caption names IG Limited as first Defendant. (4) The Schedule of Reasons begins at para 2. (5) Para 16 records IG's statement that IG Limited and IG Index Limited are not parties to 'these proceedings', while the caption names them as Defendants/Respondents to this claim.\"\n}"
+}

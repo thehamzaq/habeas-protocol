@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-PCA-2021-003",
+  "neutral_citation": "[2021] ADGMCFI 0004",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:15+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFIPCA2021003_ADCB_v_Shetty_Ors_Judgment_22042021.txt",
+  "source_sha256": "a60d2081a13a6abf4644fb9be2c789062157c66daff7119d705c128c193c4b17",
+  "source_chars": 40448,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 15751,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2952
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and 'Parties and representation' block name all seven parties with company numbers for the five corporate respondents and record counsel or non-appearance, while para 1 gives ADCB's UAE incorporation, Mr Shetty's Indian nationality and UAE residency permit, and the respondents' ADGM incorporation.\",\n    \"pr2\": \"Key items are dated and attributed (the Honey affidavit of 30 March 2021, the application and notice of 31 March 2021, the Bryan J and Cockerill DBE orders), but the claim form (para 11), the draft order (para 7), and Amsterdam & Partners' 'later letter' and revised-value correspondence (para 34) are undated, so the case file cannot be fully reconstructed.\",\n    \"pr3\": \"The ruling applies pinpointed provisions of identified instruments, including Article 13(7)(a) and (d) of Abu Dhabi Law No (4) of 2013 as amended by Law No (12) of 2020, Regulation 41 of the 2015 Regulations, and CPR 2015 rules 16, 16B, 19, 71 and 72(7).\",\n    \"pr4\": \"Notice and service are addressed in detail (paras 8 and 12-16), a remote hearing was held on 8 April 2021 at which ADCB was represented and Mr Shetty addressed the court while the corporate respondents did not appear (para 2), and reasons are given.\",\n    \"pr5\": \"Three injunctions are enumerated and a US$1 billion limit is justified for the order against Mr Shetty (para 31), but 'ancillary relief' is unspecified, no deadline is given for the asset disclosure mentioned in para 39, and the detailed terms sit in a separate 9 April 2021 order that is neither reproduced nor annexed.\",\n    \"pr6\": \"Compulsion is implicit through contempt exposure (para 32) and the ability to serve and bind ADGM entities (para 30), but no explicit recognition or enforcement mechanism is identified for the worldwide freezing order outside ADGM, and the UAE-India Agreement is discussed only in relation to service (para 14).\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with the judge applying a Founding Law, Regulations and Procedure Rules cited as instruments distinct from the ruling itself.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2, although this judgment does not itself mention any appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"PR5 is the closest call: it could score 2 if the separate 9 April 2021 order were treated like an incorporated annex, but the text supplied does not include or annex it. SP1 and SP2 rest on the rubric's fixed tribunal scores rather than on findings from this document. The header gives 'Date of Orders: 8 April 2021', whereas para 2 says the order was issued on 9 April 2021. Mr Shetty appeared in person, apparently without legal advice on the service and jurisdiction point (para 15), and without submitting to the jurisdiction (para 2). The court addressed this by ordering alternative service (para 16), so PR4 was not reduced.\"\n}"
+}

@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2022-129",
+  "neutral_citation": "[2022] ADGMCFI 0004",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:54:02+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI2022129_Aldarmaki_v_Abu_Dhabi_Commercial_Bank_ADCB_Judgment_of_Lord_Hope_08082022_SEALED.txt",
+  "source_sha256": "4ed9157d75179f3a1f8c3d75f3350b1012c3acf95903cba50f13110865cd01ff",
+  "source_chars": 20776,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8514,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2140
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header and representation block name 'Mussab Mubarak Abdulla Mubarak Aldarmaki' (Appellant) and 'Abu Dhabi Commercial Bank PJSC' (Respondent) with representatives for each, and para 19 places the Appellant's address in Khalifa City, outside ADGM, although the Bank's jurisdiction of incorporation is not expressly stated.\",\n    \"pr2\": \"The principal filings and orders are dated and attributed (Claim 4 March, Defence 10 March, direction 14 March, witness statement 21 March, Reply 31 March, judgment 20 April, appeal 27 May, responses 8 and 14 June, Justice Stone's order 16 June, skeletons 28 July 2022), although the two documents attached to the Reply are not themselves dated.\",\n    \"pr3\": \"The judgment cites and largely quotes specific provisions, including CPR Rules 205(3) and 311(1), Practice Direction 3 paras 3.13-3.14, Practice Direction 1.3 and section 16(2) of the 2015 Courts Regulations, with the CPR identified in the header as the 2016 Rules.\",\n    \"pr4\": \"Notice and opportunity to be heard are visible through the Notice of Appeal and notice of service, the Bank's Notice of Appearance and witness statement, the Appellant's reply, both sides' skeletons and a direction to decide on the papers, followed by a reasoned decision.\",\n    \"pr5\": \"'Appeal dismissed' is unambiguous, but the costs order is 'to be assessed summarily if not agreed', leaving the amount to later agreement or assessment, with no payment deadline or interest stated for those costs.\",\n    \"pr6\": \"The judgment is issued by the ADGM Courts Registrar but states no mechanism for compelling performance outside ADGM, even though the Appellant's address is outside it, and the Courts Regulations are applied only to jurisdiction, so enforceability is implicit.\",\n    \"sp1\": \"The judge applies separately titled instruments (ADGM Court Procedure Rules 2016 and the 2015 Courts Regulations), consistent with the rubric's tribunal score of 2 for ADGM Courts.\",\n    \"sp2\": \"The Small Claims decision of Lord McGhie was reviewed by a different judge under a defined route limited to questions of law (Rule 205(3)), consistent with the rubric's tribunal score of 2, although the judgment says nothing about further appeal from this decision.\"\n  },\n  \"notes\": \"(1) PR5 is scored 1 solely because costs remain unquantified; the dismissal itself is fully operative. (2) Para 25 refers to 'Rule 311(d)', apparently meaning Rule 311(1)(d) as quoted in para 17. (3) No specific rule is cited for the costs order. (4) The court did not decide whether the Bank's assertion of a written jurisdiction agreement was true (para 27); it based jurisdiction on the Appellant's conduct under section 16(2)(e). (5) The extension of time for the late appeal was granted on 16 June 2022, but this judgment does not record the reasons or whether the Bank's out-of-time objection was heard before that grant.\"\n}"
+}

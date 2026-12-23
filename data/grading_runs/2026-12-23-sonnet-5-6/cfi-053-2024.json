@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 053/2024",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:48+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0532024-qatar-general-insurance-reinsurance-company-qspc-v-emrgent-risk-solutions-limited.txt",
+  "source_sha256": "76059ddbe5e998c4d7464d2a7edf6ffeafbc2bcdb673b09b6b8e5ecce21e190a",
+  "source_chars": 3465,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2106,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 1896
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The order names \\\"Qatar General Insurance & Reinsurance Company QSPC\\\" as Claimant and \\\"Emrgent Risk Solutions Limited\\\" as Defendant under Claim No. CFI 053/2024, but states no jurisdiction of incorporation or residence and no counsel of record.\",\n    \"pr2\": \"The Consent Order (11 July 2025), the Letter, the Claimant's request and the Defendant's response (all 20 August 2025) are dated, but the \\\"Amended Requests to Produce\\\" and \\\"Amended Response\\\" are undated, so not every cited submission can be located by date.\",\n    \"pr3\": \"The order cites a specific clause, \\\"RDC 28.40\\\", for the document retention statement and identifies \\\"Part 28 of the Rules of the DIFC Courts\\\", although it gives no version or revision date and invokes \\\"case management powers\\\" and the \\\"overriding objective\\\" without pinpoint citations.\",\n    \"pr4\": \"Both sides' submissions are visible, including the dispute over the Defendant's Letter, but the reasons are only conclusory (\\\"case management powers\\\", \\\"relevance and materiality\\\"), none is given for paragraph 2, and no item-by-item reasoning appears in the supplied text.\",\n    \"pr5\": \"Paragraphs 1 to 3 are enumerated, but paragraph 2 sets no deadline for the sworn statement and the document production determinations sit in an \\\"attached schedule\\\" that is not reproduced, so their content and any time limits cannot be verified.\",\n    \"pr6\": \"The order is issued by the DIFC Court of First Instance through an Assistant Registrar, so enforceability is implicit in standard court procedure, with no enforcement mechanism, sanction or cross-jurisdictional bridge stated.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the order shows a judge applying a separately identified instrument, the Rules of the DIFC Courts.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2; this score comes from that table, as the order itself mentions no appeal, permission to appeal or liberty to apply.\"\n  },\n  \"notes\": \"The supplied text includes website navigation boilerplate and omits the schedule containing the \\\"Court's Determination\\\" column. PR2, PR4 and PR5 should be reassessed against the full order with its schedule. The terms of the 11 July 2025 Consent Order are also not stated.\"\n}"
+}

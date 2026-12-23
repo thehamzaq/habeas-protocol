@@ -116,7 +116,7 @@ elements:
 
 Reproduced verbatim:
 
-"25.1 The Court may grant the following kinds of interim remedies:
+"25.1 The Court may grant the following interim remedies:
 …
 (10) an order for production of documents or inspection of property
 against a non-party"
@@ -277,9 +277,9 @@ scope ThirdPartyDisclosureGates:
 trace-07 — DEC 001/2025 *Techteryx Ltd v IG Limited* (DIFC Digital
 Economy Court, Black KC, 3 April 2026).
 
-The trace-07 rule file embeds the same core inline alongside the
-case-specific test scope; this rule module is what the Stage-2
-simulator consumes.
+The trace-07 rule file repeats the same three tests inline and adds the
+respondents and compliance windows; this module is what the simulator
+uses.
 
 ## Tests
 

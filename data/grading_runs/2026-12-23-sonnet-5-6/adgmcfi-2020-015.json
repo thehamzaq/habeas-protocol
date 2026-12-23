@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2020-015",
+  "neutral_citation": "[2023] ADGMCFI 0012",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:42+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2020-015_-_Judgment_-_Permission_to_Appeal_07062023_SEALED.txt",
+  "source_sha256": "574e6f9bfb09bb097a99e790b77a59cb683a155a0610fd7dfa9e2873c721b170",
+  "source_chars": 12969,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5508,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2095
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives party names, claimant/defendant roles and counsel (Mr David Halpern KC; Mr Alan Choo-Choy KC), but states no jurisdiction of incorporation or residence for any party and lists no representation or non-appearance for the Seventh Defendant, Clara Formations Limited.\",\n    \"pr2\": \"The key submissions and prior decisions are dated and attributed (Permission Application and Argument in Support of 12 May 2023, Defendants' Response of 2 June 2023, Orders of 23 November 2022 and 8 May 2023, and the three judgments), despite an inconsistency in the date of the second extension request.\",\n    \"pr3\": \"Specific provisions are cited, namely Rules 7(2), 7(4), 8(1), 206(2) and 208(4) of the ADGM Court Procedure Rules, with Rule 208(4) quoted verbatim and the 2016 version identified in the quoted Order of 23 November 2022.\",\n    \"pr4\": \"The record shows the Claimants' application and supporting argument (12 May 2023), the Defendants' written opposition on procedure and substance (2 June 2023), and a decision with reasons at paragraphs 8-25.\",\n    \"pr5\": \"The outcome is explicit: permission to appeal is granted on all grounds in the Permission Application (summarised at paragraph 18), the Procedural Objection is dismissed, and costs are in the appeal save for no order as to costs on that objection.\",\n    \"pr6\": \"The order is issued by the Registrar of the ADGM Courts under the court's procedural rules, but it identifies no explicit mechanism for recognition or enforcement outside that framework, so the bridge is implicit only.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a score of 2, consistent with the judge applying the ADGM Court Procedure Rules 2016 as an identified instrument.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a score of 2, and the ruling itself grants permission to appeal to the Court of Appeal under the Rule 208(4) test.\"\n  },\n  \"notes\": \"Drafting defects: (1) paragraph 6 dates the second extension request 5 May 2023, but paragraph 10 dates it 25 May 2023, which is after the 8 May Order that dealt with it, so 25 May appears to be an error; (2) paragraph 1 calls the 7 February 2023 decision 'the Judgment', while paragraph 5 calls it the 'Quantum Judgment' and paragraph 10 uses 'the Judgment' in connection with 7 April 2023. The listed hearing dates (September and October 2022) predate the Permission Application, and no oral hearing of the application is recorded. The costs allocation depends on the appeal outcome, but this did not lower PR5 because the permission decision itself is complete and operative.\"\n}"
+}

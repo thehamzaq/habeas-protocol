@@ -11,7 +11,8 @@ This licence applies to the structured-metadata files under `data/`:
   - data/sources.md
   - data/tos_audit.md
   - data/PROVENANCE.md (and per-source provenance files)
-  - data/sicc_stratification_plan.md
+  - data/metadata_corrections.json
+  - data/grading_runs/* and data/robustness/*
   - data/falsification_results.md
   - data/comparison_results.md
   - data/irr/* (sample, coder templates, README)

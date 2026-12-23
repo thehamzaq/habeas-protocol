@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2019-003",
+  "neutral_citation": "[2019] ADGMCFI 0003",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:52:05+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2019_ADGMCFI_0003_ADGMCFI2019003_Judgment_of_Justice_Stone_SBS_QC_27052019_30072019.txt",
+  "source_sha256": "4108e786907d3987a828e96dd7f966eb073e7fb87b199a8daf2d50a6e0cd3be6",
+  "source_chars": 16901,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6661,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3320
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header gives the names 'Rosewood Hotel Abu Dhabi LLC' and 'Skelmore Hospitality Group Ltd.', their capacities and their representatives (Freshfields Bruckhaus Deringer; LPA (Middle East) Limited), but states no jurisdiction of incorporation or residence for either party, and none is inferred from the corporate suffixes or names.\",\n    \"pr2\": \"The principal items are attributed and datable, including the application and witness statements of 21 April 2019, the Order of 24 April 2019, Rosewood's submission of 8 May with the accompanying Sharafi statement, Skelmore's reply of 15 May, the Amended Claim Form of 11 March, the Defence of 21 April and the Reply of 12 May, although the Sharafi statement has no express date of its own and the 24 April Order names no judge.\",\n    \"pr3\": \"The judgment cites the 'ADGM Court Procedure Rules 2016' and applies 'Rule 56', setting out the content of Rule 56(1) on permission to add or substitute a party.\",\n    \"pr4\": \"The 24 April Order set response and reply dates (8 and 15 May), both sides filed, and reasons are given on the papers; the Claimant had no opportunity to answer the late assertions in the reply (para 36), but the application was dismissed notwithstanding them.\",\n    \"pr5\": \"The joinder application is expressly dismissed (header and para 40), the amendment substituting MDC for MIC is granted (para 26), and the costs order nisi becomes absolute absent an application to vary within 14 days (para 43), though the costs terms are only loosely expressed.\",\n    \"pr6\": \"The judgment is issued by the Registrar of the ADGM Courts but identifies no recognition, execution or cross-jurisdictional enforcement mechanism, so enforceability is only implicit in ordinary court procedure.\",\n    \"sp1\": \"The rubric assigns ADGM Courts a tribunal score of 2, consistent with a judge here applying the separately identified instrument, the ADGM Court Procedure Rules 2016.\",\n    \"sp2\": \"The rubric assigns ADGM Courts a tribunal score of 2; this judgment itself says nothing about appeal or permission to appeal, so the score rests on the tribunal-level table.\"\n  },\n  \"notes\": \"1) The costs limb is the weakest part of PR5: para 43 says the Court 'will make' an order nisi and indicates that costs should follow the event, but does not expressly name the paying party, the basis of assessment or an amount. A stricter reading treating costs as part of the operative outcome would give PR5 = 1. 2) The proposed new party is called 'Mubadala Development Company' in the header and paras 6 and 26, but 'Mubadala Development Corporation (MDC)' in para 18. 3) Para 5 describes Mr Sharafi as a Senior Associate of MIC, giving evidence in support of Rosewood. 4) The matter was decided without a hearing. The variation window in para 43 is a liberty to apply on costs only, not an appeal route.\"\n}"
+}

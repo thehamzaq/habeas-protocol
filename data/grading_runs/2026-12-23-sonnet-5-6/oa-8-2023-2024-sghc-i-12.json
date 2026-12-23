@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 8/2023",
+  "neutral_citation": "[2024] SGHC(I) 12",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:00+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_12.txt",
+  "source_sha256": "401a36e5e5ccd8527debccf036ba3d5e98f729c965226ceeb3dab074f9e02707",
+  "source_chars": 27670,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10130,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2214
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The order names 'Transpac Investments Limited' (claimant, 'a BVI company') and 'TIH Limited' (defendant, 'listed on the Singapore Exchange Limited') and lists counsel and firms for both, although TIH's jurisdiction of incorporation is not expressly stated.\",\n    \"pr2\": \"Key events are dated (undertaking 29 August 2023, production ruling 25 October 2023, request 2 February 2024, SUM 14 filed 22 March 2024, specific disclosure decision 4 April 2024), but the affidavits and submissions relied on are mostly undated and unidentified (e.g. 'the affidavit evidence served on behalf of TIL', 'the evidence submitted by TIL'), so the file cannot be reconstructed from the ruling.\",\n    \"pr3\": \"Paragraph 3(a)-(b) identifies the specific provision and dated instrument, 'O 9 r 12 of the ROC 2021', and expressly states that the Singapore International Commercial Court Rules 2021 do not apply.\",\n    \"pr4\": \"The record shows TIH's application (SUM 14, filed 22 March 2024), opposing submissions and evidence from TIL (e.g. [6], [31], [35]), counsel for both sides, the dates '24 April 2024' and '29 April 2024', and a reasoned decision.\",\n    \"pr5\": \"Paragraph 40 orders TIL to provide security of $500,000 in favour of TIH by 15 May 2024 by solicitor's undertaking or another reasonably satisfactory form, with only the ancillary costs of the application left to be assessed at the end of trial ([41]).\",\n    \"pr6\": \"The order states no enforcement mechanism, default consequence or cross-border recognition route, so compulsion rests implicitly on ordinary Singapore court procedure, and [24] notes there is 'no reciprocal enforcement mechanism between Singapore and the BVI' for adverse costs orders.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, consistent with an International Judge applying a separately identified instrument (ROC 2021).\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal-level assignment for the Singapore International Commercial Court, as the judgment itself mentions no appeal or permission-to-appeal route for this order.\"\n  },\n  \"notes\": \"Weaknesses not fully reflected in the scores: (1) '$500,000' carries no currency designation, although US$ figures appear elsewhere in the judgment; (2) no consequence is specified if security is not provided by 15 May 2024, such as a stay or dismissal; (3) the form of security depends partly on what is 'reasonably satisfactory to TIH', which could generate further dispute (PR5 was kept at 2 because amount, payer, beneficiary and deadline are fixed); (4) no rule is cited for the costs order at [41]; (5) [31] says 'TIH submits' where the context indicates TIL; (6) the header line '29 April 2024 Judgment reserved' leaves the delivery date unclear.\"\n}"
+}

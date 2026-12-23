@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 15/2023",
+  "neutral_citation": "[2024] SGHC(I) 16",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:43:19+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_16.txt",
+  "source_sha256": "9053d9e968c490515aa189e7d8669560243ab9067dfab8abcd1d3f3898f97365",
+  "source_chars": 22742,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8502,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2790
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 1,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named, with the First Claimant 'resident in Singapore', the First Defendant 'resident in Malaysia', Everrise 'incorporated in Singapore', and counsel listed for the Claimants and the 1st Defendant, although Alliance Lumber (PNG) Limited's place of incorporation is not expressly stated.\",\n    \"pr2\": \"The Defence (15 June 2023), the particulars (25 August 2023) and the Summary Table (18 January 2024) are dated, but the filing of SUM 58, the requests for particulars, the refusal and the parties' submissions are not, and the Summary Table's contents are not set out, so the file cannot be reconstructed from the ruling.\",\n    \"pr3\": \"The principles on particulars are tied to pinpointed case law (e.g. Johnson Pacific at [11], Sembcorp at [73]), but no rule of court, Practice Direction or statutory provision governing the application is cited, and 'clause 7' is a term of the parties' contract rather than a procedural instrument.\",\n    \"pr4\": \"The record shows the application, the First Defendant's refusal, the 'competing contentions' in the Summary Table, a hearing ('As I had indicated at the hearing'), representation of both sides to the summons, and a reasoned decision.\",\n    \"pr5\": \"Paragraph 36 enumerates the particulars ordered and reserves costs, but sets no deadline for compliance and identifies the substance of several items only by paragraph numbers in a Summary Table that is not annexed.\",\n    \"pr6\": \"The order is made by the Singapore International Commercial Court, but the document names no enforcement mechanism, consequence of non-compliance or cross-jurisdictional bridge, leaving enforceability implicit even though the First Defendant is resident in Malaysia.\",\n    \"sp1\": \"The score follows the rubric's tribunal-level value of 2 for the Singapore International Commercial Court; this ruling cites no procedural instrument from which the separation could be independently observed.\",\n    \"sp2\": \"The score follows the rubric's tribunal-level value of 2 for the Singapore International Commercial Court; the judgment itself says nothing about appeal or permission to appeal.\"\n  },\n  \"notes\": \"PR5 is the closest call: the enumerated order would support a 2 if the Summary Table were treated as equivalent to an annex and the missing compliance deadline were disregarded. The appended Case Summary (para 12) says that, apart from Summary Table paragraphs 19 to 21, no further particularisation was required for Category 3 in the discussion at [28] to [33], which conflicts with [30] and order 36(a) requiring paragraph 17; the summary states it is not a substitute for the Court's reasons, so the judgment was scored on its own text. The header shows 18 March 2024 and 7 June 2024 alongside 'Judgment reserved', without expressly labelling 18 March as the hearing date.\"\n}"
+}

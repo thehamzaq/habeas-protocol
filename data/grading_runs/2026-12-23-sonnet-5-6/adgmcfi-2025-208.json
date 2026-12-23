@@ -1,0 +1,25 @@
+{
+  "case_no": "ADGMCFI-2025-208",
+  "neutral_citation": "[2026] ADGMCFI 0003",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T17:51:52+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "ADGMCFI-2025-208_-_Judgment_of_Justice_Paul_Heath_KC_Alternative_Service_26012026_SEALED.txt",
+  "source_sha256": "da08a9163530609313d705780c0e6d112741ebeafe7f6c2136dc18835a02a0d0",
+  "source_chars": 13022,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5926,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2375
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Both parties are named with their roles, the defendant is described as 'a company registered in Kuwait' and claimant's counsel is identified ('Ahmad Ahmad of Salt and Associates FZ-LLC'), but the claimant's jurisdiction of incorporation or residence is never stated.\",\n    \"pr2\": \"The Claim (25 June 2025), November Order (20 November 2025), Service Application (14 January 2026) and attestation steps are dated, but the witness statement of Mr Ahmad Ahmad and the expert evidence of Mr Al Yaqout are undated, and the extended service deadline is recorded inconsistently.\",\n    \"pr3\": \"The judgment cites specific provisions, including rules 13(1), 19(1)-(3), 28(3) and 28(4) of the ADGM Court Procedure Rules 2016, Article 20 of the 1996 GCC Convention and Practice Direction 1.10, and quotes rule 19 in full.\",\n    \"pr4\": \"The application was decided 'On the papers' and 'on a without notice basis', so the defendant was not heard, although reasons are given and protections exist through a right to 'set aside or vary' and 'General liberty to apply'.\",\n    \"pr5\": \"Paragraph 17 sets out enumerated operative orders (a to f) specifying the documents to be served, two cumulative service methods, a named director as email recipient, a 21-day service deadline, two further 14-day periods and reserved costs.\",\n    \"pr6\": \"The order is formally issued by the Registrar and authorises service in Kuwait on the basis of expert evidence of Kuwaiti law, but it states no explicit mechanism for compelling compliance or securing recognition of this order outside ADGM, and the GCC Convention is discussed as a service route rather than invoked to enforce it.\",\n    \"sp1\": \"This follows the rubric's tribunal-level score of 2 for ADGM Courts, consistent with a judge applying the separately identified ADGM Court Procedure Rules 2016, although the judgment does not itself say who promulgated them.\",\n    \"sp2\": \"This follows the rubric's tribunal-level score of 2 for ADGM Courts; the judgment itself mentions only an application to set aside or vary, which is not an appeal, and describes no appeal route.\"\n  },\n  \"notes\": \"Drafting defects: (1) Paragraph 2 says the November Order extended time for service to 4 April 2026, while paragraph 8 says 24 April 2026; the judgment does not resolve which is correct. (2) Order (c) gives a 'further 14 days' without expressly naming the trigger event (date of service, filing of certificates or expiry of the 21 days), which weakens the PR5 score of 2. (3) Order (a) gives no email address for Mr Boushahri and no street address for the courier delivery. (4) Order (a) refers to a separate 'order giving effect to this judgment' that is not reproduced here. (5) The catchwords refer to 'exceptional circumstances', but the reasoning treats 'exceptionally' as something other than a statutory test and relies mainly on Kuwaiti law permitting courier and email service.\"\n}"
+}

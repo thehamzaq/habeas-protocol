@@ -1,21 +1,16 @@
 #!/usr/bin/env python3
-"""ADGM Courts judgment fetcher — plain HTTP, no API key.
+"""ADGM Courts judgment fetcher: plain HTTP, no API key.
 
-`scripts/fetch_adgm.py` only fetches page 1 of the judgment listing,
-relying on the manual observation that the listing is JS-paginated. That
-turns out to be wrong: the ADGM site *does* honour `?page=N` server-side
-and returns a fully rendered HTML page for each value of N. The earlier
-Firecrawl-based variant (`scripts/fetch_adgm_firecrawl.py`) was therefore
-spending credits on something plain `urllib` can do.
-
-This script does the same job with no external API key:
+The ADGM judgment listing looks JS-paginated, but the site honours
+`?page=N` server-side and returns a fully rendered HTML page for each N,
+so no headless browser or scraping service is needed. The script:
 
   * fetches `?page=1` with a browser User-Agent,
   * reads `total-items` / `items-per-page` from the markup,
   * loops `?page=N` for N=2..total_pages,
   * regexes `assets.adgm.com/.../*.pdf/<hash>` URLs out of each page,
   * downloads anything not already on disk (idempotent),
-  * runs pypdf text extraction (matching `fetch_adgm.py`).
+  * runs pypdf text extraction (`pip install pypdf`).
 
 Output paths match the existing scrapers so the migration script picks
 up new files automatically:

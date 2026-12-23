@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 078/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:15+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0782025-capital-ventures-fzco-v-gfh-partners-manrre-reit-ceic-plc-1.txt",
+  "source_sha256": "e8c09a7f52a81a8a27e2cd4fdd3673699240649eb080555add02ed885017a154",
+  "source_chars": 4673,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2585,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2238
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named with their roles ('CAPITAL VENTURES FZCO', Claimant; 'GFH PARTNERS MANRRE REIT (CEIC) PLC', Defendant), but the order states no jurisdiction of incorporation or counsel of record, and the entity suffixes are not treated as a substitute.\",\n    \"pr2\": \"The main items are dated and attributed (the 17 September order, the 23 September Part 23 Application and Claimant's evidence, and the 24 September Letter Application and Defendant's evidence), but the Part 8 Claim Form, the Defendant's election between applications and the 'parties' email correspondence' are undated.\",\n    \"pr3\": \"The reasons cite RDC 23.79, RDC 1.6 and Practice Direction No. 2 of 2019, although the recital's reference to 'the Rules of the DIFC Courts' is generic, no RDC revision is given and no specific power to extend time is identified.\",\n    \"pr4\": \"The record shows the Claimant's evidence in answer (23 September), the Defendant's evidence in reply (24 September) and a decision with a 'Schedule of Reasons', which together show notice, opportunity to be heard and reasons.\",\n    \"pr5\": \"The orders are numbered and specify the USD 400 fee and payment period, but paragraph 4 sets the reply deadline as 'Monday, 8 October 2025' when 8 October 2025 was a Wednesday, leaving an operative deadline internally inconsistent.\",\n    \"pr6\": \"The order is issued by the DIFC Court of First Instance and requires payment 'into Court', but it names no enforcement mechanism, recognition regime or cross-jurisdictional bridge, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, and the order shows a judge applying the separately named RDC and Practice Direction instruments.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, although this order does not itself mention any appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"Borderline calls: PR2 would be 2 if only the principal dated filings were counted, and PR5 would be 2 if the calendar date in paragraph 4 were treated as controlling over the weekday. Monday of that week was 6 October 2025, so the text alone does not show which was intended. The order is dated 25 September and extends time to 24 September, so it operates retrospectively on evidence already filed. The reasons describe a 48-hour delay, consistent with the USD 400 fee at USD 200 per day.\"\n}"
+}

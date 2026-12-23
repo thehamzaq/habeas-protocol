@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 092/2024",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:06+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0922024-mag-development-services-limited-v-1-collection-club-restaurant-limited-2-laurent-buisine-3-hugo-valat.txt",
+  "source_sha256": "1e1a22b7c41ad94a24c366af30dc7fbe6441a9a7dfd23c7ac6f59c92e8dfa987",
+  "source_chars": 4490,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2508,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2724
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 1,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Full names are given, both companies are described as 'registered and located in the DIFC' and the individuals as 'a French national representing the First Defendant', but no residence is stated for the individuals, the basis of their representative capacity is unexplained, and no counsel of record is named for any party.\",\n    \"pr2\": \"The claim (10 December 2024), Certificate of Service (2 January 2025), Request for Default Judgment (10 March 2025), Default Judgment (13 March 2025) and Application (27 March 2025) are dated and attributed, but 'the Defendants' submissions' and 'the case file' are never itemised and no witness statement or exhibit is identified, so the evidential basis cannot be reconstructed.\",\n    \"pr3\": \"The order invokes 'Part 14 of the Rules of the DIFC Courts' and specifically applies 'Rule 14.2' to the real-prospect finding, although no version or revision date is given and no separate provision is cited for the stay, extension of time or costs.\",\n    \"pr4\": \"Service of the claim and the Defendants' Application are recorded, but nothing shows that the Claimant was given notice of the Application or an opportunity to answer it, no hearing is mentioned, and the reasoning on 'real prospect' is a bare conclusion.\",\n    \"pr5\": \"Five numbered orders grant the Application, set aside the Default Judgment, require a defence within 14 days, stay enforcement and make costs 'costs in the case', although the stay runs 'until further notice' and does not identify the enforcement proceedings.\",\n    \"pr6\": \"The order is issued by the DIFC Court of First Instance and affects its own Default Judgment and enforcement proceedings, but it states no explicit enforcement or recognition mechanism, so enforceability is only implicit.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the order is consistent with this in showing a judge applying a separately identified instrument, the RDC.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, although this order itself mentions no appeal, permission to appeal or review route.\"\n  },\n  \"notes\": \"The main weakness is that the Default Judgment is set aside on a one-paragraph finding: paragraph 10 identifies no proposed defence, no fact and no evidence supporting a 'real prospect of successfully defending the claim'. The Claimant's position on the Application is not recorded at all. The order also gives no explanation of why no acknowledgement of service was filed until 27 March 2025, after the Default Judgment, and does not discuss how promptly the Application was made. PR5 is a borderline 2: the immediate operative orders are clear, but the open-ended stay would support a 1 on a stricter reading. SP1 and SP2 come from the rubric's tribunal table rather than from independent findings in this document.\"\n}"
+}

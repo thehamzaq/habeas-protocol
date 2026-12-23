@@ -1,0 +1,25 @@
+{
+  "case_no": "ARB 008/2026",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:19+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "arb-0082026-oberlin-v-ovidiu.txt",
+  "source_sha256": "5125014524f0f251fa33bb1ef1f10035278475cd9b0e81bc1246f18df3241c7b",
+  "source_chars": 4075,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6077,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2032
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 0,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties appear only as \\\"OBERLIN\\\", Claimant, and \\\"OVIDIU\\\", Defendant, with no legal capacity, residence or incorporation jurisdiction, counsel of record, or express anonymisation order.\",\n    \"pr2\": \"The key items are dated and attributable: the award of 5 December 2025, the Claimant's Arbitration Claim of 26 January 2026, H.E. Justice Al Sawalehi's Order of 16 March 2026 and the Claimant's Statement of Costs of 23 March 2026, although the \\\"related filings\\\" are not itemised.\",\n    \"pr3\": \"The order cites RDC 38.7, 38.8, 38.23 and 38.40 and Practice Direction No. 4 of 2017, although it gives no revision date for the RDC.\",\n    \"pr4\": \"Reasons are given and the Claimant's Statement of Costs is recorded, but nothing shows that the Defendant was served, given notice of the costs claimed or allowed to respond, and no ex parte safeguard such as liberty to apply is stated.\",\n    \"pr5\": \"The order specifies payer, payee, 80% recovery, AED 76,785.81, a 14-day deadline and conditional interest at 9% per annum from the date of the Order until payment.\",\n    \"pr6\": \"The order imposes a payment obligation and default interest but names no enforcement mechanism or cross-jurisdictional bridge for this Costs Award, and the recognition and enforcement sought for the underlying arbitration award does not expressly extend to it.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, and the order applies separately identified instruments (the RDC and Practice Direction No. 4 of 2017).\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal-level score of 2, although this order itself mentions no appeal or permission-to-appeal route.\"\n  },\n  \"notes\": \"PR4 is the main weakness and the closest call. A score of 1 would require reading an opportunity to be heard into the earlier 16 March 2026 Order, which this document does not show. The arithmetic is consistent: 80% of AED 95,982.26 rounds to AED 76,785.81. The reduction to 80% is explained only briefly, by reference to \\\"the nature of the proceedings\\\" and proportionality, with no item-by-item assessment. The order is by H.E. Justice Shamlan Al Sawalehi and issued by Assistant Registrar Hayley Norton. Website navigation text, including the \\\"Enforcement\\\" menu entry, was disregarded.\"\n}"
+}

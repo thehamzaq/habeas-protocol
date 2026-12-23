@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 15/2023",
+  "neutral_citation": "[2025] SGHC(I) 13",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:55+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_13.txt",
+  "source_sha256": "78a23fa52b3972704d208a3fbbccb4ee4a76a4eff43eafe3658edd4ab32813b9",
+  "source_chars": 17934,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6894,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2255
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The header names all parties with their litigation roles and lists counsel for the first and second defendants, but states no party's residence or jurisdiction of incorporation, and none is inferred from suffixes such as 'Pte Ltd' or '(PNG) Limited'.\",\n    \"pr2\": \"Some items are dated (the Summons filed 5 January 2024, the 10 July 2024 judgment, Mr Ling's email of 22 December 2022), but the costs submissions, costs schedule and affidavits at [10] and [15] are undated, so the case file cannot be reconstructed from this ruling alone.\",\n    \"pr3\": \"The judgment quotes O 22 r 3 of the Singapore International Commercial Court Rules 2021, applies O 22 r 3(5)(b) and Appendix G to the Supreme Court Practice Directions 2021, and cites Senda [2023] 1 SLR 96 at [32] and [39].\",\n    \"pr4\": \"The record shows the Summons, competing positions from the First Defendant ([10]-[15]) and the Second Defendant ([4]-[5], [16]-[21]), a reference to the hearing of the application ([21]), and a reasoned decision on each contested point ([22]-[26]).\",\n    \"pr5\": \"Paragraph [27] orders the Second Defendant to pay the First Defendant's costs of the Summons assessed at $35,000, and [7] expressly refuses the application to vary the earlier costs order.\",\n    \"pr6\": \"The order issues from the Singapore International Commercial Court but identifies no enforcement mechanism, treaty or reciprocal-enforcement regime, so enforceability is implicit only.\",\n    \"sp1\": \"The rubric assigns SICC a score of 2, consistent with an International Judge applying the separately identified SICC Rules 2021 and Supreme Court Practice Directions 2021.\",\n    \"sp2\": \"The rubric assigns SICC a score of 2; this judgment states no appeal route for the present order and refers to the Court of Appeal only as the source of the Senda authority.\"\n  },\n  \"notes\": \"Drafting gaps: (1) the order at [27] does not specify the currency of '$35,000', although the counterclaim is stated in US$; (2) it sets no payment deadline or interest; (3) [27] does not itself say the sum includes disbursements, which has to be derived from [26] (the case summary says so expressly, but states it is not a substitute for the court's reasons); (4) the header dates '21 March 2024' and '22 April 2025 Judgment reserved' are not clearly labelled in this converted text. SP1 and SP2 are tribunal-level scores taken from the rubric table rather than established by this ruling alone.\"\n}"
+}

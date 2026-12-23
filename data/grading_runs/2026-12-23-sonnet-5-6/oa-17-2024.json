@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 17/2024",
+  "neutral_citation": "[2024] SGHC(I) 34",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:21+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2024_SGHCI_34.txt",
+  "source_sha256": "b6c4bbd9aff04b548e1cee3d2f2be0375caae940619ce84f7753c06dd57eef00",
+  "source_chars": 105640,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 39686,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 3399
+  },
+  "raw_response": "{\n  \"pr1\": 2,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"Both parties are named in full with capacity (Applicant and Respondent) and place of incorporation ([2] Bermuda, with a Pakistan branch; [3] Pakistan), and counsel of record and their firms are listed for each side.\",\n    \"pr2\": \"The affidavits cited are attributed and dated (1MNF 19 April 2024, BK 15 July 2024, RSA 19 April 2024, JIUA 19 August 2024), as are both sides' written submissions (12 September 2024) and the Notes of Evidence (17 September 2024), with pinpoint references, although the Jurisdictional Ruling under challenge and the filing of OA 17 are not dated.\",\n    \"pr3\": \"The judgment applies specifically identified clauses (PCA Arts 28.1 to 28.3 and 29.6, JOA Arts 1, 17 and 18, Rule 74 of the 2001 Rules), records s 10(3) of the International Arbitration Act 1994 as the basis of the application at [62], and cites Art 15 of the UNCITRAL Model Law in order (c)(ii).\",\n    \"pr4\": \"Both sides filed written submissions dated 12 September 2024 and appeared by counsel at a hearing on 17 September 2024, after which judgment was reserved and delivered with reasons on 30 December 2024.\",\n    \"pr5\": \"Enumerated orders (a) to (e) at [117] set aside identified paragraphs of the Jurisdictional Ruling, declare jurisdiction, require the arbitration to continue and award costs to FHL, leaving only the ancillary costs quantum to agreement or later submissions.\",\n    \"pr6\": \"The orders rest implicitly on the Singapore court's supervisory jurisdiction over a Singapore-seated arbitration, but the judgment identifies no explicit cross-border recognition or enforcement mechanism, including for the costs order against a Pakistani company.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court a score of 2, consistent with the judge applying legislation, a model law, contractual clauses and Pakistani rules that he did not make.\",\n    \"sp2\": \"The score of 2 comes from the rubric's fixed tribunal score for the Singapore International Commercial Court, as the judgment itself says nothing about any appeal or review of this decision.\"\n  },\n  \"notes\": \"PR5 is the closest call: costs quantum is unfixed and order (e) states no start date for the 21-day period, so a reading that treats costs as part of the operative outcome would score it 1. Order (a) identifies the set-aside material only by paragraph number (264-342 and 343(c)-(f)) without reproducing it, so the full effect cannot be reconstructed from this judgment alone. Order (b)(ii) also has a stray closing parenthesis.\"\n}"
+}

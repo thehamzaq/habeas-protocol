@@ -89,7 +89,9 @@ def main():
     print("> Scores for the 30 non-court instruments are author-assigned class defaults")
     print("> (`grader_type: author_class_default`), not measured per instrument.")
     print("> The courts baseline is the unweighted mean of the three tribunal means;")
-    print("> the pooled n=188 mean is higher by about 0.03.")
+    n = sum(t["n"] for t in primary.values())
+    pooled = sum(t["overall"] * t["n"] for t in primary.values()) / n
+    print(f"> the pooled mean over all {n} judgments is {pooled:.2f}.")
     print()
     print("## Per-ruling primitive means")
     print()

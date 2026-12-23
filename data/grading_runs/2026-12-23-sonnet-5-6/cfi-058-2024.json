@@ -1,0 +1,25 @@
+{
+  "case_no": "CFI 058/2024",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:49:20+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "cfi-0582024-atul-dhawan-ashok-amir-chand-dhawan-v-ramzi-wahib-el-jaouhari-3.txt",
+  "source_sha256": "097774d27312bd7f87e1efd998d11a6e5a5cc686e2eefb1d20c933fcf98bd848",
+  "source_chars": 3888,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6043,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2059
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 1,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties are named in full as 'Claimant' (Atul Dhawan Ashok Amir Chand Dhawan) and 'Defendant' (Ramzi Wahib El Jaouhari), but the order gives no residence, jurisdiction or counsel of record for either.\",\n    \"pr2\": \"The key filings are dated and attributed (Claim Form 21 August 2024, Application CFI-058-2024/3 of 10 December 2025, costs submissions of 27 January and 4 February 2026) and prior orders are identified by date and judge, although the date '15 January 2025' for the order granting that application appears to be an error.\",\n    \"pr3\": \"The only instrument invoked is 'the Rules of the Courts of the DIFC (\\\"RDC\\\")', with no rule number, Practice Direction or version.\",\n    \"pr4\": \"The order records the Claimant's costs submission of 27 January 2026, the Defendant's reply of 4 February 2026 and a Schedule of Reasons that addresses the Defendant's objection.\",\n    \"pr5\": \"Payer, payee and a 14-day deadline are explicit, but the amount is not internally consistent: paragraph 1 orders AED 7,127.75, while the reasons state a claim of AED 7121.5 and assess costs 'as claimed'.\",\n    \"pr6\": \"The order directs payment within 14 days but names no enforcement mechanism, reciprocal-enforcement regime or cross-jurisdictional bridge, so enforceability is implicit only.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a tribunal score of 2, and the order shows a judge applying a separately named instrument (RDC).\",\n    \"sp2\": \"The rubric assigns DIFC Courts a tribunal score of 2, although this order does not itself mention permission to appeal or any appeal route.\"\n  },\n  \"notes\": \"The amount should be checked and may need correction. The stated components (court fee of AED 1,121.75 plus 3 hours at AED 2,000) total AED 7,121.75, which matches neither the AED 7,127.75 ordered nor the AED 7121.5 described as claimed. On the arithmetic, the operative figure appears to be AED 6.00 too high. PR5 is scored 1 solely because of this inconsistency; the order's form would otherwise merit 2. Separately, the order granting the extension is dated '15 January 2025, as amended on 21 January 2026', which precedes the 10 December 2025 application it grants and is probably meant to be 15 January 2026. The header 'Orders' and date of issue (31 March 2026) are clear.\"\n}"
+}

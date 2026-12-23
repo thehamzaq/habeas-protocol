@@ -1,7 +1,8 @@
 {
   "name": "Habeas Protocol",
   "build": {
-    "dockerfile": "../Dockerfile"
+    "dockerfile": "../Dockerfile",
+    "context": ".."
   },
   "remoteEnv": {
     "OPAMROOT": "/root/.opam",

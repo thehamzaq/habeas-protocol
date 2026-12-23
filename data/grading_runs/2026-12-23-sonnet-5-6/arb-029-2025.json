@@ -1,0 +1,25 @@
+{
+  "case_no": "ARB 029/2025",
+  "neutral_citation": null,
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T16:50:32+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "arb-0292025-ozan-v-owain.txt",
+  "source_sha256": "0ba3d6d5a8c897343d0ee662cb40d79719d604ec830e6117aefa0ce62685ad45",
+  "source_chars": 25946,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9482,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2734
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 1,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 1,\n  \"pr6\": 2,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties appear only as 'OZAN' (Claimant/Respondent) and 'OWAIN' (Defendant/Applicant), with unnamed 'Counsel', no stated anonymisation order, no jurisdiction for Ozan, and Owain's status as a 'DMCC-registered company' appearing only within its own submissions (para 37).\",\n    \"pr2\": \"Key items are dated (the Claim of 1 August 2025, the Award of 10 November 2023, the Orders of 7 and 8 January 2026, the Appeal Notice of 16 January 2026), but the 'written submissions, witness statements, skeleton arguments, bundles of authorities' are undated and unitemised, as is the Acknowledgment of Service.\",\n    \"pr3\": \"The order cites specific provisions of named instruments, including Article 42 of DIFC Arbitration Law No. 1 of 2008 (as amended) and RDC 43.62, 43.70, 44.19, 12.8 and 4.7.\",\n    \"pr4\": \"The order records written submissions from the parties, a hearing on 10 March 2026 with Counsel for both sides, both sides' arguments (paras 11-59) and a reasoned decision (paras 60-99).\",\n    \"pr5\": \"Dismissal of the PTA and Stay Applications and liability for costs are clear and numbered, but the costs amount is left to later determination following a statement of costs, and no payment deadline or response procedure is given.\",\n    \"pr6\": \"The order leaves in force recognition and enforcement of a Singapore Chamber of Maritime Arbitration award under Article 42, expressly tied to the New York Convention (para 66), although onward execution in the Dubai Courts is mentioned only in the Applicant's submissions (para 36) and no instrument for it is cited.\",\n    \"sp1\": \"The rubric assigns DIFC Courts a score of 2, and the judge here applies a separately identified Arbitration Law and Rules of the DIFC Courts.\",\n    \"sp2\": \"The rubric assigns DIFC Courts a score of 2, and the order shows a defined permission-to-appeal gate under RDC 44.19, which refers to both the lower Court and the appeal Court.\"\n  },\n  \"notes\": \"Points for audit: (1) The R&E Order (7 January 2026) predates by one day the order dismissing the jurisdiction challenge (8 January 2026); the judge attributes this to Registry sequencing (paras 87-88). (2) The same judge who made the R&E Order refused permission to appeal it, and the text does not say whether permission can be renewed before the Court of Appeal. (3) The stay is refused essentially because the appeal lacks a real prospect of success (para 97), with no separate analysis of the nugatory-appeal or repayment-risk arguments. (4) Para 96 cites 'RDC 44' without a sub-rule, and paras 96-97 largely duplicate each other. (5) The PR6 score rests on the inbound recognition of the award; an auditor assessing only the costs order or onward execution against assets outside the DIFC could reasonably score it 1. (6) The supplied text includes website navigation boilerplate, which was disregarded.\"\n}"
+}

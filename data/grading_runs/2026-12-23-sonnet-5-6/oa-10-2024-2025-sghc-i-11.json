@@ -1,0 +1,25 @@
+{
+  "case_no": "OA 10/2024",
+  "neutral_citation": "[2025] SGHC(I) 11",
+  "run_id": "2026-12-23-sonnet-5-6",
+  "graded_at": "2026-12-23T21:44:54+00:00",
+  "model_requested": "claude-sonnet-5-6",
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "client": "claude CLI 2.1.357",
+  "temperature": "not settable through this client",
+  "prompt_template_id": "v0_2_grade",
+  "system_prompt_sha256": "59ef62fed2640a232458b071c2e2871ce6b15b64a1c66fa904918f142174a45b",
+  "source_file": "2025_SGHCI_11.txt",
+  "source_sha256": "ac59fbcd9656c214130a7c11d8cda409add4e4cb5cacc8876f2e462de85078cd",
+  "source_chars": 61337,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 22467,
+    "cache_read_input_tokens": 3716,
+    "output_tokens": 2562
+  },
+  "raw_response": "{\n  \"pr1\": 1,\n  \"pr2\": 2,\n  \"pr3\": 2,\n  \"pr4\": 2,\n  \"pr5\": 2,\n  \"pr6\": 1,\n  \"sp1\": 2,\n  \"sp2\": 2,\n  \"rationale\": {\n    \"pr1\": \"The parties appear as \\\"DKB … Claimant\\\" (assignee of the Award) and \\\"DKC … Defendant\\\", with counsel of record listed, but neither party's jurisdiction of incorporation or residence is stated.\",\n    \"pr2\": \"The record is largely reconstructable from dated, attributable items (originating application of 21 December 2023, leave of 22 December 2023, SUM 1177/2024 of 24 April 2024, written submissions of 26 July and 25 October 2024, Mr [J]'s affidavits of 6 March and 21 May 2024, and the 5 February 2025 Minute Sheet), although Mr Ng KC's report is not dated.\",\n    \"pr3\": \"The court applies specifically identified provisions, ss 6 and 31 of the International Arbitration Act 1994 (2020 Rev Ed), quoting both, and construes clauses 3.8, 4.1(c), 4.4 and 6.2 of the Settlement Deed.\",\n    \"pr4\": \"Both sides filed written submissions and expert evidence, were represented by counsel at the hearing on 5 February 2025, and received an order on 19 February 2025 followed by grounds on 16 April 2025.\",\n    \"pr5\": \"The numbered orders at [82] stay the proceedings under s 6, require DKC to commence a Stockholm Chamber of Commerce arbitration within 10 days and prosecute it diligently, grant liberty to apply on two business days' notice, and reserve costs.\",\n    \"pr6\": \"The order is made by a Singapore court under a Singapore statute and is enforceable by implication through ordinary court process, but the judgment names no treaty, reciprocal-enforcement regime or other explicit bridge for compelling performance of the stay conditions, including the arbitration to be commenced and pursued in connection with a Stockholm seat.\",\n    \"sp1\": \"The rubric assigns the Singapore International Commercial Court 2, and the ruling shows a judge applying a separately enacted statute, the International Arbitration Act 1994.\",\n    \"sp2\": \"The score of 2 comes from the rubric's tribunal-level assignment for the Singapore International Commercial Court, as the judgment cites Court of Appeal authority but does not itself describe an appeal route from this decision.\"\n  },\n  \"notes\": \"PR1 is a judgment call: the rubric accepts anonymisation that preserves party identifiers as a possible 2, but the missing jurisdiction of incorporation or residence supports 1 under a strict reading. PR5 is scored on the stay order itself, which is complete and operative; DKB's underlying entitlement to enforce the Award is left to arbitration. PR2 caveats: the text dates Mr Lomas's second report 30 August 2024, while footnote 9 cites his second affidavit as dated 10 September 2024 (these may be the report and its exhibiting affidavit, but the text does not say), and the 'various other affidavits' of Mr [J] mentioned at [37] are not individually identified there. Order (2)(a) refers to the Defendant's opponent as 'the Applicant', although DKC was the applicant on the Stay Application, which is a potential source of confusion in machine parsing.\"\n}"
+}

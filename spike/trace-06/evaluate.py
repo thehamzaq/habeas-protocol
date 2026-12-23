@@ -29,7 +29,7 @@ def evaluate(events):
     n_full = sum(1 for g in grounds if g["court_outcome"] == "AllowedInFull")
 
     if n_full > 0:
-        application = "AwardSetAside"
+        application = "EnforcementRefused"
     elif n_partial > 0:
         application = "ApplicationAllowedInPart"
     else:
