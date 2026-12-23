@@ -2,15 +2,17 @@
 Pure-Python reference evaluator for caparo_three_stage_test.
 
 Mirrors the Catala scope CaparoTest. Caparo Industries plc v Dickman
-[1990] UKHL 2 three-stage duty-of-care test, as narrowed by
-Robinson v Chief Constable of West Yorkshire [2018] UKSC 4.
+[1990] UKHL 2 three-stage duty-of-care test, read with
+Robinson v Chief Constable of West Yorkshire [2018] UKSC 4, which says
+Caparo did not establish a tripartite test. The novel-case path below is
+a simplification of the incremental approach Robinson describes.
 
   (1) harm reasonably foreseeable
   (2) sufficient proximity between claimant and defendant
   (3) fair, just and reasonable to impose a duty (the policy gate)
 
 Conjunctive: in a NOVEL duty case, all three must be satisfied.
-Robinson narrowing: where the duty is in an ESTABLISHED category,
+Robinson: where the duty is in an ESTABLISHED category,
 the three-stage test is not run; duty is owed by precedent.
 
 Output `path` is one of:

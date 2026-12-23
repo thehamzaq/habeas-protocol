@@ -44,8 +44,8 @@ You may, free of charge:
      non-commercial-research purpose, provided derivative works carry
      this licence (or are clearly labelled as not redistributable).
   4. Quote short excerpts of source judgments retained in the metadata
-     under the fair-dealing exception in your jurisdiction (Singapore
-     Copyright Act 2021 ss 190–196; UAE Federal Decree-Law 38/2021;
+     under the fair-dealing or fair-use exception in your jurisdiction
+     (Singapore Copyright Act 2021 ss 190 to 194; UAE Federal Decree-Law 38/2021;
      equivalent common-law criticism-and-review).
 
 Not permitted

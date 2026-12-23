@@ -81,8 +81,8 @@ sampling frame for any future analysis run on this corpus.
 ## Comparator, not in the corpus: Dubai VARA
 
 - **Index:** https://www.vara.ae/en/regulations/regulatory-notices/
-- **Format:** Press-release-style notices, not structured judgments. Five notices identified for 2024–2025 plus an Aug-2024-to-Aug-2025 enforcement summary covering 36 firms.
-- **Penalty range:** AED 50,000 to AED 600,000; statutory maximum AED 10M.
+- **Format:** Press-release-style notices, not structured judgments.
+- **Examples:** VARA's notice of 7 October 2025 covers 19 firms, with penalties of AED 100,000 to AED 600,000. Press reports of October 2024 describe seven firms fined AED 50,000 to AED 100,000.
 - **Status:** structure documented; no notice has been scraped or scored individually.
 - **Rules instrument:** VARA Rulebook (versioned, public, available at https://rulebooks.vara.ae/).
 

@@ -319,7 +319,7 @@ The empirical layer measures whether the rules a tribunal applies have the right
 
 ### 5.1 Trace #1 — Pure formula
 
-`spike/trace-01/`. *CFI 058/2024 — Atul Dhawan v Ramzi El Jaouhari* (Roger Stewart KC, 31 March 2026). Rules of the DIFC Courts (RDC) Part 38 standard-basis costs assessment: hours × hourly rate + court filing fee. Applied to the case facts (3 hours at AED 2,000/hr + AED 1,121.75 court fee), the predicate produces **AED 7,121.75**, matching the Schedule of Reasons exactly.
+`spike/trace-01/`. *CFI 058/2024 — Atul Dhawan v Ramzi El Jaouhari* (Roger Stewart KC, 31 March 2026). Rules of the DIFC Courts (RDC) Part 38 standard-basis costs assessment: hours × hourly rate + court filing fee. Applied to the case facts (3 hours at AED 2,000/hr + AED 1,121.75 court fee), the predicate produces **AED 7,121.75**, the sum of the components in the Schedule of Reasons (which prints the total claimed as "AED 7121.5").
 
 The operative paragraph of the same order, however, states **AED 7,127.75** — a six-dirham gap. Recomputing the schedule brings out the clerical error.
 
@@ -387,7 +387,7 @@ Stablecoin tracing often starts with this step, because the claimant needs infor
 
 | Trace | Tribunal | Shape | Tribunal action | Protocol output |
 |---|---|---|---|---|
-| #1 *Dhawan v El Jaouhari* | DIFC | Pure formula | AED 7,127.75 (operative); AED 7,121.75 (schedule) | AED 7,121.75; 6 AED clerical gap |
+| #1 *Dhawan v El Jaouhari* | DIFC | Pure formula | AED 7,127.75 (operative); AED 7,121.75 (sum of schedule components) | AED 7,121.75; 6 AED clerical gap |
 | #2 *Oberlin v Ovidiu* | DIFC | Deferred conditional | 14-day window, 9% p.a. retroactive if missed | "What is owed today?" deterministic across any as-of date |
 | #3 *Taylor v Yao Affi* | DIFC | Bounded discretion | AED 128,914.80 → AED 120,000 (–AED 8,914.80) | 1 disposed, 1 held to zero, 1 surfaced; AED 8,914.80 = structured residue |
 | #4 *Projeco v Ideacrate* | ADGM | Composition over findings | Net AED 10,500.96 + interest AED 877.48 | Net AED 10,500.96 exact; interest reveals +1-day daycount convention |
@@ -770,7 +770,7 @@ who re-scores the corpus end-to-end and publishes their results.
 
 [^iaa]: Singapore *International Arbitration Act 1994* (2020 Rev Ed). Section 31 enacts the New York Convention Article V refusal grounds for foreign-arbitral-award enforcement in Singapore.
 
-[^dktdku]: *DKT v DKU* [2025] SGCA 23, [2025] 1 SLR 806. Four-condition framework for "infra petita" challenges to arbitral awards under SG IAA s 31(2)(d), as restated by the Singapore Court of Appeal.
+[^dktdku]: *DKT v DKU* [2025] SGCA 23, [2025] 1 SLR 806. Four-condition framework for "infra petita" challenges to arbitral awards set out by the Singapore Court of Appeal in a setting-aside application under s 48(1) of the Arbitration Act 2001. *GNC v ONI* applies the same framework to natural-justice objections under s 31 of the International Arbitration Act.
 
 [^gnc]: *GNC Holdings LLC v ONI Global Pte Ltd* [2025] SGHC(I) 25 (Chua Lee Ming J, Simon Thorley IJ, James Allsop IJ; 21 October 2025). SICC OA 9/2025. Partial refusal of enforcement of a foreign arbitral award under SG IAA s 31; first SICC trace in this corpus (Trace #6).
 

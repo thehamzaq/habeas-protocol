@@ -3,8 +3,9 @@
 Source: *Caparo Industries plc v Dickman* [1990] UKHL 2, [1990] 2 AC 605
 (House of Lords). Pinned URL: https://www.bailii.org/uk/cases/UKHL/1990/2.html
 In force from 8 February 1990; current. Doctrine — drift = Supreme Court
-overrule. Note that *Robinson v Chief Constable of West Yorkshire Police*
-[2018] UKSC 4 narrowed the application of stage 2; check on update.
+overrule. *Robinson v Chief Constable of West Yorkshire Police* [2018]
+UKSC 4 rejects the reading of *Caparo* as a general three-part test; see
+the section on *Robinson* below.
 
 ATTRIBUTION (per RULES-ATTRIBUTION.md): Contains public-sector
 information licensed under the Open Government Licence v3.0 —
@@ -12,8 +13,8 @@ http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/.
 
 ## The three-stage formulation — Lord Bridge of Harwich
 
-The modern English test for the existence of a duty of care in negligence
-was stated by Lord Bridge in *Caparo*. Quoting the canonical passage at
+The passage usually cited as the three-stage test for a duty of care in
+negligence is from Lord Bridge's speech in *Caparo*, at
 [1990] 2 AC 605, 617–618:
 
 "What emerges is that, in addition to the foreseeability of damage,
@@ -41,10 +42,15 @@ would expose defendants to "liability in an indeterminate amount for an
 indeterminate time to an indeterminate class" (Cardozo CJ, *Ultramares
 Corp v Touche* 174 NE 441 (1931), as cited in *Caparo*).
 
-*Caparo* itself was decided against the auditor on the third limb: the
-House of Lords held that imposing a duty owed by auditors to the
-investing public would expose auditors to indeterminate liability and was
-not fair, just and reasonable.
+*Caparo* itself was decided in the auditors' favour. The House of Lords
+allowed their appeal and held that they owed no duty to investors who
+relied on the audited accounts to buy shares, because the audit report
+was made for the shareholders' use in governing the company and not to
+guide investment decisions. The case turned on the purpose of the
+statement and on proximity.
+
+Corrected 2026-12-24: this paragraph previously said the case was decided
+against the auditor on the third limb.
 
 ## Encoding
 
@@ -53,16 +59,22 @@ limbs as found by the court) producing a single boolean output (duty
 owed) plus a count of stages satisfied (used by the disposition layer to
 explain the decision).
 
-## *Robinson v Chief Constable of West Yorkshire* [2018] UKSC 4 narrowing
+## *Robinson v Chief Constable of West Yorkshire* [2018] UKSC 4: limits of this module
 
-In *Robinson*, the Supreme Court restricted *Caparo*'s three-stage test
-to **novel duty-of-care situations**. Where the case falls within an
+In *Robinson*, Lord Reed said that the idea of a *Caparo* test applying
+to all negligence claims "is mistaken" [21], as is "the idea that Caparo
+established a tripartite test" [28]. Where the case falls within an
 established category of duty (e.g. a road user's duty to other road
 users, an employer's duty to employees, a doctor's duty to a patient),
 the court does not run the three-stage test at all; the duty simply
-exists by precedent. The three-stage test — and in particular the
-"fair, just and reasonable" policy gate — applies only where the duty
-asserted is in a category the courts have not previously recognised.
+exists by precedent. In a novel case the courts "consider the closest
+analogies in the existing law" and "weigh up the reasons for and against
+imposing liability" [29], developing the law incrementally.
+
+This module's novel-case path is therefore a simplification: it records
+the court's findings on three limbs and requires all of them. It does not
+encode the reasoning by analogy that *Robinson* calls for, and it should
+not be read as a statement that English law applies a three-part test.
 
 The encoding therefore takes an `is_established_category` input. When
 true, the duty is owed by precedent and the three-stage test is not
@@ -214,8 +226,8 @@ scope TestCaparoNovelAllStagesMet:
 scope TestCaparoFailsOnPolicyGate:
   definition disposition equals composite.disposition
   ## Novel duty; foreseeability + proximity made out, but the policy
-  ## gate (fair, just, reasonable) cuts the duty — Caparo itself was
-  ## decided this way against the auditor (a novel duty in 1990).
+  ## gate (fair, just, reasonable) cuts the duty. Synthetic facts; this
+  ## is not how Caparo itself was decided.
   definition composite.facts equals
     CaparoFacts {
       -- is_established_category: false

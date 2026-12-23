@@ -73,7 +73,7 @@ All three tribunals score 2/2 on both system properties.
 
 Each trace lifts a rule from the corpus into [Catala][^catala] source plus a Python predicate evaluator and runs it against an event log of the case facts. The seven traces cover different rule shapes across three common-law courts:
 
-- **Trace #1, pure formula.** [`spike/trace-01/`](./spike/trace-01/). DIFC RDC[^rdc] Part 38 standard-basis costs, applied to *Atul Dhawan v Ramzi El Jaouhari* (CFI 058/2024). Predicate computes **AED 7,121.75** matching the Schedule of Reasons exactly. The operative paragraph states AED 7,127.75, **a 6 AED clerical gap** in the order that the calculation brings out.
+- **Trace #1, pure formula.** [`spike/trace-01/`](./spike/trace-01/). DIFC RDC[^rdc] Part 38 standard-basis costs, applied to *Atul Dhawan v Ramzi El Jaouhari* (CFI 058/2024). Predicate computes **AED 7,121.75**, the sum of the components in the Schedule of Reasons (which prints the total claimed as "AED 7121.5"). The operative paragraph states AED 7,127.75, **a 6 AED clerical gap** in the order that the calculation brings out.
 
 - **Trace #2, deferred conditional.** [`spike/trace-02/`](./spike/trace-02/). RDC 38.40 + Practice Direction 4/2017 from *Oberlin v Ovidiu* (ARB 008/2026): a 14-day payment window, 9% per annum interest if missed, computed retroactively from the date of the order rather than from the deadline. Five scenarios pass: on time, at the deadline, and 1, 61 and 92 days late. The 80% discretion + 14-day deadline + 9% interest structure recurs verbatim across adjacent DIFC arbitration costs orders.
 

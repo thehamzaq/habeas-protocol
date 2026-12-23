@@ -35,13 +35,13 @@ const TRACES = [
     title: 'Pure formula',
     case_no: 'CFI 058/2024 — Atul Dhawan v Ramzi El Jaouhari',
     rule: 'RDC Part 38 standard-basis costs assessment: hours × rate + filing fee.',
-    result: 'Predicate computes <strong>AED 7,121.75</strong>, matches the Schedule of Reasons exactly.',
+    result: 'Predicate computes <strong>AED 7,121.75</strong>, the sum of the components in the Schedule of Reasons.',
     finding: 'The operative paragraph states AED 7,127.75 — a 6 AED gap. Recomputing the components exposes a clerical difference that is easy to miss when reading.',
     path: '../spike/trace-01/',
     outputs: [
       { label: 'professional_time_aed', computed: '6,000.00', court: '6,000.00', match: true },
       { label: 'disbursements_aed',     computed: '1,121.75', court: '1,121.75', match: true },
-      { label: 'total_aed (computed)',  computed: '7,121.75', court: '7,121.75', match: true, note: 'matches Schedule of Reasons total' },
+      { label: 'total_aed (computed)',  computed: '7,121.75', court: '7,121.75', match: true, note: 'sum of the schedule components; the schedule prints the total claimed as 7121.5' },
       { label: 'operative paragraph',   computed: '7,121.75', court: '7,127.75', match: false, note: '6 AED clerical gap surfaced — predicate ≠ operative',
         divergence: {
           kind: 'clerical',

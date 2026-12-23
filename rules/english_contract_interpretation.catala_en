@@ -2,7 +2,7 @@
 
 Source: *Wood v Capita Insurance Services Ltd* [2017] UKSC 24, [2017]
 AC 1173 (Supreme Court of the United Kingdom). Pinned URL:
-https://www.supremecourt.uk/cases/uksc-2015-0091.html. Doctrine — drift
+https://www.supremecourt.uk/cases/uksc-2015-0212.html. Doctrine — drift
 = Supreme Court overrule. Builds on *Rainy Sky SA v Kookmin Bank*
 [2011] UKSC 50 and *Arnold v Britton* [2015] UKSC 36.
 
@@ -14,8 +14,10 @@ http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/.
 
 Lord Hodge (with whom Lord Neuberger, Lord Mance, Lord Clarke and Lord
 Sumption agreed) reaffirmed the unitary, iterative approach to
-contractual interpretation. Quoting paragraphs 10 to 14 verbatim from
-the official judgment text:
+contractual interpretation. Paragraphs 10 to 14 are quoted below from
+the official judgment text in shortened form: the rest of para 10 after
+"that objective meaning.", a bracketed passage in para 11, later parts
+of the paragraphs and most pinpoint citations are left out.
 
 10. The court's task is to ascertain the objective meaning of the
 language which the parties have chosen to express their agreement. It
@@ -153,11 +155,12 @@ scope WoodVCapita:
 
 ## Application in ADGM and DIFC
 
-ADGM applies this body of law wholesale via the *Application of English
-Law Regulations 2015*, so this module is the rule-of-decision for every
-ADGM contract dispute. DIFC reaches the same place by analogy through
-DIFC Contract Law (DIFC Law No. 6 of 2004), which codifies substantially
-the same principles in Articles 49–53 (interpretation of contracts).
+ADGM applies English common law through the *Application of English Law
+Regulations 2015*, so this module states the rule for contracts governed
+by ADGM or English law. DIFC is different: Part 5 of its Contract Law
+(DIFC Law No. 6 of 2004, from Article 49) has its own interpretation
+rules, which start from the common intention of the parties. Do not use
+this module as the rule of decision under DIFC law.
 
 Used in:
   trace-05 — ADGMCFI-2024-158 *Xetech v Pulsar* (Heath KC). Clauses

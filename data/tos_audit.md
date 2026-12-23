@@ -160,11 +160,12 @@ site-wide terms of use govern the corpus.)
 > research, criticism or review, as permitted in law..."
 
 **Compliance assessment:**
-- ✅ **Research fair-dealing:** Singapore Copyright Act 2021 ss 190–196
-  permit fair dealing for "research or study" and for "criticism, review
-  and reporting current events". A non-commercial research paper that
-  quotes judgments and publishes derived scores is the canonical example
-  of fair dealing.
+- ✅ **Research fair use:** Singapore Copyright Act 2021 s 190 permits
+  fair use, s 191 lists the matters relevant to whether a use is fair, and
+  s 194 deems copying a reasonable portion for research or study to be
+  fair. Our reading is that a non-commercial research paper that quotes
+  short passages and publishes derived scores fits. No lawyer has
+  confirmed this.
 - ❌ **Commercial use:** the project's stated commercial direction
   (Maxim Labs offering paid products) is incompatible without written
   permission. Singapore is the strictest of the three on commerce.
@@ -245,8 +246,8 @@ no verbatim long-form excerpts) under a custom licence:
 > "Habeas Protocol structured-metadata licence v1: factual metadata may
 > be reused for non-commercial research with attribution. Any verbatim
 > quotation of source judgments retained in this file is reproduced under
-> the fair-dealing exception in the source jurisdiction (Singapore
-> Copyright Act 2021 ss 190–196 / equivalent UAE provisions / standard
+> the fair-dealing or fair-use exception in the source jurisdiction (Singapore
+> Copyright Act 2021 ss 190 to 194 / equivalent UAE provisions / standard
 > common-law criticism-and-review)."
 
 ### 4.3 Update `LICENSE` and `LICENSES/`

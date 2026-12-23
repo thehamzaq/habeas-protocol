@@ -290,6 +290,10 @@ practitioner should verify the current encoding.
   misread it as "passed N of 3 stages." Tests cover both
   established-category and novel-duty paths plus stage-fall-
   through.
+- *Robinson* [28] also says the idea that *Caparo* established a
+  tripartite test is mistaken: novel cases develop by analogy with
+  existing law. The three-limb novel path is a simplification of that
+  and does not encode the reasoning by analogy.
 
 **Test scenarios:** established-category short-circuit; novel-duty
 all three stages met; novel-duty fails at stages 1 / 2 / 3.
@@ -318,8 +322,9 @@ translation is a working translation). URL + SHA in
 - Federal Law No. 5 of 1985 was replaced by Federal Decree-Law No. 25
   of 2025 from 1 June 2026, generally without retroactive effect. The
   module is right for contracts still governed by the 1985 law, which
-  includes trace #4. The matching article of the new law has not been
-  identified, so do not use the module for later contracts.
+  includes trace #4. Law-firm notes identify Article 340 of the new law
+  as the successor. Its official text has not been checked here, so do
+  not use the module for later contracts.
 - Where the agreed compensation is itself capped at a percentage of
   contract value, the predicate enforces the cap before computing
   the variation.
@@ -331,7 +336,8 @@ branches.
 **Practitioner review:** open. UAE civil-law practice diverges from
 common-law liquidated-damages doctrine in important respects; a
 UAE-admitted civil practitioner should verify the variation gate
-matches Article 390 application in modern UAE federal courts.
+matches how UAE federal courts apply Article 390 to contracts still
+governed by the 1985 law.
 
 ---
 

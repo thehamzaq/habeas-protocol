@@ -45,17 +45,18 @@ Online Reproduction Notice (Attorney-General's Chambers, Singapore)."
 
 **Basis:** Singapore judgments are © Government of Singapore. The
 elitigation.sg Terms of Use prohibit "systematic reproduction or
-storage" of judgments, but allow fair-dealing quotation for purposes
-of criticism, review, or research per the Copyright Act 2021 (Cap 63),
-in particular s 191 (fair use of judicial decisions).
+storage" of judgments, but allow fair dealing for private study,
+research, criticism or review as permitted in law. The Copyright Act
+2021 permits fair use (s 190) and lists the matters relevant to whether a
+use is fair (s 191).
 
 **Posture:** The reproduced text is approximately 100 words from a
-single paragraph of the judgment. This is within fair-dealing for
-criticism / review of an academic working paper.
+single paragraph of the judgment. We treat this as fair use
+in an academic working paper.
 
 **Attribution string:** "*DKT v DKU* [2025] SGCA 23, ¶ 8, ©
-Government of Singapore. Quoted under fair-dealing for criticism /
-review per the Copyright Act 2021 (Cap 63), s 191."
+Government of Singapore. Quoted as fair use under the
+Copyright Act 2021 (Singapore), ss 190 and 191."
 
 ---
 
@@ -128,15 +129,15 @@ research purposes."
 **Sources used:**
 - `uae_civil_code_art_390.catala_en` — UAE Civil Transactions Law (Federal Law No. 5 of 1985), Article 390(1) and 390(2).
 
-**Basis:** UAE federal law is in force across the Emirates;
-reproduction of statute text for academic / research purposes is
+**Status:** Federal Decree-Law No. 25 of 2025 replaced this law from
+1 June 2026. It still governs earlier contracts.
+
+**Basis:** UAE federal law applies across the Emirates; reproduction of statute text for academic / research purposes is
 consistent with standard practice for a primary-law jurisdiction.
 
-**Translation provenance:** The English text quoted is **the
-working translation in widest circulation in UAE / DIFC / ADGM
-litigation practice**, drawn from the standard practitioner editions.
-Where multiple competing translations exist, this module uses the
-form most commonly relied upon in ADGM CFI judgments. Where a quoted
+**Translation provenance:** The English text quoted is the translation
+used by the ADGM Court of First Instance in ADGMCFI-2024-320 *Projeco v
+Ideacrate* at para 65. Where a quoted
 phrase materially differs across translations, the encoding's
 predicate logic does not depend on the precise English wording —
 the Arabic-language original at the UAE Ministry of Justice is the
@@ -144,8 +145,8 @@ authoritative source for the rule of decision.
 
 **Attribution string:** "UAE Civil Transactions Law (Federal Law No.
 5 of 1985), Article 390. Arabic-language original ©
-UAE Ministry of Justice; English working translation from
-practitioner editions in common ADGM CFI use."
+UAE Ministry of Justice; English translation as quoted in
+ADGMCFI-2024-320 *Projeco v Ideacrate*, para 65."
 
 ---
 
@@ -171,8 +172,8 @@ The verbatim text reproduced under this rule library:
   the substantive contribution and the verbatim text serving as the
   literate-programming prose against which the encoding is checked
   (Merigoux methodology — see `book.catala-lang.org/en/3-5-lawyers-agile.html`).
-- For *DKT v DKU* (Singapore judgment): reproduced under fair-dealing
-  for criticism / review per Copyright Act 2021, s 191.
+- For *DKT v DKU* (Singapore judgment): quoted as fair use under
+  the Copyright Act 2021 (Singapore), ss 190 and 191.
 
 Any rightsholder objecting to the inclusion of any specific quoted
 provision should follow the takedown procedure documented in

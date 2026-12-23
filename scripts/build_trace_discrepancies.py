@@ -56,9 +56,10 @@ DISCREPANCIES = {
         "predicate_value": 7121.75,
         "paragraph_ref": "operative order vs Schedule of Reasons",
         "note": (
-            "Operative order states AED 7,127.75; Schedule of Reasons "
-            "computes AED 7,121.75. The protocol reproduces the "
-            "Schedule total. We read the 6 AED gap as a clerical error "
+            "Operative order states AED 7,127.75; the components in the "
+            "Schedule of Reasons sum to AED 7,121.75, though it prints "
+            "the total claimed as AED 7121.5. The protocol reproduces "
+            "the sum. We read the 6 AED gap as a clerical error "
             "in the operative paragraph."
         ),
     },

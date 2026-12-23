@@ -96,7 +96,7 @@ Things that apply to the whole corpus:
 - **Scored n:** 80.
 - **ToS at pull time:** https://www.judiciary.gov.sg/terms-of-use, asserting
   IP rights and prohibiting commercial reproduction. Singapore Copyright Act
-  2021 ss 190–196 (fair dealing for research / criticism / review) is the
+  2021 ss 190 to 194 (fair use, including for research or study) is the
   carve-out under which we operate. See `data/tos_audit.md` §3 for verbatim
   clauses.
 - **Intended use:** non-commercial academic research; criticism and review.

@@ -25,6 +25,11 @@
   }
   /* Redoc supplies its own styling; we only constrain the host. */
   redoc { display: block; width: 100%; }
+  /* Redoc's heading share links are 20x22 px. Padding grows the target past
+     24x24 (WCAG 2.2, 2.5.8); the margin keeps Redoc's own -20px left offset, so headings stay put. */
+  .api-redoc-host a[aria-label^="tag/"] {
+    box-sizing: content-box !important; padding: 3px !important; margin: -3px -3px -3px -23px !important;
+  }
   /* Fallback view for environments without network access: links to the raw spec. */
   .api-fallback {
     padding: 24px; max-width: 800px; margin: 24px auto; background: #fafaf6;

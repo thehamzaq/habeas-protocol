@@ -2,22 +2,24 @@
 
 Source: Federal Law No. 5 of 1985 (UAE Civil Transactions Law),
 Article 390 — agreed compensation ("liquidated damages"). Pinned URL
-in `uae_civil_code_art_390_source.yaml`. In force; current.
+in `uae_civil_code_art_390_source.yaml`. Federal Decree-Law No. 25 of
+2025 replaced this law from 1 June 2026, generally without retroactive
+effect. Law-firm notes identify Article 340 as the successor to Article
+390; the official text of Article 340 has not been checked here. Use
+this module only for contracts still governed by the 1985 law, which
+includes trace #4.
 
 ATTRIBUTION (per RULES-ATTRIBUTION.md): The Arabic-language original
-is © UAE Ministry of Justice. The English working translation
-reproduced below is the form in widest circulation in UAE / DIFC /
-ADGM litigation practice (drawn from the standard practitioner
-editions; cross-checked against the Fenwick Elliott commentary on UAE
-LD doctrine). Where competing translations exist, the encoding's
+is © UAE Ministry of Justice. The English text reproduced below is the
+translation quoted by the ADGM Court of First Instance in
+ADGMCFI-2024-320 *Projeco v Ideacrate* at para 65. Where competing translations exist, the encoding's
 predicate logic does not depend on the precise English wording — the
 Arabic-language original at the UAE Ministry of Justice is the
 authoritative source for the rule of decision.
 
 ## Article 390 — verbatim text
 
-Reproduced verbatim from the standard English translation of the UAE
-Civil Transactions Law (Federal Law No. 5 of 1985):
+As quoted in *Projeco v Ideacrate* at para 65:
 
 Article 390(1):
 "The contracting parties may fix the amount of compensation in advance
@@ -25,9 +27,12 @@ by making a provision therefor in the contract or in a subsequent
 agreement, subject to the provisions of the law."
 
 Article 390(2):
-"The court may, on the application of either party, vary such
-agreement so as to make the compensation equal to the loss and any
-agreement to the contrary shall be void."
+"The judge may, in all cases, upon the application of either of the
+parties, vary such agreement so as to make the compensation equal to the
+loss, any agreement to the contrary shall be void."
+
+Corrected 2026-12-24: Article 390(2) was previously given here in a
+different English wording with no named source. The rule is unchanged.
 
 ## Two distinct compensation-capping mechanisms
 
