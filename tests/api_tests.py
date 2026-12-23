@@ -12,11 +12,13 @@ import http.client
 import json
 import os
 import re
+import subprocess
 import sys
 import threading
 import time
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "api"))
@@ -76,6 +78,24 @@ def routes():
         check(f"GET {path}", call("GET", path)[0] == 200)
 
 
+def rule_timeout():
+    """A run that times out answers 504 and still reaches the audit log."""
+    def expire(*_a, **_k):
+        raise subprocess.TimeoutExpired("catala", 15)
+    rows = []
+    saved = server.subprocess, server._audit_log, server.CATALA_BIN
+    server.subprocess = SimpleNamespace(run=expire, TimeoutExpired=subprocess.TimeoutExpired)
+    server._audit_log = lambda *a: rows.append(a)
+    server.CATALA_BIN = "catala"
+    try:
+        status, body = post("/api/rule_run", {"module": "difc_rdc_part_38", "scope": "X", "inputs": {}})
+    finally:
+        server.subprocess, server._audit_log, server.CATALA_BIN = saved
+    check("a timed-out rule run answers 504", status == 504, body)
+    check("a timed-out rule run is audit-logged",
+          len(rows) == 1 and rows[0][4] is False and "timed out" in rows[0][5], rows)
+
+
 def rules():
     status, body = post("/api/rule_save", {"filename": "x_y.catala_en", "source": "x"})
     check("rule_save is refused outside admin mode", status == 403, body)
@@ -83,6 +103,11 @@ def rules():
           post("/api/rule_run", {"module": "nope", "scope": "X", "inputs": {}})[0] in (400, 404))
     check("path in a module name is a client error",
           post("/api/rule_run", {"module": "../api/server", "scope": "X", "inputs": {}})[0] == 400)
+    check("trailing newline in a module name is a client error",
+          post("/api/rule_run", {"module": "difc_rdc_part_38\n", "scope": "X", "inputs": {}})[0] == 400)
+    check("trailing newline in a scope name is a client error",
+          post("/api/rule_run", {"module": "difc_rdc_part_38", "scope": "X\n", "inputs": {}})[0] == 400)
+    rule_timeout()
     check("unknown forum is a client error",
           post("/api/conflict_route", {"forum": "XX"})[0] == 400)
     if server.CATALA_BIN is None:

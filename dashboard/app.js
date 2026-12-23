@@ -743,6 +743,10 @@ function renderJudgmentsTable() {
         `;
         tbody.appendChild(tr);
       });
+
+    if (!tbody.children.length) {
+      tbody.innerHTML = `<tr><td colspan="${5 + PRIMITIVES.length}" class="muted">No judgments match these filters.</td></tr>`;
+    }
   };
 
   document.getElementById('searchBox').addEventListener('input', draw);

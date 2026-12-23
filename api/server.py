@@ -440,8 +440,9 @@ def handle_conflict_route(_qs, body: bytes):
     }
 
 
-_MODULE_RE = re.compile(r"^[a-z][a-z0-9_]+$")
-_SCOPE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
+# Use with fullmatch: `$` would also accept a trailing newline.
+_MODULE_RE = re.compile(r"[a-z][a-z0-9_]+")
+_SCOPE_RE = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
 
 
 def handle_rule_validate(_qs, body: bytes):
@@ -493,13 +494,13 @@ def _rule_source(source) -> bytes:
         raise ClientError("source contains characters that are not valid Unicode text")
 
 
-_FILENAME_RE = re.compile(r"^[a-z][a-z0-9_]+\.catala_en$")
+_FILENAME_RE = re.compile(r"[a-z][a-z0-9_]+\.catala_en")
 
 
 def handle_rule_save(_qs, body: bytes):
     """POST /api/rule_save — admin-mode only. Writes a validated rule
     module to rules/<filename>. Refuses unless HABEAS_ADMIN_MODE=1.
-    Filename whitelisted to `^[a-z][a-z0-9_]+\\.catala_en$`."""
+    The whole filename must match `[a-z][a-z0-9_]+\\.catala_en`."""
     if os.environ.get("HABEAS_ADMIN_MODE") != "1":
         raise ClientError("save-back is disabled. Start the API with HABEAS_ADMIN_MODE=1 to enable.", 403)
     if CATALA_BIN is None:
@@ -507,7 +508,7 @@ def handle_rule_save(_qs, body: bytes):
     req = _json_object(body)
     filename = str(req.get("filename", ""))
     source = req.get("source")
-    if not _FILENAME_RE.match(filename):
+    if not _FILENAME_RE.fullmatch(filename):
         raise ClientError(f"bad filename: must match {_FILENAME_RE.pattern}")
     encoded = _rule_source(source)
 
@@ -655,24 +656,26 @@ def _insert_audit_row(row: dict) -> str | None:
 def handle_rule_run(_qs, body: bytes):
     """POST /api/rule_run — runs `catala interpret -F json` against
     a rule module's named scope, with JSON inputs piped over stdin.
-    Logs every call (success or failure) to the audit table."""
-    if CATALA_BIN is None:
-        raise RuntimeError(
-            "catala binary not found. Activate the opam switch or install "
-            "catala at ~/.opam/catala/bin/catala."
-        )
+    Logs every evaluation (success, failure or timeout) to the audit table."""
     req = _json_object(body)
     module = str(req.get("module", ""))
     scope = str(req.get("scope", ""))
     inputs = req.get("inputs", {})
     source_label = str(req.get("source_label", "")) or None
-    if not _MODULE_RE.match(module):
+    if not _MODULE_RE.fullmatch(module):
         raise ClientError(f"bad module name: {module!r}")
-    if not _SCOPE_RE.match(scope):
+    if not _SCOPE_RE.fullmatch(scope):
         raise ClientError(f"bad scope name: {scope!r}")
     rule_file = f"{RULES_DIR}/{module}.catala_en"
     if not os.path.exists(rule_file):
         raise ClientError(f"unknown rule module: {module}", 404)
+    # Checked after the request, so a bad request gets the same 4xx on a
+    # machine without Catala.
+    if CATALA_BIN is None:
+        raise RuntimeError(
+            "catala binary not found. Activate the opam switch or install "
+            "catala at ~/.opam/catala/bin/catala."
+        )
     cmd = [
         CATALA_BIN, "interpret",
         "-F", "json",
@@ -682,11 +685,16 @@ def handle_rule_run(_qs, body: bytes):
         rule_file,
     ]
     t0 = time.time()
-    out = subprocess.run(
-        cmd,
-        input=json.dumps(inputs),
-        capture_output=True, text=True, timeout=15,
-    )
+    try:
+        out = subprocess.run(
+            cmd,
+            input=json.dumps(inputs),
+            capture_output=True, text=True, timeout=15,
+        )
+    except subprocess.TimeoutExpired as e:
+        duration_ms = int((time.time() - t0) * 1000)
+        _audit_log(module, scope, inputs, None, False, f"timed out after {e.timeout}s", duration_ms, source_label)
+        raise  # _dispatch answers 504
     duration_ms = int((time.time() - t0) * 1000)
     if out.returncode != 0:
         err = out.stderr.strip() or "catala failed"
