@@ -219,6 +219,9 @@ habeas-protocol/
 > docker run --rm habeas       # runs `make test`
 > make api-docker               # or: build and serve the API on 127.0.0.1:5544
 > ```
+>
+> The first build compiles OCaml and Catala. Allow 40 minutes or more on
+> two CPUs, and about 3 GB of disk. Later builds reuse that layer.
 
 ```bash
 # Everything that needs no network or database: about 40 seconds
