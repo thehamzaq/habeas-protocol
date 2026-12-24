@@ -222,6 +222,11 @@ habeas-protocol/
 >
 > The first build compiles OCaml and Catala. Allow 40 minutes or more on
 > two CPUs, and about 3 GB of disk. Later builds reuse that layer.
+>
+> The image has no Postgres server. Running, validating, ingesting and routing
+> rules all work; routes that read the corpus (`/api/health`, `/api/judgments`,
+> `/api/rules`, `/api/search`, `/api/tribunal_means`, `/api/corpus/coverage`,
+> `/api/runs/*`) answer 500, and rule runs are not saved to the audit table.
 
 ```bash
 # Everything that needs no network or database: about 40 seconds
