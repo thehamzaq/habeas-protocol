@@ -110,17 +110,11 @@ robustness:
 	@echo "  python3 scripts/sub_rubric_alternative.py"
 
 zenodo-tarball:
+# Packs committed files only, so raw court text and local files cannot get in.
+	@python3 scripts/check_no_raw_tracked.py
 	@mkdir -p dist
-	@VERSION=$$(date -u +%Y%m%d); \
-	tar --exclude='dist/*' --exclude='_build' --exclude='_targets' \
-	    --exclude='__pycache__' --exclude='data/raw' --exclude='.venv' \
-	    --exclude='.git' --exclude='*.bak' --exclude='.DS_Store' \
-	    -czf dist/habeas-protocol-snapshot-$$VERSION.tar.gz \
-	    api clients dashboard data db rules spike scripts tests paper.md README.md GRADING_SPEC.md \
-	    PREREGISTRATION.md ZENODO.md LICENSE LICENSES CONTRIBUTING.md \
-	    SECURITY.md TRADEMARK.md TAKEDOWN.md Makefile Dockerfile \
-	    requirements.txt; \
-	echo "  → dist/habeas-protocol-snapshot-$$VERSION.tar.gz"
+	@OUT=dist/habeas-protocol-snapshot-$$(date -u +%Y%m%d).tar.gz; \
+	git archive --format=tar.gz -o $$OUT HEAD && echo "  → $$OUT"
 	@echo
 	@echo "Next: follow ZENODO.md to deposit and obtain a DOI."
 

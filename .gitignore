@@ -18,6 +18,11 @@ venv/
 # Raw scraped corpus — re-derivable via scripts/fetch_*.py
 # (Excluded to keep repo lean; full PDFs + HTML are 110+ MB)
 data/raw/
+spike/text/
+spike/judgments/
+
+# Snapshot built by `make zenodo-tarball`
+/dist/
 
 # Local Catala/opam toolchain artefacts (if ever installed)
 _build/

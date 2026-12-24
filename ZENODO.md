@@ -53,7 +53,8 @@ make zenodo-tarball
    python3 scripts/check_grading_provenance.py
    make test  # all CI green
    ```
-3. Build the tarball:
+3. Commit your changes, then build the tarball. It packs committed files only,
+   so raw court text cannot get in:
    ```bash
    make zenodo-tarball
    ```
