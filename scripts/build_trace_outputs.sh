@@ -7,7 +7,7 @@
 # checks that git sees no change; any drift fails the build.
 #
 # Usage:
-#     eval $(opam env --switch=catala)   # or whatever your switch is
+#     eval $(opam env)
 #     bash scripts/build_trace_outputs.sh
 
 set -euo pipefail
@@ -17,7 +17,7 @@ ROOT="$(cd "$HERE/.." && pwd)"
 
 if ! command -v catala >/dev/null 2>&1; then
   echo "catala not on PATH. Activate an opam switch with catala installed:" >&2
-  echo "  eval \$(opam env --switch=catala)" >&2
+  echo "  eval \$(opam env)" >&2
   exit 1
 fi
 

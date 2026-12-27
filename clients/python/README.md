@@ -16,7 +16,7 @@ Start the API server alongside the corpus:
 
 ```bash
 eval $(./scripts/postgres_local.sh env)
-eval $(opam env --switch=catala)
+eval $(opam env)
 python3 api/server.py
 ```
 

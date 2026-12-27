@@ -7,7 +7,7 @@
 # independently of any specific trace.
 #
 # Build / run:
-#     eval $(opam env --switch=catala)
+#     eval $(opam env)
 #     clerk test --no-stdlib rules/
 #
 # Per-rule interpretation:

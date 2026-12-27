@@ -39,7 +39,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules"))
-from _catala import parse_output  # noqa: E402
+from _catala import find_catala, parse_output  # noqa: E402
 
 PGHOST = os.environ.get("PGHOST", "localhost")
 PGPORT = os.environ.get("PGPORT", "5433")
@@ -93,20 +93,8 @@ REPO_ROOT = os.path.abspath(os.path.dirname(__file__) + "/..")
 RULES_DIR = REPO_ROOT + "/rules"
 
 
-def _find_catala() -> str | None:
-    """Locate the catala binary even when the API is launched without
-    opam env sourced. Defers any error to the request that needs it."""
-    explicit = os.environ.get("HABEAS_CATALA")
-    if explicit:
-        return explicit if os.path.exists(explicit) else None
-    on_path = shutil.which("catala")
-    if on_path:
-        return on_path
-    candidate = os.path.expanduser("~/.opam/catala/bin/catala")
-    return candidate if os.path.exists(candidate) else None
-
-
-CATALA_BIN = _find_catala()
+# None is allowed here: the request that needs Catala reports it.
+CATALA_BIN = find_catala()
 
 
 def psql_json(sql: str) -> object:
@@ -699,8 +687,8 @@ def handle_rule_run(_qs, body: bytes):
     # machine without Catala.
     if CATALA_BIN is None:
         raise RuntimeError(
-            "catala binary not found. Activate the opam switch or install "
-            "catala at ~/.opam/catala/bin/catala."
+            "catala binary not found. Install the version in .catala-version "
+            "with opam, or set HABEAS_CATALA."
         )
     cmd = [
         CATALA_BIN, "interpret",

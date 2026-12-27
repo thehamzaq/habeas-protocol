@@ -230,7 +230,7 @@ habeas-protocol/
 
 ```bash
 # Everything that needs no network or database: about 40 seconds
-eval $(opam env --switch=catala)       # if installed via opam
+eval $(opam env)       # if installed via opam
 make test
 
 # Corpus pull (incremental, skips files already on disk)

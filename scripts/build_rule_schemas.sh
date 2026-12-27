@@ -10,7 +10,7 @@
 # CI re-runs this script and checks for drift.
 #
 # Usage:
-#     eval $(opam env --switch=catala)
+#     eval $(opam env)
 #     bash scripts/build_rule_schemas.sh
 
 set -euo pipefail

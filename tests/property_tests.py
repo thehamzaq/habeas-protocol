@@ -12,7 +12,7 @@ exactly the way the API runs it, so the property tests double as
 contract tests for the API path.
 
 Run:
-    eval $(opam env --switch=catala)
+    eval $(opam env)
     python3 tests/property_tests.py
 """
 from __future__ import annotations
@@ -20,7 +20,6 @@ from __future__ import annotations
 import json
 import os
 import random
-import shutil
 import subprocess
 import sys
 
@@ -29,17 +28,14 @@ ROOT = os.path.abspath(HERE + "/..")
 RULES = ROOT + "/rules"
 
 sys.path.insert(0, RULES)
-from _catala import parse_output  # noqa: E402
+from _catala import find_catala, parse_output  # noqa: E402
 
 random.seed(20260501)
 N_TRIALS = 50  # per property; bumps to 200 in CI if HABEAS_PROPERTY_TRIALS=200
 
-CATALA_BIN = os.environ.get("HABEAS_CATALA") or shutil.which("catala")
+CATALA_BIN = find_catala()
 if not CATALA_BIN:
-    candidate = os.path.expanduser("~/.opam/catala/bin/catala")
-    CATALA_BIN = candidate if os.path.exists(candidate) else None
-if not CATALA_BIN:
-    sys.exit("catala not on PATH. eval $(opam env --switch=catala) first.")
+    sys.exit("catala not found. Install the version in .catala-version with opam, or set HABEAS_CATALA.")
 
 
 def run_rule(module: str, scope: str, inputs: dict) -> dict:
