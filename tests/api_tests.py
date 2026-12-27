@@ -119,22 +119,35 @@ def routes():
         check(f"GET {path}", call("GET", path)[0] == 200)
 
 
-def rule_timeout():
-    """A run that times out answers 504 and still reaches the audit log."""
-    def expire(*_a, **_k):
-        raise subprocess.TimeoutExpired("catala", 15)
+def stubbed_rule_run(run):
+    """Post a rule run with `run` in place of Catala: status, body, audit rows."""
     rows = []
     saved = server.subprocess, server._audit_log, server.CATALA_BIN
-    server.subprocess = SimpleNamespace(run=expire, TimeoutExpired=subprocess.TimeoutExpired)
+    server.subprocess = SimpleNamespace(run=run, TimeoutExpired=subprocess.TimeoutExpired)
     server._audit_log = lambda *a: rows.append(a)
     server.CATALA_BIN = "catala"
     try:
         status, body = post("/api/rule_run", {"module": "difc_rdc_part_38", "scope": "X", "inputs": {}})
     finally:
         server.subprocess, server._audit_log, server.CATALA_BIN = saved
+    return status, body, rows
+
+
+def failed_runs_are_logged():
+    """A run that times out or cannot be read still reaches the audit log."""
+    def expire(*_a, **_k):
+        raise subprocess.TimeoutExpired("catala", 15)
+    status, body, rows = stubbed_rule_run(expire)
     check("a timed-out rule run answers 504", status == 504, body)
     check("a timed-out rule run is audit-logged",
           len(rows) == 1 and rows[0][4] is False and "timed out" in rows[0][5], rows)
+
+    for name, printed in (("number too large for a float", '{"x": "' + "9" * 400 + '"}'),
+                          ("result that is not JSON", "{")):
+        status, body, rows = stubbed_rule_run(
+            lambda *_a, printed=printed, **_k: SimpleNamespace(returncode=0, stdout=printed, stderr=""))
+        check(f"a {name} answers 500 and is audit-logged", status == 500
+              and len(rows) == 1 and rows[0][4] is False and "parse" in rows[0][5], (status, body, rows))
 
 
 def rules():
@@ -148,7 +161,7 @@ def rules():
           post("/api/rule_run", {"module": "difc_rdc_part_38\n", "scope": "X", "inputs": {}})[0] == 400)
     check("trailing newline in a scope name is a client error",
           post("/api/rule_run", {"module": "difc_rdc_part_38", "scope": "X\n", "inputs": {}})[0] == 400)
-    rule_timeout()
+    failed_runs_are_logged()
     check("unknown forum is a client error",
           post("/api/conflict_route", {"forum": "XX"})[0] == 400)
     check("inputs that are not an object are a client error",

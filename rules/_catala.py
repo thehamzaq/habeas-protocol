@@ -44,7 +44,8 @@ def parse_output(raw):
     Catala 1.3.2 prints every number as a string, and decimals as exact
     fractions ("644574/5" for 128914.8); 1.1.0 printed plain numbers. Catala
     has no text type, so a string that is all digits can only be a number.
-    Dates and enum cases never match.
+    Dates and enum cases never match. Any output that cannot be read, a number
+    too large for a float included, is a ValueError.
     """
     def convert(v):
         if isinstance(v, dict):
@@ -53,7 +54,10 @@ def parse_output(raw):
             return [convert(x) for x in v]
         if isinstance(v, str) and _NUMBER_RE.fullmatch(v):
             num, _, den = v.partition("/")
-            return float(Fraction(num) / int(den or 1))
+            try:
+                return float(Fraction(num) / int(den or 1))
+            except ArithmeticError as e:  # too large, or a zero denominator
+                raise ValueError(f"number out of range: {v[:40]}") from e
         return v
     return convert(json.loads(raw))
 
