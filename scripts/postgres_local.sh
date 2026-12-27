@@ -103,7 +103,7 @@ export PATH="\$HOME/.local/bin:\$PATH"
 EOF
     ;;
   *)
-    sed -n '2,30p' "$0"
+    sed -n '2,21p' "$0"
     exit 1
     ;;
 esac

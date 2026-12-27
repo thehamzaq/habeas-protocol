@@ -23,8 +23,8 @@ help:
 	@echo "  make zenodo-tarball      Build the archive described in ZENODO.md"
 	@echo "  make clean               Clear build output and Python caches"
 	@echo ""
-	@echo "Toolchain (install once): Python 3.11+, and Catala 1.1.0 via"
-	@echo "  opam install catala.1.1.0"
+	@echo "Toolchain (install once): Python 3.11+, and Catala 1.3.2 via"
+	@echo "  opam install catala.1.3.2"
 	@echo "Everything above is stdlib-only Python."
 
 CATALA = opam exec -- catala

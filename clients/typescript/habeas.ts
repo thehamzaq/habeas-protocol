@@ -8,8 +8,8 @@
 //   const c = new HabeasClient();
 //   const h = await c.health();
 //
-// Usage in Node ≥18 (which has global fetch):
-//   import { HabeasClient } from './habeas.js';
+// Usage in Node ≥22.18, which runs TypeScript files directly:
+//   import { HabeasClient } from './habeas.ts';
 //   const c = new HabeasClient();
 //
 // The full endpoint list is documented at api/openapi.yaml.
@@ -115,8 +115,8 @@ export class ValidationError extends HabeasError {
 }
 
 export class AdminModeRequired extends HabeasError {
-  constructor(message: string) {
-    super(message);
+  constructor(message: string, opts: { status?: number; payload?: unknown } = {}) {
+    super(message, opts);
     this.name = 'AdminModeRequired';
   }
 }
@@ -127,17 +127,21 @@ export interface HabeasClientOptions {
   baseUrl?: string;
   fetchImpl?: typeof fetch;
   userAgent?: string;
+  /** Per-request timeout in milliseconds. Default 30000. */
+  timeoutMs?: number;
 }
 
 export class HabeasClient {
   readonly baseUrl: string;
   private fetchImpl: typeof fetch;
   private userAgent: string;
+  private timeoutMs: number;
 
   constructor(opts: HabeasClientOptions = {}) {
     this.baseUrl = (opts.baseUrl ?? 'http://127.0.0.1:5544').replace(/\/$/, '');
     this.fetchImpl = opts.fetchImpl ?? globalThis.fetch.bind(globalThis);
     this.userAgent = opts.userAgent ?? 'habeas-typescript/0.1.0';
+    this.timeoutMs = opts.timeoutMs ?? 30_000;
   }
 
   // --- internal HTTP helpers ---
@@ -166,13 +170,14 @@ export class HabeasClient {
     if (body !== undefined) headers['Content-Type'] = 'application/json';
 
     let res: Response;
+    let text: string;
     try {
-      res = await this.fetchImpl(url, { method, headers, body });
+      res = await this.fetchImpl(url, { method, headers, body, signal: AbortSignal.timeout(this.timeoutMs) });
+      text = await res.text();
     } catch (e) {
       throw new HabeasError(`could not reach ${url}: ${(e as Error).message}`);
     }
     let payload: unknown = null;
-    const text = await res.text();
     if (text) {
       try { payload = JSON.parse(text); } catch { payload = { error: text }; }
     }
@@ -181,7 +186,7 @@ export class HabeasClient {
         ? String((payload as { error: unknown }).error)
         : `HTTP ${res.status}`;
       if (res.status === 403 && errMsg.includes('save-back is disabled')) {
-        throw new AdminModeRequired(errMsg);
+        throw new AdminModeRequired(errMsg, { status: res.status, payload });
       }
       throw new HabeasError(`HTTP ${res.status}: ${errMsg}`, { status: res.status, payload });
     }

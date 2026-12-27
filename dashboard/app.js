@@ -349,7 +349,7 @@ function renderPrimitivesTable() {
   tbody.innerHTML = '';
   primitives.per_ruling_primitives.forEach(p => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td><strong>${p.id}</strong></td><td>${escape(p.name)}</td><td>${escape(p.definition)}</td>`;
+    tr.innerHTML = `<td><strong>${escape(p.id)}</strong></td><td>${escape(p.name)}</td><td>${escape(p.definition)}</td>`;
     tbody.appendChild(tr);
   });
 }
@@ -374,7 +374,7 @@ function renderTraces() {
     const div = document.createElement('div');
     div.className = 'trace';
     div.innerHTML = `
-      <div class="trace-num">Trace #${t.n} · ${escape(t.title)}</div>
+      <div class="trace-num">Trace #${t.n}</div>
       <div class="trace-title">${escape(t.title)}</div>
       <div class="trace-case">${escape(t.case_no)}</div>
       <div class="trace-rule">${escape(t.rule)}</div>
@@ -676,7 +676,7 @@ function renderOutputPanel(trace) {
     const jsonCmd = `catala interpret -F json --no-stdlib rule.catala_en`;
     html += `
       <div class="viewer-block viewer-catala">
-        <div class="viewer-block-h">Catala 1.1.0 interpreter</div>
+        <div class="viewer-block-h">Catala 1.3.2 interpreter</div>
         <div class="viewer-runbtns">
           <button class="viewer-runbtn" data-action="toggle-catala">Show saved text output</button>
           <button class="viewer-runbtn" data-action="toggle-json">Show saved JSON output</button>
@@ -684,7 +684,7 @@ function renderOutputPanel(trace) {
         <div class="viewer-runout" hidden>
           <div class="viewer-runout-cmd">$ ${escape(cmd)}</div>
           <pre class="viewer-runout-pre">${escape(trace.catala_run)}</pre>
-          <div class="viewer-runout-note">Saved output of the Catala 1.1.0 interpreter run against <code>rule.catala_en</code>. Every <code>assertion</code> in the test scope passed; the result struct above is the predicate's reading of the case.</div>
+          <div class="viewer-runout-note">Saved output of the Catala 1.3.2 interpreter run against <code>rule.catala_en</code>. Every <code>assertion</code> in the test scope passed; the result struct above is the predicate's reading of the case.</div>
         </div>
         <div class="viewer-jsonout" hidden data-trace-path="${escape(trace.path)}">
           <div class="viewer-runout-cmd">$ ${escape(jsonCmd)}</div>

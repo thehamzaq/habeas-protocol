@@ -1,4 +1,4 @@
-Processing 172 text files from /Users/hamzaqureshi/Downloads/maxim/habeas-protocol/scripts/../data/raw/adgm/text
+Processing 172 text files from data/raw/adgm/text
 
 === Classification (deduped by case_no) ===
   total raw text files       172
@@ -360,7 +360,7 @@ ADGMCFI-2025-257 - A25 V. B25
   ?                             adgmcfi-2017-004-judgment-on-application-for-stay-and-costs-of-justice-sir-micha
     PR1=0 PR2=2 PR3=1 PR4=2 PR5=2 PR6=1    flags: PR1 (no Name of Case header); PR3 (only general references; no Section/Rule/Article numbers); PR4 (only 0/8 structured headers present); PR6 (no enforcement bridge term in legislation/early body)
 
-=== Wrote /Users/hamzaqureshi/Downloads/maxim/habeas-protocol/scripts/../data/adgm_triage.json ===
+=== Wrote data/adgm_triage.json ===
   saturating           9  (recommend: code (2,2,2,2,2,2))
   procedural_default   7  (recommend: code (2,2,2,2,2,1) — confirm by catchwords)
   borderline          58  (recommend: human careful read)

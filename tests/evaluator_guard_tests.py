@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Guard tests for the Python reference evaluators.
 
-Three jobs the conformance scripts do not do:
+Four jobs the conformance scripts do not do:
 
   1. Hostile inputs must be rejected, not coerced. The string "false"
      used to count as true; NaN and negative sums flowed into awards.
@@ -9,6 +9,7 @@ Three jobs the conformance scripts do not do:
      pass found alive on 2026-10-05 (day-count basis, award value,
      third Ladd prong, zero-net boundary, uncapped contract cap).
   3. rules/_claims.json must agree with the corpus and with itself.
+  4. Catala's printed numbers must be read as numbers, and nothing else.
 
 Run: python3 tests/evaluator_guard_tests.py   (exit 1 on any failure)
 """
@@ -22,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "rules"))
 
+from _catala import parse_output  # noqa: E402
 from adgm_arbitration_regulations_2015_eval import adgm_recognition  # noqa: E402
 from adgm_cpr_admissions_eval import admissions_and_set_off  # noqa: E402
 from adgm_cpr_summary_judgment_eval import summary_judgment_test  # noqa: E402
@@ -176,6 +178,12 @@ def main():
                                "court_outcome": "AllowedInFull", "is_severable": False}])
     check("sg non-severable outside-scope ground is not a partial allowance",
           sg["application_disposition"] == "EnforcementRefused")
+
+    raw = ('{"a": "644574/5", "b": "-3", "c": "0.25", "d": "2024-02-29", '
+           '"e": "Granted", "f": [{"g": "1/4"}], "h": true, "i": 7, "j": ""}')
+    check("parse_output reads numbers and leaves dates, cases and booleans", parse_output(raw) == {
+        "a": 128914.8, "b": -3, "c": 0.25, "d": "2024-02-29",
+        "e": "Granted", "f": [{"g": 0.25}], "h": True, "i": 7, "j": ""})
 
     corpus = Counter(j["claim_type"] for j in json.loads(
         (ROOT / "data/judgments.json").read_text()))

@@ -1,7 +1,7 @@
 """Habeas Protocol — Python client.
 
-Thin wrapper around the local API at http://127.0.0.1:5544. Stdlib-only
-by default (urllib.request); optionally uses `requests` if installed.
+Thin wrapper around the local API at http://127.0.0.1:5544. Standard
+library only (urllib.request).
 
 Quick start:
 
@@ -22,6 +22,7 @@ The full endpoint list is documented at api/openapi.yaml.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 import urllib.parse
@@ -42,7 +43,7 @@ class HabeasError(Exception):
 
 
 class ValidationError(HabeasError):
-    """Raised when /api/rule_validate returns ok=False or a 4xx."""
+    """Raised when /api/rule_validate returns ok=False. A 4xx raises HabeasError."""
 
 
 class AdminModeRequired(HabeasError):
@@ -99,19 +100,20 @@ class HabeasClient:
             raw = e.read()
             try:
                 payload = json.loads(raw)
-            except json.JSONDecodeError:
+            except ValueError:
                 payload = {"error": raw.decode("utf-8", errors="replace")}
             err_msg = payload.get("error") if isinstance(payload, dict) else str(payload)
             if e.code == 403 and isinstance(err_msg, str) and "save-back is disabled" in err_msg:
                 raise AdminModeRequired(err_msg, status=e.code, payload=payload) from e
             raise HabeasError(f"HTTP {e.code}: {err_msg}", status=e.code, payload=payload) from e
-        except urllib.error.URLError as e:
-            raise HabeasError(f"could not reach {url}: {e.reason}") from e
+        except (OSError, http.client.HTTPException) as e:
+            # OSError covers URLError and a timeout while reading the body.
+            raise HabeasError(f"could not reach {url}: {getattr(e, 'reason', e)}") from e
         if not raw:
             return None
         try:
             return json.loads(raw)
-        except json.JSONDecodeError as e:
+        except ValueError as e:
             raise HabeasError(f"non-JSON response from {url}: {e}") from e
 
     def _get(self, path: str, **params: Any) -> Any:

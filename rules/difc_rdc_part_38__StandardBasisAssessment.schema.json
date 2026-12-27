@@ -7,49 +7,13 @@
         "additionalProperties": false,
         "properties": {
           "hourly_rate_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "hours_worked": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "reasonable_disbursements_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           }
         },
         "required": [
@@ -70,6 +34,22 @@
           "claim"
         ],
         "type": "object"
+      },
+      "decimal": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "maximum": 9007199254740992.0,
+            "minimum": -9007199254740992.0,
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "title": "Catala Decimal"
       }
     },
     "description": "Input structure of scope StandardBasisAssessment",
@@ -95,49 +75,13 @@
         "additionalProperties": false,
         "properties": {
           "disbursements_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "professional_time_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "total_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           }
         },
         "required": [
@@ -146,6 +90,22 @@
           "total_aed"
         ],
         "type": "object"
+      },
+      "decimal": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "maximum": 9007199254740992.0,
+            "minimum": -9007199254740992.0,
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "title": "Catala Decimal"
       }
     },
     "description": "Output structure of scope StandardBasisAssessment",

@@ -10,6 +10,7 @@ Run:
 from __future__ import annotations
 
 import os
+import socket
 import sys
 import unittest
 
@@ -34,6 +35,16 @@ class _SkipIfNoApi(unittest.TestCase):
         cls.client = HabeasClient(timeout=5.0)
         if not _api_reachable(cls.client):
             raise unittest.SkipTest("habeas API not reachable on 127.0.0.1:5544")
+
+
+class TestTransport(unittest.TestCase):
+    """Needs no API: a server that never answers must raise HabeasError."""
+
+    def test_silent_server_times_out(self):
+        with socket.create_server(("127.0.0.1", 0)) as srv:
+            port = srv.getsockname()[1]
+            with self.assertRaises(HabeasError):
+                HabeasClient(f"http://127.0.0.1:{port}", timeout=0.2).health()
 
 
 class TestCorpusEndpoints(_SkipIfNoApi):

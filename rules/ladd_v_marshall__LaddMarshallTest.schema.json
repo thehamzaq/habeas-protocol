@@ -60,16 +60,7 @@
             "$ref": "#/definitions/LaddProngId"
           },
           "n_prongs_satisfied": {
-            "oneOf": [
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/integer"
           }
         },
         "required": [
@@ -98,6 +89,19 @@
           "PresumablyCredible"
         ],
         "type": "string"
+      },
+      "integer": {
+        "oneOf": [
+          {
+            "maximum": 9007199254740992.0,
+            "minimum": -9007199254740992.0,
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "title": "Catala Integer"
       }
     },
     "description": "Output structure of scope LaddMarshallTest",

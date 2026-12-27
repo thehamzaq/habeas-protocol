@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only JSON API over the habeas-protocol Postgres corpus.
+"""JSON API over the habeas-protocol corpus, rule modules and audit log.
 
 Stdlib only — no Flask, no FastAPI, no psycopg. Shells out to `psql` and
 returns whatever it prints. The migration script does the same; this keeps
@@ -7,11 +7,9 @@ the project install-free beyond the Postgres binaries themselves.
 
 Endpoints
 ---------
-GET /api/health
-GET /api/judgments?tribunal=ADGM&limit=50
-GET /api/rules?limit=20
-GET /api/search?q=indemnity+basis+costs&limit=10
-GET /api/tribunal_means          (paper headlines)
+ROUTES and POST_ROUTES below are the list; api/openapi.yaml documents each
+one. The writes are the audit row that rule_run adds, and rule_save, which
+is refused unless HABEAS_ADMIN_MODE=1.
 
 Run
 ---
@@ -25,6 +23,7 @@ from __future__ import annotations
 import hashlib
 import html.parser
 import json
+import math
 import os
 import re
 import secrets
@@ -35,8 +34,12 @@ import tempfile
 import threading
 import time
 import traceback
+from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules"))
+from _catala import parse_output  # noqa: E402
 
 PGHOST = os.environ.get("PGHOST", "localhost")
 PGPORT = os.environ.get("PGPORT", "5433")
@@ -77,7 +80,9 @@ def _json_object(body: bytes) -> dict:
     """Parse a request body that must be a JSON object."""
     try:
         req = json.loads(body.decode("utf-8") if body else "{}")
-    except (UnicodeDecodeError, json.JSONDecodeError) as e:
+    except (ValueError, RecursionError) as e:
+        # ValueError covers bad UTF-8, bad JSON and an integer longer than
+        # Python will convert; RecursionError is a body nested too deeply.
         raise ClientError(f"bad JSON request: {e}")
     if not isinstance(req, dict):
         raise ClientError("request body must be a JSON object")
@@ -359,6 +364,10 @@ def handle_conflict_route(_qs, body: bytes):
 
     juris = _load_json(f"{RULES_DIR}/_jurisdictions.json", {"tribunals": [], "rule_jurisdictions": [], "cross_border_paths": []})
     claims = _load_json(f"{RULES_DIR}/_claims.json", {"claim_types": []})
+    # An unknown claim type used to come back as a normal answer with no
+    # rules, which reads as "nothing applies". Empty still means any claim.
+    if claim_type and claim_type not in {c["claim_type"] for c in claims.get("claim_types", [])}:
+        raise ClientError(f"unknown claim_type: {claim_type!r}")
 
     forum_posture = next((t for t in juris.get("tribunals", []) if t["code"] == forum), None)
 
@@ -396,6 +405,7 @@ def handle_conflict_route(_qs, body: bytes):
     # If governing_law was supplied and differs from forum, lift any English-law-via-statute
     # interpretation rules that apply in this forum even though they're not registered for the
     # specific claim_type — typical of cross-border substantive claims under ADGM AELR.
+    lifted = 0
     if governing_law and governing_law != forum:
         for rj in juris.get("rule_jurisdictions", []):
             if forum in (rj.get("applies_in") or []) and rj.get("primary_jurisdiction") == governing_law:
@@ -404,6 +414,7 @@ def handle_conflict_route(_qs, body: bytes):
                     applicable_rules.append({**rj, "tribunal": forum,
                                              "when": f"Imported into {forum} as {governing_law} rule of decision",
                                              "role": rj.get("role_class")})
+                    lifted += 1
 
     public_policy_overrides = [
         r for r in (recognition_chain + applicable_rules)
@@ -422,9 +433,16 @@ def handle_conflict_route(_qs, body: bytes):
         narrative_lines.append("")
         narrative_lines.append(f"Cross-border path matched: \"{cb_match['name']}\".")
         narrative_lines.append(cb_match.get("note", ""))
+    elif originating_forum:
+        narrative_lines.append("")
+        narrative_lines.append(f"No cross-border path is encoded from {originating_forum} to {forum} for this claim, "
+                               "so no recognition gate is listed. That is a gap in the library and says nothing "
+                               "about whether recognition is needed.")
     if governing_law and governing_law != forum:
         narrative_lines.append("")
-        narrative_lines.append(f"Governing law ({governing_law}) differs from forum ({forum}); cross-border substantive interpretation rules lifted in.")
+        narrative_lines.append(f"Governing law ({governing_law}) differs from forum ({forum}); " + (
+            f"{lifted} interpretation or gate rule(s) of that law added." if lifted
+            else "no further rule of that law is encoded for this forum."))
 
     return {
         "forum": forum,
@@ -447,9 +465,9 @@ _SCOPE_RE = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
 
 def handle_rule_validate(_qs, body: bytes):
     """POST /api/rule_validate — runs `catala typecheck` against the
-    supplied source and returns {ok, errors?, output?}. The source is
-    written to a tempfile (so error line numbers stay legible) and
-    discarded immediately. Does not touch the rules/ directory."""
+    supplied source and returns {ok, stage?, errors?, interpret_output?}.
+    The source is written to a temporary directory of its own (so error line
+    numbers stay legible) and discarded immediately. Does not touch the rules/ directory."""
     if CATALA_BIN is None:
         raise RuntimeError("catala binary not found")
     req = _json_object(body)
@@ -461,33 +479,38 @@ def handle_rule_validate(_qs, body: bytes):
         return {"ok": False, "stage": "typecheck",
                 "errors": "no Catala code found: put the rule inside a ```catala block"}
 
-    fd, tmp_path = tempfile.mkstemp(suffix=".catala_en")
-    try:
-        with os.fdopen(fd, "wb") as f:
+    with tempfile.TemporaryDirectory(prefix="habeas-validate-") as tmp:
+        path = os.path.join(tmp, "rule.catala_en")
+        with open(path, "wb") as f:
             f.write(source)
-        tc = subprocess.run(
-            [CATALA_BIN, "typecheck", "--no-stdlib", tmp_path],
-            capture_output=True, text=True, timeout=15,
-        )
-        if tc.returncode != 0:
-            return {"ok": False, "stage": "typecheck", "errors": tc.stderr.strip() or tc.stdout.strip()}
-        # also run interpret for #[test] scopes if any
-        run = subprocess.run(
-            [CATALA_BIN, "interpret", "--no-stdlib", tmp_path],
-            capture_output=True, text=True, timeout=15,
-        )
-        if run.returncode != 0:
-            return {"ok": False, "stage": "interpret", "errors": run.stderr.strip() or run.stdout.strip()}
-        return {"ok": True, "interpret_output": run.stdout.strip()}
-    finally:
-        try: os.unlink(tmp_path)
-        except OSError: pass
+        out = ""
+        # typecheck first, then interpret to run any #[test] scopes
+        for stage in ("typecheck", "interpret"):
+            run = subprocess.run(
+                [CATALA_BIN, stage, "--no-stdlib", "rule.catala_en"],
+                cwd=tmp, capture_output=True, text=True, timeout=15,
+            )
+            if run.returncode != 0:
+                errors = run.stderr.strip() or run.stdout.strip()
+                # The temporary path is of no use to the caller.
+                for prefix in (os.path.realpath(tmp), tmp):
+                    errors = errors.replace(prefix + os.sep, "")
+                return {"ok": False, "stage": stage, "errors": errors}
+            out = run.stdout.strip()
+        return {"ok": True, "interpret_output": out}
+
+
+# Catala's `> Include: other.catala_en` reads that file from disk, and its
+# error text quotes what it read. A submitted rule must stand alone.
+_INCLUDE_RE = re.compile(r"^\s*>\s*Include\b", re.IGNORECASE | re.MULTILINE)
 
 
 def _rule_source(source) -> bytes:
     """Validate a client-supplied rule source and return it as UTF-8."""
     if not isinstance(source, str) or len(source) > 200_000:
         raise ClientError("source must be a string under 200KB")
+    if _INCLUDE_RE.search(source):
+        raise ClientError("`> Include` is not accepted: the rule must stand alone in one file")
     try:
         return source.encode("utf-8")
     except UnicodeEncodeError:  # a lone surrogate from a JSON \u escape
@@ -661,7 +684,10 @@ def handle_rule_run(_qs, body: bytes):
     module = str(req.get("module", ""))
     scope = str(req.get("scope", ""))
     inputs = req.get("inputs", {})
-    source_label = str(req.get("source_label", "")) or None
+    if not isinstance(inputs, dict):
+        raise ClientError("inputs must be a JSON object")
+    label = req.get("source_label")
+    source_label = str(label) if label else None
     if not _MODULE_RE.fullmatch(module):
         raise ClientError(f"bad module name: {module!r}")
     if not _SCOPE_RE.fullmatch(scope):
@@ -707,8 +733,8 @@ def handle_rule_run(_qs, body: bytes):
         _audit_log(module, scope, inputs, {}, True, None, duration_ms, source_label)
         return {}
     try:
-        result = json.loads(raw)
-    except json.JSONDecodeError as e:
+        result = parse_output(raw)
+    except ValueError as e:
         _audit_log(module, scope, inputs, None, False, f"parse: {e}", duration_ms, source_label)
         raise RuntimeError(f"could not parse catala output: {e}\n{raw}")
     _audit_log(module, scope, inputs, result, True, None, duration_ms, source_label)
@@ -717,9 +743,9 @@ def handle_rule_run(_qs, body: bytes):
 
 _DATE_RES = [
     # 5 March 2026 / 5th March 2026 / March 5 2026 / 5-Mar-2026
-    re.compile(r"(\d{1,2})(?:st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})", re.IGNORECASE),
+    re.compile(r"(\d{1,2})(?:st|nd|rd|th)?[\s-]+(January|February|March|April|May|June|July|August|September|October|November|December)[\s-]+(\d{4})", re.IGNORECASE),
     re.compile(r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(\d{4})", re.IGNORECASE),
-    re.compile(r"(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s+(\d{4})", re.IGNORECASE),
+    re.compile(r"\b(\d{1,2})[\s-]+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?[\s-]+(\d{4})\b", re.IGNORECASE),
     re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b"),
     re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b"),
     re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b"),
@@ -727,9 +753,13 @@ _DATE_RES = [
 _MONTHS = {m: i for i, m in enumerate(
     ["January","February","March","April","May","June","July","August","September","October","November","December"], start=1)}
 _MONTHS_SHORT = {m[:3].lower(): i for m, i in _MONTHS.items()}
-# Currency / amount: AED 12,345.67 / USD 1,000 / GBP 12.5 million / £150,000
+# Currency / amount: AED 12,345.67 / USD 1,000 / GBP 12.5 million / £150,000.
+# A dollar sign behind letters that are not listed (R$, NT$) is skipped: a
+# missing amount is easier to notice than one in the wrong currency.
+_CURRENCY_SIGNS = {"$": "USD", "US$": "USD", "S$": "SGD", "HK$": "HKD", "A$": "AUD",
+                   "C$": "CAD", "NZ$": "NZD", "£": "GBP", "€": "EUR"}
 _AMOUNT_RE = re.compile(
-    r"(AED|USD|GBP|EUR|SGD|HKD|US\$|£|\$|€|S\$)\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,4})?(?:\s*(?:million|billion|m|bn))?)\b",
+    r"(AED|USD|GBP|EUR|SGD|HKD|AUD|CAD|NZD|£|€|(?<![A-Za-z])(?:US|HK|NZ|[SAC])?\$)\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,4})?(?:\s*(?:million|billion|m|bn))?)\b",
     re.IGNORECASE,
 )
 # Citation: [2025] SGHC(I) 25 / [2026] ADGMCFI 0006 / [1990] UKHL 2 / CFI 058/2024
@@ -779,9 +809,9 @@ def _parse_date_match(m) -> str | None:
                 year, month, day = int(g[0]), int(g[1]), int(g[2])
             else:                 # "5/3/2026" or "5.3.2026" — assume DMY
                 day, month, year = int(g[0]), int(g[1]), int(g[2])
-            if not month or not (1 <= month <= 12) or not (1 <= day <= 31) or not (1900 <= year <= 2100):
+            if not month or not (1900 <= year <= 2100):
                 return None
-            return f"{year:04d}-{month:02d}-{day:02d}"
+            return date(year, month, day).isoformat()  # ValueError on 31 February
     except (ValueError, AttributeError):
         return None
     return None
@@ -875,9 +905,8 @@ def handle_ingest(_qs, body: bytes):
     # Amounts
     amounts: list[dict] = []
     for m in _AMOUNT_RE.finditer(text):
-        cur = m.group(1).upper().replace("US$", "USD").replace("£", "GBP").replace("€", "EUR").replace("S$", "SGD")
-        if cur == "$":
-            cur = "USD"
+        cur = m.group(1).upper()
+        cur = _CURRENCY_SIGNS.get(cur, cur)
         raw = m.group(2)
         normalized_str = raw.replace(",", "").lower().strip()
         multiplier = 1
@@ -890,6 +919,8 @@ def handle_ingest(_qs, body: bytes):
         try:
             value = float(normalized_str) * multiplier
         except ValueError:
+            continue
+        if not math.isfinite(value):  # hundreds of digits; Infinity is not JSON
             continue
         amounts.append({
             "currency": cur,
@@ -1049,6 +1080,12 @@ POST_ROUTES = {
 }
 
 
+def _printable(text: str) -> str:
+    """Escape control characters, so a request cannot forge a log line or
+    send escape sequences to the terminal showing the log."""
+    return re.sub(r"[\x00-\x1f\x7f-\x9f]", lambda m: f"\\x{ord(m.group()):02x}", text)
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "habeas-api/" + API_VERSION
     timeout = 30  # seconds a client may stall a connection
@@ -1084,12 +1121,16 @@ class Handler(BaseHTTPRequestHandler):
         )
         self.send_header("X-Habeas-Version", API_VERSION)
         self._cors()
-        self.end_headers()
-        self.wfile.write(payload)
+        try:
+            self.end_headers()
+            self.wfile.write(payload)
+        except ConnectionError:  # the client went away; there is no one to tell
+            self.close_connection = True
 
     def do_OPTIONS(self):
+        if not self._host_ok():
+            return self._json(403, {"error": "unexpected Host header"})
         self.send_response(204)
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self._cors()
         self.end_headers()
 
@@ -1109,21 +1150,34 @@ class Handler(BaseHTTPRequestHandler):
         if not _request_slots.acquire(timeout=20):
             return self._json(503, {"error": "server busy, retry shortly"})
         try:
-            return self._json(200, call())
+            status, reply = 200, call()
         except ClientError as e:
-            return self._json(e.status, {"error": str(e)})
-        except RuntimeError as e:
-            return self._json(500, {"error": str(e)})
+            status, reply = e.status, {"error": str(e)}
         except subprocess.TimeoutExpired:
-            return self._json(504, {"error": "subprocess timed out"})
+            status, reply = 504, {"error": "subprocess timed out"}
+        except RecursionError:
+            status, reply = 400, {"error": "request is nested too deeply"}
+        except RuntimeError as e:
+            status, reply = 500, {"error": str(e)}
         except Exception:
             # Anything unexpected: full trace to the log, nothing internal
             # to the client. Without this the connection just dropped.
-            sys.stderr.write("[api] unhandled error on " + self.path + "\n"
+            sys.stderr.write("[api] unhandled error on " + _printable(self.path) + "\n"
                              + traceback.format_exc())
-            return self._json(500, {"error": "internal error (see the API server log)"})
+            status, reply = 500, {"error": "internal error (see the API server log)"}
         finally:
             _request_slots.release()
+        # Written after the slot is free, so a slow reader cannot hold one.
+        return self._json(status, reply)
+
+    def _url(self):
+        """The parsed request target, or None once a 400 has been sent."""
+        try:
+            return urlparse(self.path)
+        except ValueError:  # for example "http://[/"
+            self.close_connection = True
+            self._json(400, {"error": "malformed request target"})
+            return None
 
     def _method_not_allowed(self):
         self.close_connection = True  # an unread body must not be parsed as a request
@@ -1139,7 +1193,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self._host_ok():
             return self._json(403, {"error": "unexpected Host header"})
-        url = urlparse(self.path)
+        url = self._url()
+        if url is None:
+            return None
         handler = ROUTES.get(url.path)
         if handler is None:
             return self._json(404, {"error": "not found", "path": url.path,
@@ -1149,7 +1205,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._host_ok():
             return self._json(403, {"error": "unexpected Host header"})
-        url = urlparse(self.path)
+        url = self._url()
+        if url is None:
+            return None
         handler = POST_ROUTES.get(url.path)
         if handler is None:
             return self._json(404, {"error": "not found", "path": url.path,
@@ -1176,7 +1234,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # quieter access log
     def log_message(self, fmt, *args):
-        sys.stderr.write(f"[api] {self.log_date_time_string()} {fmt % args}\n")
+        sys.stderr.write(f"[api] {self.log_date_time_string()} {_printable(fmt % args)}\n")
 
 
 def main():

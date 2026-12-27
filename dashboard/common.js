@@ -12,6 +12,12 @@ const escape = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
+async function fetchJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url} answered ${r.status}`);
+  return r.json();
+}
+
 async function findApi() {
   for (const base of API_BASE_CANDIDATES) {
     const root = base.endsWith('/api') ? base.slice(0, -4) : base;

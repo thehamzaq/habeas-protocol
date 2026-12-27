@@ -1,4 +1,4 @@
-"""Locate the catala binary for the conformance scripts.
+"""Find the catala binary and read what it prints.
 
 Catala usually lives in an opam switch that is not on PATH, so a bare
 `shutil.which("catala")` misses it and every conformance script used to
@@ -12,9 +12,11 @@ instead of a skip.
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+from fractions import Fraction
 
 
 def find_catala():
@@ -29,8 +31,31 @@ def find_catala():
         found = candidates[0] if candidates else None
     if not found and os.environ.get("HABEAS_REQUIRE_CATALA") == "1":
         sys.exit("catala not found and HABEAS_REQUIRE_CATALA=1. "
-                 "Install with `opam install catala.1.1.0` or set HABEAS_CATALA.")
+                 "Install the version in .catala-version with opam, or set HABEAS_CATALA.")
     return found
+
+
+_NUMBER_RE = re.compile(r"-?\d+(\.\d+)?(/\d+)?")
+
+
+def parse_output(raw):
+    """Parse `catala interpret -F json` output, with numbers as JSON numbers.
+
+    Catala 1.3.2 prints every number as a string, and decimals as exact
+    fractions ("644574/5" for 128914.8); 1.1.0 printed plain numbers. Catala
+    has no text type, so a string that is all digits can only be a number.
+    Dates and enum cases never match.
+    """
+    def convert(v):
+        if isinstance(v, dict):
+            return {k: convert(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [convert(x) for x in v]
+        if isinstance(v, str) and _NUMBER_RE.fullmatch(v):
+            num, _, den = v.partition("/")
+            return float(Fraction(num) / int(den or 1))
+        return v
+    return convert(json.loads(raw))
 
 
 def run_module_tests(path):
@@ -67,4 +92,4 @@ def run_scope(path, scope, inputs):
         input=json.dumps(inputs), capture_output=True, text=True, timeout=30)
     if proc.returncode != 0:
         raise ValueError(proc.stderr.strip())
-    return json.loads(proc.stdout)
+    return parse_output(proc.stdout)

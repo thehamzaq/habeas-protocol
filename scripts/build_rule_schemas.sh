@@ -23,6 +23,13 @@ if ! command -v catala >/dev/null 2>&1; then
   exit 1
 fi
 
+# Another version writes the same facts in a different layout.
+WANT="$(cat "$ROOT/.catala-version")"
+if [ "$(catala --version)" != "$WANT" ]; then
+  echo "catala $(catala --version) is on PATH; the committed files are built with $WANT" >&2
+  exit 1
+fi
+
 cd "$ROOT"
 
 declare -a INDEX

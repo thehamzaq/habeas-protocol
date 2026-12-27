@@ -108,52 +108,16 @@
             "type": "boolean"
           },
           "n_grounds_dismissed": {
-            "oneOf": [
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/integer"
           },
           "n_grounds_full": {
-            "oneOf": [
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/integer"
           },
           "n_grounds_partial": {
-            "oneOf": [
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/integer"
           },
           "n_grounds_pleaded": {
-            "oneOf": [
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/integer"
           },
           "overall_disposition": {
             "$ref": "#/definitions/ADGMRecognitionDisposition"
@@ -169,6 +133,19 @@
           "overall_disposition"
         ],
         "type": "object"
+      },
+      "integer": {
+        "oneOf": [
+          {
+            "maximum": 9007199254740992.0,
+            "minimum": -9007199254740992.0,
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "title": "Catala Integer"
       }
     },
     "description": "Output structure of scope ADGMRecognition",

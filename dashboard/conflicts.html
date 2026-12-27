@@ -170,12 +170,15 @@ async function load() {
     document.getElementById('resolveBtn').disabled = true;
     return;
   }
-  const [c, j] = await Promise.all([
-    fetch(`${API_BASE}/api/claims`).then(x => x.json()),
-    fetch(`${API_BASE}/api/jurisdictions`).then(x => x.json()),
-  ]);
-  CLAIMS = c;
-  JURIS = j;
+  try {
+    [CLAIMS, JURIS] = await Promise.all([
+      fetchJson(`${API_BASE}/api/claims`), fetchJson(`${API_BASE}/api/jurisdictions`),
+    ]);
+  } catch (e) {
+    document.getElementById('cbErr').textContent = `Could not load the registries: ${e.message}`;
+    document.getElementById('resolveBtn').disabled = true;
+    return;
+  }
   populateInputs();
   renderTribunals();
 }
@@ -205,7 +208,11 @@ function renderTribunals() {
   root.innerHTML = html;
 }
 
+// Bumped per click so a slow reply cannot replace a newer one.
+let routeRequest = 0;
+
 async function resolve() {
+  const request = ++routeRequest;
   const forum = document.getElementById('cbForum').value;
   const originating = document.getElementById('cbOriginating').value;
   const claim_type = document.getElementById('cbClaim').value;
@@ -218,13 +225,15 @@ async function resolve() {
       body: JSON.stringify({ forum, originating_forum: originating || null, claim_type, governing_law: governing_law || null }),
     });
     const data = await r.json();
+    if (request !== routeRequest) return;
     if (!r.ok) {
+      document.getElementById('cbResult').innerHTML = '';
       document.getElementById('cbErr').textContent = data.error || 'error';
       return;
     }
     renderResult(data);
   } catch (e) {
-    document.getElementById('cbErr').textContent = String(e);
+    if (request === routeRequest) document.getElementById('cbErr').textContent = String(e);
   }
 }
 

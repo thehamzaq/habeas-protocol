@@ -19,37 +19,13 @@
         "additionalProperties": false,
         "properties": {
           "contract_cap_rate": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "contract_caps_ld": {
             "type": "boolean"
           },
           "contract_value_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "court_asked_to_vary_under_390_2": {
             "type": "boolean"
@@ -58,19 +34,7 @@
             "type": "boolean"
           },
           "uncapped_amount_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           }
         },
         "required": [
@@ -82,6 +46,22 @@
           "uncapped_amount_aed"
         ],
         "type": "object"
+      },
+      "decimal": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "maximum": 9007199254740992.0,
+            "minimum": -9007199254740992.0,
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "title": "Catala Decimal"
       }
     },
     "description": "Input structure of scope Article390Cap",
@@ -107,52 +87,16 @@
         "additionalProperties": false,
         "properties": {
           "after_contract_cap_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "awarded_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "awarded_is_final": {
             "type": "boolean"
           },
           "contract_cap_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "was_390_2_varied": {
             "type": "boolean"
@@ -170,6 +114,22 @@
           "was_contract_capped"
         ],
         "type": "object"
+      },
+      "decimal": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "maximum": 9007199254740992.0,
+            "minimum": -9007199254740992.0,
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "title": "Catala Decimal"
       }
     },
     "description": "Output structure of scope Article390Cap",

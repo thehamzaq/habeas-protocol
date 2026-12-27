@@ -7,19 +7,7 @@
         "additionalProperties": false,
         "properties": {
           "claim_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "objections": {
             "items": {
@@ -41,31 +29,10 @@
             "$ref": "#/definitions/ObjectionBucket"
           },
           "named_amount_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "objection_no": {
-            "oneOf": [
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/integer"
           }
         },
         "required": [
@@ -83,6 +50,35 @@
           "Requires_human_judgment"
         ],
         "type": "string"
+      },
+      "decimal": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "maximum": 9007199254740992.0,
+            "minimum": -9007199254740992.0,
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "title": "Catala Decimal"
+      },
+      "integer": {
+        "oneOf": [
+          {
+            "maximum": 9007199254740992.0,
+            "minimum": -9007199254740992.0,
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "title": "Catala Integer"
       }
     },
     "description": "Input structure of scope IndemnityBasisReview",
@@ -108,97 +104,25 @@
         "additionalProperties": false,
         "properties": {
           "claim_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "deterministic_reductions_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "held_to_zero_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "mechanically_disposed_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "requires_human_judgment": {
             "type": "boolean"
           },
           "residual_lower_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "residual_upper_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           }
         },
         "required": [
@@ -211,6 +135,22 @@
           "residual_upper_aed"
         ],
         "type": "object"
+      },
+      "decimal": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "maximum": 9007199254740992.0,
+            "minimum": -9007199254740992.0,
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "title": "Catala Decimal"
       }
     },
     "description": "Output structure of scope IndemnityBasisReview",

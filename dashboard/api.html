@@ -98,6 +98,8 @@
 (function loadRedoc() {
   const s = document.createElement('script');
   // Pinned, and checked by the browser against the hash.
+  // Held at 2.x: 3.4.2 (tested 27 Dec 2026) collapses the endpoints, ignores the
+  // theme above, and sends usage data to its maker unless told not to.
   s.src = 'https://cdn.jsdelivr.net/npm/redoc@2.5.4/bundles/redoc.standalone.js';
   s.integrity = 'sha384-w447zOpYfw/1Tv/5AK9NfHTlQIqE3RVR6KY62jCyy9zNDgO64cMwGGP1Fj0zJVf5';
   s.crossOrigin = 'anonymous';

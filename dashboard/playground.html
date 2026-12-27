@@ -243,8 +243,7 @@ function certBadge(module) {
 }
 
 async function loadSchema(file) {
-  const r = await fetch(`../rules/${file}`);
-  return inputSchema(await r.json());
+  return inputSchema(await fetchJson(`../rules/${file}`));
 }
 
 // --- output ---
@@ -365,7 +364,12 @@ function renderResultPanel() {
   out.innerHTML = '<div class="pg-tree">' + (card || '') + tree + '</div>';
 }
 
+// Bumped by every run and every rule change, so a slow reply cannot be shown
+// against a rule picked after it.
+let pgRequest = 0;
+
 async function runRule() {
+  const request = ++pgRequest;
   const out = document.getElementById('pgOut');
   const copyBtn = document.getElementById('pgCopyBtn');
   setStatus('running', 'running…');
@@ -379,6 +383,7 @@ async function runRule() {
       body: JSON.stringify({ module: CURRENT_RULE.module, scope: CURRENT_RULE.scope, inputs }),
     });
     const data = await r.json();
+    if (request !== pgRequest) return;
     if (!r.ok) {
       LAST_RESULT = null;
       setStatus('err', 'error');
@@ -391,6 +396,7 @@ async function runRule() {
     copyBtn.disabled = false;
     renderResultPanel();
   } catch (e) {
+    if (request !== pgRequest) return;
     LAST_RESULT = null;
     setStatus('err', 'error');
     copyBtn.disabled = true;
@@ -425,8 +431,19 @@ function bindOutputControls() {
 
 async function selectRule(idx, rules) {
   const rule = rules[idx];
+  const request = ++pgRequest;
+  document.getElementById('runBtn').disabled = true;
+  let schema;
+  try {
+    schema = await loadSchema(rule.schema);
+  } catch (e) {
+    if (request !== pgRequest) return;
+    document.getElementById('pgForm').innerHTML = `<div class="pg-out-err">Could not load the form for this rule: ${escape(e.message)}</div>`;
+    return;
+  }
+  if (request !== pgRequest) return;
   CURRENT_RULE = rule;
-  CURRENT_SCHEMA = await loadSchema(rule.schema);
+  CURRENT_SCHEMA = schema;
   mountForm(document.getElementById('pgForm'), CURRENT_SCHEMA, defaultsFromSchema(CURRENT_SCHEMA));
   document.getElementById('pgOut').innerHTML = '<span class="pg-out-empty">Run the rule to see the predicate\'s reading.</span>';
   LAST_RESULT = null;

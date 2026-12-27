@@ -475,7 +475,9 @@ paths:
               properties:
                 forum: { type: string, enum: [DIFC, ADGM, SICC, FOREIGN_ARBITRAL_TRIBUNAL, HONG_KONG_HIGH_COURT, ANY] }
                 originating_forum: { type: string, nullable: true, enum: [DIFC, ADGM, SICC, FOREIGN_ARBITRAL_TRIBUNAL, HONG_KONG_HIGH_COURT, ANY] }
-                claim_type: { type: string }
+                claim_type:
+                  type: string
+                  description: A claim_type from /api/claims. Empty or absent means any claim; an unknown one is a 400.
                 governing_law: { type: string, nullable: true }
             example:
               forum: SICC

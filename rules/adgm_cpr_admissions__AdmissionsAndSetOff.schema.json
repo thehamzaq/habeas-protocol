@@ -29,31 +29,10 @@
         "additionalProperties": false,
         "properties": {
           "admitted_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "item_no": {
-            "oneOf": [
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/integer"
           }
         },
         "required": [
@@ -66,31 +45,10 @@
         "additionalProperties": false,
         "properties": {
           "item_no": {
-            "oneOf": [
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/integer"
           },
           "proven_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           }
         },
         "required": [
@@ -98,6 +56,35 @@
           "proven_aed"
         ],
         "type": "object"
+      },
+      "decimal": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "maximum": 9007199254740992.0,
+            "minimum": -9007199254740992.0,
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "title": "Catala Decimal"
+      },
+      "integer": {
+        "oneOf": [
+          {
+            "maximum": 9007199254740992.0,
+            "minimum": -9007199254740992.0,
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "title": "Catala Integer"
       }
     },
     "description": "Input structure of scope AdmissionsAndSetOff",
@@ -123,82 +110,22 @@
         "additionalProperties": false,
         "properties": {
           "admissions_total_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "counterclaim_exceeds_admissions": {
             "type": "boolean"
           },
           "counterclaim_surplus_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "counterclaim_total_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "net_to_claimant_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           },
           "signed_net_aed": {
-            "oneOf": [
-              {
-                "type": "number"
-              },
-              {
-                "maximum": 9007199254740992.0,
-                "minimum": -9007199254740992.0,
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              }
-            ]
+            "$ref": "#/definitions/decimal"
           }
         },
         "required": [
@@ -210,6 +137,22 @@
           "signed_net_aed"
         ],
         "type": "object"
+      },
+      "decimal": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "maximum": 9007199254740992.0,
+            "minimum": -9007199254740992.0,
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "title": "Catala Decimal"
       }
     },
     "description": "Output structure of scope AdmissionsAndSetOff",

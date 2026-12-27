@@ -43,18 +43,19 @@ CREATE TABLE primitives (
   description text NOT NULL
 );
 
+-- Short forms of the definitions in data/primitives.json, which is the source.
 INSERT INTO primitives (code, kind, short_label, description) VALUES
-  ('PR1', 'per_ruling', 'Identity',           'Stable per-ruling identifier (case_no, citation, URL).'),
-  ('PR2', 'per_ruling', 'Evidence log',       'Typed event log; what happened, in what order, on what proof.'),
-  ('PR3', 'per_ruling', 'Rule bind',          'Rule applied is named, versioned, and machine-readable.'),
-  ('PR4', 'per_ruling', 'Procedure',          'Procedural state is verifiable from the order.'),
-  ('PR5', 'per_ruling', 'Ruling',             'Ruling composes deterministically from the rule + the events.'),
-  ('PR6', 'per_ruling', 'Enforcement bridge', 'Ruling states an instrument that another forum can execute.'),
-  ('SP1', 'system_property', 'Separation of powers', 'Tribunal is structurally independent of the executive that funds it.'),
-  ('SP2', 'system_property', 'Appeal path',          'A higher-instance review route exists and is in fact used.');
+  ('PR1', 'per_ruling', 'Identity',           'The parties are identified without ambiguity: name, capacity, jurisdiction, counsel.'),
+  ('PR2', 'per_ruling', 'Evidence log',       'Dated, attributable record of submissions, statements, exhibits and prior orders.'),
+  ('PR3', 'per_ruling', 'Rule bind',          'Cites the specific clause and version of each instrument it applies.'),
+  ('PR4', 'per_ruling', 'Procedure',          'Shows notice, opportunity to be heard, and a decision with reasons.'),
+  ('PR5', 'per_ruling', 'Ruling',             'The outcome is unambiguous, with its conditions, deadlines, amounts and rates.'),
+  ('PR6', 'per_ruling', 'Enforcement bridge', 'Enforceable beyond the tribunal, through a named route or authority.'),
+  ('SP1', 'system_property', 'Separation of powers', 'The body that makes the rule is distinct from the one that applies it.'),
+  ('SP2', 'system_property', 'Appeal path',          'A body other than the original decision-maker can review, by a defined procedure.');
 
 -- ---------------------------------------------------------------------------
--- Structured layer: scored judgments (LLM or regex, none by hand)
+-- Structured layer: scored judgments (by a language model, none by hand)
 -- ---------------------------------------------------------------------------
 
 CREATE TABLE judgments (
@@ -143,8 +144,8 @@ CREATE INDEX idx_documents_tribunal      ON documents(tribunal_code);
 CREATE INDEX idx_documents_content_type  ON documents(content_type);
 CREATE INDEX idx_documents_judgment      ON documents(judgment_id);
 CREATE INDEX idx_documents_case_no       ON documents(case_no_inferred);
--- Full-text search over extracted text. English unstemmed (judgments mix
--- common-law English with Arabic/legal Latin; default 'english' gets us 80%).
+-- Full-text search over extracted text, with the stemming 'english'
+-- configuration. Transliterated Arabic and Latin terms are not stemmed usefully.
 CREATE INDEX idx_documents_text_tsv
   ON documents USING gin (text_tsv);
 

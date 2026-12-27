@@ -28,6 +28,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(HERE + "/..")
 RULES = ROOT + "/rules"
 
+sys.path.insert(0, RULES)
+from _catala import parse_output  # noqa: E402
+
 random.seed(20260501)
 N_TRIALS = 50  # per property; bumps to 200 in CI if HABEAS_PROPERTY_TRIALS=200
 
@@ -55,7 +58,7 @@ def run_rule(module: str, scope: str, inputs: dict) -> dict:
     raw = out.stdout.strip()
     if not raw:
         raise AssertionError(f"catala produced no JSON for {module}/{scope}")
-    return json.loads(raw)
+    return parse_output(raw)
 
 
 PASS = 0

@@ -21,6 +21,13 @@ if ! command -v catala >/dev/null 2>&1; then
   exit 1
 fi
 
+# Another version writes the same facts in a different layout.
+WANT="$(cat "$ROOT/.catala-version")"
+if [ "$(catala --version)" != "$WANT" ]; then
+  echo "catala $(catala --version) is on PATH; the committed files are built with $WANT" >&2
+  exit 1
+fi
+
 cd "$ROOT"
 
 PYSCRIPT='
@@ -39,7 +46,9 @@ for ch in raw:
             buf = ""
 if not chunks:
     sys.exit(f"catala produced no JSON; raw={raw!r}")
-parsed = [json.loads(c) for c in chunks]
+sys.path.insert(0, "rules")
+from _catala import parse_output
+parsed = [parse_output(c) for c in chunks]
 final = parsed[0] if len(parsed) == 1 else parsed
 # Temp file then rename: an interrupted run keeps the old output.
 with open(out_path + ".tmp", "w") as f:

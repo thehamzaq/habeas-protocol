@@ -2,7 +2,7 @@
 
 Browser- and Node-compatible TypeScript client for the [Habeas Protocol](https://github.com/thehamzaq/habeas-protocol) API.
 
-No runtime dependencies; uses the platform's `fetch`. Node ≥18 has `fetch` global; older Node needs a polyfill.
+No runtime dependencies; uses the platform's `fetch`. Node ≥22.18 runs `habeas.ts` directly (`import ... from './habeas.ts'`); for an older Node, compile it first.
 
 ## Quick start
 

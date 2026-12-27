@@ -631,7 +631,7 @@ h1 {
 .viewer-jsobj { padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.06); margin: 4px 0; }
 .viewer-jslist { padding-left: 12px; }
 .viewer-jsitem { padding: 1px 0; }
-.viewer-jsindex { color: #6b7280; margin-right: 4px; }
+.viewer-jsindex { color: #9ca3af; margin-right: 4px; }
 .viewer-jsfield {
   display: flex;
   align-items: baseline;
@@ -645,7 +645,7 @@ h1 {
 .viewer-jsk { color: #93c5fd; min-width: 200px; }
 .viewer-jsv { color: #fde68a; }
 .viewer-jsstr { color: #fde68a; }
-.viewer-jsempty { color: #6b7280; font-style: italic; }
+.viewer-jsempty { color: #9ca3af; font-style: italic; }
 .viewer-jsbracket { color: #94a3b8; }
 .viewer-jstag {
   font-size: 9.5px;

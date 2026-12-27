@@ -354,7 +354,7 @@ def best_file_per_case(results):
 
 def main():
     files = sorted(f for f in os.listdir(TXT_DIR) if f.endswith(".txt"))
-    print(f"Processing {len(files)} text files from {TXT_DIR}")
+    print(f"Processing {len(files)} text files from {os.path.relpath(TXT_DIR)}")
     print()
 
     raw_results = [triage_one(os.path.join(TXT_DIR, f)) for f in files]
@@ -434,7 +434,7 @@ def main():
         "results": deduped,
     }
     write_json_atomic(OUT, out)
-    print(f"=== Wrote {OUT} ===")
+    print(f"=== Wrote {os.path.relpath(OUT)} ===")
     print(f"  saturating         {len(saturating):>3}  (recommend: code (2,2,2,2,2,2))")
     print(f"  procedural_default {len(procedural):>3}  (recommend: code (2,2,2,2,2,1) — confirm by catchwords)")
     print(f"  borderline         {len(borderline):>3}  (recommend: human careful read)")

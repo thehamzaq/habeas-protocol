@@ -179,12 +179,14 @@ async function loadAll() {
     document.getElementById('claimList').innerHTML = apiNotice('The simulator', 'simulator.html');
     return;
   }
-  const [c, r] = await Promise.all([
-    fetch(`${API_BASE}/api/claims`).then(x => x.json()),
-    fetch(`${API_BASE}/api/rule_modules`).then(x => x.json()),
-  ]);
-  CLAIMS = c;
-  RULE_INDEX = r;
+  try {
+    [CLAIMS, RULE_INDEX] = await Promise.all([
+      fetchJson(`${API_BASE}/api/claims`), fetchJson(`${API_BASE}/api/rule_modules`),
+    ]);
+  } catch (e) {
+    document.getElementById('claimList').innerHTML = `<p class="sim-error">Could not load the claim list: ${escape(e.message)}</p>`;
+    return;
+  }
   renderClaimList();
 }
 
@@ -251,7 +253,9 @@ async function loadSchema(key) {
   if (SCHEMA_CACHE[key]) return SCHEMA_CACHE[key];
   const idx = RULE_INDEX.find(r => r.module === key.split('/')[0] && r.scope === key.split('/')[1]);
   if (!idx) return null;
-  const schema = inputSchema(await fetch(`../rules/${idx.schema}`).then(x => x.json()));
+  // A schema that does not load marks its own rule as skipped, not the page.
+  const schema = await fetchJson(`../rules/${idx.schema}`).then(inputSchema).catch(() => null);
+  if (!schema) return null;
   SCHEMA_CACHE[key] = schema;
   return schema;
 }
@@ -262,6 +266,9 @@ let formBuild = 0;
 
 async function buildRuleForms() {
   const build = ++formBuild;
+  // A result on screen belongs to the previous claim or court.
+  STATE.outputs = {};
+  document.getElementById('verdictBody').innerHTML = '<p class="muted">Run the rules to see the combined result.</p>';
   const list = document.getElementById('rulesList');
   list.innerHTML = '<p class="muted">loading rule schemas…</p>';
   const rules = STATE.claim.applicable_rules.filter(r => r.tribunal === STATE.tribunal);
@@ -457,7 +464,7 @@ function renderVerdict() {
   if (ints.length) {
     html += `<h4>Gates &amp; interpretations</h4>`;
     ints.forEach(({ rule, kind }) => {
-      html += `<div class="sim-verdict-line ok"><strong>${escape(rule.role)}</strong>: ${escape(humaniseDisposition(kind))} · <span class="muted">${escape(rule.module)}</span></div>`;
+      html += `<div class="sim-verdict-line"><strong>${escape(rule.role)}</strong>: ${escape(humaniseDisposition(kind))} · <span class="muted">${escape(rule.module)}</span></div>`;
     });
   }
 

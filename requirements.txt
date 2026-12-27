@@ -7,8 +7,10 @@
 #   line client instead and does not need this package.
 # pypdf: scripts/fetch_adgm_pages.py, to read the ADGM judgment PDFs.
 #
-# The versions used for the April and May 2026 work were not recorded, so no
-# exact pin is claimed.
+# These versions were checked on 27 December 2026: pypdf reads 12 ADGM PDFs to
+# the same words as the stored text, and the anthropic call signature matches
+# (no paid call was made). The versions used for the April and May 2026 work
+# were not recorded.
 
-anthropic
-pypdf
+anthropic==2.25.0
+pypdf==7.4.2

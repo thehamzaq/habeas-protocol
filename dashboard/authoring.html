@@ -579,6 +579,9 @@ function preflightValidate(values) {
     (values.inputs || []).forEach(i => { if (!SNAKE_RE.test(i)) errs.push(`input "${i}" must be snake_case.`); });
     const dup = (values.inputs || []).filter((v, i, a) => a.indexOf(v) !== i);
     if (dup.length) errs.push(`duplicate input name(s): ${[...new Set(dup)].join(', ')}.`);
+    [...(values.test_values || []), values.test_expected].forEach(n => {
+      if (!/^-?\d+(\.\d+)?$/.test(String(n).trim())) errs.push(`test value "${n}" must be a plain number, such as 1250 or 0.09.`);
+    });
     if (!values.formula || !values.formula.trim()) errs.push('formula is required.');
   } else if (CURRENT_TMPL === 'multi_ground') {
     if (!SNAKE_RE.test(values.module_name || '')) errs.push(`module_name must be snake_case.`);
@@ -609,13 +612,17 @@ async function validateRule() {
     setStatus('err', 'The local API is not running, so the rule was not checked. See the note above.');
     return;
   }
+  // Editing the form changes LAST_SOURCE; a reply about the old text must not
+  // mark the new text as checked.
+  const source = LAST_SOURCE;
   try {
     const r = await fetch(`${API_BASE}/api/rule_validate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ source: LAST_SOURCE }),
+      body: JSON.stringify({ source }),
     });
     const data = await r.json();
+    if (source !== LAST_SOURCE) return;
     if (!r.ok || !data.ok) {
       setStatus('err', `validation failed (stage: ${data.stage || 'unknown'}):\n${data.errors || data.error || ''}`);
       return;
@@ -623,7 +630,7 @@ async function validateRule() {
     setStatus('ok', `typecheck OK · interpret OK · #[test] scope passed`);
     document.getElementById('saveBtn').disabled = false;
   } catch (e) {
-    setStatus('err', String(e));
+    if (source === LAST_SOURCE) setStatus('err', String(e));
   }
 }
 

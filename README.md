@@ -266,7 +266,7 @@ python3 -m http.server 8001 --bind 127.0.0.1 &        # serves dashboard at 127.
 
 ## Phase status
 
-- **Done:** seven traces and twelve rule modules in Catala 1.1.0 and Python; corpus in local Postgres (186 entries, each linked to its source, plus the other 363 judgments pulled); 18-endpoint API, playground, Python and TypeScript clients; CI on every push.
+- **Done:** seven traces and twelve rule modules in Catala 1.3.2 and Python; corpus in local Postgres (186 entries, each linked to its source, plus the other 363 judgments pulled); 18-endpoint API, playground, Python and TypeScript clients; CI on every push.
 - **Open:** an independent human coder for `data/irr/`; the repeatability and court-blind tests of the model grader; admitted-lawyer review of the rule modules (all twelve are `draft`); permission letters to the three court registries.
 
 ## License

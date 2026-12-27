@@ -512,7 +512,7 @@ def to_judgment_entry(g):
 
 def main():
     files = sorted(f for f in os.listdir(TXT_DIR) if f.endswith(".txt"))
-    print(f"Processing {len(files)} SICC text files from {TXT_DIR}")
+    print(f"Processing {len(files)} SICC text files from {os.path.relpath(TXT_DIR)}")
     print()
 
     rows = []
@@ -550,7 +550,7 @@ def main():
         "results": rows,
     }
     write_json_atomic(TRIAGE_OUT, triage_out)
-    print(f"=== Wrote {TRIAGE_OUT} ===")
+    print(f"=== Wrote {os.path.relpath(TRIAGE_OUT)} ===")
 
     # Build judgment entries
     entries = [to_judgment_entry(r) for r in rows]
@@ -561,7 +561,7 @@ def main():
         "entries": entries,
     }
     write_json_atomic(GRADED_OUT, graded_out)
-    print(f"=== Wrote {GRADED_OUT} ({len(entries)} entries) ===")
+    print(f"=== Wrote {os.path.relpath(GRADED_OUT)} ({len(entries)} entries) ===")
 
     # Per-primitive means
     prims = ["PR1","PR2","PR3","PR4","PR5","PR6"]

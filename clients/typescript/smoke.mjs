@@ -1,83 +1,19 @@
-// Smoke test for the TypeScript client. Strips types via Node's
-// experimental --experimental-strip-types flag (Node ≥22), or falls
-// back to a hand-rolled stripped copy if the flag is unsupported.
+// Smoke test for the TypeScript client. Needs Node ≥22.18, which imports
+// .ts files directly.
 //
 // Run:   node clients/typescript/smoke.mjs
 //
 // Skips gracefully if the API isn't reachable on 127.0.0.1:5544.
 
-import { execSync } from 'node:child_process';
-import { writeFileSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { createServer } from 'node:http';
 
-const __dirname = fileURLToPath(new URL('.', import.meta.url));
-const TS_PATH = join(__dirname, 'habeas.ts');
-
-// Strip `: Type` annotations and `interface`/`type` declarations to
-// get a runnable JS module from the .ts source. Crude but enough for
-// a single-file client where the type system is purely declarative.
-function stripTypes(src) {
-  let s = src;
-  // Drop entire `interface` / `type` blocks (matches non-nested forms,
-  // which is what the client uses).
-  s = s.replace(/^export\s+interface\s+\w+\s*(?:extends\s+[^{]+)?\{[\s\S]*?^}/gm, '');
-  s = s.replace(/^export\s+type\s+\w+(?:<[^>]+>)?\s*=[^;]+;/gm, '');
-  // Generic params on functions / methods.
-  s = s.replace(/<\s*[A-Z][\w =,]*?\s*>(?=\s*\()/g, '');
-  // Return-type annotations on arrow / function decls.  Best-effort.
-  s = s.replace(/\)\s*:\s*Promise<[^=>]+?>(?=\s*[{=])/g, ')');
-  s = s.replace(/\)\s*:\s*[A-Z][\w<>\[\]\| ,]*(?=\s*[{=])/g, ')');
-  // Param-level annotations: `name: Type` → `name`. Conservative regex
-  // that only fires inside parens.
-  s = s.replace(/\(([^)]*)\)/g, (_, group) => {
-    const cleaned = group.split(',').map(p => {
-      const part = p.trim();
-      if (!part) return p;
-      // Skip rest / default-equals if present
-      const eq = part.indexOf('=');
-      if (eq >= 0) {
-        const lhs = part.slice(0, eq);
-        const rhs = part.slice(eq);
-        return lhs.replace(/:[^,]+$/, '') + rhs;
-      }
-      return part.replace(/:[^,]+$/, '');
-    }).join(', ');
-    return `(${cleaned})`;
-  });
-  // class-field type annotations `readonly foo: T;`
-  s = s.replace(/^(\s*(?:readonly\s+|private\s+|public\s+|protected\s+)*)([\w$]+)\s*:\s*[A-Za-z][\w<>\[\]\|, ]*(?=\s*[;=])/gm, '$1$2');
-  return s;
-}
-
-async function loadClient() {
-  // Prefer Node's native --experimental-strip-types (≥22). When that
-  // fails, hand-strip and import from a tempfile.
-  try {
-    const m = await import(TS_PATH);
-    return m;
-  } catch (e1) {
-    const src = readFileSync(TS_PATH, 'utf8');
-    const stripped = stripTypes(src);
-    const dir = mkdtempSync(join(tmpdir(), 'habeas-smoke-'));
-    const tmpJs = join(dir, 'habeas.mjs');
-    writeFileSync(tmpJs, stripped);
-    try {
-      return await import('file://' + tmpJs);
-    } finally {
-      try { rmSync(dir, { recursive: true, force: true }); } catch {}
-    }
-  }
-}
+import { HabeasClient, HabeasError, ValidationError, AdminModeRequired } from './habeas.ts';
 
 let pass = 0, fail = 0;
 function check(label, ok, detail = '') {
   if (ok) { pass++; console.log(`  ✓ ${label}`); }
   else    { fail++; console.log(`  ✗ ${label}${detail ? '  — ' + detail : ''}`); }
 }
-
-const { HabeasClient, ValidationError, AdminModeRequired } = await loadClient();
 
 const c = new HabeasClient();
 
@@ -149,9 +85,22 @@ try {
   await c.ruleSave('sandbox_test_smoke.catala_en',
     '## test\n```catala\ndeclaration scope X:\n  output y content boolean\n\nscope X:\n  definition y equals 1.0 ** 2.0\n```\n');
 } catch (e) {
-  adminRaised = e instanceof AdminModeRequired;
+  adminRaised = e instanceof AdminModeRequired && e.status === 403;
 }
 check('ruleSave without admin mode → AdminModeRequired', adminRaised);
+
+// a server that never answers
+const slow = createServer(() => {});
+await new Promise(r => slow.listen(0, '127.0.0.1', r));
+let timedOut = false;
+try {
+  await new HabeasClient({ baseUrl: `http://127.0.0.1:${slow.address().port}`, timeoutMs: 200 }).health();
+} catch (e) {
+  timedOut = e instanceof HabeasError;
+}
+slow.close();
+slow.closeAllConnections();
+check('a silent server times out as HabeasError', timedOut);
 
 // routing
 const route = await c.conflictRoute({

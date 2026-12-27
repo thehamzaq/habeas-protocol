@@ -12,6 +12,7 @@ import http.client
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 import threading
@@ -68,6 +69,46 @@ def transport():
           headers.get("Access-Control-Allow-Origin") in (None, ""), headers)
 
 
+    check("an integer too long to convert is 400",
+          call("POST", "/api/ingest", b'{"text": ' + b"1" * 5000 + b"}", JSON)[0] == 400)
+    check("a deeply nested body is 400",
+          call("POST", "/api/ingest", b"[" * 100_000, JSON)[0] == 400)
+    # Over a raw socket: http.client refuses to send this target.
+    with socket.create_connection(("127.0.0.1", PORT), timeout=10) as sock:
+        sock.sendall(b"GET http://[/ HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n")
+        status_line = sock.makefile("rb").readline()
+    check("a malformed request target is 400", b" 400 " in status_line, status_line)
+    check("OPTIONS checks the Host header",
+          call("OPTIONS", "/api/ingest", headers={"Host": "evil.test"})[0] == 403)
+    status, _, headers = call("OPTIONS", "/api/ingest", headers={"Origin": "http://localhost:8000"})
+    check("OPTIONS sends each CORS header once", status == 204
+          and all(len(headers.get_all(h) or []) == 1 for h in
+                  ("Access-Control-Allow-Origin", "Access-Control-Allow-Methods")), headers)
+    check("control characters are escaped in the log",
+          server._printable("a\x1b[31m\nb") == "a\\x1b[31m\\x0ab")
+    client_disconnect()
+
+
+def client_disconnect():
+    """A client that leaves early is not an internal error, and gets one reply."""
+    writes = []
+
+    def broken(_data):
+        writes.append(1)
+        raise BrokenPipeError
+    handler = object.__new__(server.Handler)
+    handler.path, handler.headers = "/api/claims", {}
+    handler.request_version, handler.requestline, handler.command = "HTTP/1.1", "GET", "GET"
+    handler.close_connection = False
+    handler.wfile = SimpleNamespace(write=broken, flush=lambda: None)
+    try:
+        handler._dispatch(lambda: {})
+        ok = len(writes) == 1 and handler.close_connection
+    except BrokenPipeError:
+        ok = False
+    check("a client that disconnects is dropped without a second reply", ok, writes)
+
+
 def routes():
     spec = (ROOT / "api/openapi.yaml").read_text()
     documented = set(re.findall(r"^  (/api/[\w/]+):", spec, re.M))
@@ -110,6 +151,9 @@ def rules():
     rule_timeout()
     check("unknown forum is a client error",
           post("/api/conflict_route", {"forum": "XX"})[0] == 400)
+    check("inputs that are not an object are a client error",
+          post("/api/rule_run", {"module": "difc_rdc_part_38", "scope": "X", "inputs": []})[0] == 400)
+    conflict_route()
     if server.CATALA_BIN is None:
         print("  skip rule runs: catala not found")
         return
@@ -125,6 +169,40 @@ def rules():
     status, body = post("/api/rule_validate", {"source": "declaration scope Empty:"})
     check("rule_validate rejects a source with no Catala block",
           status == 200 and body["ok"] is False, body)
+    fence = "```catala\ndeclaration scope Empty:\n  output x content %s\n\nscope Empty:\n  definition x equals 1\n```\n"
+    status, body = post("/api/rule_validate", {"source": fence % "integer"})
+    check("rule_validate accepts a sound rule", status == 200 and body["ok"] is True, body)
+    status, body = post("/api/rule_validate", {"source": fence % "boolean"})
+    check("rule_validate errors do not show the temporary path",
+          body["ok"] is False and "rule.catala_en" in body["errors"]
+          and "habeas-validate-" not in body["errors"], body)
+    for include in ("> Include: ../../x.catala_en", "  > include : /tmp/x.catala_en"):
+        status, body = post("/api/rule_validate", {"source": include + "\n" + fence % "integer"})
+        check(f"rule_validate refuses {include!r}", status == 400, body)
+
+
+def conflict_route():
+    status, body = post("/api/conflict_route", {"forum": "SICC", "claim_type": "no_such_claim"})
+    check("unknown claim_type is a client error", status == 400, body)
+    data = {name: json.loads((ROOT / f"rules/_{name}.json").read_text())
+            for name in ("claims", "jurisdictions")}
+    known = {c["claim_type"] for c in data["claims"]["claim_types"]}
+    paths = data["jurisdictions"]["cross_border_paths"]
+    check("every cross-border path uses a registered claim_type",
+          {p["claim_type"] for p in paths} <= known, known)
+    for p in paths:
+        query = {k: p[v] for k, v in (("forum", "local_forum"), ("claim_type", "claim_type"),
+                                      ("originating_forum", "originating_forum"))}
+        status, body = post("/api/conflict_route", query)
+        check(f"conflict_route matches {p['name']!r}",
+              status == 200 and body["cross_border_path"] == p, body)
+    status, body = post("/api/conflict_route", {"forum": "DIFC", "originating_forum": "SICC",
+                                                "governing_law": "ZZ"})
+    text = " ".join(body["narrative"])
+    check("conflict_route says when no path or rule is encoded",
+          status == 200 and body["cross_border_path"] is None
+          and "No cross-border path is encoded" in text
+          and "no further rule of that law is encoded" in text, body["narrative"])
 
 
 def ingest():
@@ -145,6 +223,15 @@ def ingest():
           b["parties"]["defendant"] == "Bolt Ltd", b["parties"])
     check("ingest refuses text over the limit",
           post("/api/ingest", {"text": "x" * (server.MAX_INGEST_CHARS + 1)})[0] in (400, 413))
+    status, b = post("/api/ingest", {"text": (
+        "US$100, S$200, HK$300, A$400, C$500, NZ$600, $700, R$800 and AED " + "9" * 400)})
+    check("ingest reads each dollar as its own currency and skips the rest",
+          [(a["currency"], a["value"]) for a in b["amounts"]] ==
+          [("USD", 100), ("SGD", 200), ("HKD", 300), ("AUD", 400), ("CAD", 500), ("NZD", 600),
+           ("USD", 700)], b["amounts"])
+    status, b = post("/api/ingest", {"text": "31 February 2026, 5-Mar-2026, 6 Mar 2026, 7-April-2026"})
+    check("ingest refuses impossible dates and reads hyphenated ones",
+          b["all_dates"] == ["2026-03-05", "2026-03-06", "2026-04-07"], b["all_dates"])
     # Inputs that used to make the regexes backtrack for minutes.
     n = server.MAX_INGEST_CHARS
     for name, text in {"spaces": "A" + " a" * n, "versus": " v" * n, "names": "Aaa v Bbb " * n,
