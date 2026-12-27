@@ -109,9 +109,9 @@ scope CompositeJudgment:
     in
     let ld_was_capped equals ld_uncapped > ld_cap in
     let defendant_counterclaim equals
-      sum decimal of (map each item among facts.counterclaim_items
-                      such that item.found_proven
-                      to item.amount_aed)
+      combine all item among facts.counterclaim_items in total initially 0.0
+      with (if item.found_proven
+            then total + item.amount_aed else total)
     in
     let total_offsets equals
       defendant_counterclaim

@@ -22,7 +22,9 @@ async function findApi() {
   for (const base of API_BASE_CANDIDATES) {
     const root = base.endsWith('/api') ? base.slice(0, -4) : base;
     try {
-      const r = await fetch(`${root}/api/health`);
+      // Not /api/health: that needs Postgres, which these pages do not use and
+      // the Docker image does not have.
+      const r = await fetch(`${root}/api/claims`);
       if (r.ok) return root;
     } catch (e) { /* not running at this address; try the next one */ }
   }

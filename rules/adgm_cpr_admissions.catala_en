@@ -92,12 +92,12 @@ scope AdmissionsAndSetOff:
                 such that c.proven_aed < 0.0)) = 0
   definition award equals
     let admitted_total equals
-      sum decimal of (map each a among admitted_items
-                      to a.admitted_aed)
+      combine all a among admitted_items in total initially 0.0
+      with total + a.admitted_aed
     in
     let counter_total equals
-      sum decimal of (map each c among counterclaim_items
-                      to c.proven_aed)
+      combine all c among counterclaim_items in total initially 0.0
+      with total + c.proven_aed
     in
     let signed_net equals admitted_total - counter_total in
     let net_clamped equals

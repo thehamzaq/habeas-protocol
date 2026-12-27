@@ -3,7 +3,7 @@
 Catala usually lives in an opam switch that is not on PATH, so a bare
 `shutil.which("catala")` misses it and every conformance script used to
 print "CATALA SKIP" and still exit 0. Order: $HABEAS_CATALA, PATH, then
-the default opam switch.
+an opam switch, the one with the version in .catala-version if there is one.
 
 Set HABEAS_REQUIRE_CATALA=1 (CI does) to make a missing binary an error
 instead of a skip.
@@ -27,8 +27,10 @@ def find_catala():
         return explicit
     found = shutil.which("catala")
     if not found:
-        candidates = sorted(glob.glob(os.path.expanduser("~/.opam/*/bin/catala")))
-        found = candidates[0] if candidates else None
+        with open(os.path.join(os.path.dirname(__file__), "..", ".catala-version")) as f:
+            package = f"../.opam-switch/packages/catala.{f.read().strip()}"
+        found = min(glob.glob(os.path.expanduser("~/.opam/*/bin/catala")), default=None,
+                    key=lambda p: (not os.path.exists(os.path.join(os.path.dirname(p), package)), p))
     if not found and os.environ.get("HABEAS_REQUIRE_CATALA") == "1":
         sys.exit("catala not found and HABEAS_REQUIRE_CATALA=1. "
                  "Install the version in .catala-version with opam, or set HABEAS_CATALA.")

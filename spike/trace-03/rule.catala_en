@@ -102,14 +102,14 @@ scope IndemnityBasisReview:
   ##      derive the reduction.
   definition review equals
     let det_reductions equals
-      sum decimal of (map each o among schedule.objections
-                      such that (o.names_specific_line_item
-                                 and (match o.factual_finding with pattern
-                                      -- Accepted_With_Named_Amount: true
-                                      -- Rejected_Unspecific: false
-                                      -- Rejected_On_Evidence: false
-                                      -- Requires_Human_Judgment: false))
-                      to o.named_amount_aed)
+      combine all o among schedule.objections in total initially 0.0
+      with (if (o.names_specific_line_item
+                 and (match o.factual_finding with pattern
+                      -- Accepted_With_Named_Amount: true
+                      -- Rejected_Unspecific: false
+                      -- Rejected_On_Evidence: false
+                      -- Requires_Human_Judgment: false))
+            then total + o.named_amount_aed else total)
     in
     ## Residual: the finding asks for human judgment, or the objection
     ## names a line item yet was recorded as rejected for being
@@ -123,14 +123,14 @@ scope IndemnityBasisReview:
                             -- Accepted_With_Named_Amount: false))
     in
     let disposed equals
-      sum decimal of (map each o among schedule.objections
-                      such that (not o.names_specific_line_item
-                                 and (match o.factual_finding with pattern
-                                      -- Requires_Human_Judgment: false
-                                      -- Rejected_Unspecific: true
-                                      -- Rejected_On_Evidence: true
-                                      -- Accepted_With_Named_Amount: true))
-                      to o.named_amount_aed)
+      combine all o among schedule.objections in total initially 0.0
+      with (if (not o.names_specific_line_item
+                 and (match o.factual_finding with pattern
+                      -- Requires_Human_Judgment: false
+                      -- Rejected_Unspecific: true
+                      -- Rejected_On_Evidence: true
+                      -- Accepted_With_Named_Amount: true))
+            then total + o.named_amount_aed else total)
     in
     let any_residual equals residual_count > 0 in
     let upper equals schedule.claimed_aed - det_reductions in

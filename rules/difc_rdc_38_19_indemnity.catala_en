@@ -102,19 +102,19 @@ scope IndemnityBasisReview:
   assertion review.deterministic_reductions_aed <= claim_aed
   definition review equals
     let mech equals
-      sum decimal of (map each o among objections
-                      such that o.bucket = Mechanically_disposed
-                      to o.named_amount_aed)
+      combine all o among objections in total initially 0.0
+      with (if o.bucket = Mechanically_disposed
+            then total + o.named_amount_aed else total)
     in
     let zero equals
-      sum decimal of (map each o among objections
-                      such that o.bucket = Held_to_zero
-                      to o.named_amount_aed)
+      combine all o among objections in total initially 0.0
+      with (if o.bucket = Held_to_zero
+            then total + o.named_amount_aed else total)
     in
     let det equals
-      sum decimal of (map each o among objections
-                      such that o.bucket = Deterministic_reduction
-                      to o.named_amount_aed)
+      combine all o among objections in total initially 0.0
+      with (if o.bucket = Deterministic_reduction
+            then total + o.named_amount_aed else total)
     in
     let human equals
       (number of (list of o among objections

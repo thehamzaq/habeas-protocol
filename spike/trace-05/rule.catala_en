@@ -165,8 +165,8 @@ scope CompositeJudgment:
     in
     ## (4) Disposition arithmetic.
     let judgment_sum equals
-      sum decimal of (map each inv among outstanding_invoices
-                      to inv.principal_gbp)
+      combine all inv among outstanding_invoices in total initially 0.0
+      with total + inv.principal_gbp
     in
     let costs equals claimed_costs_usd + claimed_court_fees_usd in
     Disposition {
